@@ -33,7 +33,7 @@ ${cover?`<div class="tag">今日の英単語クイズ</div>
 <div class="word">${esc(p.word)}</div>
 <div class="sub">＝ ${esc(p.meaning)}</div>
 <div class="row"><img src="${img('sugoi.webp')}"><img src="${img('owl.webp')}" style="width:320px"></div>
-<div class="cta">続きは<span>アプリで毎日20語</span><br><span style="color:inherit;font-size:40px">プロフィールのリンクから📱</span></div>`}
+<div class="cta">続きは<span>アプリで毎日20語</span><br><span style="color:inherit;font-size:40px">${p.cta_sub||'プロフィールのリンクから📱'}</span></div>`}
 <div class="foot">@tangoro_eitango</div>
 </body></html>`;
 }
