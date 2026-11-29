@@ -24,7 +24,7 @@ ${guide?'.safe{outline:4px dashed #f55}':''}
 </style></head><body><div class="deco">${deco}</div><div class="band"></div>
 <div class="safe"><div class="chars"><img class="owl" src="${img('owl.webp')}"><img class="tan" src="${img('yururi.webp')}"></div>
 <div class="txt"><div class="tag">英単語クイズ「たんごろう」</div><div class="main">英語、続かない人の<br><b>1日1つ</b>だけ英単語</div>
-<div class="sub">忘れてもOK｜3秒クイズ・平日お昼12時</div></div></div></body></html>`;
+<div class="sub">忘れてもOK｜3秒クイズ・毎日夜8時</div></div></div></body></html>`;
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:2560,height:1440}});
 await p.setContent(html,{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);
 await p.screenshot({path:out,type:out.endsWith('.jpg')?'jpeg':'png',...(out.endsWith('.jpg')?{quality:92}:{})});await b.close();})();
