@@ -26,7 +26,7 @@ const frames = {
  what:`<div class="tag">このチャンネルは</div><div class="h"><b>1日1つ</b>だけ。<br>3秒で答える<br>英単語クイズ</div><div class="s">忘れてもOK。<br>また明日、1つやればいい</div>
   <div class="parent">保護者の方へ：勉強が続かない子の<br>「最初の一歩」に。1本15秒です</div>
   <div class="row" style="bottom:200px"><img src="${img('owl.webp')}" style="width:260px;transform:scaleX(-1)"><img src="${img('wakatta.webp')}" style="width:330px"></div>${foot}`,
- end:`<div class="tag">よろしくね！</div><div class="h">まずは<b>1つ</b>から。<br>チャンネル登録で<br>いっしょに続けよう</div><div class="s">毎週 月・木 お昼12時 公開<br>1回目は 11/30「commute」</div><div class="parent" style="margin-top:36px;font-size:46px;color:#F7D27F">▶ 続きはWebアプリで！<br><span style="color:#FBF6EA">チャンネルのリンクから</span></div>
+ end:`<div class="tag">よろしくね！</div><div class="h">まずは<b>1つ</b>から。<br>チャンネル登録で<br>いっしょに続けよう</div><div class="s">平日お昼12時ごろ 公開<br>1回目は 11/30「commute」</div><div class="parent" style="margin-top:36px;font-size:46px;color:#F7D27F">▶ 続きはWebアプリで！<br><span style="color:#FBF6EA">チャンネルのリンクから</span></div>
   <div class="row" style="bottom:200px"><img src="${img('owl-arigato.webp')}" style="width:330px"><img src="${img('excellent.webp')}" style="width:390px"></div>${foot}`,
 };
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});
