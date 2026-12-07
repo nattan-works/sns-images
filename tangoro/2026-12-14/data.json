@@ -1,0 +1,137 @@
+[
+ {
+  "id": "1214",
+  "n": 1,
+  "word": "forget",
+  "pos": "動",
+  "meaning": "忘れる",
+  "meaning_full": "忘れる",
+  "hook": "覚えたそばから<em>忘れる</em>人へ",
+  "q": "「忘れる」って<br>英語で<em>言える？</em>",
+  "hint": "f _ _ _ _ _",
+  "example": "Don't forget to bring your lunch.",
+  "example_ja": "お弁当を持ってくるのを忘れないでね。",
+  "chars": {
+   "q": "e-thinking.webp",
+   "ans": "owl-iko.webp",
+   "ex": "iza.webp",
+   "end": "nice.webp"
+  }
+ },
+ {
+  "id": "1215",
+  "n": 2,
+  "word": "remember",
+  "pos": "動",
+  "meaning": "覚えている",
+  "meaning_full": "覚えている",
+  "hook": "テストで<em>思い出せない</em>人へ",
+  "q": "「覚えている」って<br>英語で<em>言える？</em>",
+  "hint": "r _ _ _ _ _ _ _",
+  "example": "Do you remember my name?",
+  "example_ja": "わたしの名前を覚えていますか。",
+  "chars": {
+   "q": "mumu.webp",
+   "ans": "nice.webp",
+   "ex": "owl-kyou.webp",
+   "end": "sugoi.webp"
+  }
+ },
+ {
+  "id": "1216",
+  "n": 3,
+  "word": "sleepy",
+  "pos": "形",
+  "meaning": "眠い",
+  "meaning_full": "眠い",
+  "hook": "単語帳を開くと<em>眠くなる</em>人へ",
+  "q": "「眠い」って<br>英語で<em>言える？</em>",
+  "hint": "s _ _ _ _ _",
+  "example": "I'm sleepy because I went to bed late.",
+  "example_ja": "夜おそくねたので、眠いです。",
+  "chars": {
+   "q": "e-sleepy.webp",
+   "ans": "owl.webp",
+   "ex": "oyasumi.webp",
+   "end": "wakatta.webp"
+  },
+  "ansline": "眠い日は1語だけホー"
+ },
+ {
+  "id": "1217",
+  "n": 4,
+  "word": "mistake",
+  "pos": "名",
+  "meaning": "間違い",
+  "meaning_full": "間違い",
+  "hook": "<em>間違える</em>のがこわい人へ",
+  "q": "「間違い」って<br>英語で<em>言える？</em>",
+  "hint": "m _ _ _ _ _ _",
+  "example": "I made a mistake on the math test.",
+  "example_ja": "数学のテストで間違いをした。",
+  "chars": {
+   "q": "mumu.webp",
+   "ans": "owl-iko.webp",
+   "ex": "yururi.webp",
+   "end": "iza.webp"
+  }
+ },
+ {
+  "id": "1218",
+  "n": 5,
+  "word": "again",
+  "pos": "副",
+  "meaning": "もう一度、また",
+  "meaning_full": "もう一度、また",
+  "hook": "すぐ<em>三日坊主</em>になる人へ",
+  "q": "「もう一度」って<br>英語で<em>言える？</em>",
+  "hint": "a _ _ _ _",
+  "example": "Please say it again.",
+  "example_ja": "もう一度言ってください。",
+  "chars": {
+   "q": "e-thinking.webp",
+   "ans": "nice.webp",
+   "ex": "okaeri.webp",
+   "end": "sugoi.webp"
+  }
+ },
+ {
+  "id": "1219",
+  "n": 6,
+  "word": "slowly",
+  "pos": "副",
+  "meaning": "ゆっくりと",
+  "meaning_full": "ゆっくりと",
+  "hook": "覚えるのが<em>遅い</em>と思う人へ",
+  "q": "「ゆっくりと」って<br>英語で<em>言える？</em>",
+  "hint": "s _ _ _ _ _",
+  "example": "Please speak more slowly.",
+  "example_ja": "もっとゆっくり話してください。",
+  "chars": {
+   "q": "mumu.webp",
+   "ans": "owl.webp",
+   "ex": "yururi.webp",
+   "end": "wakatta.webp"
+  },
+  "ansline": "ゆっくりでいいホー"
+ },
+ {
+  "id": "1220",
+  "n": 7,
+  "word": "goal",
+  "pos": "名",
+  "meaning": "目標",
+  "meaning_full": "目標",
+  "hook": "目標を立てても<em>続かない</em>人へ",
+  "q": "「目標」って<br>英語で<em>言える？</em>",
+  "hint": "g _ _ _",
+  "example": "My goal this year is to read fifty books.",
+  "example_ja": "今年のわたしの目標は、本を50さつ読むことです。",
+  "chars": {
+   "q": "e-thinking.webp",
+   "ans": "excellent.webp",
+   "ex": "owl-kyou.webp",
+   "end": "nice.webp"
+  }
+ }
+]
