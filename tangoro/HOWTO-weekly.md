@@ -6,7 +6,7 @@
 ## 決まりごと（本人決定）
 - **予約の段階のものは差し替えてよい。すでに投稿済みのものはそのまま**（2026-12-12）
 - 使わなくなった版はこのリポジトリに保存してから予約から外す（YouTube は非公開。削除はしない）
-- **アプリの表示で隠れる範囲に大事なものを置かない**（1080x1920：上 y<250、下 y>1480、右 x>920（y 700〜1480）、左右の端60px）。ガイド `kanjii-ramen/guide/safe_zone_1080x1920.png`。12/14週は右のボタンの範囲にかかっていたので直した（2026-12-12）：本編は `scripts/reel_v6.js` を直して作り直し（`MMDD_tangoro_ig_v7.mp4`／`_yt_v7.mp4`）、最初の3秒の動くイラストは枠を600角（x240〜840, y870〜）に縮め、幅の広いヒントの箱は幅760に縮めた（`scripts/tangoro_open_fix.sh`）。この2つをつないだ v9 に、Buffer の予約（インスタ・X・12/20のYouTube）と、Studio の YouTube 12/14〜12/19 を差し替え済み（Studio の古い6本は非公開にして残してある）。今の `reel_v6.js` は範囲にかかる文字を自動で小さくし、例文カードは幅760、右のキャラは right:170。ネットにつながらない所で作るときは `FONT_DIR`（@fontsource の Noto Sans JP・Poppins の woff2）を指定する。キャラの絵は tangorou-web の `app/public/lp/img/` から `scripts/chars/` にコピーして使う
+- **アプリの表示で隠れる範囲に大事なものを置かない**（1080x1920：上 y<250、下 y>1480、右 x>920（y 700〜1480）、左右の端60px）。ガイド `kanjii-ramen/guide/safe_zone_1080x1920.png`。12/14週は右のボタンの範囲にかかっていたので直した（2026-12-12）：本編は `scripts/reel_v6.js` を直して作り直し（`MMDD_tangoro_ig_v7.mp4`／`_yt_v7.mp4`）、最初の3秒の動くイラストは枠を600角（x240〜840, y870〜）に縮め、幅の広いヒントの箱は幅760に縮めた（`scripts/tangoro_open_fix.sh`）。この2つをつないだ v9 に、Buffer の予約（インスタ・X）と、Studio の YouTube 12/14〜12/20 を差し替え済み（Studio の古い6本は非公開にして残してある。12/20 は Buffer から Studio へ移した）。v9 の動画は Higgsfield のメディア（ファイル名 MMDD_tangoro_yt_v9.mp4）にある。今の `reel_v6.js` は範囲にかかる文字を自動で小さくし、例文カードは幅760、右のキャラは right:170。ネットにつながらない所で作るときは `FONT_DIR`（@fontsource の Noto Sans JP・Poppins の woff2）を指定する。キャラの絵は tangorou-web の `app/public/lp/img/` から `scripts/chars/` にコピーして使う
 - 単語・意味・例文は、アプリの単語データ（`tangorou-web/work/wordsource-prod/` など）からそのまま取る。自分で作らない。例文は中立（お酒・たばこ・暴力・死を使わない）
 - キャラはたんごろう・ほーちゃんの今あるスタンプ（`scripts/chars/`）だけ。新しいキャラの絵は作らない
 - 口調：インスタ・X は「拙者／〜でござる」、スレッズと YouTube の説明は保護者・先生にも届く「です・ます」
@@ -20,12 +20,12 @@
 | スレッズ | 朝：問題の画像（`dayN-1-mondai-th.jpg`、1080x1350）／夕方：答えと例文の画像（`dayN-2-reibun.jpg`） | 7:30／18:30 |
 | X | スレッズと同じ朝・夕の画像＋夜にリール動画 | 7:30／18:30／19:00 |
 | インスタ リール | `MMDD_tangoro_ig_v6.mp4`（約10秒、表紙 offset 1500） | 19:00 |
-| YouTube ショート | `MMDD_tangoro_yt_v6.mp4`＋サムネ `yt_thumb/MMDD_thumb.jpg` | 19:15 |
+| YouTube ショート | 動く版の動画＋サムネ `yt_thumb/MMDD_thumb.jpg`。**Buffer は使わず、YouTube Studio で直接予約**（2026-12-12 本人決定） | 19:15 |
 
 ## 手順
 1. **どこまで予約済みかを見る**：Buffer（My organization のたんごろうの4チャンネル）でいちばん先の予約日を確かめ、その次の日から7日分を作る
 2. **単語を7つ選ぶ**：過去の週（`tangoro/` の各週の `data.json`）と重ならない語
 3. **作る**：`tangoro/最新の週/data.json` を手本に新しい週の `data.json` を作り、`scripts/reel_v6.js`（画面）→ `scripts/build_reel_v6.sh`（動画）。スレッズ用画像・YouTube のサムネも前の週と同じ見た目で作る。隠れる範囲に入らないように配置を直す（`kanjii-ramen` の `zones.py` と同じ赤の重ねで確認）
 4. **保存**：`tangoro/YYYY-MM-DD/`（動画・画像・`data.json`・`posts.md`）にコミット
-5. **予約**：Buffer で前の週と同じ形・時間で予約（画像は raw.githubusercontent.com の URL でもよい）。YouTube も前の週と同じ方法で（Buffer の予約に入っていればそれに合わせ、サムネは Studio で設定）
+5. **予約**：Buffer で前の週と同じ形・時間で予約（画像は raw.githubusercontent.com の URL でもよい）。YouTube は Buffer に入れず、内蔵ブラウザで YouTube Studio を開き、動画とサムネをページの中で読み込ませて予約する（タイトル「【中N英単語】勉強が続かないきみへ。「◯◯」って英語で言える？｜英単語の覚え方・英検 #shorts」、カテゴリ教育、子ども向けではない）
 6. **報告**：本人に「7語と日付」「確認してほしいところ」を短く送る
