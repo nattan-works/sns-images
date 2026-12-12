@@ -4,4 +4,4 @@
 
 - `*_v6.mp4`：Buffer（インスタ・スレッズ）と YouTube に予約していた動画
 - `*_v6_quiz_image.jpg`：X・スレッズの画像投稿に使っていた問題の画像
-- YouTube の前の版（推し fgZlvrCupY0・先輩 UDKARZKd298・温泉 VRB8a-hVCWQ・餅 lq3H5Vj9BAc・神社 ygc5nX9XrWM）は非公開にした（削除はしていない）
+- YouTube の前の版のうち予約だった4本（先輩 UDKARZKd298・温泉 VRB8a-hVCWQ・餅 lq3H5Vj9BAc・神社 ygc5nX9XrWM）は非公開にした（削除はしていない）
