@@ -1,5 +1,6 @@
 // たんごろう リール v6（12/14週〜）：v5を短く（約10秒）。最初の画面に「あるある」の一言（hook）、ひとこと画面なし、終わりに保存の呼びかけ
-// usage: node reel_v5.js data.json outdir [ig|yt]  -> <id>_cover/_q3/_q2/_q1/_ans/_ex/_msg/_end.png (1080x1920)
+// 12/12：隠れる範囲（右 x>920, y700〜1480）に入らないよう、例文カード幅760・ヒント最大760・右キャラ right:170 に修正
+// usage: node reel_v6.js data.json outdir [ig|yt]  -> <id>_cover/_q3/_q2/_q1/_ans/_ex/_msg/_end.png (1080x1920)
 // data: [{id,n,word,meaning,q(問いかけ・<br>可),hint,example,example_ja,msg,chars:{q,ans,ex,msg,end}}]
 const { chromium } = require('playwright');
 const fs = require('fs'); const path = require('path');
@@ -7,7 +8,11 @@ const [,, dataPath, outDir, kind='ig'] = process.argv;
 const items = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
 const CH = path.join(__dirname, 'chars');
 const img = f => 'data:image/webp;base64,' + fs.readFileSync(path.join(CH, f)).toString('base64');
-const FONT = `<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Poppins:wght@600;800&display=block" rel="stylesheet">`;
+const FONT_WEB = `<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Poppins:wght@600;800&display=block" rel="stylesheet">`;
+// FONT_DIR（@fontsource の files フォルダを置いた場所）があれば、ネットなしでも同じフォントを使う
+const FD = process.env.FONT_DIR;
+const ff = (fam,file,w) => `@font-face{font-family:'${fam}';font-weight:${w};src:url(data:font/woff2;base64,${fs.readFileSync(path.join(FD,file)).toString('base64')}) format('woff2')}`;
+const FONT = FD ? `<style>${[500,700,900].map(w=>ff('Noto Sans JP',`noto-sans-jp-japanese-${w}-normal.woff2`,w)+ff('Noto Sans JP',`noto-sans-jp-latin-${w}-normal.woff2`,w)).join('')}${[600,800].map(w=>ff('Poppins',`poppins-latin-${w}-normal.woff2`,w)).join('')}</style>` : FONT_WEB;
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const NAVY='#2B2A55', PINK='#FF7F8A', YEL='#F7D27F', CREAM='#FBF6EA';
 const hl = (s,w) => esc(s).replace(new RegExp('\\b('+w+')\\b','i'), `<b style="color:${PINK}">$1</b>`);
@@ -48,7 +53,7 @@ body{width:1080px;height:1920px;overflow:hidden;background:${NAVY};color:#fff;fo
 .qt{font-weight:900;font-size:104px;line-height:1.3;margin-top:70px}
 .qt small{display:block;font-size:60px;color:#F7D27F;margin-top:20px}
 .qt em{font-style:normal;color:${YEL}}
-.hint{font-family:Poppins;font-weight:800;font-size:${p.hint.length>12?84:110}px;letter-spacing:${p.hint.length>12?8:18}px;white-space:nowrap;margin-top:50px;color:${PINK}}
+.hint{max-width:760px;font-family:Poppins;font-weight:800;font-size:${p.hint.length>12?84:110}px;letter-spacing:${p.hint.length>12?8:18}px;white-space:nowrap;margin-top:50px;color:${PINK}}
 .count{font-family:Poppins;font-weight:800;font-size:170px;color:${YEL};line-height:1;margin-top:20px}
 .sec{font-weight:900;font-size:56px;color:${YEL};margin-top:50px}
 .small{font-weight:700;font-size:56px;margin-top:110px;opacity:.85}
@@ -56,7 +61,7 @@ body{width:1080px;height:1920px;overflow:hidden;background:${NAVY};color:#fff;fo
 .mean{font-weight:900;font-size:96px;margin-top:20px}
 .wsm{font-family:Poppins;font-weight:800;font-size:130px;color:${PINK};margin-top:90px;line-height:1}
 .wsm span{display:block;font-family:'Noto Sans JP';font-size:60px;color:#fff;margin-top:20px}
-.card{background:#fff;color:${NAVY};border-radius:40px;padding:50px 50px;margin-top:60px;text-align:left;width:100%}
+.card{background:#fff;color:${NAVY};border-radius:40px;padding:44px 44px;margin-top:60px;text-align:left;width:760px}
 .en{font-family:Poppins;font-weight:600;font-size:${p.example.length>38?54:66}px;line-height:1.35}
 .ja{font-size:44px;color:#5B5F7A;margin-top:20px;font-weight:500}
 .msg{font-weight:900;font-size:110px;line-height:1.35;margin-top:70px}
@@ -66,7 +71,7 @@ body{width:1080px;height:1920px;overflow:hidden;background:${NAVY};color:#fff;fo
 .fol{font-weight:900;font-size:50px;margin-top:50px;background:${PINK};color:#fff;padding:18px 44px;border-radius:50px}
 .c{position:absolute}
 .cl{width:440px;left:90px;bottom:360px}
-.cr{width:440px;right:70px;bottom:360px}
+.cr{width:420px;right:170px;bottom:360px}
 .cc{width:560px;left:260px;bottom:340px}
 .bub{position:absolute;background:${CREAM};color:${NAVY};font-weight:900;font-size:52px;line-height:1.35;padding:30px 40px;border-radius:40px;text-align:left}
 .bub:after{content:'';position:absolute;right:-28px;top:50%;border:18px solid transparent;border-left:28px solid ${CREAM};transform:translateY(-50%)}
@@ -83,6 +88,12 @@ ${body}${ch}${bub}
   for (const p of items){
     for (const s of ['cover','q3','q2','q1','ans','ex','end']){
       await pg.setContent(page(p,s),{waitUntil:'networkidle'}); await pg.evaluate(()=>document.fonts.ready);
+      await pg.evaluate(()=>{ // 右のボタンの範囲（x>920, y700〜1480）にかかる文字は小さくする
+        for (const el of document.querySelectorAll('.hint,.word,.wsm,.mean,.qt,.msg,.cm,.cm2,.fol')){
+          let fs=parseFloat(getComputedStyle(el).fontSize);
+          const over=()=>{const r=el.getBoundingClientRect(); return (r.right>920||el.scrollWidth>el.clientWidth+1) && r.bottom>700 && r.top<1480;};
+          while(over() && fs>36){ fs-=4; el.style.fontSize=fs+'px'; if(el.classList.contains('hint')) el.style.letterSpacing=Math.round(fs*0.12)+'px'; }
+        }});
       await pg.screenshot({path:path.join(outDir,`${p.id}_${s}.png`)});
     }
     console.log(p.id);
