@@ -12,6 +12,7 @@ const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const RED='#C8452C', CREAM='#FBF2E9', INK='#2B2420', MUTED='#6F655D', YEL='#FFE3A3', GREEN='#2E9E5B';
 const FD=process.env.FONT_DIR||'';
 const FONT=FD?[500,700,900].map(w=>`<link rel="stylesheet" href="file://${FD}/noto-sans-jp/${w}.css">`).join(''):`<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=block" rel="stylesheet">`;
+const BIG=!!process.env.BIG;
 const hasKanji = s => /[一-鿿]/.test(s);
 const L=['A','B','C'];
 // 枠（動くイラストが入る場所）。build_safe.py と同じ値
@@ -23,7 +24,50 @@ function page(p,s){
   const rd = hasKanji(p.word)?`<div class="rd">${esc(p.reading)}</div>`:'';
   let bg=CREAM, body='';
   const CH=`<div style="position:absolute;top:1182px;left:70px;width:830px">`;
-  if(['q','q3','q2','q1'].includes(s)){
+  if(!BIG && p.kind==='say' && s==='q'){
+    // 「In Japan, we say…」の形（2026-12-13）：最初は答えを出さず、問いかけだけ
+    body=`<div class="tag big">In Japan 🇯🇵</div><div class="hook">${p.tease?`<span class="tz">${esc(p.tease)}</span>`:''}</div>
+     <div class="say1">${esc(p.hook1)}</div><div class="say2">${esc(p.hook2)}</div>
+     ${box('main')}<div class="sayq">We say… ❓</div>`;
+  } else if(!BIG && p.kind==='say' && s==='ans'){
+    body=`<div class="tag">✅ WE SAY</div><div class="hook" style="color:${RED};font-weight:900">🔊 Say it: ${esc(p.romaji)}!</div>
+     <div class="wbox" style="top:405px"><div class="word fit" style="--max:180px">${esc(p.word)}</div>
+     <div class="rr">${hasKanji(p.word)?`<span class="rd2">${esc(p.reading)}</span>`:''}<span class="ro">${esc(p.romaji)}</span></div></div>
+     ${box('main')}<div class="sayq" style="background:${GREEN};color:#fff">= ${esc(p.short)}</div>`;
+  } else if(BIG && p.kind==='say' && (s==='q'||s==='ans')){
+    // 大きい絵の版の「In Japan, we say…」
+    bg='transparent';
+    const P=c=>`<div class="panel"></div><div class="pin">${c}</div>`;
+    if(s==='q'){
+      body=`<div class="tag big">In Japan 🇯🇵</div><div class="hook">${p.tease?`<span class="tz">${esc(p.tease)}</span>`:''}</div>
+       <div class="wbox" style="top:405px"><div class="out" style="font-weight:900;font-size:62px;line-height:1.2;text-align:center">${esc(p.hook1)}</div><div class="out" style="font-weight:900;font-size:58px;line-height:1.2;text-align:center;color:#C8452C;margin-top:8px">${esc(p.hook2)}</div></div>`+P(`<div class="bochi" style="font-size:64px">We say… ❓</div>`);
+    } else {
+      body=`<div class="tag">✅ WE SAY</div><div class="hook"><span class="tz">🔊 Say it: ${esc(p.romaji)}!</span></div>
+       <div class="wbox" style="top:395px"><div class="word fit out" style="--max:170px">${esc(p.word)}</div><div class="rr out"><span class="rd2">${hasKanji(p.word)?esc(p.reading):''}</span><span class="ro">${esc(p.romaji)}</span></div></div>`+P(`<div class="bochi" style="font-size:58px;color:#2E9E5B">= ${esc(p.short)}</div>`);
+    }
+  } else if(BIG && (p.kind!=='say' || s==='example' || s==='end')){
+    // 大きい絵の版（2026-12-13 本人「シンプルに、見せたいものを見せる」）：
+    // 上 0〜1170 は動く絵が透けて見える（最後はオチの絵）。上に単語、下の帯（1170〜1480）に、その場面で読ませたい文字だけ
+    const n={q3:'3',q2:'2',q1:'1'}[s]; bg='transparent';
+    const top=(tag,sub,extra)=>`<div class="tag${s==='q'||n?' big':''}">${tag}</div><div class="hook">${sub?`<span class="tz">${sub}</span>`:''}</div>
+     <div class="wbox" style="top:395px"><div class="word fit out" style="--max:170px">${esc(p.word)}</div>${extra||''}</div>`;
+    const RD=hasKanji(p.word)?`<div class="rd out">${esc(p.reading)}</div>`:'';
+    const RR=`<div class="rr out"><span class="rd2">${hasKanji(p.word)?esc(p.reading):''}</span><span class="ro">${esc(p.romaji)}</span></div>`;
+    const P=c=>`<div class="panel"></div><div class="pin">${c}</div>`;
+    if(['q','q3','q2','q1'].includes(s)){
+      // 3秒の表示はキャラにかからないよう、上の文字の行に（2026-12-13 本人指摘）
+      const cd=`<span class="cd">⏱ ${n?n:'3 seconds!'}</span>`;
+      // p.cd={x,y} があれば、キャラの上（その動画ごとに決めた場所）に大きめに出す（2026-12-13 本人：左右のキャラの上に）
+      const cdAt=p.cd?`<div class="cdat" style="left:${p.cd.x}px;top:${p.cd.y}px">⏱ ${n?n:'3 seconds!'}</div>`:'';
+      body=top('What does it mean? 🤔','',RD).replace('<div class="hook"></div>',`<div class="hook">${p.cd?'':cd}${p.tease?` <span class="tz">${esc(p.tease)}</span>`:''}</div>`)+P(choices(p,false))+cdAt;
+    } else if(s==='ans'){
+      body=top('✅ ANSWER',`🔊 Say it: ${esc(p.romaji)}!`,RR)+P(choices(p,true));
+    } else if(s==='example'){
+      body=top('EXAMPLE',`${esc(p.romaji)} = ${esc(p.short)}`,RD)+P(`<div class="bja">${esc(p.example_ja)}</div><div class="ben">${esc(p.example_en)}</div>`);
+    } else {
+      body=`<div class="tag">✅ ${esc(p.word)} = ${esc(p.short)}</div>`+P(`<div class="bochi">${esc(p.ochi||'')}</div><div class="bcta">Send this to a friend 👀</div>`);
+    }
+  } else if(['q','q3','q2','q1'].includes(s)){
     const n={q3:'3',q2:'2',q1:'1'}[s];
     body=`<div class="tag big">What does it mean? 🤔</div><div class="hook">${p.tease?`<span class="tz">${esc(p.tease)}</span>`:esc(p.qhook||p.hook)}</div>
      <div class="wbox" style="top:405px"><div class="word fit" style="--max:180px">${esc(p.word)}</div>${rd}</div>
@@ -43,10 +87,10 @@ function page(p,s){
   } else {
     bg=RED;
     body=`<div class="wbox" style="top:270px"><div class="word fit" style="color:#fff;--max:200px">${esc(p.word)}</div>
-     <div class="ro" style="color:${YEL}">Answer: ${L[p.answer]} · ${esc(p.short)}</div>
+     <div class="ro" style="color:${YEL}">${p.kind==='say'?esc(p.romaji)+' = '+esc(p.short):'Answer: '+L[p.answer]+' · '+esc(p.short)}</div>
      ${p.ochi?`<div class="ochi">${esc(p.ochi)}</div>`:''}
      <div class="cta"${p.ochi?' style="font-size:46px;margin-top:22px"':''}>Send this to a friend 👀${p.ochi?'':'<br>Can they get it?'}</div>
-     <div class="cta2">Comment A, B or C 👇</div></div>${box('end')}`;
+     <div class="cta2">${p.kind==='say'?'Did you know it? Comment 👇':'Comment A, B or C 👇'}</div></div>${box('end')}`;
   }
   return `<html><head><meta charset="utf-8">${FONT}<style>
 *{margin:0;box-sizing:border-box}
@@ -72,6 +116,19 @@ body{width:1080px;height:1920px;overflow:hidden;background:${bg};color:${INK};fo
 .card{position:absolute;top:955px;left:70px;width:830px;background:#fff;border-radius:32px;padding:32px 40px}
 .ja{font-weight:900;font-size:44px;line-height:1.42}.en{font-weight:500;font-size:35px;color:${MUTED};margin-top:12px;line-height:1.35}
 .cu{font-weight:700;font-size:33px;color:${RED};margin-top:18px;line-height:1.35}
+.say1{position:absolute;top:410px;left:70px;right:70px;text-align:center;font-weight:900;font-size:62px;line-height:1.2}
+.say2{position:absolute;top:500px;left:70px;right:70px;text-align:center;font-weight:900;font-size:58px;line-height:1.2;color:#C8452C}
+.sayq{position:absolute;top:1230px;left:70px;width:830px;text-align:center;background:#fff;border:4px solid #E8DFD4;border-radius:30px;padding:30px 20px;font-weight:900;font-size:60px}
+.panel{position:absolute;left:0;right:0;top:1170px;bottom:0;background:#FBF2E9;border-radius:40px 40px 0 0}
+.out{paint-order:stroke fill;-webkit-text-stroke:14px #fff;text-shadow:0 6px 18px rgba(0,0,0,.18)}
+.rr.out span,.rd.out{paint-order:stroke fill;-webkit-text-stroke:10px #fff}
+.pin{position:absolute;top:1186px;left:70px;width:830px;height:290px;display:flex;flex-direction:column;justify-content:center}
+.bja{font-weight:900;font-size:46px;line-height:1.35;text-align:center}
+.ben{font-weight:500;font-size:34px;line-height:1.3;color:#6F655D;text-align:center;margin-top:12px}
+.bochi{font-weight:900;font-size:50px;line-height:1.3;text-align:center}
+.bcta{font-weight:900;font-size:40px;color:#C8452C;text-align:center;margin-top:18px}
+.cdat{position:absolute;background:#C8452C;color:#fff;font-weight:900;font-size:44px;padding:8px 26px;border-radius:40px;border:5px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.2);white-space:nowrap}
+.cd{display:inline-block;background:#C8452C;color:#fff;font-weight:900;font-size:34px;padding:6px 22px;border-radius:30px;margin-right:10px;min-width:110px;text-align:center}
 .tz{display:inline-block;background:#FFE3A3;color:#2B2420;font-weight:900;font-size:34px;padding:6px 22px;border-radius:30px}
 .ochi{position:relative;margin-top:26px;background:#fff;color:#2B2420;font-weight:900;font-size:44px;line-height:1.3;padding:18px 30px;border-radius:28px;max-width:800px;text-align:center}
 .ochi:after{content:'';position:absolute;left:50%;bottom:-22px;margin-left:-16px;border:16px solid transparent;border-top:22px solid #fff;border-bottom:0}
@@ -84,14 +141,15 @@ body{width:1080px;height:1920px;overflow:hidden;background:${bg};color:${INK};fo
 // 文字の大きさを枠に合わせる（setContent のあとに page.evaluate で動かす。インラインの script は2回目以降の setContent で動かないことがあった）
 const fitAll=()=>{document.querySelectorAll('.fit').forEach(el=>{let s=parseInt(getComputedStyle(el).getPropertyValue('--max'));el.style.fontSize=s+'px';while(el.scrollWidth>el.clientWidth&&s>60){s-=4;el.style.fontSize=s+'px';}});
 document.querySelectorAll('.ct').forEach(el=>{let s=42;while(el.scrollWidth>el.clientWidth&&s>28){s-=2;el.style.fontSize=s+'px';}});
+document.querySelectorAll('.pin').forEach(el=>{let k=1;while(el.scrollHeight>292&&k>0.6){k-=0.04;el.style.zoom=k;}});
 const c=document.querySelector('.card');if(c){let k=1;while(c.getBoundingClientRect().bottom>1470&&k>0.7){k-=0.03;c.style.zoom=k;}}};
 (async()=>{
   const b=await chromium.launch(); const pg=await b.newPage({viewport:{width:1080,height:1920}});
   for(const p of items){
     const d=path.join(outDir,p.file); fs.mkdirSync(d,{recursive:true});
-    for(const s of ['q','q3','q2','q1','ans','example','end']){
+    for(const s of (p.kind==='say'?['q','ans','example','end']:['q','q3','q2','q1','ans','example','end'])){
       const tf=path.join(d,'_'+s+'.html');fs.writeFileSync(tf,page(p,s));await pg.goto('file://'+path.resolve(tf),{waitUntil:'networkidle'});fs.unlinkSync(tf); await pg.evaluate(()=>document.fonts.ready); await pg.evaluate(fitAll); await pg.waitForTimeout(150);
-      await pg.screenshot({path:path.join(d,s+'.png')});
+      await pg.screenshot({path:path.join(d,s+'.png'),omitBackground:BIG});
     }
     console.log('frames',p.file);
   }
