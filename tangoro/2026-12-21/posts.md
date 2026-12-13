@@ -8,6 +8,8 @@
 - 単語・意味・例文：tangorou-web `work/wordsource-prod/words-new.json`（CEFR-J 1.6）
 - 時間：スレッズ・X 7:30（問題）／18:30（答え）、X 19:00 リール、インスタ 19:00、YouTube 19:15
 
+> **予約の状況（2026-12-13）**：スレッズ・X の朝7:30と夕方18:30の画像（7日分・28件）は予約済み。動画は v15（`v15/MMDD_ig.mp4`＝インスタ・曲は Buffer で付ける「Glad We're Friends」約30%、`_bgm.mp4`＝X、`_yt.mp4`＝YouTube）。12/21 lazy・12/24 gift は X 19:00・インスタ 19:00（曲つき）・YouTube 19:15（TgpS1PMcVQ4、7dyR2wJBj8M）まで予約済み。12/22・23・25・26・27 は Higgsfield のクレジット切れで英語の声（単語・例文）が未完成。絵と動き（`ill/MMDD_scene*`・`_ochi*`）、ほーちゃんの声（`voice/MMDD_q.wav`）はできている。X の動画の文は答えを書かず問いの形にした。インスタのハッシュタグは5つまで。
+
 ## 12/21　lazy（なまけた）　中1レベル
 
 ### スレッズ 7:30（threads/day1-1-mondai-th.jpg）
