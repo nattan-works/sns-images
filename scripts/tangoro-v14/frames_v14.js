@@ -11,6 +11,8 @@ let items = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
 if (only) items = items.filter(x => only.split(',').includes(x.id));
 const FD = process.env.FONT_DIR || '';
 const FONT = [500,700,900].map(w => `<link rel="stylesheet" href="file://${FD}/noto-sans-jp/${w}.css">`).join('') + [600,800].map(w => `<link rel="stylesheet" href="file://${FD}/poppins/${w}.css">`).join('');
+// CARD=1（v15・2026-12-13）：絵を画面いっぱいにして、文字は下の安全範囲（y1290〜1470・x60〜920）に浮かぶカードで出す
+const CARD = !!process.env.CARD;
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const NAVY='#2B2A55', PINK='#FF7F8A', YEL='#F7D27F', CREAM='#FBF6EA', MUTED='#5B5F7A', GREEN='#2E9E5B';
 const hl = (s,w) => esc(s).replace(new RegExp('\\b('+w+'\\w*)\\b','i'), `<b style="color:${PINK}">$1</b>`);
@@ -61,8 +63,10 @@ body{width:1080px;height:1920px;overflow:hidden;background:transparent;color:${N
 .qs{font-weight:900;font-size:68px;color:#fff;line-height:1.2}.qs em{font-style:normal;color:${YEL}}
 .word{width:100%;text-align:center;font-family:Poppins;font-weight:800;color:${PINK};line-height:1.05;white-space:nowrap;letter-spacing:-2px}
 .cdat{position:absolute;background:${PINK};color:#fff;font-weight:900;font-size:50px;padding:8px 28px;border-radius:44px;border:6px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.25);white-space:nowrap}
-.panel{position:absolute;left:0;right:0;top:1170px;bottom:0;background:${CREAM};border-radius:40px 40px 0 0}
-.pin{position:absolute;top:1186px;left:70px;width:830px;height:290px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+${CARD?`.panel{position:absolute;left:60px;width:860px;top:1290px;height:180px;background:rgba(251,246,234,.95);border-radius:36px;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.pin{position:absolute;top:1296px;left:80px;width:820px;height:168px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}`
+:`.panel{position:absolute;left:0;right:0;top:1170px;bottom:0;background:${CREAM};border-radius:40px 40px 0 0}
+.pin{position:absolute;top:1186px;left:70px;width:830px;height:290px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}`}
 .hint{width:100%;font-family:Poppins;font-weight:800;letter-spacing:14px;white-space:nowrap;line-height:1.1}
 .sub{font-weight:900;font-size:40px;color:${PINK};margin-top:14px}
 .bw{font-weight:900;font-size:66px;line-height:1.2}.bw .en{font-family:Poppins;font-weight:800;color:${PINK}}
@@ -74,9 +78,10 @@ body{width:1080px;height:1920px;overflow:hidden;background:transparent;color:${N
 .dots{display:flex;gap:18px;margin-top:20px}.dots i{width:34px;height:34px;border-radius:50%;background:#E4DDEB}.dots i.d{background:${GREEN}}.dots i.c{background:${PINK}}
 </style></head><body>${body}</body></html>`;
 }
-const fitAll = () => {
+const fitAll = (CARDH) => {
   document.querySelectorAll('.fit').forEach(el => { let s = parseInt(getComputedStyle(el).getPropertyValue('--max')); el.style.fontSize = s+'px'; while (el.scrollWidth > el.clientWidth && s > 50){ s -= 4; el.style.fontSize = s+'px'; } });
-  document.querySelectorAll('.pin').forEach(el => { let k = 1; while (el.scrollHeight > 292 && k > 0.6){ k -= 0.04; el.style.zoom = k; } });
+  // zoom だと top の位置まで縮むので、transform で中央を基準に縮める
+  document.querySelectorAll('.pin').forEach(el => { const H = CARDH||292; el.style.height = 'auto'; const sh = el.scrollHeight; const box = CARDH ? 168 : 290; el.style.height = box+'px'; if (sh > H){ const k = Math.max(0.5, H/sh); el.style.transform = `scale(${k})`; el.style.transformOrigin = 'center center'; el.style.height = (box/k)+'px'; el.style.top = (parseFloat(getComputedStyle(el).top) - (box/k - box)/2)+'px'; } });
 };
 (async () => {
   const b = await chromium.launch(); const pg = await b.newPage({viewport:{width:1080,height:1920}});
@@ -86,7 +91,7 @@ const fitAll = () => {
     for (const s of scenes){
       const tf = path.join(d, '_'+s+'.html'); fs.writeFileSync(tf, page(p, s));
       await pg.goto('file://'+path.resolve(tf), {waitUntil:'networkidle'}); fs.unlinkSync(tf);
-      await pg.evaluate(() => document.fonts.ready); await pg.evaluate(fitAll); await pg.waitForTimeout(120);
+      await pg.evaluate(() => document.fonts.ready); await pg.evaluate(fitAll, CARD ? 170 : 0); await pg.waitForTimeout(120);
       await pg.screenshot({path: path.join(d, s+'.png'), omitBackground: true});
     }
     console.log('frames', p.id);

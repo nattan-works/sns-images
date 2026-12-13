@@ -1,4 +1,4 @@
-"""たんごろう ショート v15 の組み立て（2026-12-13）。v14 の形のまま、単語ごとに作った絵と声を使う版。
+"""たんごろう ショート v15（CARD=1 の画面と使う。絵は画面いっぱい・オチも動く・3秒のバー） の組み立て（2026-12-13）。v14 の形のまま、単語ごとに作った絵と声を使う版。
 本人の指示（2026-12-13）：「その単語に合わせた動画」「質よく指示通り」。かんじい v8 と同じ作り：
   上 0〜1170 に、その単語の場面を動かした動画（Higgsfield の絵 → 動き）。最後はその単語のオチの絵。
   声：最初に太郎「『〜』って、英語で言える？」、正解で英語の単語、例文で英語の例文（Emily）。
@@ -15,10 +15,18 @@ W = lambda f: f if os.path.isabs(f) else f'{WEEK}/{f}'
 tmp = tempfile.mkdtemp()
 def run(*c): subprocess.run(['ffmpeg', '-nostdin', '-y', '-v', 'error', *c], check=True, stdin=subprocess.DEVNULL)
 def dur(f): return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]))
-def fit(z, y):  # 絵を横 1080*z に（まわりはぼかした同じ絵）、上から y の位置で 1080x1170 を切り出す
-    w = int(1080*z)//2*2
-    return (f'scale=1080:-2,split[f][g];[g]scale=1080:2400,boxblur=40:3,eq=brightness=-0.08[bg];[f]scale={w}:-2[fg];'
-            f'[bg][fg]overlay=(W-w)/2:0,crop=1080:1170:0:{y},setsar=1,format=yuv420p')
+def size(f):
+    w, h = subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', f]).decode().strip().split(',')[:2]
+    return int(w), int(h)
+def full(src, y, out, still=False, d=5, z=1.0):
+    """絵（または動き）を画面いっぱい 1080x1920 に。横1080にして上から y を切り落とし、足りない下は絵のいちばん下をぼかしてのばす（つなぎ目は120pxでなじませる）"""
+    sw, sh = size(src); Wz = round(1080 * z / 2) * 2; H = round(sh * Wz / sw / 2) * 2; h = min(H - y, 1920); ext = max(2, 1920 - h + 200)
+    src_in = ['-loop', '1', '-t', str(d), '-i', src] if still else ['-i', src]
+    run(*src_in, '-f', 'lavfi', '-i', f"color=c=white:s=1080x{h}:d={d}:r=30,format=gray,geq=lum='255*clip(({h}-Y)/120\\,0\\,1)'",
+        '-f', 'lavfi', '-i', f'color=c=0x2B2A55:s=1080x1920:d={d}:r=30',
+        '-filter_complex', f'[0:v]fps=30,scale={Wz}:{H},crop=1080:{h}:{(Wz-1080)//2}:{y},split[s1][s2];[s2]crop=1080:200:0:{h-200},scale=1080:{ext},boxblur=30:2[ex];'
+        f'[s1]format=rgba[s1a];[s1a][1:v]alphamerge[sh];[2:v][ex]overlay=0:{h-200}[b1];[b1][sh]overlay=0:0,setsar=1,format=yuv420p',
+        '-t', str(d), '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', out)
 # 声の長さで場面の長さを決める
 V = {k: W(v) for k, v in p['voice'].items()}
 dq, dw, de = dur(V['q']), dur(V['word']), dur(V['ex'])
@@ -30,24 +38,27 @@ total = round(sum(d for _, d in T), 2)
 st = {}; t = 0
 for n, d in T: st.setdefault(n, t); t += d
 t_end = round(total - 0.5 - 2.5, 2)
-# 下に敷く：場面の動き（行って戻る）を t_end まで → オチの絵（ゆっくり寄る）→ 場面の頭 0.5秒
+# 下に敷く：場面の動き（行って戻る）を t_end まで → オチの動き → 場面の頭 0.5秒（どれも画面いっぱい）
+sc = f'{tmp}/scene.mp4'; full(W(p['scene']), p.get('sy', 300), sc, d=dur(W(p['scene'])), z=p.get('sz', 1.0))
 boom = f'{tmp}/boom.mp4'
-run('-i', W(p['scene']), '-filter_complex', f"[0:v]fps=30,{fit(p.get('sz', 1.0), p.get('sy', 300))},split[x][y];[y]reverse[r];[x][r]concat=n=2:v=1:a=0", '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', '-pix_fmt', 'yuv420p', boom)
+run('-i', sc, '-filter_complex', '[0:v]split[x][y];[y]reverse[r];[x][r]concat=n=2:v=1:a=0', '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', '-pix_fmt', 'yuv420p', boom)
 endv = f'{tmp}/end.mp4'
-oz, oy = p.get('oz', 1.0), p.get('oy', 300)
-run('-loop', '1', '-t', '2.5', '-i', W(p['ochi_img']), '-filter_complex',
-    f"[0:v]fps=30,{fit(oz, oy)},scale=w='trunc(1080*(1.0+0.05*t/2.5)/2)*2':h=-2:eval=frame,crop=1080:1170,format=yuv420p", '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', endv)
+if p.get('ochi_anim'): full(W(p['ochi_anim']), p.get('oy', 300), endv, d=min(5, dur(W(p['ochi_anim']))), z=p.get('oz', 1.0))
+else: full(W(p['ochi_img']), p.get('oy', 300), endv, still=True, d=2.5, z=p.get('oz', 1.0))
 segs = []
-for src, ss, d in ((boom, 0, t_end), (endv, 0, 2.5), (boom, 0, 0.5)):
-    o = f'{tmp}/s{len(segs)}.mp4'; run('-ss', str(ss), '-i', src, '-t', str(d), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', o); segs.append(o)
+for src, d in ((boom, t_end), (endv, 2.5), (boom, 0.5)):
+    o = f'{tmp}/s{len(segs)}.mp4'; run('-i', src, '-t', str(d), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', o); segs.append(o)
 inp = []; fl = []
 for s in segs: inp += ['-i', s]
-fl.append(''.join(f'[{i}:v]' for i in range(len(segs))) + f'concat=n={len(segs)}:v=1:a=0,fps=30,pad=1080:1920:0:0:color=0xFBF6EA,setpts=PTS-STARTPTS[bg]')
+fl.append(''.join(f'[{i}:v]' for i in range(len(segs))) + f'concat=n={len(segs)}:v=1:a=0,fps=30,setpts=PTS-STARTPTS[bg0]')
 k = len(segs)
 for j, (n, d) in enumerate(T):
     inp += ['-loop', '1', '-t', str(d), '-i', f'{a.frames}/{a.id}/{n}.png']
     fl.append(f'[{k+j}:v]fps=30,format=rgba,setpts=PTS-STARTPTS[f{j}]')
 fl.append(''.join(f'[f{j}]' for j in range(len(T))) + f'concat=n={len(T)}:v=1:a=0[fr]')
+b0, b1 = st['q3'], st['ans']
+fl.append(f"[bg0]drawbox=x=60:y=1258:w=860:h=22:color=0xFFFFFF@0.55:t=fill:enable='between(t,{b0},{b1})',"
+          f"drawbox=x=60:y=1258:w='860*max(0\\,({b1}-t)/{b1-b0:.2f})':h=22:color=0xFF7F8A:t=fill:enable='between(t,{b0},{b1})'[bg]")
 fl.append('[bg][fr]overlay=0:0:format=auto,format=yuv420p[v]')
 # 効果音：3・2・1 のピッ、正解のピンポン、オチのポン
 fx = []

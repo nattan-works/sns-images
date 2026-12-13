@@ -14,7 +14,7 @@
   "end": "oyasumi.webp",
   "cd": {
    "x": 80,
-   "y": 650
+   "y": 660
   },
   "scene": "ill/1221_scene_anim.mp4",
   "ochi_img": "ill/1221_ochi.png",
@@ -23,10 +23,11 @@
    "word": "voice/1221_w.wav",
    "ex": "voice/1221_e.wav"
   },
-  "sz": 1.0,
-  "sy": 300,
-  "oz": 1.0,
-  "oy": 60
+  "sz": 1.25,
+  "sy": 580,
+  "oz": 1.2,
+  "oy": 150,
+  "ochi_anim": "ill/1221_ochi_anim.mp4"
  },
  {
   "id": "1222",
