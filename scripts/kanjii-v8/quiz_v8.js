@@ -16,6 +16,8 @@ const BIG=!!process.env.BIG;
 const hasKanji = s => /[一-鿿]/.test(s);
 const L=['A','B','C'];
 // 枠（動くイラストが入る場所）。build_safe.py と同じ値
+// アプリ案内はオチの下の帯の中に書く（2026-12-13 本人「文字はキャラクターに被せない。そういう時は下の部分に書く」）。CTA=bio|desc
+const APP=process.env.CTA?`<div class="bapp"><span>📱 Try the Kanjii Ramen app free</span><small>1 Japanese word a day · link in ${process.env.CTA==='desc'?'description 👇':'bio'}</small></div>`:'';
 const G={main:[250,690,580,474], ex:[280,262,520,425], end:[215,900,650,531]};
 const box=k=>{const [x,y,w,h]=G[k];return `<div class="box" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"></div>`};
 const choices=(p,rev)=>`<div class="chs">${p.choices.map((c,i)=>{const ok=i===p.answer;const cl=!rev?'':ok?' ok':' no';
@@ -81,7 +83,7 @@ function page(p,s){
     } else if(s==='example'){
       body=top('EXAMPLE',`${esc(p.romaji)} = ${esc(p.short)}`,RD)+P(`<div class="bja">${p.example_ruby?rubyHtml(p.example_ruby, p._k||0):esc(p.example_ja)}</div><div class="ben">${esc(p.example_en)}</div>`);
     } else {
-      body=`<div class="tag">✅ ${esc(p.word)} = ${esc(p.short)}</div>`+P(`<div class="bochi">${esc(p.ochi||'')}</div><div class="bcta">Send this to a friend 👀</div>`);
+      body=`<div class="tag">✅ ${esc(p.word)} = ${esc(p.short)}</div>`+P(`<div class="bochi"${APP?' style="font-size:44px"':''}>${esc(p.ochi||'')}</div><div class="bcta"${APP?' style="margin-top:8px;font-size:36px"':''}>Send this to a friend 👀</div>${APP}`);
     }
   } else if(['q','q3','q2','q1'].includes(s)){
     const n={q3:'3',q2:'2',q1:'1'}[s];
@@ -145,6 +147,8 @@ ${process.env.FULL?'.panel{position:absolute;left:0;right:0;top:1170px;height:31
 .ben{font-weight:500;font-size:34px;line-height:1.3;color:#6F655D;text-align:center;margin-top:12px}
 .bochi{font-weight:900;font-size:50px;line-height:1.3;text-align:center}
 .bcta{font-weight:900;font-size:40px;color:#C8452C;text-align:center;margin-top:18px}
+.bapp{align-self:center;margin-top:12px;background:#C8452C;color:#fff;border-radius:26px;padding:8px 30px 10px;text-align:center;display:flex;flex-direction:column}
+.bapp span{font-weight:900;font-size:34px;line-height:1.2}.bapp small{font-weight:700;font-size:24px;opacity:.92}
 .cdat{position:absolute;background:#C8452C;color:#fff;font-weight:900;font-size:44px;padding:8px 26px;border-radius:40px;border:5px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.2);white-space:nowrap}
 .cd{display:inline-block;background:#C8452C;color:#fff;font-weight:900;font-size:34px;padding:6px 22px;border-radius:30px;margin-right:10px;min-width:110px;text-align:center}
 .tz{display:inline-block;background:#FFE3A3;color:#2B2420;font-weight:900;font-size:34px;padding:6px 22px;border-radius:30px}
@@ -159,7 +163,7 @@ ${process.env.FULL?'.panel{position:absolute;left:0;right:0;top:1170px;height:31
 // 文字の大きさを枠に合わせる（setContent のあとに page.evaluate で動かす。インラインの script は2回目以降の setContent で動かないことがあった）
 const fitAll=()=>{document.querySelectorAll('.fit').forEach(el=>{let s=parseInt(getComputedStyle(el).getPropertyValue('--max'));el.style.fontSize=s+'px';while(el.scrollWidth>el.clientWidth&&s>60){s-=4;el.style.fontSize=s+'px';}});
 document.querySelectorAll('.ct').forEach(el=>{let s=42;while(el.scrollWidth>el.clientWidth&&s>28){s-=2;el.style.fontSize=s+'px';}});
-document.querySelectorAll('.pin').forEach(el=>{let k=1;while(el.scrollHeight>292&&k>0.6){k-=0.04;el.style.zoom=k;}});
+document.querySelectorAll('.pin').forEach(el=>{let k=1;while(el.scrollHeight*k>292&&k>0.6){k-=0.04;}if(k<1){el.style.transformOrigin='50% 50%';el.style.transform=`scale(${k})`;}});
 const c=document.querySelector('.card');if(c){let k=1;while(c.getBoundingClientRect().bottom>1470&&k>0.7){k-=0.03;c.style.zoom=k;}}};
 (async()=>{
   const b=await chromium.launch(); const pg=await b.newPage({viewport:{width:1080,height:1920}});
