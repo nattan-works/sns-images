@@ -65,15 +65,25 @@ for j, (n, d) in enumerate(T):
 fl.append(''.join(f'[f{j}]' for j in range(len(T))) + f'concat=n={len(T)}:v=1:a=0[fr]')
 b0, b1 = st['q3'], st['ans']
 cy = p.get('bar_y', 720)  # v15: 文字のかたまり（上）のすぐ下に残り時間のバー
-fl.append(f"[bg0]drawbox=x=160:y={cy}:w=760:h=22:color=0xFFFFFF@0.55:t=fill:enable='between(t,{b0},{b1})',"
-          f"drawbox=x=160:y={cy}:w='760*max(0\\,({b1}-t)/{b1-b0:.2f})':h=22:color=0xFF7F8A:t=fill:enable='between(t,{b0},{b1})'[bg]")
+# 残り時間のバー：1コマずつ PNG で作る（drawbox の幅は時間で変えられなかった。2026-12-13 本人「残り時間を表してない」）
+from PIL import Image, ImageDraw
+bd = f'{tmp}/bar'; os.makedirs(bd, exist_ok=True); nb = int(round((b1 - b0) * 30))
+for i in range(nb):
+    im = Image.new('RGBA', (760, 26), (0, 0, 0, 0)); dr = ImageDraw.Draw(im)
+    dr.rounded_rectangle((0, 0, 759, 25), radius=13, fill=(255, 255, 255, 150))
+    w = int(round(760 * (1 - (i + 1) / nb)))
+    if w > 26: dr.rounded_rectangle((0, 0, w - 1, 25), radius=13, fill=(255, 127, 138, 255))
+    im.save(f'{bd}/b{i:03d}.png')
+inp += ['-framerate', '30', '-i', f'{bd}/b%03d.png']
+fl.append(f"[{k+len(T)}:v]format=rgba,setpts=PTS-STARTPTS+{b0}/TB[bar]")
+fl.append(f"[bg0][bar]overlay=160:{cy}:eof_action=pass:enable='between(t,{b0},{b1})'[bg]")
 fl.append('[bg][fr]overlay=0:0:format=auto,format=yuv420p[v]')
 # 効果音：3・2・1 のピッ、正解のピンポン、オチのポン
 fx = []
 for n in ('q2', 'q1'): s = st[n]; fx.append(f"0.22*sin(2*PI*880*(t-{s}))*exp(-30*(t-{s}))*gte(t,{s})*lt(t,{s+0.3:.2f})")
 s = st['ans']; fx.append(f"0.16*(sin(2*PI*1318*(t-{s}))+sin(2*PI*1760*(t-{s})))*exp(-6*(t-{s}))*gte(t,{s})*lt(t,{s+0.8:.2f})")
 s = st['end']; fx.append(f"0.35*sin(2*PI*(520-260*(t-{s}))*(t-{s}))*exp(-9*(t-{s}))*gte(t,{s:.2f})*lt(t,{s+0.5:.2f})")
-ai = k + len(T)
+ai = k + len(T) + 1  # バーの入力が1つ増えた
 inp += ['-f', 'lavfi', '-t', str(total), '-i', f"aevalsrc='{'+'.join(fx)}':s=44100"]
 fl.append(f'[{ai}:a]aformat=channel_layouts=stereo:sample_rates=44100[fx]')
 # 声：問いかけ 0.1秒、正解の単語 2回、例文
