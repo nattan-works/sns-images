@@ -63,8 +63,8 @@ body{width:1080px;height:1920px;overflow:hidden;background:transparent;color:${N
 .qs{font-weight:900;font-size:68px;color:#fff;line-height:1.2}.qs em{font-style:normal;color:${YEL}}
 .word{width:100%;text-align:center;font-family:Poppins;font-weight:800;color:${PINK};line-height:1.05;white-space:nowrap;letter-spacing:-2px}
 .cdat{position:absolute;background:${PINK};color:#fff;font-weight:900;font-size:50px;padding:8px 28px;border-radius:44px;border:6px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.25);white-space:nowrap}
-${CARD?`.panel{position:absolute;left:60px;width:860px;top:1290px;height:180px;background:rgba(251,246,234,.95);border-radius:36px;box-shadow:0 10px 28px rgba(0,0,0,.35)}
-.pin{position:absolute;top:1296px;left:80px;width:820px;height:168px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}`
+${CARD?`.panel{position:absolute;left:60px;width:860px;top:${p.card_y||1290}px;height:180px;background:rgba(251,246,234,.95);border-radius:36px;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.pin{position:absolute;top:${(p.card_y||1290)+6}px;left:80px;width:820px;height:168px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}`
 :`.panel{position:absolute;left:0;right:0;top:1170px;bottom:0;background:${CREAM};border-radius:40px 40px 0 0}
 .pin{position:absolute;top:1186px;left:70px;width:830px;height:290px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}`}
 .hint{width:100%;font-family:Poppins;font-weight:800;letter-spacing:14px;white-space:nowrap;line-height:1.1}

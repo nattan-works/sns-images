@@ -20,7 +20,14 @@ def size(f):
     return int(w), int(h)
 def full(src, y, out, still=False, d=5, z=1.0):
     """絵（または動き）を画面いっぱい 1080x1920 に。横1080にして上から y を切り落とし、足りない下は絵のいちばん下をぼかしてのばす（つなぎ目は120pxでなじませる）"""
-    sw, sh = size(src); Wz = round(1080 * z / 2) * 2; H = round(sh * Wz / sw / 2) * 2; h = min(H - y, 1920); ext = max(2, 1920 - h + 200)
+    sw, sh = size(src); Wz = round(1080 * z / 2) * 2; H = round(sh * Wz / sw / 2) * 2
+    if z < 1 or y < 0:  # 小さめに置く：まわりは同じ絵をぼかして画面いっぱいに
+        off = -y; src_in = ['-loop', '1', '-t', str(d), '-i', src] if still else ['-i', src]
+        run(*src_in, '-filter_complex', f'[0:v]fps=30,split[a][b];[a]scale=-2:1920,crop=1080:1920,boxblur=40:3,eq=brightness=-0.1[bg];[b]scale={Wz}:{H},format=rgba,'
+            f"geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='255*clip(min(min(X,W-X),min(Y,H-Y))/50,0,1)'[fg];[bg][fg]overlay=(W-w)/2:{off},setsar=1,format=yuv420p",
+            '-t', str(d), '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', out)
+        return
+    h = min(H - y, 1920); ext = max(2, 1920 - h + 200)
     src_in = ['-loop', '1', '-t', str(d), '-i', src] if still else ['-i', src]
     run(*src_in, '-f', 'lavfi', '-i', f"color=c=white:s=1080x{h}:d={d}:r=30,format=gray,geq=lum='255*clip(({h}-Y)/120\\,0\\,1)'",
         '-f', 'lavfi', '-i', f'color=c=0x2B2A55:s=1080x1920:d={d}:r=30',
@@ -57,8 +64,9 @@ for j, (n, d) in enumerate(T):
     fl.append(f'[{k+j}:v]fps=30,format=rgba,setpts=PTS-STARTPTS[f{j}]')
 fl.append(''.join(f'[f{j}]' for j in range(len(T))) + f'concat=n={len(T)}:v=1:a=0[fr]')
 b0, b1 = st['q3'], st['ans']
-fl.append(f"[bg0]drawbox=x=60:y=1258:w=860:h=22:color=0xFFFFFF@0.55:t=fill:enable='between(t,{b0},{b1})',"
-          f"drawbox=x=60:y=1258:w='860*max(0\\,({b1}-t)/{b1-b0:.2f})':h=22:color=0xFF7F8A:t=fill:enable='between(t,{b0},{b1})'[bg]")
+cy = p.get('card_y', 1290) - 32 if p.get('card_y', 1290) > 1000 else p['card_y'] + 192  # カードが上にあるときはカードの下にバー
+fl.append(f"[bg0]drawbox=x=60:y={cy}:w=860:h=22:color=0xFFFFFF@0.55:t=fill:enable='between(t,{b0},{b1})',"
+          f"drawbox=x=60:y={cy}:w='860*max(0\\,({b1}-t)/{b1-b0:.2f})':h=22:color=0xFF7F8A:t=fill:enable='between(t,{b0},{b1})'[bg]")
 fl.append('[bg][fr]overlay=0:0:format=auto,format=yuv420p[v]')
 # 効果音：3・2・1 のピッ、正解のピンポン、オチのポン
 fx = []
