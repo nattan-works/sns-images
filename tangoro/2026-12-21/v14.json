@@ -1,0 +1,156 @@
+[
+ {
+  "id": "1221",
+  "n": 1,
+  "word": "lazy",
+  "meaning": "なまけた",
+  "lv": "中1レベル",
+  "hook": "だらだらしちゃう人へ",
+  "hint": "l _ _ y",
+  "example": "My cat is very lazy.",
+  "example_ja": "うちのねこはとてもなまけものです。",
+  "qclip": "02_think",
+  "ochi": "<em>lazy</em> を覚えたので、<br>今日はもう休むでござる😴",
+  "end": "oyasumi.webp",
+  "cd": {
+   "x": 80,
+   "y": 720
+  }
+ },
+ {
+  "id": "1222",
+  "n": 2,
+  "word": "busy",
+  "meaning": "いそがしい",
+  "lv": "中1レベル",
+  "hook": "いそがしくて勉強できない人へ",
+  "hint": "b _ _ y",
+  "example": "I am busy today.",
+  "example_ja": "今日は私はいそがしいです。",
+  "qclip": "01_hello",
+  "ochi": "<em>busy</em> って言いながら、<br>ずっとスマホ見てた…📱",
+  "end": "mumu.webp",
+  "cd": {
+   "x": 80,
+   "y": 720
+  }
+ },
+ {
+  "id": "1223",
+  "n": 3,
+  "word": "plan",
+  "meaning": "計画",
+  "lv": "中1レベル",
+  "hook": "冬休みの計画が続かない人へ",
+  "hint": "p _ _ n",
+  "example": "What are your plans for tomorrow?",
+  "example_ja": "明日の予定は何？",
+  "qclip": "02_think",
+  "ochi": "冬休みの <em>plan</em>「毎日5時間」<br>→ 1日目で終了😭",
+  "end": "clip:04_wrong",
+  "cd": {
+   "x": 80,
+   "y": 720
+  }
+ },
+ {
+  "id": "1224",
+  "n": 4,
+  "word": "gift",
+  "meaning": "プレゼント",
+  "lv": "中1レベル",
+  "hook": "クリスマスイブも1語だけ",
+  "hint": "g _ _ t",
+  "example": "Thank you for the nice gift.",
+  "example_ja": "すてきなプレゼントをありがとう。",
+  "qclip": "1224",
+  "ochi": "ほーちゃんの <em>gift</em>、<br>中身は単語カードだったホー🎁",
+  "end": "owl-arigato.webp",
+  "cd": {
+   "x": 80,
+   "y": 720
+  }
+ },
+ {
+  "id": "1225",
+  "n": 5,
+  "word": "vacation",
+  "meaning": "休み",
+  "lv": "小学校で習う",
+  "hook": "冬休み、何もしない人へ",
+  "hint": "v _ _ _ _ _ _ n",
+  "example": "We went to the beach during summer vacation.",
+  "example_ja": "夏休みに海へ行きました。",
+  "qclip": "1225",
+  "ochi": "<em>vacation</em> 中でも、<br>1語だけはやるでござる🍵",
+  "end": "yururi.webp",
+  "cd": {
+   "x": 80,
+   "y": 720
+  }
+ },
+ {
+  "id": "1226",
+  "n": 6,
+  "word": "start",
+  "meaning": "始める",
+  "lv": "中1レベル",
+  "hook": "始めるまでが長い人へ",
+  "hint": "s _ _ _ t",
+  "example": "School starts at eight.",
+  "example_ja": "学校は8時に始まる。",
+  "qclip": "01_hello",
+  "ochi": "<em>start</em> するまでに、<br>30分かかったでござる…",
+  "end": "iza.webp",
+  "cd": {
+   "x": 80,
+   "y": 720
+  }
+ },
+ {
+  "id": "1227",
+  "n": 7,
+  "word": "easy",
+  "meaning": "かんたんな",
+  "lv": "中1レベル",
+  "hook": "英語はむずかしいと思う人へ",
+  "hint": "e _ _ y",
+  "example": "This test is easy.",
+  "example_ja": "このテストはかんたんです。",
+  "kind": "challenge",
+  "qclip": "02_think",
+  "end": "excellent.webp",
+  "ochi": "5問ぜんぶ言えた人は…<br>英語、もう <em>easy</em> でござる✨",
+  "qs": [
+   {
+    "word": "busy",
+    "meaning": "いそがしい",
+    "hint": "b _ _ y"
+   },
+   {
+    "word": "plan",
+    "meaning": "計画",
+    "hint": "p _ _ n"
+   },
+   {
+    "word": "gift",
+    "meaning": "プレゼント",
+    "hint": "g _ _ t"
+   },
+   {
+    "word": "vacation",
+    "meaning": "休み",
+    "hint": "v _ _ _ _ _ _ n"
+   },
+   {
+    "word": "easy",
+    "meaning": "かんたんな",
+    "hint": "e _ _ y"
+   }
+  ],
+  "cd": {
+   "x": 80,
+   "y": 720
+  }
+ }
+]
