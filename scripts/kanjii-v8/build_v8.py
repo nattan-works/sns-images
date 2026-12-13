@@ -9,14 +9,20 @@ import json, subprocess, sys, os, argparse
 from PIL import Image, ImageDraw
 ap = argparse.ArgumentParser(); ap.add_argument('file'); ap.add_argument('src'); ap.add_argument('out')
 ap.add_argument('--crop', type=int, default=410); ap.add_argument('--zoom', type=float, default=1.0)  # 1より大きいと広く写す（左右は背景色でのばす）
-ap.add_argument('--bgm'); ap.add_argument('--endsrc', help='最後の画面（オチ）に入れる別の絵'); ap.add_argument('--endcrop', type=int, default=260); ap.add_argument('--endzoom', type=float, default=1.45); ap.add_argument('--quiz', default='quiz.json'); ap.add_argument('--frames', default='frames'); ap.add_argument('--bigzoom', type=float, default=1.0, help='大きい絵の版で、絵を少し小さく（左右はぼかした同じ絵で埋める）'); ap.add_argument('--endbigzoom', type=float, default=1.0); ap.add_argument('--endbig', type=int, default=150, help='大きい絵の版で、オチの絵を切り出す y'); ap.add_argument('--full', action='store_true', help='v9（2026-12-13 本人「下の空白をなくして」）：絵を画面の下まで広げる（文字の帯は今の位置のまま）'); ap.add_argument('--big', type=int, default=None, help='大きい絵の版：動きを横1080にして、この y から 1080x1170 を上に敷く')
+ap.add_argument('--bgm'); ap.add_argument('--endsrc', help='最後の画面（オチ）に入れる別の絵'); ap.add_argument('--endcrop', type=int, default=260); ap.add_argument('--endzoom', type=float, default=1.45); ap.add_argument('--quiz', default='quiz.json'); ap.add_argument('--frames', default='frames'); ap.add_argument('--bigzoom', type=float, default=1.0, help='大きい絵の版で、絵を少し小さく（左右はぼかした同じ絵で埋める）'); ap.add_argument('--endbigzoom', type=float, default=1.0); ap.add_argument('--endbig', type=int, default=150, help='大きい絵の版で、オチの絵を切り出す y'); ap.add_argument('--square', action='store_true', help='v10（2026-12-13 本人「キャラクターが消えてるから、全部出すように」）：絵のまん中の正方形（キャラが入っている部分）を切らずに 706x706 で y 456〜1162 に置く。まわりは同じ絵のぼかし'); ap.add_argument('--full', action='store_true', help='v9（2026-12-13 本人「下の空白をなくして」）：絵を画面の下まで広げる（文字の帯は今の位置のまま）'); ap.add_argument('--big', type=int, default=None, help='大きい絵の版：動きを横1080にして、この y から 1080x1170 を上に敷く')
 a = ap.parse_args(); f = a.file
 w = [x for x in json.load(open(a.quiz)) if x['file'] == f][0]
 def dur(p): return float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',p]))
 wa = f'aud/{f}_w.wav'; dw = dur(wa)
 tp = f"aud/taro_{'ABC'[w['answer']]}.wav" if 'answer' in w else None; td = dur(tp) if tp else 0
 
+SQ, SQY = 706, 456  # 上の文字（〜460）と下の帯（1170〜）の間に、キャラに文字がかからないように置く
+def sqfit(tag='a'):
+    """絵（9:16）のまん中の正方形（上から 21.9%〜78.1%。キャラはこの中）を SQ x SQ にして (540-SQ/2, SQY) に置く。下の帯（1170〜）にかからない"""
+    return (f'scale=1080:1920,split[{tag}1][{tag}2];[{tag}2]boxblur=30:2,eq=brightness=0.04[{tag}bg];'
+            f'[{tag}1]crop=1080:1080:0:420,scale={SQ}:{SQ}[{tag}s];[{tag}bg][{tag}s]overlay={(1080-SQ)//2}:{SQY},setsar=1')
 def bigfit(z, y, tag='a'):
+    if a.square: return sqfit(tag)
     if a.full: return fullfit(z, y, tag)
     return bigfit0(z, y)
 def fullfit(z, y, tag='a'):
@@ -101,7 +107,7 @@ if a.bgm:
 fl.append(f'{mixin}amix=inputs={nmix}:normalize=0,apad,atrim=0:{total:.2f}[a]')
 if a.big is not None:
     bi = len([x for x in inp if x=='-i'])
-    bigboom = f'tmp/bigboom_{f}' + ('_full' if a.full else '') + '.mp4'
+    bigboom = f'tmp/bigboom_{f}' + ('_sq' if a.square else '_full' if a.full else '') + '.mp4'
     if a.src.endswith('.mp4'):
         subprocess.run(['ffmpeg','-nostdin','-y','-v','error','-i',a.src,'-filter_complex',f'[0:v]fps=30,{bigfit(a.bigzoom,a.big,"s")},split[x][y];[y]reverse[r];[x][r]concat=n=2:v=1:a=0','-an','-c:v','libx264','-preset','veryfast','-crf','18','-pix_fmt','yuv420p',bigboom], check=True)
     else:

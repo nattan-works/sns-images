@@ -13,6 +13,8 @@ const RED='#C8452C', CREAM='#FBF2E9', INK='#2B2420', MUTED='#6F655D', YEL='#FFE3
 const FD=process.env.FONT_DIR||'';
 const FONT=FD?[500,700,900].map(w=>`<link rel="stylesheet" href="file://${FD}/noto-sans-jp/${w}.css">`).join(''):`<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=block" rel="stylesheet">`;
 const BIG=!!process.env.BIG;
+// SQ（2026-12-13 本人「キャラクターが消えてるから、全部出すように」「文字はキャラクターに被せない」）：絵は y 270〜1170 の正方形。上の文字は y 460 までに収め、問いかけの文は下の帯に入れる
+const SQ=!!process.env.SQ;
 const hasKanji = s => /[一-鿿]/.test(s);
 const L=['A','B','C'];
 // 枠（動くイラストが入る場所）。build_safe.py と同じ値
@@ -57,7 +59,8 @@ function page(p,s){
     bg='transparent';
     const P=c=>`<div class="panel"></div><div class="pin">${c}</div>`;
     if(s==='q'){
-      body=`<div class="tag big">In Japan 🇯🇵</div><div class="hook">${p.tease?`<span class="tz">${esc(p.tease)}</span>`:''}</div>
+      body=SQ?`<div class="tag big">In Japan 🇯🇵</div>`+P(`<div class="bochi" style="font-size:44px">${esc(p.hook1)}</div><div class="bochi" style="font-size:42px;color:#C8452C;margin-top:4px">${esc(p.hook2)}</div><div class="bochi" style="font-size:60px;margin-top:14px">We say… ❓</div>`)
+       :`<div class="tag big">In Japan 🇯🇵</div><div class="hook">${p.tease?`<span class="tz">${esc(p.tease)}</span>`:''}</div>
        <div class="wbox" style="top:405px"><div class="out" style="font-weight:900;font-size:62px;line-height:1.2;text-align:center">${esc(p.hook1)}</div><div class="out" style="font-weight:900;font-size:58px;line-height:1.2;text-align:center;color:#C8452C;margin-top:8px">${esc(p.hook2)}</div></div>`+P(`<div class="bochi" style="font-size:64px">We say… ❓</div>`);
     } else {
       body=`<div class="tag">✅ WE SAY</div><div class="hook"><span class="tz">🔊 Say it: ${esc(p.romaji)}!</span></div>
@@ -77,7 +80,7 @@ function page(p,s){
       const cd=`<span class="cd">⏱ ${n?n:'3 seconds!'}</span>`;
       // p.cd={x,y} があれば、キャラの上（その動画ごとに決めた場所）に大きめに出す（2026-12-13 本人：左右のキャラの上に）
       const cdAt=p.cd?`<div class="cdat" style="left:${p.cd.x}px;top:${p.cd.y}px">⏱ ${n?n:'3 seconds!'}</div>`:'';
-      body=top('What does it mean? 🤔','',RD).replace('<div class="hook"></div>',`<div class="hook">${p.cd?'':cd}${p.tease?` <span class="tz">${esc(p.tease)}</span>`:''}</div>`)+P(choices(p,false))+cdAt;
+      body=SQ?top(`What does it mean? 🤔 <span class="cdt">⏱ ${n?n:'3'}</span>`,'',RD)+P(choices(p,false)):top('What does it mean? 🤔','',RD).replace('<div class="hook"></div>',`<div class="hook">${p.cd?'':cd}${p.tease?` <span class="tz">${esc(p.tease)}</span>`:''}</div>`)+P(choices(p,false))+cdAt;
     } else if(s==='ans'){
       body=top('✅ ANSWER',`🔊 Say it: ${esc(p.romaji)}!`,RR)+P(choices(p,true));
     } else if(s==='example'){
@@ -156,6 +159,11 @@ ${process.env.FULL?'.panel{position:absolute;left:0;right:0;top:1170px;height:31
 .ochi:after{content:'';position:absolute;left:50%;bottom:-22px;margin-left:-16px;border:16px solid transparent;border-top:22px solid #fff;border-bottom:0}
 .cta{margin-top:34px;text-align:center;color:#fff;font-weight:900;font-size:56px;line-height:1.3}
 .cta2{margin-top:20px;text-align:center;color:${YEL};font-weight:700;font-size:40px}
+${SQ?`.hook{display:none}.cdat{display:none}
+.wbox{top:342px!important;flex-direction:row!important;justify-content:center;align-items:baseline;gap:22px}
+.word{width:auto!important;font-size:108px!important}
+.rd,.rd2{font-size:44px!important}.ro{font-size:38px!important}.rr{gap:18px!important}
+.tag.big{font-size:46px}.cdt{display:inline-block;background:#fff;color:#C8452C;border-radius:30px;padding:0 18px;margin-left:10px}`:''}
 </style></head><body>${body}
 
 </body></html>`;
