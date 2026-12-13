@@ -24,7 +24,7 @@
 | YouTube ショート | 動く版の動画＋サムネ `yt_thumb/MMDD_thumb.jpg`。**Buffer は使わず、YouTube Studio で直接予約**（2026-12-12 本人決定） | 19:15 |
 
 ## 手順
-1. **どこまで予約済みかを見る**：Buffer（My organization のたんごろうの4チャンネル）でいちばん先の予約日を確かめ、その次の日から7日分を作る
+1. **どこまで予約済みかを見る**：Buffer（My organization のたんごろうの3チャンネル：インスタ・X・スレッズ）と YouTube Studio（ショート一覧の「公開予約」）でいちばん先の予約日を確かめ、その次の日から7日分を作る。YouTube は 2026-12-13 に Buffer からつながりを外した（本人決定。予約は Studio だけ、Buffer の YouTube の記録は消えた）
 2. **単語を7つ選ぶ**：過去の週（`tangoro/` の各週の `data.json`）と重ならない語
 3. **作る**：`tangoro/最新の週/data.json` を手本に新しい週の `data.json` を作り、`scripts/reel_v6.js`（画面）→ `scripts/build_reel_v6.sh`（動画）。スレッズ用画像・YouTube のサムネも前の週と同じ見た目で作る。隠れる範囲に入らないように配置を直す（`kanjii-ramen` の `zones.py` と同じ赤の重ねで確認）
 4. **保存**：`tangoro/YYYY-MM-DD/`（動画・画像・`data.json`・`posts.md`）にコミット
