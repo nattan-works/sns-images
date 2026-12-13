@@ -8,7 +8,7 @@
 - 単語・意味・例文：tangorou-web `work/wordsource-prod/words-new.json`（CEFR-J 1.6）
 - 時間：スレッズ・X 7:30（問題）／18:30（答え）、X 19:00 リール、インスタ 19:00、YouTube 19:15
 
-> **予約の状況（2026-12-13）**：スレッズ・X の朝7:30と夕方18:30の画像（7日分・28件）は予約済み。動画は v15（`v15/MMDD_ig.mp4`＝インスタ・曲は Buffer で付ける「Glad We're Friends」約30%、`_bgm.mp4`＝X、`_yt.mp4`＝YouTube）。12/21 lazy・12/24 gift は X 19:00・インスタ 19:00（曲つき）・YouTube 19:15（TgpS1PMcVQ4、7dyR2wJBj8M）まで予約済み。12/22・23・25・26・27 は Higgsfield のクレジット切れで英語の声（単語・例文）が未完成。絵と動き（`ill/MMDD_scene*`・`_ochi*`）、ほーちゃんの声（`voice/MMDD_q.wav`）はできている。X の動画の文は答えを書かず問いの形にした。インスタのハッシュタグは5つまで。
+> **予約の状況（2026-12-13 夜）**：7日分すべて予約済み。スレッズ・X 7:30／18:30 の画像（28件）、X 19:00 の動画（`v15/MMDD_bgm.mp4`、問いの形の文＋Webアプリ2週間無料の一文）、インスタ 19:00（`v15/MMDD_ig.mp4`、ハッシュタグ5つ、曲「Glad We're Friends」約30%）、YouTube 19:15（12/21 TgpS1PMcVQ4、12/22 zEQLiAMDmr4、12/23 rcyATfqQ0cw、12/24 7dyR2wJBj8M、12/25 GJFBfKQY8bc、12/26 HselMFpBTDQ、12/27 LNNZHcdWPmA）。英語の声は Emily で作り直し（単語は「The word is: plan.」のように文で読ませて最後の語を切り出すと安定）。
 
 ## 12/21　lazy（なまけた）　中1レベル
 
