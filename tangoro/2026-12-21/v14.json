@@ -10,12 +10,23 @@
   "example": "My cat is very lazy.",
   "example_ja": "うちのねこはとてもなまけものです。",
   "qclip": "02_think",
-  "ochi": "<em>lazy</em> を覚えたので、<br>今日はもう休むでござる😴",
+  "ochi": "<em>lazy</em> にしてたら…<br>気づけば夜でござる😴",
   "end": "oyasumi.webp",
   "cd": {
    "x": 80,
-   "y": 720
-  }
+   "y": 650
+  },
+  "scene": "ill/1221_scene_anim.mp4",
+  "ochi_img": "ill/1221_ochi.png",
+  "voice": {
+   "q": "voice/1221_q.wav",
+   "word": "voice/1221_w.wav",
+   "ex": "voice/1221_e.wav"
+  },
+  "sz": 1.0,
+  "sy": 300,
+  "oz": 1.0,
+  "oy": 60
  },
  {
   "id": "1222",
