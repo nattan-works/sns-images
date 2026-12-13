@@ -9,14 +9,28 @@ import json, subprocess, sys, os, argparse
 from PIL import Image, ImageDraw
 ap = argparse.ArgumentParser(); ap.add_argument('file'); ap.add_argument('src'); ap.add_argument('out')
 ap.add_argument('--crop', type=int, default=410); ap.add_argument('--zoom', type=float, default=1.0)  # 1より大きいと広く写す（左右は背景色でのばす）
-ap.add_argument('--bgm'); ap.add_argument('--endsrc', help='最後の画面（オチ）に入れる別の絵'); ap.add_argument('--endcrop', type=int, default=260); ap.add_argument('--endzoom', type=float, default=1.45); ap.add_argument('--quiz', default='quiz.json'); ap.add_argument('--frames', default='frames'); ap.add_argument('--bigzoom', type=float, default=1.0, help='大きい絵の版で、絵を少し小さく（左右はぼかした同じ絵で埋める）'); ap.add_argument('--endbigzoom', type=float, default=1.0); ap.add_argument('--endbig', type=int, default=150, help='大きい絵の版で、オチの絵を切り出す y'); ap.add_argument('--big', type=int, default=None, help='大きい絵の版：動きを横1080にして、この y から 1080x1170 を上に敷く')
+ap.add_argument('--bgm'); ap.add_argument('--endsrc', help='最後の画面（オチ）に入れる別の絵'); ap.add_argument('--endcrop', type=int, default=260); ap.add_argument('--endzoom', type=float, default=1.45); ap.add_argument('--quiz', default='quiz.json'); ap.add_argument('--frames', default='frames'); ap.add_argument('--bigzoom', type=float, default=1.0, help='大きい絵の版で、絵を少し小さく（左右はぼかした同じ絵で埋める）'); ap.add_argument('--endbigzoom', type=float, default=1.0); ap.add_argument('--endbig', type=int, default=150, help='大きい絵の版で、オチの絵を切り出す y'); ap.add_argument('--full', action='store_true', help='v9（2026-12-13 本人「下の空白をなくして」）：絵を画面の下まで広げる（文字の帯は今の位置のまま）'); ap.add_argument('--big', type=int, default=None, help='大きい絵の版：動きを横1080にして、この y から 1080x1170 を上に敷く')
 a = ap.parse_args(); f = a.file
 w = [x for x in json.load(open(a.quiz)) if x['file'] == f][0]
 def dur(p): return float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',p]))
 wa = f'aud/{f}_w.wav'; dw = dur(wa)
 tp = f"aud/taro_{'ABC'[w['answer']]}.wav" if 'answer' in w else None; td = dur(tp) if tp else 0
 
-def bigfit(z, y):
+def bigfit(z, y, tag='a'):
+    if a.full: return fullfit(z, y, tag)
+    return bigfit0(z, y)
+def fullfit(z, y, tag='a'):
+    """bigfit と同じ位置で、上から y を切り落とし、下は 1920 まで絵の続き（足りない分は絵のいちばん下をぼかしてのばす）
+    オチの絵（tag='e'）は下がクリーム色の余白なので、絵の 80% の高さで切って、その下を絵の色のぼかしでのばす"""
+    w = int(1080*min(z,1.0))//2*2
+    base = f'scale=1080:1920,split[{tag}1][{tag}2];[{tag}2]boxblur=30:2,eq=brightness=0.04[{tag}bg];[{tag}1]scale={w}:-2[{tag}s];[{tag}bg][{tag}s]overlay={(1080-w)//2}:{(1920-w*16//9)//2}' if z < 1.0 else 'scale=1080:1920'
+    h = 1920 - y
+    if tag == 'e':
+        hz = 1920 if z >= 1.0 else (1920-w*16//9)//2 + w*16//9
+        h = min(h, int(hz*0.80) - y) if z >= 1.0 else min(h, (1920-w*16//9)//2 + int(w*16//9*0.80) - y)
+    return (f'{base},crop=1080:{h}:0:{y},split[{tag}3][{tag}4];[{tag}4]crop=1080:160:0:{h-160},scale=1080:{1920-h+160},boxblur=24:2[{tag}ex];'
+            f'[{tag}3]pad=1080:1920:0:0[{tag}p];[{tag}p][{tag}ex]overlay=0:{h-160},setsar=1')
+def bigfit0(z, y):
     """横1080の絵を z 倍にして中央に置き、左右はぼかした同じ絵で埋め、y から 1080x1170 を切り出す"""
     if z >= 1.0: return f'scale=1080:-2,crop=1080:1170:0:{y}'
     w = int(1080*z)//2*2
@@ -48,7 +62,12 @@ for k,(x,y,ww,hh) in G.items():
     m = Image.new('L',(ww,hh),0); ImageDraw.Draw(m).rounded_rectangle((0,0,ww-1,hh-1),40,fill=255); m.save(f'tmp/mask7_{k}.png')
 inp = []; fl = []
 for i,n in enumerate(names):
-    inp += ['-loop','1','-t','%.2f'%t[n],'-i',f"{a.frames}/{f}/{'q' if n=='tail' else n}.png"]; fl.append(f'[{i}:v]fps=30,scale=1080:1920,setsar=1,format=rgba[v{i}]')
+    mov = f"{a.frames}/{f}/example.mov"
+    if n == 'example' and os.path.exists(mov):  # 例文はカラオケの動画（karaoke.py で作る）
+        inp += ['-t','%.2f'%t[n],'-i',mov]
+    else:
+        inp += ['-loop','1','-t','%.2f'%t[n],'-i',f"{a.frames}/{f}/{'q' if n=='tail' else n}.png"]
+    fl.append(f'[{i}:v]fps=30,scale=1080:1920,setsar=1,format=rgba,setpts=PTS-STARTPTS[v{i}]')
 fl.append(''.join(f'[v{i}]' for i in range(len(names)))+f'concat=n={len(names)}:v=1:a=0'+('[fr]' if a.big is not None else ',format=yuv420p[base]'))
 b = len(names); inp += ['-stream_loop','-1','-t','%.2f'%total,'-i',boom]
 endboom = None
@@ -82,16 +101,16 @@ if a.bgm:
 fl.append(f'{mixin}amix=inputs={nmix}:normalize=0,apad,atrim=0:{total:.2f}[a]')
 if a.big is not None:
     bi = len([x for x in inp if x=='-i'])
-    bigboom = f'tmp/bigboom_{f}.mp4'
+    bigboom = f'tmp/bigboom_{f}' + ('_full' if a.full else '') + '.mp4'
     if a.src.endswith('.mp4'):
-        subprocess.run(['ffmpeg','-nostdin','-y','-v','error','-i',a.src,'-filter_complex',f'[0:v]fps=30,{bigfit(a.bigzoom,a.big)},split[x][y];[y]reverse[r];[x][r]concat=n=2:v=1:a=0','-an','-c:v','libx264','-preset','veryfast','-crf','18','-pix_fmt','yuv420p',bigboom], check=True)
+        subprocess.run(['ffmpeg','-nostdin','-y','-v','error','-i',a.src,'-filter_complex',f'[0:v]fps=30,{bigfit(a.bigzoom,a.big,"s")},split[x][y];[y]reverse[r];[x][r]concat=n=2:v=1:a=0','-an','-c:v','libx264','-preset','veryfast','-crf','18','-pix_fmt','yuv420p',bigboom], check=True)
     else:
-        subprocess.run(['ffmpeg','-nostdin','-y','-v','error','-loop','1','-t','10','-i',a.src,'-vf',f'fps=30,{bigfit(a.bigzoom,a.big)},format=yuv420p','-c:v','libx264','-preset','veryfast','-crf','18',bigboom], check=True)
+        subprocess.run(['ffmpeg','-nostdin','-y','-v','error','-loop','1','-t','10','-i',a.src,'-filter_complex',f'[0:v]fps=30,{bigfit(a.bigzoom,a.big)},format=yuv420p','-c:v','libx264','-preset','veryfast','-crf','18',bigboom], check=True)
     inp += ['-stream_loop','-1','-t','%.2f'%total,'-i',bigboom]
     bgf = f'[{bi}:v]setpts=PTS-STARTPTS[bv0]'
     if a.endsrc:  # 最後の場面はオチの絵に切りかえる
         inp += ['-loop','1','-t','%.2f'%total,'-i',a.endsrc]
-        bgf += f";[{bi+1}:v]fps=30,{bigfit(a.endbigzoom,a.endbig)}[eb];[bv0][eb]overlay=0:0:enable='between(t,{st('end'):.2f},{(st('tail') if 'tail' in t else total)-0.001:.2f})'[bv]"
+        bgf += f";[{bi+1}:v]fps=30,{bigfit(a.endbigzoom,a.endbig,'e')}[eb];[bv0][eb]overlay=0:0:enable='between(t,{st('end'):.2f},{(st('tail') if 'tail' in t else total)-0.001:.2f})'[bv]"
         endboom = None
     else:
         bgf += ';[bv0]null[bv]'

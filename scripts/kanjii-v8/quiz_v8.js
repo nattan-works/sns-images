@@ -20,6 +20,22 @@ const G={main:[250,690,580,474], ex:[280,262,520,425], end:[215,900,650,531]};
 const box=k=>{const [x,y,w,h]=G[k];return `<div class="box" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"></div>`};
 const choices=(p,rev)=>`<div class="chs">${p.choices.map((c,i)=>{const ok=i===p.answer;const cl=!rev?'':ok?' ok':' no';
   return `<div class="ch${cl}"><span class="lt">${rev&&ok?'✓':L[i]}</span><span class="ct">${esc(c)}</span></div>`}).join('')}</div>`;
+// 例文のふりがな（2026-12-13 本人「漢字にはフリガナ」）：example_ruby は「冬[ふゆ]は、…」の形。1文字（または漢字＋読み）ごとに <span class="u"> で包む
+// k 個目までの単位に .on を付けると色が変わる（カラオケ風、読み上げに合わせて build 側で切りかえ）
+const units = r => { const out=[]; const re=/([^\[\]])\[([^\]]+)\]|([^\[\]])/g; let m; let buf='';
+  // 漢字のかたまり（例：仲間[なかま]）は、[ の直前の漢字が続く分をまとめる
+  const toks=[]; while((m=re.exec(r))){ if(m[3]!==undefined) toks.push({t:m[3]}); else toks.push({t:m[1],rt:m[2]}); }
+  // 「仲間[なかま]」は 仲 が単独の文字、間 が rt 付きに分かれるので、漢字の連続をまとめ直す
+  const isK=c=>/[一-鿿々]/.test(c); const res=[];
+  for(let i=0;i<toks.length;i++){ const t=toks[i];
+    if(isK(t.t) && !t.rt){ let j=i, base=''; while(j<toks.length && isK(toks[j].t) && !toks[j].rt){ base+=toks[j].t; j++; }
+      if(j<toks.length && toks[j].rt && isK(toks[j].t)){ res.push({t:base+toks[j].t, rt:toks[j].rt}); i=j; continue; } }
+    res.push(t); }
+  return res; };
+// 長い文（16文字以上）は、最初の「、」のあと（なければ「 の前）で改行して、1文字だけ次の行に残らないようにする
+const rubyHtml = (r,k) => { const us=units(r); const L=us.reduce((n,u)=>n+u.t.length,0);
+  let br=-1; if(L>=16){ br=us.findIndex(u=>u.t==='、'); if(br<0){ const q=us.findIndex(u=>u.t==='「'); if(q>0) br=q-1; } }
+  return us.map((u,i)=>`<span class="u${i<k?' on':''}">${u.rt?`<ruby>${esc(u.t)}<rt>${esc(u.rt)}</rt></ruby>`:esc(u.t)}</span>`+(i===br?'<br>':'')).join(''); };
 function page(p,s){
   const rd = hasKanji(p.word)?`<div class="rd">${esc(p.reading)}</div>`:'';
   let bg=CREAM, body='';
@@ -63,7 +79,7 @@ function page(p,s){
     } else if(s==='ans'){
       body=top('✅ ANSWER',`🔊 Say it: ${esc(p.romaji)}!`,RR)+P(choices(p,true));
     } else if(s==='example'){
-      body=top('EXAMPLE',`${esc(p.romaji)} = ${esc(p.short)}`,RD)+P(`<div class="bja">${esc(p.example_ja)}</div><div class="ben">${esc(p.example_en)}</div>`);
+      body=top('EXAMPLE',`${esc(p.romaji)} = ${esc(p.short)}`,RD)+P(`<div class="bja">${p.example_ruby?rubyHtml(p.example_ruby, p._k||0):esc(p.example_ja)}</div><div class="ben">${esc(p.example_en)}</div>`);
     } else {
       body=`<div class="tag">✅ ${esc(p.word)} = ${esc(p.short)}</div>`+P(`<div class="bochi">${esc(p.ochi||'')}</div><div class="bcta">Send this to a friend 👀</div>`);
     }
@@ -119,11 +135,13 @@ body{width:1080px;height:1920px;overflow:hidden;background:${bg};color:${INK};fo
 .say1{position:absolute;top:410px;left:70px;right:70px;text-align:center;font-weight:900;font-size:62px;line-height:1.2}
 .say2{position:absolute;top:500px;left:70px;right:70px;text-align:center;font-weight:900;font-size:58px;line-height:1.2;color:#C8452C}
 .sayq{position:absolute;top:1230px;left:70px;width:830px;text-align:center;background:#fff;border:4px solid #E8DFD4;border-radius:30px;padding:30px 20px;font-weight:900;font-size:60px}
-.panel{position:absolute;left:0;right:0;top:1170px;bottom:0;background:#FBF2E9;border-radius:40px 40px 0 0}
+${process.env.FULL?'.panel{position:absolute;left:0;right:0;top:1170px;height:310px;background:rgba(251,242,233,.97);border-radius:40px;box-shadow:0 10px 30px rgba(0,0,0,.25)}':'.panel{position:absolute;left:0;right:0;top:1170px;bottom:0;background:#FBF2E9;border-radius:40px 40px 0 0}'}
 .out{paint-order:stroke fill;-webkit-text-stroke:14px #fff;text-shadow:0 6px 18px rgba(0,0,0,.18)}
 .rr.out span,.rd.out{paint-order:stroke fill;-webkit-text-stroke:10px #fff}
 .pin{position:absolute;top:1186px;left:70px;width:830px;height:290px;display:flex;flex-direction:column;justify-content:center}
-.bja{font-weight:900;font-size:46px;line-height:1.35;text-align:center}
+.bja{font-weight:900;font-size:46px;line-height:1.55;text-align:center}
+.bja rt{font-size:22px;font-weight:700;color:#8A7F76;letter-spacing:0}
+.bja .u{color:#2B2420}.bja .u.on,.bja .u.on rt{color:#C8452C}
 .ben{font-weight:500;font-size:34px;line-height:1.3;color:#6F655D;text-align:center;margin-top:12px}
 .bochi{font-weight:900;font-size:50px;line-height:1.3;text-align:center}
 .bcta{font-weight:900;font-size:40px;color:#C8452C;text-align:center;margin-top:18px}
@@ -150,6 +168,9 @@ const c=document.querySelector('.card');if(c){let k=1;while(c.getBoundingClientR
     for(const s of (p.kind==='say'?['q','ans','example','end']:['q','q3','q2','q1','ans','example','end'])){
       const tf=path.join(d,'_'+s+'.html');fs.writeFileSync(tf,page(p,s));await pg.goto('file://'+path.resolve(tf),{waitUntil:'networkidle'});fs.unlinkSync(tf); await pg.evaluate(()=>document.fonts.ready); await pg.evaluate(fitAll); await pg.waitForTimeout(150);
       await pg.screenshot({path:path.join(d,s+'.png'),omitBackground:BIG});
+      if(s==='example' && p.example_ruby){ const N=units(p.example_ruby).length; fs.writeFileSync(path.join(d,'karaoke.json'),JSON.stringify(units(p.example_ruby)));
+        for(let k=1;k<=N;k++){ const q2={...p,_k:k}; const tf2=path.join(d,'_k.html');fs.writeFileSync(tf2,page(q2,s));await pg.goto('file://'+path.resolve(tf2),{waitUntil:'networkidle'});fs.unlinkSync(tf2);await pg.evaluate(()=>document.fonts.ready);await pg.evaluate(fitAll);await pg.waitForTimeout(60);
+          await pg.screenshot({path:path.join(d,`example_k${String(k).padStart(2,'0')}.png`),omitBackground:BIG}); } }
     }
     console.log('frames',p.file);
   }

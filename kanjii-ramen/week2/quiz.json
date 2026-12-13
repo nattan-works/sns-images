@@ -34,7 +34,8 @@
   "cd": {
    "x": 72,
    "y": 745
-  }
+  },
+  "example_ruby": "冬[ふゆ]は、こたつでみかんを食[た]べるのが好[す]きです。"
  },
  {
   "id": "c-0028",
@@ -70,7 +71,8 @@
   "cd": {
    "x": 80,
    "y": 770
-  }
+  },
+  "example_ruby": "このキーホルダー、とてもかわいいですね。"
  },
  {
   "id": "c-0013",
@@ -107,7 +109,8 @@
   "cd": {
    "x": 120,
    "y": 780
-  }
+  },
+  "example_ruby": "コンビニでおにぎりを二[ふた]つ買[か]いました。"
  },
  {
   "id": "c-0032",
@@ -143,7 +146,8 @@
   "cd": {
    "x": 200,
    "y": 780
-  }
+  },
+  "example_ruby": "仲間[なかま]と一緒[いっしょ]なら、どんなことも頑張[がんば]れます。"
  },
  {
   "id": "c-0020",
@@ -172,7 +176,8 @@
   "x": "Japanese phrases for your Japan trip 🍽️\nIn Japan, after a meal… we don't just say “Thanks” 🙅\n\nGuess in the replies 👇 (answer in the thread)\nSend it to a friend who's learning Japanese 👀\n\n#learnjapanese",
   "x_ans": "We say ごちそうさま (gochisosama)! ✅\n= thanks for the meal\n\n食べ終わって「ごちそうさまでした」と言いました。\nWhen I finished eating, I said \"gochisosama deshita.\"\n\n💡 Polite form: gochisosama deshita. Say it to the cook, too.",
   "threads": "In Japan, after a meal… we don't just say “Thanks” 🙅\n\nGuess in the replies 👇 (answer in the thread)\n\nDo you say anything after a meal in your language? 🍽️",
-  "threads_ans": "We say ごちそうさま (gochisosama)! ✅\n= thanks for the meal\n\n食べ終わって「ごちそうさまでした」と言いました。\nWhen I finished eating, I said \"gochisosama deshita.\"\n\n💡 Polite form: gochisosama deshita. Say it to the cook, too."
+  "threads_ans": "We say ごちそうさま (gochisosama)! ✅\n= thanks for the meal\n\n食べ終わって「ごちそうさまでした」と言いました。\nWhen I finished eating, I said \"gochisosama deshita.\"\n\n💡 Polite form: gochisosama deshita. Say it to the cook, too.",
+  "example_ruby": "食[た]べ終[お]わって「ごちそうさまでした」と言[い]いました。"
  },
  {
   "id": "c-0044",
@@ -209,7 +214,8 @@
   "cd": {
    "x": 70,
    "y": 800
-  }
+  },
+  "example_ruby": "試験[しけん]の前[まえ]に、神社[じんじゃ]でお守[まも]りを買[か]いました。"
  },
  {
   "id": "c-0024",
@@ -238,6 +244,7 @@
   "x": "Japanese words every anime fan should know 🎌\nAnime fans know “senpai”… but what do you call the younger one? 🤔\n\nGuess in the replies 👇 (answer in the thread)\nSend it to a friend who's learning Japanese 👀\n\n#learnjapanese",
   "x_ans": "We say 後輩 (kohai)! ✅\n= junior (the younger one)\n\n今年、会社に新しい後輩が入りました。\nThis year, a new junior joined our company.\n\n💡 Kohai is the opposite of senpai — a key relationship at school and work.",
   "threads": "Anime fans know “senpai”… but what do you call the younger one? 🤔\n\nGuess in the replies 👇 (answer in the thread)\n\nAre you more of a senpai or a kohai at school/work? 😄",
-  "threads_ans": "We say 後輩 (kohai)! ✅\n= junior (the younger one)\n\n今年、会社に新しい後輩が入りました。\nThis year, a new junior joined our company.\n\n💡 Kohai is the opposite of senpai — a key relationship at school and work."
+  "threads_ans": "We say 後輩 (kohai)! ✅\n= junior (the younger one)\n\n今年、会社に新しい後輩が入りました。\nThis year, a new junior joined our company.\n\n💡 Kohai is the opposite of senpai — a key relationship at school and work.",
+  "example_ruby": "今年[ことし]、会社[かいしゃ]に新[あたら]しい後輩[こうはい]が入[はい]りました。"
  }
 ]

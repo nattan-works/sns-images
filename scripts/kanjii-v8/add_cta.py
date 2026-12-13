@@ -1,11 +1,12 @@
 """できあがったかんじいの動画のオチの場面（最後の「Send this to a friend」の画面）だけに、アプリ案内の札を重ねる（2026-12-13）。
 オチの始まりは、下の帯に赤い文字（Send this to a friend）が出たところを画素で見つけて決める。
+例文のカラオケ（赤字）とまちがえないよう、Send this to a friend の行（y 1385〜1435）だけを見る。
 usage: python3 add_cta.py in.mp4 cta.png out.mp4"""
 import sys, subprocess, numpy as np
 src, cta, out = sys.argv[1:4]
-raw = subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-i', src, '-vf', 'crop=1080:300:0:1170', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True, check=True).stdout
-d = np.frombuffer(raw, np.uint8).reshape(-1, 300, 1080, 3).astype(int)
-m = ((d[..., 0] > 170) & (d[..., 1] < 110) & (d[..., 2] < 90)).sum(axis=(1, 2)) > 3000
+raw = subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-i', src, '-vf', 'crop=1080:50:0:1385', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True, check=True).stdout
+d = np.frombuffer(raw, np.uint8).reshape(-1, 50, 1080, 3).astype(int)
+m = ((d[..., 0] > 170) & (d[..., 1] < 110) & (d[..., 2] < 90)).sum(axis=(1, 2)) > 1500
 n = len(m)
 # うしろから見て、最後のかたまり（オチ）を探す
 e = n - 1
