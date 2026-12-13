@@ -2,7 +2,7 @@
 本人の指示（2026-12-13）：「その単語に合わせた動画」「質よく指示通り」。かんじい v8 と同じ作り：
   上 0〜1170 に、その単語の場面を動かした動画（Higgsfield の絵 → 動き）。最後はその単語のオチの絵。
   声：最初に太郎「『〜』って、英語で言える？」、正解で英語の単語、例文で英語の例文（Emily）。
-流れ: q 1.3 → 3・2・1（各1.0）→ 正解（声の長さで決まる）→ 例文（声の長さで決まる）→ オチ 2.5 → q に0.5秒もどる
+流れ: q 1.3 → 3・2・1（各1.0）→ 正解（声の長さで決まる）→ 例文（声の長さで決まる）→ オチ 3.0（アプリ2週間無料の案内つき） → q に0.5秒もどる
 使い方: python3 build_v15.py v14.json frames/ <id> out.mp4 [--bgm bgm.wav]
   v14.json の項目: scene（動き mp4）, ochi_img（オチの絵）, voice{q,word,ex}（wav）, sz/sy（場面の大きさ・切り出す y）, oz/oy（オチの絵）
   --bgm なし＝インスタ用（効果音と声だけ）。あり＝X・スレッズ・YouTube 用"""
@@ -40,20 +40,20 @@ dq, dw, de = dur(V['q']), dur(V['word']), dur(V['ex'])
 t_ans = round(max(1.8, 0.1 + dw + 0.35 + dw + 0.5), 2)
 t_ex = round(max(2.2, 0.25 + de + 0.6), 2)
 t_q = round(max(1.3, 0.1 + dq - 0.6), 2)  # 問いかけの声が 3 の途中まで続いてもよい（3 のピッは鳴らさない）
-T = [('q', t_q), ('q3', 1.0), ('q2', 1.0), ('q1', 1.0), ('ans', t_ans), ('ex', t_ex), ('end', 2.5), ('q', 0.5)]
+T = [('q', t_q), ('q3', 1.0), ('q2', 1.0), ('q1', 1.0), ('ans', t_ans), ('ex', t_ex), ('end', 3.0), ('q', 0.5)]
 total = round(sum(d for _, d in T), 2)
 st = {}; t = 0
 for n, d in T: st.setdefault(n, t); t += d
-t_end = round(total - 0.5 - 2.5, 2)
+t_end = round(total - 0.5 - 3.0, 2)
 # 下に敷く：場面の動き（行って戻る）を t_end まで → オチの動き → 場面の頭 0.5秒（どれも画面いっぱい）
 sc = f'{tmp}/scene.mp4'; full(W(p['scene']), p.get('sy', 300), sc, d=dur(W(p['scene'])), z=p.get('sz', 1.0))
 boom = f'{tmp}/boom.mp4'
 run('-i', sc, '-filter_complex', '[0:v]split[x][y];[y]reverse[r];[x][r]concat=n=2:v=1:a=0', '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', '-pix_fmt', 'yuv420p', boom)
 endv = f'{tmp}/end.mp4'
 if p.get('ochi_anim'): full(W(p['ochi_anim']), p.get('oy', 300), endv, d=min(5, dur(W(p['ochi_anim']))), z=p.get('oz', 1.0))
-else: full(W(p['ochi_img']), p.get('oy', 300), endv, still=True, d=2.5, z=p.get('oz', 1.0))
+else: full(W(p['ochi_img']), p.get('oy', 300), endv, still=True, d=3.0, z=p.get('oz', 1.0))
 segs = []
-for src, d in ((boom, t_end), (endv, 2.5), (boom, 0.5)):
+for src, d in ((boom, t_end), (endv, 3.0), (boom, 0.5)):
     o = f'{tmp}/s{len(segs)}.mp4'; run('-i', src, '-t', str(d), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', o); segs.append(o)
 inp = []; fl = []
 for s in segs: inp += ['-i', s]

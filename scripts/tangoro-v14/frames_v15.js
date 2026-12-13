@@ -12,6 +12,8 @@ let items = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
 if (only) items = items.filter(x => only.split(',').includes(x.id));
 const FD = process.env.FONT_DIR || '';
 const FONT = [500,700,900].map(w => `<link rel="stylesheet" href="file://${FD}/noto-sans-jp/${w}.css">`).join('') + [600,800].map(w => `<link rel="stylesheet" href="file://${FD}/poppins/${w}.css">`).join('');
+// KIND=yt のときは、アプリへの案内を「チャンネルページのリンクから」にする（ほかは「プロフィールのリンクから」）
+const KIND = process.env.KIND || 'ig';
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const NAVY='#2B2A55', PINK='#FF7F8A', YEL='#F7D27F', CREAM='#FBF6EA', MUTED='#5B5F7A', GREEN='#2E9E5B';
 const hl = (s,w) => esc(s).replace(new RegExp('\\b('+w+'\\w*)\\b','i'), `<b style="color:${PINK}">$1</b>`);
@@ -33,7 +35,8 @@ function page(p, s){
       <div class="cardt"><div class="ben">${hl(p.example, p.word)}</div><div class="bja">${esc(p.example_ja)}</div></div></div>`;
   } else if (s === 'end'){
     body = `<div class="top" style="top:270px"><div class="pill ok">✅ ${esc(p.word)} ＝ ${esc(p.meaning)}</div>
-      <div class="cardt"><div class="bochi">${p.ochi}</div><div class="bcta">友だちにも出してみて👀</div></div></div>`;
+      <div class="cardt"><div class="bochi">${p.ochi}</div><div class="bcta">友だちにも出してみて👀</div></div>
+      <div class="app">📱 Webアプリ「たんごろう」は<b>2週間無料</b><br>${KIND==='yt'?'チャンネルページ':'プロフィール'}のリンクから見てね👉</div></div>`;
   }
   return `<html><head><meta charset="utf-8">${FONT}<style>
 *{margin:0;box-sizing:border-box}
@@ -50,6 +53,7 @@ body{width:1080px;height:1920px;overflow:hidden;background:transparent;color:${N
 .row{display:flex;align-items:center;gap:24px;margin-top:18px}
 .hintc{background:rgba(251,246,234,.96);border-radius:30px;padding:6px 34px;box-shadow:0 8px 20px rgba(0,0,0,.3);width:560px}
 .cardt{margin-top:16px;width:820px;background:rgba(251,246,234,.96);border-radius:32px;padding:20px 30px;box-shadow:0 8px 22px rgba(0,0,0,.3)}
+.app{margin-top:14px;width:820px;background:#2B2A55;color:#fff;font-weight:900;font-size:36px;line-height:1.35;padding:12px 24px;border-radius:30px;border:4px solid #fff;text-align:center}.app b{color:#F7D27F}
 .card{position:absolute;left:160px;width:760px;top:1290px;height:180px;background:rgba(251,246,234,.96);border-radius:36px;box-shadow:0 10px 28px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .pin{width:700px;display:flex;flex-direction:column;align-items:center;text-align:center}
 .hint{width:100%;font-family:Poppins;font-weight:800;letter-spacing:12px;white-space:nowrap;line-height:1.1}
