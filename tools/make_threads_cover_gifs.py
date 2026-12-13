@@ -4,7 +4,10 @@ from PIL import Image
 
 N = 24          # frames
 DUR = 125       # ms per frame (3 s loop)
-W, H = 1500, 500
+W, H = 1500, 1000
+TY = 150                       # tangoro: header pasted at y=150
+KX0, KY0, KS = 281, 322, 0.9    # kanjii: card (380,85) moved here, scaled
+def kt(x, y): return KX0 + (x - 380) * KS, KY0 + (y - 85) * KS
 
 def to_pil(surface):
     buf = surface.get_data()
@@ -34,7 +37,7 @@ def star(ctx, x, y, r, rgb, a):
     ctx.restore()
 
 def tangoro():
-    base = Image.open("tangoro_threads_cover_1500x500.jpg").convert("RGBA")
+    base = Image.open("tangoro_threads_cover_1500x1000.jpg").convert("RGBA")
     pts = [(467, 45, 0.0), (620, 103, 0.35), (790, 32, 0.7), (1022, 55, 0.15),
            (1155, 148, 0.5), (490, 460, 0.85), (880, 458, 0.25), (1235, 395, 0.6)]
     frames = []
@@ -47,13 +50,13 @@ def tangoro():
             a = max(0.0, v) ** 1.5
             if a < 0.02:
                 continue
-            star(c, x, y, 10 + 12 * a, (1.0, 0.88, 0.3), a)
+            star(c, x, y + TY, 10 + 12 * a, (1.0, 0.88, 0.3), a)
         s.flush()
         frames.append(Image.alpha_composite(base, to_pil(s)).convert("RGB"))
     return frames
 
 def kanjii():
-    base = Image.open("kanjii_threads_cover_1500x500.jpg").convert("RGBA")
+    base = Image.open("kanjii_threads_cover_1500x1000.jpg").convert("RGBA")
     wisps = [(497, 0.0), (522, 0.33), (547, 0.66)]
     frames = []
     for f in range(N):
@@ -75,10 +78,11 @@ def kanjii():
                 for i in range(13):
                     yy = ybot - L * i / 12
                     xx = x0 + 5 * math.sin(2 * math.pi * (i / 12 + p * 0.8 + ph))
+                    px, py = kt(xx, yy)
                     if i == 0:
-                        c.move_to(xx, yy)
+                        c.move_to(px, py)
                     else:
-                        c.line_to(xx, yy)
+                        c.line_to(px, py)
                 c.stroke()
         s.flush()
         frames.append(Image.alpha_composite(base, to_pil(s)).convert("RGB"))
@@ -87,7 +91,7 @@ def kanjii():
 for name, fr in [("tangoro", tangoro()), ("kanjii", kanjii())]:
     pal = fr[0].quantize(colors=255, method=Image.Quantize.MEDIANCUT)
     q = [im.quantize(palette=pal, dither=Image.Dither.NONE) for im in fr]
-    out = f"{name}_threads_cover_1500x500.gif"
+    out = f"{name}_threads_cover_1500x1000.gif"
     q[0].save(out, save_all=True, append_images=q[1:], duration=DUR, loop=0, disposal=1)
     fr[0].save(f"{name}_f0.jpg"); fr[N // 4].save(f"{name}_f6.jpg")
     import os; print(out, os.path.getsize(out) // 1024, "KB")
