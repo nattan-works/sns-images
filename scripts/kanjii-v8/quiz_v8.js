@@ -25,7 +25,7 @@ function page(p,s){
   const CH=`<div style="position:absolute;top:1182px;left:70px;width:830px">`;
   if(['q','q3','q2','q1'].includes(s)){
     const n={q3:'3',q2:'2',q1:'1'}[s];
-    body=`<div class="tag big">What does it mean? 🤔</div><div class="hook">${esc(p.qhook||p.hook)}</div>
+    body=`<div class="tag big">What does it mean? 🤔</div><div class="hook">${p.tease?`<span class="tz">${esc(p.tease)}</span>`:esc(p.qhook||p.hook)}</div>
      <div class="wbox" style="top:405px"><div class="word fit" style="--max:180px">${esc(p.word)}</div>${rd}</div>
      ${box('main')}${CH}${choices(p,false)}</div>
      ${n?`<div class="count">${n}</div>`:`<div class="sec">3 seconds!</div>`}`;
@@ -44,7 +44,8 @@ function page(p,s){
     bg=RED;
     body=`<div class="wbox" style="top:270px"><div class="word fit" style="color:#fff;--max:200px">${esc(p.word)}</div>
      <div class="ro" style="color:${YEL}">Answer: ${L[p.answer]} · ${esc(p.short)}</div>
-     <div class="cta">Send this to a friend 👀<br>Can they get it?</div>
+     ${p.ochi?`<div class="ochi">${esc(p.ochi)}</div>`:''}
+     <div class="cta"${p.ochi?' style="font-size:46px;margin-top:22px"':''}>Send this to a friend 👀${p.ochi?'':'<br>Can they get it?'}</div>
      <div class="cta2">Comment A, B or C 👇</div></div>${box('end')}`;
   }
   return `<html><head><meta charset="utf-8">${FONT}<style>
@@ -71,6 +72,9 @@ body{width:1080px;height:1920px;overflow:hidden;background:${bg};color:${INK};fo
 .card{position:absolute;top:955px;left:70px;width:830px;background:#fff;border-radius:32px;padding:32px 40px}
 .ja{font-weight:900;font-size:44px;line-height:1.42}.en{font-weight:500;font-size:35px;color:${MUTED};margin-top:12px;line-height:1.35}
 .cu{font-weight:700;font-size:33px;color:${RED};margin-top:18px;line-height:1.35}
+.tz{display:inline-block;background:#FFE3A3;color:#2B2420;font-weight:900;font-size:34px;padding:6px 22px;border-radius:30px}
+.ochi{position:relative;margin-top:26px;background:#fff;color:#2B2420;font-weight:900;font-size:44px;line-height:1.3;padding:18px 30px;border-radius:28px;max-width:800px;text-align:center}
+.ochi:after{content:'';position:absolute;left:50%;bottom:-22px;margin-left:-16px;border:16px solid transparent;border-top:22px solid #fff;border-bottom:0}
 .cta{margin-top:34px;text-align:center;color:#fff;font-weight:900;font-size:56px;line-height:1.3}
 .cta2{margin-top:20px;text-align:center;color:${YEL};font-weight:700;font-size:40px}
 </style></head><body>${body}

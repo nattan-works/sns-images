@@ -9,13 +9,14 @@ import json, subprocess, sys, os, argparse
 from PIL import Image, ImageDraw
 ap = argparse.ArgumentParser(); ap.add_argument('file'); ap.add_argument('src'); ap.add_argument('out')
 ap.add_argument('--crop', type=int, default=410); ap.add_argument('--zoom', type=float, default=1.0)  # 1より大きいと広く写す（左右は背景色でのばす）
-ap.add_argument('--bgm'); ap.add_argument('--quiz', default='quiz.json')
+ap.add_argument('--bgm'); ap.add_argument('--endsrc', help='最後の画面（オチ）に入れる別の絵'); ap.add_argument('--endcrop', type=int, default=260); ap.add_argument('--quiz', default='quiz.json')
 a = ap.parse_args(); f = a.file
 w = [x for x in json.load(open(a.quiz)) if x['file'] == f][0]
 def dur(p): return float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',p]))
 wa = f'aud/{f}_w.wav'; dw = dur(wa)
 tp = f"aud/taro_{'ABC'[w['answer']]}.wav"; td = dur(tp)
 t = {'q':1.3,'q3':1.0,'q2':1.0,'q1':1.0,'ans':round(0.1+td+0.15+dw+0.45,2),'example':2.4,'end':2.0}
+if w.get('ochi'): t['example']=2.0; t['end']=2.8  # オチを読む時間
 names = list(t); total = sum(t.values()); st = lambda n: sum(t[k] for k in names[:names.index(n)])
 os.makedirs('tmp', exist_ok=True)
 # 絵 → 720x588 のループ素材
@@ -37,6 +38,10 @@ for i,n in enumerate(names):
     inp += ['-loop','1','-t','%.2f'%t[n],'-i',f'frames/{f}/{n}.png']; fl.append(f'[{i}:v]fps=30,scale=1080:1920,setsar=1[v{i}]')
 fl.append(''.join(f'[v{i}]' for i in range(len(names)))+f'concat=n={len(names)}:v=1:a=0[base]')
 b = len(names); inp += ['-stream_loop','-1','-t','%.2f'%total,'-i',boom]
+endboom = None
+if a.endsrc:
+    endboom = f'tmp/boom8_{f}_end.mp4'
+    subprocess.run(['ffmpeg','-nostdin','-y','-v','error','-loop','1','-t','10','-i',a.endsrc,'-vf',f'scale=720:1280,crop=720:588:0:{a.endcrop},fps=30,format=yuv420p','-c:v','libx264','-preset','veryfast','-crf','18',endboom], check=True)
 fl.append(f'[{b}:v]setpts=PTS-STARTPTS,split=3[s0][s1][s2]')
 seg = {'main':(0,st('example')),'ex':(st('example'),st('end')),'end':(st('end'),total)}
 cur = 'base'
@@ -61,3 +66,10 @@ fl.append(f'{mixin}amix=inputs={nmix}:normalize=0,apad,atrim=0:{total:.2f}[a]')
 subprocess.run(['ffmpeg','-y','-v','error',*inp,'-filter_complex',';'.join(fl),'-map',f'[{cur}]','-map','[a]','-t','%.2f'%total,
     '-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-c:a','aac','-b:a','128k','-ar','44100','-movflags','+faststart',a.out], check=True)
 print(a.out, '%.1fs' % total)
+# オチの絵：最後の画面の枠だけ別の絵に差し替える（2回目の書き出し）
+if endboom:
+    x,y,ww,hh = G['end']; a0 = st('end'); tmpo = a.out + '.tmp.mp4'; os.replace(a.out, tmpo)
+    subprocess.run(['ffmpeg','-nostdin','-y','-v','error','-i',tmpo,'-stream_loop','-1','-i',endboom,'-loop','1','-i','tmp/mask7_end.png','-filter_complex',
+        f"[1:v]setpts=PTS-STARTPTS+{a0}/TB,scale={ww}:{hh}[e];[2:v]format=gray,scale={ww}:{hh}[m];[e][m]alphamerge[em];[0:v][em]overlay={x}:{y}:enable='gte(t,{a0:.2f})':eof_action=pass[v]",
+        '-map','[v]','-map','0:a','-t','%.2f'%total,'-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-c:a','copy','-movflags','+faststart',a.out], check=True)
+    os.remove(tmpo); print('end image replaced')
