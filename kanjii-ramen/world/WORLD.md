@@ -22,3 +22,4 @@
 - 参考（キャラクター）：higgsfield/new-2026-12-12/kanjii_expressions.png と guruchan_renge_expressions.png、＋その場所の winter/*.png
 - Nano Banana 3（9:16）で場面 → seedance 2.5（5秒、35クレジット）で動かす
 - 組み立て：scripts/kanjii-v9/frames_world.js → build_world.py（world-test/README.md）
+- spring_sakura_draft/：桜入りの版（冬からは抜いた）。春の背景を作るときの参考に
