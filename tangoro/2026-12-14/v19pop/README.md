@@ -5,3 +5,7 @@ v18teaser の予告の札に動きを足した版（本人「試しに作って�
 - 答えの「again」と3択はそのまま残す
 - `_bgm_`：X・スレッズ・YouTube 用／`_ig_`：インスタ用（BGMなし）
 - 12/18 again・12/19 slowly・12/20 goal の3本（spec は v17min と同じ＋teaser）
+
+## 予約の差し替え（2026-12-17 20:08）
+Buffer の 12/18〜20 19:00 の投稿（インスタ＝`_ig_`、X＝`_bgm_`）の動画を v17min → v19pop に差し替えた。文章と時間はそのまま。
+YouTube（Studio）はまだ v17min のまま。
