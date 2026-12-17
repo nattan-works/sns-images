@@ -18,6 +18,7 @@
 - 動画はBGM入りの版を使う
 
 ## 絵の作り方
-- 参考：higgsfield/new-2026-12-12/kanjii_expressions.png と guruchan_renge_expressions.png、＋その場所の winter/*.png
+- **タッチ**：前の週の場面の絵（week2/ill/kawaii.png, onigiri.png）に合わせる。濃いめの色・つやのある塗り・奥は少しぼかす・キラキラ（2026-12-17 本人OK）。最初に作った淡い水彩の版は winter_v1_suisai/ に残す（使わない）
+- 参考（キャラクター）：higgsfield/new-2026-12-12/kanjii_expressions.png と guruchan_renge_expressions.png、＋その場所の winter/*.png
 - Nano Banana 3（9:16）で場面 → seedance 2.5（5秒、35クレジット）で動かす
 - 組み立て：scripts/kanjii-v9/frames_world.js → build_world.py（world-test/README.md）
