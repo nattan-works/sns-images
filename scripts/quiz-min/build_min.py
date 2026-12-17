@@ -84,13 +84,21 @@ def draw_question(c, sp, state, show_badge=True):
         c.text(540, 565, sp["q_small"], fsub, white, stroke=5, stroke_fill=dark, anchor="mm")
 
 
-def draw_teaser(c, sp):
-    """答えのページで「次は例文」と予告する札（2026-12-17 本人決定）。「3秒クイズ」の印と同じ場所に、白地＋色文字で出す"""
+def draw_teaser(c, sp, arrow_dx=0):
+    """答えのページで「次は例文」と予告する札（2026-12-17 本人決定）。「3秒クイズ」の印と同じ場所に、白地＋色文字で出す。
+    ▶ だけ arrow_dx だけ右にずらせる（ピョコピョコ動かすため。札の幅は変えない）"""
     acc = hexc(sp["accent"])
     ft = font(JP, 40)
-    tw = c.text_w(sp["teaser"], ft) + 70
+    body = sp["teaser"].rstrip("▶ ").rstrip()
+    arrow = "▶" if sp["teaser"].rstrip().endswith("▶") else ""
+    bw = c.text_w(body, ft)
+    aw = c.text_w(" " + arrow, ft) if arrow else 0
+    tw = bw + aw + 70 + (14 if arrow else 0)
     c.rrect(540 - tw / 2, 286, 540 + tw / 2, 362, 38, (255, 255, 255, 250), outline=acc, width=4)
-    c.text(540, 324, sp["teaser"], ft, acc, anchor="mm")
+    x = 540 - (bw + aw) / 2 - (7 if arrow else 0)
+    c.text(x, 324, body, ft, acc, anchor="lm")
+    if arrow:
+        c.text(x + bw + c.text_w(" ", ft) + arrow_dx, 324, arrow, ft, acc, anchor="lm")
 
 
 def draw_timer(c, sp, n, frac):
@@ -271,8 +279,14 @@ def main():
     ov_ans = mk(lambda c: (draw_question(c, sp, "ans"), draw_choices(c, sp, "ans")))
     ov_ans_t = None  # 答えのページの予告（"teaser" があるときだけ。答えの少しあとに印と入れかわる）
     if sp.get("teaser"):
-        ov_ans_t = mk(lambda c: (draw_question(c, sp, "ans", show_badge=False), draw_choices(c, sp, "ans"), draw_teaser(c, sp)))
+        ov_ans_t = True
         ov_ans_nb = mk(lambda c: (draw_question(c, sp, "ans", show_badge=False), draw_choices(c, sp, "ans")))
+        tz = {}  # ▶ のずれごとの札だけの絵（帯 y=260〜390 だけ使う）
+
+        def teaser_patch(dx):
+            if dx not in tz:
+                tz[dx] = mk(lambda c: draw_teaser(c, sp, dx))[260:390].copy()
+            return tz[dx]
     t_in = T["ans"] + sp.get("teaser_delay", 0.5)
     ov_ochi = mk(lambda c: draw_ochi(c, sp))
     kara = []
@@ -317,14 +331,35 @@ def main():
             f = over(f, ov_cd[key])
         elif t < T["ex"]:
             if ov_ans_t is not None and t >= t_in:
-                dt = t - t_in  # 「3秒クイズ」を消してから、予告をふわっと出す（重ならないように）
+                dt = t - t_in  # 「3秒クイズ」を消してから、予告の札をポンと出し、▶ をピョコピョコ動かす
                 if dt < 0.1:
                     f = cv2.addWeighted(over(f, ov_ans), 1 - dt / 0.1, over(f, ov_ans_nb), dt / 0.1, 0)
-                elif dt < 0.35:
-                    a = (dt - 0.1) / 0.25
-                    f = cv2.addWeighted(over(f, ov_ans_nb), 1 - a, over(f, ov_ans_t), a, 0)
                 else:
-                    f = over(f, ov_ans_t)
+                    f = over(f, ov_ans_nb)
+                    u = dt - 0.1
+                    if u < 0.18:   # 小さい所から少し大きめまで
+                        sc = 0.55 + (1.1 - 0.55) * (u / 0.18) ** 0.7; al = min(1, u / 0.1)
+                    elif u < 0.32:  # 弾んで元の大きさへ
+                        sc = 1.1 - 0.1 * (u - 0.18) / 0.14; al = 1
+                    else:
+                        sc, al = 1.0, 1
+                    w_ = u - 0.4  # ポンのあと、▶ を右へ小さく3回
+                    dx = int(round(12 * max(0, math.sin(2 * math.pi * 2.4 * w_)))) if 0 <= w_ < 1.25 else 0
+                    pt = teaser_patch(dx)
+                    if sc != 1.0:
+                        ph, pw = pt.shape[:2]
+                        sz = cv2.resize(pt, (max(1, int(pw * sc)), max(1, int(ph * sc))), interpolation=cv2.INTER_LINEAR)
+                        canvas = np.zeros_like(pt)
+                        sh, sw = sz.shape[:2]
+                        cy, cx = 64, 540  # 札のまん中（帯の中で）
+                        y0, x0 = cy - sh // 2, cx - sw // 2
+                        ys, xs = max(0, -y0), max(0, -x0)
+                        y1, x1 = min(ph, y0 + sh), min(pw, x0 + sw)
+                        canvas[max(0, y0):y1, max(0, x0):x1] = sz[ys:ys + y1 - max(0, y0), xs:xs + x1 - max(0, x0)]
+                        pt = canvas
+                    if al < 1:
+                        pt = pt.copy(); pt[:, :, 3] = (pt[:, :, 3].astype(np.uint16) * int(al * 255) // 255).astype(np.uint8)
+                    f[260:390] = over(f[260:390], pt)
             else:
                 f = over(f, ov_ans)
         elif t < T["ochi"]:
