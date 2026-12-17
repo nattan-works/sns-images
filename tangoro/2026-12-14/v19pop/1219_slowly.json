@@ -1,0 +1,62 @@
+{
+ "accent": "#F2547D",
+ "q_badge": "3秒クイズ",
+ "badge_en": false,
+ "q_big": "「ゆっくりと」",
+ "q_big_size": 110,
+ "q_small": "は英語で？",
+ "sub_en": false,
+ "ans_replaces_big": true,
+ "answer_big": "slowly",
+ "answer_sub": "＝ ゆっくりと",
+ "choices": [
+  "slowly",
+  "quickly",
+  "loudly"
+ ],
+ "answer": 0,
+ "choice_en": true,
+ "ex_head": "slowly",
+ "example_en": "Please speak more slowly.",
+ "example_ja": "もっとゆっくり話してください。",
+ "ochi": [
+  "slowly でいいホー🦉",
+  "ゆっくりでも、前に進んでる"
+ ],
+ "ochi_en": false,
+ "send": "今日もがんばる人は 💪 をコメントしてね",
+ "request": "emoji",
+ "scene": "../v15edo/ill/1219_scene_snow.mp4",
+ "ochi_img": "../v15edo/ill/1219_ochi_snow.mp4",
+ "bgm": "../../../scripts/bgm/bgm_tangoro.wav",
+ "bgm_vol": 0.14,
+ "T": {
+  "cd": 3.18,
+  "ans": 6.18,
+  "ex": 8.08,
+  "ochi": 12.26,
+  "end": 14.46
+ },
+ "voices": [
+  [
+   "../v15edo/voice/1219_q_hochan.wav",
+   0.1
+  ],
+  [
+   "../v15edo/voice/1219_w.wav",
+   6.279999999999999
+  ],
+  [
+   "../v15edo/voice/1219_w.wav",
+   7.18
+  ],
+  [
+   "../v15edo/voice/1219_e.wav",
+   8.38
+  ]
+ ],
+ "karaoke_at": 8.38,
+ "karaoke_len": 2.98,
+ "teaser": "次：この単語、どう使う？ ▶",
+ "teaser_delay": 0.5
+}
