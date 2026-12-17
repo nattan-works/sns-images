@@ -20,3 +20,10 @@
 - VOICEVOX は Higgsfield の作業サーバー（/home/user/vv）で動かす。作り方は scripts/kanjii-v9/voicevox/say.py（[ファイル名, 文, pitch, speed, intonation] の一覧を渡す）
 - **クレジット表記が必要**：説明文に「VOICEVOX:春日部つむぎ」を入れる
 - 声の大きさは loudnorm（-18）でそろえる。時間割は voice3/plan.json
+
+## 例文のカラオケ（必須・2026-12-17 本人の決定）
+- 日本語の例文を声で読むときは、読んでいる所の文字が赤に変わっていく「カラオケの文字追いかけ」を**必ず**入れる。今後抜けないように
+- 例文にはふりがな（example_ruby「二[ふた]つ」の形）をつける
+- frames_world.js が ex_k01.png〜（k 個目まで赤）と karaoke.json を作り、build_world.py が例文の声の無音とかなの数で時間を割って並べる
+- plan.json に "karaoke": {"voice": 例文の声のファイル, "at": 声の始まり秒} がないと、build_world.py は止まる
+- 投稿はBGM入りの版を使う（本人OK）。1219 は 1219_kanjii_bgm_world4.mp4
