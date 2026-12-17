@@ -23,5 +23,55 @@
   "oz": 1.0,
   "oy": 0,
   "bar_y": 790
+ },
+ {
+  "id": "1219",
+  "n": 6,
+  "word": "slowly",
+  "meaning": "ゆっくりと",
+  "lv": "中1レベル",
+  "hint": "s _ _ _ _ _",
+  "example": "Please speak more slowly.",
+  "example_ja": "もっとゆっくり話してください。",
+  "hook1": "スキマ時間の10秒で",
+  "hook2": "1単語、覚えよう",
+  "ochi": "<em>slowly</em> でいいホー🦉<br>ゆっくりでも、前に進んでる",
+  "scene": "ill/1219_scene_snow.mp4",
+  "ochi_anim": "ill/1219_ochi_snow.mp4",
+  "voice": {
+   "q": "voice/1219_q_hochan.wav",
+   "word": "voice/1219_w.wav",
+   "ex": "voice/1219_e.wav"
+  },
+  "sz": 1.0,
+  "sy": 0,
+  "oz": 1.0,
+  "oy": 0,
+  "bar_y": 790
+ },
+ {
+  "id": "1220",
+  "n": 7,
+  "word": "goal",
+  "meaning": "目標",
+  "lv": "中1レベル",
+  "hint": "g _ _ _",
+  "example": "My goal this year is to read fifty books.",
+  "example_ja": "今年のわたしの目標は、本を50さつ読むことです。",
+  "hook1": "単語帳が続かない人へ",
+  "hook2": "1日1問クイズ",
+  "ochi": "目標は <em>goal</em>！<br>1日1語で、きっと届くでござる⚔️",
+  "scene": "ill/1220_scene_snow.mp4",
+  "ochi_anim": "ill/1220_ochi_snow.mp4",
+  "voice": {
+   "q": "voice/1220_q_hochan.wav",
+   "word": "voice/1220_w.wav",
+   "ex": "voice/1220_e.wav"
+  },
+  "sz": 1.0,
+  "sy": 0,
+  "oz": 1.0,
+  "oy": 0,
+  "bar_y": 790
  }
 ]

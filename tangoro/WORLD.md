@@ -40,3 +40,8 @@
 - 動画：`scripts/tangoro-v14/build_v15scene.py data.json frames 1218 出力.mp4 [--bgm scripts/bgm/bgm_tangoro.wav]`
 - 声：Higgsfield seed_audio。ほーちゃん（Luna）の問いかけ、英語の単語・例文（Emily）。`VOICES.md` のとおり
 - インスタ用は `--bgm` なし（曲は Buffer でインスタの曲を付ける）。X・YouTube 用は `--bgm` あり
+
+## 絵1枚＋軽い動き（2026-12-17）
+- `scripts/tangoro-v14/snow_scene.py 絵.png 出力.mp4 --sec 7`：絵をゆっくり寄せて雪を降らせる（桜は `--kind sakura`）。クレジットはいらない
+- 場面（scene）は **7秒** にする（動画は行って戻るので、5秒だと声の長い回で足りなくなり、オチの絵が出なくなった）
+- 見本：12/19 slowly（寺子屋）・12/20 goal（神社）→ `tangoro/2026-12-14/v15edo/`。冒頭の一言は ①12/18 ②12/19 ③12/20 の順に回す
