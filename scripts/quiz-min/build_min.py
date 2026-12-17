@@ -1,0 +1,275 @@
+#!/usr/bin/env python3
+"""言葉を少なくしたクイズ動画（2026-12-17 見本）。
+大きな（動く）絵が問題 → 一言の問い＋3択 → 3,2,1 → 答えはズバリ1語 → カラオケ例文 → 短いオチ → 最初に戻る。
+使い方: python3 build_min.py spec.json 出力.mp4 [--no-bgm]
+spec.json の項目は kanjii / tangoro の見本（quiz-min/*.json）を参照。
+"""
+import json, sys, os, subprocess, math
+import numpy as np, cv2
+from PIL import Image, ImageDraw, ImageFont
+
+W, H, FPS = 1080, 1920, 30
+S = 2  # 2倍で描いて縮める（なめらかにするため）
+JP = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
+JPB = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
+EN = "/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf"
+SAFE_R = 900  # 右のボタンの範囲（x>920）に入れない
+
+
+def font(path, size):
+    return ImageFont.truetype(path, int(size * S), index=0) if path.endswith("ttc") else ImageFont.truetype(path, int(size * S))
+
+
+def hexc(h, a=255):
+    h = h.lstrip("#")
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) + (a,)
+
+
+class Canvas:
+    def __init__(self):
+        self.im = Image.new("RGBA", (W * S, H * S), (0, 0, 0, 0))
+        self.d = ImageDraw.Draw(self.im)
+
+    def rrect(self, x0, y0, x1, y1, r, fill, outline=None, width=0):
+        self.d.rounded_rectangle([x0 * S, y0 * S, x1 * S, y1 * S], r * S, fill=fill, outline=outline, width=width * S)
+
+    def circle(self, cx, cy, r, fill, outline=None, width=0):
+        self.d.ellipse([(cx - r) * S, (cy - r) * S, (cx + r) * S, (cy + r) * S], fill=fill, outline=outline, width=width * S)
+
+    def text_w(self, s, f):
+        b = self.d.textbbox((0, 0), s, font=f)
+        return (b[2] - b[0]) / S
+
+    def text(self, x, y, s, f, fill, stroke=0, stroke_fill=None, anchor="la"):
+        self.d.text((x * S, y * S), s, font=f, fill=fill, stroke_width=stroke * S, stroke_fill=stroke_fill, anchor=anchor)
+
+    def runs(self, cx, y, runs, anchor_y="ms"):
+        """色ちがいの文字を横に並べて、まん中そろえで書く。runs=[(文字, font, 色, 縁取り)]"""
+        total = sum(self.text_w(t, f) for t, f, c, st in runs)
+        x = cx - total / 2
+        for t, f, c, st in runs:
+            self.text(x, y, t, f, c, stroke=st, stroke_fill=(30, 25, 40, 255), anchor="l" + anchor_y[1])
+            x += self.text_w(t, f)
+
+    def out(self):
+        return np.array(self.im.resize((W, H), Image.LANCZOS))
+
+
+def grad(top_dark=True):
+    """文字を読みやすくする、上と下のうすい影"""
+    a = np.zeros((H, W, 4), np.uint8)
+    for y in range(0, 820):
+        a[y, :, 3] = int(130 * (1 - y / 820) ** 1.3)
+    return a
+
+
+def draw_question(c, sp, state, show_badge=True):
+    """問い（上の空いている所だけに置く。キャラにかぶせない）。state: q / ans"""
+    acc = hexc(sp["accent"])
+    white = (255, 255, 255, 255)
+    dark = (30, 25, 40, 255)
+    if show_badge:  # 「3秒クイズ」の印（カウントダウン中はタイマーに変わる）
+        fb = font(EN if sp["badge_en"] else JP, 38)
+        bw = c.text_w(sp["q_badge"], fb) + 60
+        c.rrect(540 - bw / 2, 290, 540 + bw / 2, 358, 34, acc)
+        c.text(540, 324, sp["q_badge"], fb, white, anchor="mm")
+    if state == "ans" and sp.get("ans_replaces_big"):
+        c.text(540, 455, sp["answer_big"], font(EN, 150), acc, stroke=7, stroke_fill=white, anchor="mm")
+    else:
+        c.text(540, 455, sp["q_big"], font(JP, sp.get("q_big_size", 130)), white, stroke=8, stroke_fill=dark, anchor="mm")
+    fsub = font(EN if sp["sub_en"] else JP, 58)
+    if state == "ans":
+        c.text(540, 565, sp["answer_sub"], fsub, acc, stroke=6, stroke_fill=white, anchor="mm")
+    else:
+        c.text(540, 565, sp["q_small"], fsub, white, stroke=5, stroke_fill=dark, anchor="mm")
+
+
+def draw_timer(c, sp, n, frac):
+    acc = hexc(sp["accent"])
+    cx, cy, r = 540, 322, 52
+    c.circle(cx, cy, r + 9, (255, 255, 255, 245))
+    c.d.arc([(cx - r) * S, (cy - r) * S, (cx + r) * S, (cy + r) * S], -90, -90 + 360 * (1 - frac), fill=acc, width=11 * S)
+    c.text(cx, cy + 3, str(n), font(EN, 70), acc, anchor="mm")
+
+
+def draw_choices(c, sp, state):
+    """3択を横1列に（上の空いている所）。長いときは文字を小さくする"""
+    acc = hexc(sp["accent"])
+    size = 46
+    while True:
+        f = font(EN if sp["choice_en"] else JP, size)
+        ws = [c.text_w(ch, f) + 92 for ch in sp["choices"]]
+        if sum(ws) + 28 <= 900 or size <= 30:
+            break
+        size -= 2
+    x = 540 - (sum(ws) + 28) / 2
+    y0 = 625
+    for i, ch in enumerate(sp["choices"]):
+        ok = i == sp["answer"]
+        if state == "ans" and ok:
+            fill, tc, lc, lt = acc, (255, 255, 255, 255), (255, 255, 255, 255), acc
+        elif state == "ans":
+            fill, tc, lc, lt = (255, 255, 255, 110), (60, 60, 70, 150), (120, 120, 130, 150), (255, 255, 255, 210)
+        else:
+            fill, tc, lc, lt = (255, 255, 255, 240), (35, 30, 45, 255), (35, 30, 45, 255), (255, 255, 255, 255)
+        c.rrect(x, y0, x + ws[i], y0 + 76, 38, fill)
+        c.circle(x + 38, y0 + 38, 24, lc)
+        c.text(x + 38, y0 + 40, "ABC"[i], font(EN, 30), lt, anchor="mm")
+        c.text(x + 70, y0 + 40, ch, f, tc, anchor="lm")
+        x += ws[i] + 14
+
+
+def draw_example(c, sp, k):
+    """例文カード。k=読み終わった語（英語）の数。かんじいは別の重ね絵を使う"""
+    acc = hexc(sp["accent"])
+    c.rrect(80, 270, SAFE_R + 20, 600, 36, (255, 255, 255, 240))
+    c.text(540, 335, sp["ex_head"], font(EN, 52), acc, anchor="mm")
+    words = sp["example_en"].split(" ")
+    fen = font(EN, 56)
+    runs = []
+    for i, w in enumerate(words):
+        col = acc if i < k else (45, 40, 55, 255)
+        runs.append((w + (" " if i < len(words) - 1 else ""), fen, col, 0))
+    c.runs(540, 450, runs, anchor_y="mm")
+    c.text(540, 535, sp["example_ja"], font(JPB, 38), (90, 85, 100, 255), anchor="mm")
+
+
+def draw_ochi(c, sp):
+    acc = hexc(sp["accent"])
+    c.rrect(80, 270, SAFE_R + 20, 560, 36, (255, 255, 255, 240))
+    lines = sp["ochi"]
+    f1 = font(EN if sp["ochi_en"] else JP, 54)
+    y = 345
+    for ln in lines:
+        c.text(540, y, ln, f1, (35, 30, 45, 255), anchor="mm")
+        y += 78
+    c.text(540, y + 8, sp["send"], font(EN if sp["ochi_en"] else JPB, 36), acc, anchor="mm")
+
+
+def load_video(path):
+    cap = cv2.VideoCapture(path)
+    fr = []
+    while True:
+        ok, f = cap.read()
+        if not ok:
+            break
+        fr.append(cv2.resize(f, (W, H), interpolation=cv2.INTER_LINEAR))
+    vfps = cap.get(cv2.CAP_PROP_FPS) or 24
+    return fr, vfps
+
+
+def load_img(path):
+    return cv2.resize(cv2.imread(path), (W, H), interpolation=cv2.INTER_AREA)
+
+
+def over(bg, ov):
+    a = ov[:, :, 3:4].astype(np.uint16)
+    rgb = ov[:, :, [2, 1, 0]].astype(np.uint16)
+    return ((bg.astype(np.uint16) * (255 - a) + rgb * a) // 255).astype(np.uint8)
+
+
+def main():
+    sp = json.load(open(sys.argv[1], encoding="utf-8"))
+    out = sys.argv[2]
+    use_bgm = "--no-bgm" not in sys.argv
+    base = os.path.dirname(os.path.abspath(sys.argv[1]))
+    P = lambda p: p if os.path.isabs(p) else os.path.normpath(os.path.join(base, p))
+    T = sp["T"]  # 区切りの秒
+    dur = T["end"]
+
+    scene, vfps = load_video(P(sp["scene"]))
+    ochi_bg = load_img(P(sp["ochi_img"])) if sp.get("ochi_img") else None
+    g = grad()
+
+    # 重ねる絵を先に作る（状態ごとに1枚）
+    def mk(fn):
+        c = Canvas(); fn(c); return c.out()
+    ov_q = mk(lambda c: (draw_question(c, sp, "q"), draw_choices(c, sp, "q")))
+    ov_cd = {}
+    ov_ans = mk(lambda c: (draw_question(c, sp, "ans"), draw_choices(c, sp, "ans")))
+    ov_ochi = mk(lambda c: draw_ochi(c, sp))
+    kara = []
+    if sp.get("ex_overlay_dir"):  # かんじい：既存のカラオケ重ね絵
+        d = P(sp["ex_overlay_dir"])
+        n = len([f for f in os.listdir(d) if f.startswith("ex_k")])
+        kara = [np.array(Image.open(os.path.join(d, "ex.png")).convert("RGBA"))] + \
+               [np.array(Image.open(os.path.join(d, f"ex_k{i:02d}.png")).convert("RGBA")) for i in range(1, n + 1)]
+        units = json.load(open(os.path.join(d, "karaoke.json"), encoding="utf-8"))
+        weights = [len(u.get("rt", u["t"])) if u["t"] not in "。、" else 0 for u in units]
+    else:  # たんごろう：英語の語ごと
+        words = sp["example_en"].split(" ")
+        kara = [mk(lambda c, k=k: draw_example(c, sp, k)) for k in range(len(words) + 1)]
+        weights = [len(w.strip(".,!?")) + 1 for w in words]
+    cum = np.cumsum(weights) / max(1, sum(weights))
+    kv0, kv1 = sp["karaoke_at"], sp["karaoke_at"] + sp["karaoke_len"]
+
+    first = None
+    tmp = out + ".v.mp4"
+    proc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS),
+                             "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", tmp], stdin=subprocess.PIPE)
+    N = int(round(dur * FPS))
+    for i in range(N):
+        t = i / FPS
+        # 背景：動く絵（終わったら最後のコマで止める）→ オチは別の絵（あれば）
+        bg = scene[min(len(scene) - 1, int(t * vfps))]
+        if ochi_bg is not None and t >= T["ochi"]:
+            a = min(1, (t - T["ochi"]) / 0.3)
+            bg = cv2.addWeighted(bg, 1 - a, ochi_bg, a, 0) if a < 1 else ochi_bg
+        f = over(bg, g)
+        if t < T["cd"]:
+            f = over(f, ov_q)
+        elif t < T["ans"]:
+            n = 3 - int(t - T["cd"])
+            frac = (t - T["cd"]) % 1.0
+            key = (n, int(frac * 30))
+            if key not in ov_cd:
+                ov_cd[key] = mk(lambda c: (draw_question(c, sp, "q", show_badge=False), draw_choices(c, sp, "q"), draw_timer(c, sp, n, frac)))
+            f = over(f, ov_cd[key])
+        elif t < T["ex"]:
+            f = over(f, ov_ans)
+        elif t < T["ochi"]:
+            if t < kv0:
+                k = 0
+            else:
+                p = (t - kv0) / (kv1 - kv0)
+                k = int(np.searchsorted(cum, p, side="right")) if p < 1 else len(kara) - 1
+            f = over(f, kara[min(k, len(kara) - 1)])
+        else:
+            f = over(f, ov_ochi)
+        if i == 0:
+            first = f.copy()
+        if t >= dur - 0.4:  # 最後は最初の画面へ溶けて戻る（くり返し再生でつながる）
+            a = (t - (dur - 0.4)) / 0.4
+            f = cv2.addWeighted(f, 1 - a, first, a, 0)
+        proc.stdin.write(f.tobytes())
+    proc.stdin.close(); proc.wait()
+
+    # 音：声＋カウントダウンの音＋正解の音＋BGM
+    inputs, filt, labels = [], [], []
+    for j, (fn, at, *opt) in enumerate(sp["voices"]):
+        inputs += ["-i", P(fn)]
+        trim = opt[0] if opt else None
+        chain = f"[{j + 1}:a]aresample=44100,aformat=channel_layouts=stereo"
+        if trim:
+            chain += f",{trim}"
+        chain += f",adelay={int(at * 1000)}|{int(at * 1000)}[v{j}]"
+        filt.append(chain); labels.append(f"[v{j}]")
+    k = len(sp["voices"])
+    filt.append(f"sine=f=1050:d=0.07,volume=0.35,aformat=channel_layouts=stereo,asplit=3[t1][t2][t3]")
+    for n_, lab in enumerate(["t1", "t2", "t3"]):
+        ms = int((T["cd"] + n_) * 1000)
+        filt.append(f"[{lab}]adelay={ms}|{ms}[d{lab}]"); labels.append(f"[d{lab}]")
+    ms = int(T["ans"] * 1000)
+    filt.append(f"sine=f=1568:d=0.35,afade=t=out:st=0.05:d=0.3,volume=0.4,aformat=channel_layouts=stereo,adelay={ms}|{ms}[ding]"); labels.append("[ding]")
+    if use_bgm:
+        inputs += ["-i", P(sp["bgm"])]
+        filt.append(f"[{k + 1}:a]aresample=44100,aformat=channel_layouts=stereo,atrim=0:{dur},volume={sp.get('bgm_vol', 0.16)}[bgm]"); labels.append("[bgm]")
+    filt.append("".join(labels) + f"amix=inputs={len(labels)}:normalize=0,atrim=0:{dur},loudnorm=I=-16:TP=-1.5[a]")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp] + inputs + ["-filter_complex", ";".join(filt), "-map", "0:v", "-map", "[a]",
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", out], check=True)
+    os.remove(tmp)
+    print("ok", out, dur)
+
+
+if __name__ == "__main__":
+    main()
