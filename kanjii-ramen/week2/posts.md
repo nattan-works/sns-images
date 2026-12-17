@@ -586,3 +586,7 @@ This year, a new junior joined our company.
 
 💡 Kohai is the opposite of senpai — a key relationship at school and work.
 ```
+
+## 2026-12-17 追記：12/19 おにぎりを言葉を少なくしたクイズの版に差し替え予定
+- `10_onigiri_bgm_min.mp4`（YouTube・X・スレッズ）／`10_onigiri_ig_min.mp4`（インスタ）。作り方 `scripts/quiz-min/`、spec は `kanjii-ramen/sample-min/1219_onigiri.json`
+- 最後のお願い（ランダム）：送ってね（send）。3択 Rice ball / Noodle soup / Fried chicken（正解 A）

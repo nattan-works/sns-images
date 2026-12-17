@@ -17,10 +17,10 @@
  "ex_overlay_dir": "../world-test/1219_onigiri/frames/1219_onigiri",
  "ochi": [
   "Kanjii ate all of them.",
-  "Again."
+  "Again. 🍙"
  ],
  "ochi_en": true,
- "send": "Send this to a friend learning Japanese",
+ "send": "Send this to a friend learning Japanese 👀",
  "scene": "../world-test/1219_onigiri/ill/scene_a_anim.mp4",
  "bgm": "../../scripts/bgm/bgm_kanjii.wav",
  "bgm_vol": 0.14,
@@ -50,5 +50,6 @@
   ]
  ],
  "karaoke_at": 8.6,
- "karaoke_len": 2.4
+ "karaoke_len": 2.4,
+ "request": "send"
 }

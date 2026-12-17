@@ -125,13 +125,50 @@ def draw_example(c, sp, k):
     c.rrect(80, 270, SAFE_R + 20, 600, 36, (255, 255, 255, 240))
     c.text(540, 335, sp["ex_head"], font(EN, 52), acc, anchor="mm")
     words = sp["example_en"].split(" ")
-    fen = font(EN, 56)
+    size = 56
+    while c.text_w(sp["example_en"], font(EN, size)) > 800 and size > 36:
+        size -= 2  # 長い例文はカードに収まるまで小さく
+    fen = font(EN, size)
     runs = []
     for i, w in enumerate(words):
         col = acc if i < k else (45, 40, 55, 255)
         runs.append((w + (" " if i < len(words) - 1 else ""), fen, col, 0))
     c.runs(540, 450, runs, anchor_y="mm")
     c.text(540, 535, sp["example_ja"], font(JPB, 38), (90, 85, 100, 255), anchor="mm")
+
+
+EMOJI = "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf"
+
+
+def is_emoji(ch):
+    return ord(ch) >= 0x1F000 or 0x2600 <= ord(ch) <= 0x27BF
+
+
+def line_with_emoji(c, cx, cy, s, f, fill, size):
+    """文字の中の絵文字だけカラー絵文字で描いて、まん中そろえ"""
+    parts, cur = [], ""
+    for ch in s:
+        if is_emoji(ch):
+            if cur: parts.append(("t", cur)); cur = ""
+            parts.append(("e", ch))
+        elif ch == "\ufe0f":
+            continue
+        else:
+            cur += ch
+    if cur: parts.append(("t", cur))
+    ef = ImageFont.truetype(EMOJI, 109)
+    esz = int(size * 1.15)
+    widths = [c.text_w(t, f) if k == "t" else esz + 6 for k, t in parts]
+    x = cx - sum(widths) / 2
+    for (k, t), w in zip(parts, widths):
+        if k == "t":
+            c.text(x, cy, t, f, fill, anchor="lm")
+        else:
+            em = Image.new("RGBA", (136, 128), (0, 0, 0, 0))
+            ImageDraw.Draw(em).text((0, 0), t, font=ef, embedded_color=True)
+            em = em.crop(em.getbbox() or (0, 0, 136, 128)).resize((esz * S, esz * S), Image.LANCZOS)
+            c.im.alpha_composite(em, (int((x + 3) * S), int((cy - esz / 2) * S)))
+        x += w
 
 
 def draw_ochi(c, sp):
@@ -141,9 +178,9 @@ def draw_ochi(c, sp):
     f1 = font(EN if sp["ochi_en"] else JP, 54)
     y = 345
     for ln in lines:
-        c.text(540, y, ln, f1, (35, 30, 45, 255), anchor="mm")
+        line_with_emoji(c, 540, y, ln, f1, (35, 30, 45, 255), 54)
         y += 78
-    c.text(540, y + 8, sp["send"], font(EN if sp["ochi_en"] else JPB, 36), acc, anchor="mm")
+    line_with_emoji(c, 540, y + 8, sp["send"], font(EN if sp["ochi_en"] else JPB, 38), acc, 38)
 
 
 def load_video(path):
@@ -178,7 +215,11 @@ def main():
     dur = T["end"]
 
     scene, vfps = load_video(P(sp["scene"]))
-    ochi_bg = load_img(P(sp["ochi_img"])) if sp.get("ochi_img") else None
+    ochi_bg, ochi_v = None, None
+    if sp.get("ochi_img", "").endswith(".mp4"):
+        ochi_v, ochi_fps = load_video(P(sp["ochi_img"]))
+    elif sp.get("ochi_img"):
+        ochi_bg = load_img(P(sp["ochi_img"]))
     g = grad()
 
     # 重ねる絵を先に作る（状態ごとに1枚）
@@ -212,9 +253,12 @@ def main():
         t = i / FPS
         # 背景：動く絵（終わったら最後のコマで止める）→ オチは別の絵（あれば）
         bg = scene[min(len(scene) - 1, int(t * vfps))]
-        if ochi_bg is not None and t >= T["ochi"]:
+        ob = ochi_bg
+        if ochi_v is not None and t >= T["ochi"]:
+            ob = ochi_v[min(len(ochi_v) - 1, int((t - T["ochi"]) * ochi_fps))]
+        if ob is not None and t >= T["ochi"]:
             a = min(1, (t - T["ochi"]) / 0.3)
-            bg = cv2.addWeighted(bg, 1 - a, ochi_bg, a, 0) if a < 1 else ochi_bg
+            bg = cv2.addWeighted(bg, 1 - a, ob, a, 0) if a < 1 else ob
         f = over(bg, g)
         if t < T["cd"]:
             f = over(f, ov_q)
