@@ -340,7 +340,7 @@ def main():
     if use_bgm:
         inputs += ["-i", P(sp["bgm"])]
         filt.append(f"[{k + 1}:a]aresample=44100,aformat=channel_layouts=stereo,atrim=0:{dur},volume={sp.get('bgm_vol', 0.16)}[bgm]"); labels.append("[bgm]")
-    filt.append("".join(labels) + f"amix=inputs={len(labels)}:normalize=0,atrim=0:{dur},loudnorm=I=-16:TP=-1.5[a]")
+    filt.append("".join(labels) + f"amix=inputs={len(labels)}:normalize=0,apad,atrim=0:{dur},loudnorm=I=-16:TP=-1.5[a]")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp] + inputs + ["-filter_complex", ";".join(filt), "-map", "0:v", "-map", "[a]",
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", out], check=True)
     os.remove(tmp)
