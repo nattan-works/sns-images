@@ -5,3 +5,9 @@
 - 答えのあとの予告の札（v19pop）はそのまま
 - spec の `q_badge` に「｜」があると学年つきの札になる（build_min.py）。make_tangoro_specs.py は data.json の lv から自動で入れる
 - 12/18〜20 の3本すべて作成（本人「間に合うことはやりたい」2026-12-17）。予約を v19pop から差し替える
+
+## 予約の差し替え（2026-12-17 夜）
+- Buffer（インスタ `_ig_`・X `_bgm_`）12/18〜20 19:00：v19pop → v20grade。文章・時間・インスタの曲はそのまま
+- YouTube 19:15：新しい ID 12/18 NSgvs_iC9DQ／12/19 mpJIj4J5maE／12/20 cdTKOPUOKM8（サムネ v15edo/yt_thumb、関連動画「覚えたら、ほめてくれる英単語アプリ」）
+- 前の v19pop（U8PigyzAKew・RxAFcVBXMiY・e4gjYTtrqEs）は非公開にして残した
+- 12/21〜27 は古い形（v13/v15）のまま。新しい形の素材（声・背景・オチ）がまだないので、日曜の週づくりで学年の札＋予告の札を入れる
