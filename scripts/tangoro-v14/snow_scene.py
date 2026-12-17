@@ -2,7 +2,8 @@
 WORLD.md の決まり：動く絵（約35クレジット）は週2〜3本。残りは絵1枚に雪・花びらが舞うなどの軽い動き。
   - 絵をゆっくり寄せる（1.00 → 1.04 倍）
   - 雪を降らせる（奥の小さい雪はゆっくり、手前の大きい雪は速く）
-使い方: python3 snow_scene.py 絵.png 出力.mp4 [--sec 5] [--kind snow|sakura]
+使い方: python3 snow_scene.py 絵.png 出力.mp4 [--sec 5] [--kind snow|sakura|none]
+  ※ 家の中（寺子屋・家・茶屋の中）の場面は --kind none（寄せるだけ）。家の中に雪や花びらは降らない（2026-12-17 本人「家の中に雪は降らない！ありえないことをしない」）
 出力は 1080x1920・30fps。build_v15scene.py の scene / ochi_anim にそのまま使える（sy は 0）。"""
 import argparse, subprocess, math
 import numpy as np, cv2
@@ -31,7 +32,7 @@ for i in range(N):
     z = 1.0 + 0.04 * (i / max(1, N - 1))
     M = cv2.getRotationMatrix2D((W / 2, H * 0.55), 0, z)
     fr = cv2.warpAffine(src, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-    for al in (0.55, 0.75, 0.85):
+    for al in (() if a.kind == 'none' else (0.55, 0.75, 0.85)):
         lay = fr.copy()
         for x, y, r, v, sw, ph, a0 in P:
             if a0 != al: continue
