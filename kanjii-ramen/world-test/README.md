@@ -12,3 +12,11 @@
 - かんじい（太郎 6b528d43-c056-4a2f-9d82-1591a7ba13b0）はオチだけ。例「ほっほっほ。ぜんぶ、わしが食べてしもうたわい！」
 - 片言ではなく、ふつうの日本語で話す。最後まで見てもらえることを基準にせりふを決める
 - 時間割と声は voice2/plan.json に書く（build_world.py が読む）
+
+## 声をアプリと同じに（2026-12-17 変更）
+- ぐるちゃん・れんげちゃんの声は、アプリと同じ **VOICEVOX 春日部つむぎ（ノーマル、style 8）** にした。ぐるちゃんは少し高め（pitch +0.05）
+- 例文はアプリの音声ファイル（kanjii-ramen の data/audio-src/c-0013-ex.mp3）をそのまま使う
+- オチはかんじい（太郎）のまま
+- VOICEVOX は Higgsfield の作業サーバー（/home/user/vv）で動かす。作り方は scripts/kanjii-v9/voicevox/say.py（[ファイル名, 文, pitch, speed, intonation] の一覧を渡す）
+- **クレジット表記が必要**：説明文に「VOICEVOX:春日部つむぎ」を入れる
+- 声の大きさは loudnorm（-18）でそろえる。時間割は voice3/plan.json
