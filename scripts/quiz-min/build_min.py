@@ -84,6 +84,15 @@ def draw_question(c, sp, state, show_badge=True):
         c.text(540, 565, sp["q_small"], fsub, white, stroke=5, stroke_fill=dark, anchor="mm")
 
 
+def draw_teaser(c, sp):
+    """答えのページで「次は例文」と予告する札（2026-12-17 本人決定）。「3秒クイズ」の印と同じ場所に、白地＋色文字で出す"""
+    acc = hexc(sp["accent"])
+    ft = font(JP, 40)
+    tw = c.text_w(sp["teaser"], ft) + 70
+    c.rrect(540 - tw / 2, 286, 540 + tw / 2, 362, 38, (255, 255, 255, 250), outline=acc, width=4)
+    c.text(540, 324, sp["teaser"], ft, acc, anchor="mm")
+
+
 def draw_timer(c, sp, n, frac):
     acc = hexc(sp["accent"])
     cx, cy, r = 540, 322, 52
@@ -260,6 +269,11 @@ def main():
     ov_q = mk(lambda c: (draw_question(c, sp, "q"), draw_choices(c, sp, "q")))
     ov_cd = {}
     ov_ans = mk(lambda c: (draw_question(c, sp, "ans"), draw_choices(c, sp, "ans")))
+    ov_ans_t = None  # 答えのページの予告（"teaser" があるときだけ。答えの少しあとに印と入れかわる）
+    if sp.get("teaser"):
+        ov_ans_t = mk(lambda c: (draw_question(c, sp, "ans", show_badge=False), draw_choices(c, sp, "ans"), draw_teaser(c, sp)))
+        ov_ans_nb = mk(lambda c: (draw_question(c, sp, "ans", show_badge=False), draw_choices(c, sp, "ans")))
+    t_in = T["ans"] + sp.get("teaser_delay", 0.5)
     ov_ochi = mk(lambda c: draw_ochi(c, sp))
     kara = []
     if sp.get("ex_overlay_dir"):  # かんじい：既存のカラオケ重ね絵
@@ -302,7 +316,17 @@ def main():
                 ov_cd[key] = mk(lambda c: (draw_question(c, sp, "q", show_badge=False), draw_choices(c, sp, "q"), draw_timer(c, sp, n, frac)))
             f = over(f, ov_cd[key])
         elif t < T["ex"]:
-            f = over(f, ov_ans)
+            if ov_ans_t is not None and t >= t_in:
+                dt = t - t_in  # 「3秒クイズ」を消してから、予告をふわっと出す（重ならないように）
+                if dt < 0.1:
+                    f = cv2.addWeighted(over(f, ov_ans), 1 - dt / 0.1, over(f, ov_ans_nb), dt / 0.1, 0)
+                elif dt < 0.35:
+                    a = (dt - 0.1) / 0.25
+                    f = cv2.addWeighted(over(f, ov_ans_nb), 1 - a, over(f, ov_ans_t), a, 0)
+                else:
+                    f = over(f, ov_ans_t)
+            else:
+                f = over(f, ov_ans)
         elif t < T["ochi"]:
             if t < kv0:
                 k = 0

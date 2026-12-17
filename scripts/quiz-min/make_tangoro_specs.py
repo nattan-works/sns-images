@@ -20,6 +20,7 @@ for x in d:
           "q_big": "「" + x["meaning"] + "」", "q_big_size": 130 if len(x["meaning"]) <= 4 else 110, "q_small": "は英語で？", "sub_en": False,
           "ans_replaces_big": True, "answer_big": x["word"], "answer_sub": "＝ " + x["meaning"],
           "choices": ch, "answer": a, "choice_en": True,
+          "teaser": "次：この単語、どう使う？ ▶", "teaser_delay": 0.5,
           "ex_head": x["word"], "example_en": x["example"], "example_ja": x["example_ja"],
           "ochi": ochi_lines, "ochi_en": False, "send": SEND[reqs[x["id"]]], "request": reqs[x["id"]],
           "scene": f"{rel}/{x['scene']}", "ochi_img": f"{rel}/{x.get('ochi_anim') or x.get('ochi_img')}",
