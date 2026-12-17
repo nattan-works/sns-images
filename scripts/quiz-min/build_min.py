@@ -122,13 +122,14 @@ def draw_choices(c, sp, state):
 def draw_example(c, sp, k):
     """例文カード。k=読み終わった語（英語）の数。かんじいは別の重ね絵を使う"""
     acc = hexc(sp["accent"])
-    c.rrect(80, 270, SAFE_R + 20, 600, 36, (255, 255, 255, 240))
-    c.text(540, 335, sp["ex_head"], font(EN, 52), acc, anchor="mm")
     words = sp["example_en"].split(" ")
     size = 56
     while c.text_w(sp["example_en"], font(EN, size)) > 800 and size > 36:
         size -= 2  # 長い例文はカードに収まるまで小さく
     fen = font(EN, size)
+    w = max(c.text_w(sp["example_en"], fen), c.text_w(sp["example_ja"], font(JPB, 38)), c.text_w(sp["ex_head"], font(EN, 52))) + 100
+    c.rrect(540 - w / 2, 270, 540 + w / 2, 600, 36, (255, 255, 255, 240))
+    c.text(540, 335, sp["ex_head"], font(EN, 52), acc, anchor="mm")
     runs = []
     for i, w in enumerate(words):
         col = acc if i < k else (45, 40, 55, 255)
@@ -142,6 +143,25 @@ EMOJI = "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf"
 
 def is_emoji(ch):
     return ord(ch) >= 0x1F000 or 0x2600 <= ord(ch) <= 0x27BF
+
+
+def split_emoji(s):
+    parts, cur = [], ""
+    for ch in s:
+        if is_emoji(ch):
+            if cur: parts.append(("t", cur)); cur = ""
+            parts.append(("e", ch))
+        elif ch == "\ufe0f":
+            continue
+        else:
+            cur += ch
+    if cur: parts.append(("t", cur))
+    return parts
+
+
+def line_width(c, s, f, size):
+    esz = int(size * 1.15)
+    return sum(c.text_w(t, f) if k == "t" else esz + 6 for k, t in split_emoji(s))
 
 
 def line_with_emoji(c, cx, cy, s, f, fill, size):
@@ -172,15 +192,27 @@ def line_with_emoji(c, cx, cy, s, f, fill, size):
 
 
 def draw_ochi(c, sp):
+    """オチのカード。白い枠の幅と高さを文字に合わせる（長い行は文字を小さく）"""
     acc = hexc(sp["accent"])
-    c.rrect(80, 270, SAFE_R + 20, 560, 36, (255, 255, 255, 240))
-    lines = sp["ochi"]
-    f1 = font(EN if sp["ochi_en"] else JP, 54)
-    y = 345
-    for ln in lines:
-        line_with_emoji(c, 540, y, ln, f1, (35, 30, 45, 255), 54)
-        y += 78
-    line_with_emoji(c, 540, y + 8, sp["send"], font(EN if sp["ochi_en"] else JPB, 38), acc, 38)
+    fo = EN if sp["ochi_en"] else JP
+    fs = EN if sp["ochi_en"] else JPB
+    s1, s2 = 54, 38
+    while True:
+        f1, f2 = font(fo, s1), font(fs, s2)
+        ws = [line_width(c, ln, f1, s1) for ln in sp["ochi"]] + [line_width(c, sp["send"], f2, s2)]
+        if max(ws) <= 800 or s1 <= 40:
+            break
+        s1 -= 2; s2 = max(30, s2 - 1)
+    lh1, lh2 = int(s1 * 1.45), int(s2 * 1.6)
+    w = max(ws) + 90
+    h = len(sp["ochi"]) * lh1 + lh2 + 56
+    top = 280
+    c.rrect(540 - w / 2, top, 540 + w / 2, top + h, 36, (255, 255, 255, 240))
+    y = top + 28 + lh1 / 2
+    for ln in sp["ochi"]:
+        line_with_emoji(c, 540, y, ln, f1, (35, 30, 45, 255), s1)
+        y += lh1
+    line_with_emoji(c, 540, y - lh1 / 2 + lh2 / 2 + 4, sp["send"], f2, acc, s2)
 
 
 def load_video(path):
