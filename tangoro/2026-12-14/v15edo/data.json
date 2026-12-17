@@ -1,0 +1,27 @@
+[
+ {
+  "id": "1218",
+  "n": 5,
+  "word": "again",
+  "meaning": "もう一度",
+  "lv": "中1レベル",
+  "hint": "a _ _ _ _",
+  "example": "Please say it again.",
+  "example_ja": "もう一度言ってください。",
+  "hook1": "英単語が覚えられない人",
+  "hook2": "この1問だけ、やってみて",
+  "ochi": "転んでも <em>again</em>！<br>何度でも立ち上がるでござる⚔️",
+  "scene": "ill/1218_scene_b_anim.mp4",
+  "ochi_img": "ill/1218_ochi.png",
+  "voice": {
+   "q": "voice/1218_q_hochan.wav",
+   "word": "voice/1218_w.wav",
+   "ex": "voice/1218_e.wav"
+  },
+  "sz": 1.0,
+  "sy": 0,
+  "oz": 1.0,
+  "oy": 0,
+  "bar_y": 790
+ }
+]
