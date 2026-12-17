@@ -1,5 +1,30 @@
 [
  {
+  "id": "1217",
+  "n": 4,
+  "word": "mistake",
+  "meaning": "間違い",
+  "lv": "中1レベル",
+  "hint": "m _ _ _ _ _ _",
+  "example": "I made a mistake on the math test.",
+  "example_ja": "数学のテストで間違いをした。",
+  "hook1": "単語帳が続かない人へ",
+  "hook2": "1日1問クイズ",
+  "ochi": "<em>mistake</em> は宝物！<br>間違えた単語ほど、覚えられるでござる⚔️",
+  "scene": "ill/1217_scene_snow.mp4",
+  "ochi_anim": "ill/1217_ochi_snow.mp4",
+  "voice": {
+   "q": "voice/1217_q_hochan.wav",
+   "word": "voice/1217_w.wav",
+   "ex": "voice/1217_e.wav"
+  },
+  "sz": 1.0,
+  "sy": 0,
+  "oz": 1.0,
+  "oy": 0,
+  "bar_y": 790
+ },
+ {
   "id": "1218",
   "n": 5,
   "word": "again",
