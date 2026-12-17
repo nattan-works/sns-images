@@ -38,7 +38,7 @@
 ## 動画の組み立て（12/18 見本の作り方）
 - 画面：`scripts/tangoro-v14/frames_v15hook.js`（v15 の画面に、最初の問題のあいだだけ冒頭の一言のピンクの枠を足した版。データに `hook1`・`hook2`）
 - 動画：`scripts/tangoro-v14/build_v15scene.py data.json frames 1218 出力.mp4 [--bgm scripts/bgm/bgm_tangoro.wav]`
-- 声：Higgsfield seed_audio。ほーちゃん（Luna）の問いかけ、英語の単語・例文（Emily）。`VOICES.md` のとおり
+- 声：Higgsfield seed_audio。ほーちゃん（Luna）の問いかけ、英語の単語・例文（Zoe）。`VOICES.md` のとおり
 - インスタ用は `--bgm` なし（曲は Buffer でインスタの曲を付ける）。X・YouTube 用は `--bgm` あり
 
 ## 絵1枚＋軽い動き（2026-12-17）
