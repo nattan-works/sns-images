@@ -9,6 +9,11 @@
 5. 5_jinja：神社 — お守り・お正月・行事
 一覧：winter/_overview.jpg
 
+## 背景の増やし方（2026-12-17 本人決定）
+- 月に1か所ずつ足す（その月によく使った単語の場面から。例：駅）。足したらこの一覧に書く
+- 3月に春版を作る（`spring_sakura_draft/` を参考に）
+- 共通の型は `VIDEO-RULES.md`
+
 ## 決まりごと
 - 今のふつうの日本（江戸ではない）。片言でないふつうの日本語
 - 季節と行事を入れる（たんごろうと同じ）。季節が変わったら同じ5か所の季節版を作る（spring/ など）
@@ -21,5 +26,6 @@
 - **タッチ**：前の週の場面の絵（week2/ill/kawaii.png, onigiri.png）に合わせる。濃いめの色・つやのある塗り・奥は少しぼかす・キラキラ（2026-12-17 本人OK）。最初に作った淡い水彩の版は winter_v1_suisai/ に残す（使わない）
 - 参考（キャラクター）：higgsfield/new-2026-12-12/kanjii_expressions.png と guruchan_renge_expressions.png、＋その場所の winter/*.png
 - Nano Banana 3（9:16）で場面 → seedance 2.5（5秒、35クレジット）で動かす
+- **動かすのは週2〜3本だけ**（2026-12-17 本人決定、たんごろうと同じ）。残りは絵1枚＋軽い動き（たんごろうの `scripts/tangoro-v14/snow_scene.py` と同じやり方。家の中は寄せるだけ）
 - 組み立て：scripts/kanjii-v9/frames_world.js → build_world.py（world-test/README.md）
 - spring_sakura_draft/：桜入りの版（冬からは抜いた）。春の背景を作るときの参考に
