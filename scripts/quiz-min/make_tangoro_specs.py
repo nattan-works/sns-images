@@ -8,6 +8,13 @@ base = os.path.dirname(src)
 rel = os.path.relpath(base, outdir)
 dur = lambda f: float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f]))
 SEND = {"send": "友だちにも出してみて 👀", "emoji": "今日もがんばる人は 💪 をコメントしてね"}
+def grade_badge(lv):
+    """1枚目の札に学年を入れる（2026-12-17 本人「中2とか高1とかを1枚目に」）。小学校の単語は中学生に飛ばされないよう「中1までに」"""
+    lv = lv or ""
+    m = re.search(r"(中[123]|高[123])", lv)
+    if m: return m.group(1) + "英単語｜3秒クイズ"
+    if "小" in lv: return "中1までに覚えたい｜3秒クイズ"
+    return "3秒クイズ"
 for x in d:
     if x["id"] not in choices: continue
     v = x["voice"]
@@ -16,7 +23,7 @@ for x in d:
     ochi = round(max(ex + 2.2, ex + 0.3 + ed + 0.9), 2); end = round(ochi + 2.2, 2)
     ochi_lines = [re.sub(r"<[^>]+>", "", l).strip() for l in x["ochi"].split("<br>")]
     ch, a = choices[x["id"]]
-    sp = {"accent": "#F2547D", "q_badge": "3秒クイズ", "badge_en": False,
+    sp = {"accent": "#F2547D", "q_badge": grade_badge(x.get("lv")), "badge_en": False,
           "q_big": "「" + x["meaning"] + "」", "q_big_size": 130 if len(x["meaning"]) <= 4 else 110, "q_small": "は英語で？", "sub_en": False,
           "ans_replaces_big": True, "answer_big": x["word"], "answer_sub": "＝ " + x["meaning"],
           "choices": ch, "answer": a, "choice_en": True,

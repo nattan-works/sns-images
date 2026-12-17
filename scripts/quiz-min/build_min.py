@@ -68,7 +68,16 @@ def draw_question(c, sp, state, show_badge=True):
     acc = hexc(sp["accent"])
     white = (255, 255, 255, 255)
     dark = (30, 25, 40, 255)
-    if show_badge:  # 「3秒クイズ」の印（カウントダウン中はタイマーに変わる）
+    if show_badge and "｜" in sp["q_badge"]:  # 学年つきの印（2026-12-17）：左の学年を白地に大きく、右に「3秒クイズ」
+        g, q = sp["q_badge"].split("｜", 1)
+        fg, fq = font(JP, 50), font(JP, 36)
+        gw, qw = c.text_w(g, fg) + 50, c.text_w(q, fq) + 44
+        x0 = 540 - (gw + qw) / 2
+        c.rrect(x0, 280, x0 + gw + qw, 368, 44, acc)
+        c.rrect(x0 + 6, 286, x0 + gw, 362, 38, white)
+        c.text(x0 + 6 + (gw - 6) / 2, 324, g, fg, acc, anchor="mm")
+        c.text(x0 + gw + qw / 2, 324, q, fq, white, anchor="mm")
+    elif show_badge:  # 「3秒クイズ」の印（カウントダウン中はタイマーに変わる）
         fb = font(EN if sp["badge_en"] else JP, 38)
         bw = c.text_w(sp["q_badge"], fb) + 60
         c.rrect(540 - bw / 2, 290, 540 + bw / 2, 358, 34, acc)
