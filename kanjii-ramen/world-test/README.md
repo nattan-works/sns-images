@@ -5,3 +5,10 @@
 - 1219_kanjii_ig_world.mp4 = 声だけ（インスタで音楽をつける用）、1219_kanjii_bgm_world.mp4 = BGM入り（YouTube・X用）
 - 作り方：scripts/kanjii-v9/frames_world.js → build_world.py
 - かんじいの世界（場所・季節）は別の日に相談して決める
+
+## 声（2026-12-17 決定）
+- 2人で分ける。ぐるちゃん＝問いかけ「ねえねえ、『〇〇』って、なんて意味かな？」（Higgsfield seed_audio **Daisy** 032386ec-491b-5bdc-81ac-49e9a6a2c89d、atempo 1.12）
+- れんげちゃん＝「せいかいは、エー！〇〇！」と例文（**Roxie** f6448975-768e-4327-b932-1b7c973d58e9、答えは atempo 1.12）
+- かんじい（太郎 6b528d43-c056-4a2f-9d82-1591a7ba13b0）はオチだけ。例「ほっほっほ。ぜんぶ、わしが食べてしもうたわい！」
+- 片言ではなく、ふつうの日本語で話す。最後まで見てもらえることを基準にせりふを決める
+- 時間割と声は voice2/plan.json に書く（build_world.py が読む）

@@ -15,6 +15,11 @@ T = [('q',0,2.5),('q3',2.5,3.5),('q2',3.5,4.5),('q1',4.5,5.5),('ans',5.5,8.0),('
 DUR = 15.0
 # 声（ファイル, 始まり）
 V = [('w.wav',0.4),(f'taro_{ans}.wav',5.6),('w.wav',7.5),('e.wav',8.3)]
+# voice_dir に plan.json があれば、時間割と声をそちらで決める
+# 例 {"dur":16,"T":[["q",0,3.5],...],"V":[["guru_q.wav",0.3],...]}
+pj = os.path.join(vd,'plan.json')
+if os.path.exists(pj):
+    P = json.load(open(pj)); DUR = P['dur']; T = [tuple(x) for x in P['T']]; V = [tuple(x) for x in P['V']]
 inp = ['-stream_loop','-1','-i','/tmp/_pp.mp4']
 # 往復の動画を先に作る（端で跳ばないように）
 subprocess.run(['ffmpeg','-v','error','-y','-i',scene,'-filter_complex',
@@ -31,7 +36,7 @@ for i,(s,a,b) in enumerate(T):
 fc += f'[{last}]format=yuv420p[v];'
 n0 = 1+len(T); al=[]
 for j,(f,t) in enumerate(V):
-    fc += f'[{n0+j}:a]aresample=44100,aformat=channel_layouts=stereo,adelay={int(t*1000)}|{int(t*1000)},volume=1.6[a{j}];'; al.append(f'[a{j}]')
+    fc += f'[{n0+j}:a]aresample=44100,aformat=channel_layouts=stereo,adelay={int(t*1000)}|{int(t*1000)},volume=1.3[a{j}];'; al.append(f'[a{j}]')
 if bgm:
     fc += f'[{n0+len(V)}:a]aresample=44100,aformat=channel_layouts=stereo,volume=-17dB,atrim=0:{DUR},afade=t=out:st={DUR-1}:d=1[bg];'; al.append('[bg]')
 fc += ''.join(al)+f'amix=inputs={len(al)}:normalize=0:duration=longest,atrim=0:{DUR}[a]'
