@@ -77,7 +77,7 @@ def draw_question(c, sp, state, show_badge=True):
         c.text(540, 455, sp["answer_big"], font(EN, 150), acc, stroke=7, stroke_fill=white, anchor="mm")
     else:
         c.text(540, 455, sp["q_big"], font(JP, sp.get("q_big_size", 130)), white, stroke=8, stroke_fill=dark, anchor="mm")
-    fsub = font(EN if sp["sub_en"] else JP, 58)
+    fsub = font(EN if sp["sub_en"] else JP, sp.get("q_small_size", 58))  # 問いかけの1行の大きさ（かんじいは大きめ 2026-12-17）
     if state == "ans":
         c.text(540, 565, sp["answer_sub"], fsub, acc, stroke=6, stroke_fill=white, anchor="mm")
     else:
