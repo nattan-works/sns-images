@@ -3,3 +3,11 @@
 - spec の `"power"`（英語なら Poppins 46）。問題のあいだ（3,2,1 中も）「3-sec quiz」の上に黄色の札。答えのページで消える
 - 候補（うそにならないものだけ）：Japanese kids learn this first! / You'll hear this every day in Japan! / Most learners get this wrong! / Not what you think! / Don't say this in Japan!
 - 答えのページは日本語の文字「ごちそうさま」を大きく、下にローマ字（本人「途中日本語でごちそうさまだけがいいかな」→ 最適解として採用）
+
+## 4本（2026-12-18 本人「知らせたい言葉と例文だけを日本語にしよう」）
+- 12/20 仲間：Anime fans know this one!
+- 12/21 ごちそうさま：You'll hear this every day in Japan!（答えは「ごちそうさま」を日本語で）
+- 12/22 お守り：Every shrine in Japan sells this!
+- 12/23 後輩：Senpai has a partner word!（答えは「後輩」を日本語で）
+- 仲間・お守りは問題の大きな文字がもともと日本語なのでそのまま。3択はローマ字・英語のまま
+- BGM 版：scripts/bgm/bgm_kanjii.wav がリポジトリに無いので、v8min の BGM 版の音をそのまま使った（時間は同じ）
