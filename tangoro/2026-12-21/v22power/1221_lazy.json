@@ -1,0 +1,62 @@
+{
+ "accent": "#F2547D",
+ "q_badge": "中1英単語｜3秒クイズ",
+ "badge_en": false,
+ "q_big": "「なまけた」",
+ "q_big_size": 110,
+ "q_small": "は英語で？",
+ "sub_en": false,
+ "ans_replaces_big": true,
+ "answer_big": "lazy",
+ "answer_sub": "＝ なまけた",
+ "choices": [
+  "lazy"
+ ],
+ "answer": 0,
+ "choice_en": true,
+ "blank": true,
+ "power": "だらけた日こそ！",
+ "teaser": "次：この単語、どう使う？ ▶",
+ "teaser_delay": 0.5,
+ "ex_head": "lazy",
+ "example_en": "My cat is very lazy.",
+ "example_ja": "うちのねこはとてもなまけものです。",
+ "ochi": [
+  "lazy な日も、1語だけホー🦉",
+  "だらだらしても、続けたら勝ち"
+ ],
+ "ochi_en": false,
+ "send": "今日もがんばる人は 💪 をコメントしてね",
+ "request": "emoji",
+ "scene": "ill/1221_scene.mp4",
+ "ochi_img": "ill/1221_ochi.mp4",
+ "bgm": "../../../scripts/bgm/bgm_tangoro.wav",
+ "bgm_vol": 0.14,
+ "T": {
+  "cd": 2.51,
+  "ans": 5.51,
+  "ex": 7.41,
+  "ochi": 10.81,
+  "end": 13.01
+ },
+ "voices": [
+  [
+   "voice/1221_q_hochan.wav",
+   0.1
+  ],
+  [
+   "voice/1221_w.wav",
+   5.609999999999999
+  ],
+  [
+   "voice/1221_w.wav",
+   6.51
+  ],
+  [
+   "voice/1221_e.wav",
+   7.71
+  ]
+ ],
+ "karaoke_at": 7.71,
+ "karaoke_len": 2.2
+}
