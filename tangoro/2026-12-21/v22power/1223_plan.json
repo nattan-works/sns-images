@@ -1,0 +1,62 @@
+{
+ "accent": "#F2547D",
+ "q_badge": "中1英単語｜3秒クイズ",
+ "badge_en": false,
+ "q_big": "「計画」",
+ "q_big_size": 130,
+ "q_small": "は英語で？",
+ "sub_en": false,
+ "ans_replaces_big": true,
+ "answer_big": "plan",
+ "answer_sub": "＝ 計画",
+ "choices": [
+  "plan"
+ ],
+ "answer": 0,
+ "choice_en": true,
+ "blank": true,
+ "power": "冬休み前に！",
+ "teaser": "次：この単語、どう使う？ ▶",
+ "teaser_delay": 0.5,
+ "ex_head": "plan",
+ "example_en": "What are your plans for tomorrow?",
+ "example_ja": "明日の予定は何？",
+ "ochi": [
+  "plan は小さくていいホー🦉",
+  "冬休みの計画は1日1語"
+ ],
+ "ochi_en": false,
+ "send": "今日もがんばる人は 💪 をコメントしてね",
+ "request": "emoji",
+ "scene": "ill/1223_scene.mp4",
+ "ochi_img": "ill/1223_ochi.mp4",
+ "bgm": "../../../scripts/bgm/bgm_tangoro.wav",
+ "bgm_vol": 0.14,
+ "T": {
+  "cd": 2.47,
+  "ans": 5.470000000000001,
+  "ex": 7.370000000000001,
+  "ochi": 10.22,
+  "end": 12.42
+ },
+ "voices": [
+  [
+   "voice/1223_q_hochan.wav",
+   0.1
+  ],
+  [
+   "voice/1223_w.wav",
+   5.57
+  ],
+  [
+   "voice/1223_w.wav",
+   6.470000000000001
+  ],
+  [
+   "voice/1223_e.wav",
+   7.670000000000001
+  ]
+ ],
+ "karaoke_at": 7.670000000000001,
+ "karaoke_len": 1.65
+}

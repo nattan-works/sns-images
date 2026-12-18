@@ -1,0 +1,62 @@
+{
+ "accent": "#F2547D",
+ "q_badge": "中1までに覚えたい｜3秒クイズ",
+ "badge_en": false,
+ "q_big": "「休み」",
+ "q_big_size": 130,
+ "q_small": "は英語で？",
+ "sub_en": false,
+ "ans_replaces_big": true,
+ "answer_big": "vacation",
+ "answer_sub": "＝ 休み",
+ "choices": [
+  "vacation"
+ ],
+ "answer": 0,
+ "choice_en": true,
+ "blank": true,
+ "power": "冬休みにぴったり！",
+ "teaser": "次：この単語、どう使う？ ▶",
+ "teaser_delay": 0.5,
+ "ex_head": "vacation",
+ "example_en": "We went to the beach during summer vacation.",
+ "example_ja": "夏休みに海へ行きました。",
+ "ochi": [
+  "休みの日も、1語だけホー🦉",
+  "3秒で終わるよ"
+ ],
+ "ochi_en": false,
+ "send": "友だちにも出してみて 👀",
+ "request": "send",
+ "scene": "ill/1225_scene.mp4",
+ "ochi_img": "ill/1225_ochi.mp4",
+ "bgm": "../../../scripts/bgm/bgm_tangoro.wav",
+ "bgm_vol": 0.14,
+ "T": {
+  "cd": 2.34,
+  "ans": 5.34,
+  "ex": 7.24,
+  "ochi": 10.65,
+  "end": 12.85
+ },
+ "voices": [
+  [
+   "voice/1225_q_hochan.wav",
+   0.1
+  ],
+  [
+   "voice/1225_w.wav",
+   5.4399999999999995
+  ],
+  [
+   "voice/1225_w.wav",
+   6.34
+  ],
+  [
+   "voice/1225_e.wav",
+   7.54
+  ]
+ ],
+ "karaoke_at": 7.54,
+ "karaoke_len": 2.21
+}

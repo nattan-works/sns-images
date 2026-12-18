@@ -1,0 +1,62 @@
+{
+ "accent": "#F2547D",
+ "q_badge": "中1英単語｜3秒クイズ",
+ "badge_en": false,
+ "q_big": "「始める」",
+ "q_big_size": 130,
+ "q_small": "は英語で？",
+ "sub_en": false,
+ "ans_replaces_big": true,
+ "answer_big": "start",
+ "answer_sub": "＝ 始める",
+ "choices": [
+  "start"
+ ],
+ "answer": 0,
+ "choice_en": true,
+ "blank": true,
+ "power": "今日から始めよう！",
+ "teaser": "次：この単語、どう使う？ ▶",
+ "teaser_delay": 0.5,
+ "ex_head": "start",
+ "example_en": "School starts at eight.",
+ "example_ja": "学校は8時に始まる。",
+ "ochi": [
+  "start は3秒でいいホー🦉",
+  "始めたら、もう半分"
+ ],
+ "ochi_en": false,
+ "send": "今日もがんばる人は 💪 をコメントしてね",
+ "request": "emoji",
+ "scene": "ill/1226_scene.mp4",
+ "ochi_img": "ill/1226_ochi.mp4",
+ "bgm": "../../../scripts/bgm/bgm_tangoro.wav",
+ "bgm_vol": 0.14,
+ "T": {
+  "cd": 2.78,
+  "ans": 5.779999999999999,
+  "ex": 7.68,
+  "ochi": 10.23,
+  "end": 12.43
+ },
+ "voices": [
+  [
+   "voice/1226_q_hochan.wav",
+   0.1
+  ],
+  [
+   "voice/1226_w.wav",
+   5.879999999999999
+  ],
+  [
+   "voice/1226_w.wav",
+   6.779999999999999
+  ],
+  [
+   "voice/1226_e.wav",
+   7.9799999999999995
+  ]
+ ],
+ "karaoke_at": 7.9799999999999995,
+ "karaoke_len": 1.35
+}

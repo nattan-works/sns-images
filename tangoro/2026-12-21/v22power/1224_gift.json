@@ -1,0 +1,62 @@
+{
+ "accent": "#F2547D",
+ "q_badge": "中1英単語｜3秒クイズ",
+ "badge_en": false,
+ "q_big": "「プレゼント」",
+ "q_big_size": 110,
+ "q_small": "は英語で？",
+ "sub_en": false,
+ "ans_replaces_big": true,
+ "answer_big": "gift",
+ "answer_sub": "＝ プレゼント",
+ "choices": [
+  "gift"
+ ],
+ "answer": 0,
+ "choice_en": true,
+ "blank": true,
+ "power": "クリスマスに覚えよう！",
+ "teaser": "次：この単語、どう使う？ ▶",
+ "teaser_delay": 0.5,
+ "ex_head": "gift",
+ "example_en": "Thank you for the nice gift.",
+ "example_ja": "すてきなプレゼントをありがとう。",
+ "ochi": [
+  "今日の1語は",
+  "未来の自分への gift ホー🦉"
+ ],
+ "ochi_en": false,
+ "send": "今日もがんばる人は 💪 をコメントしてね",
+ "request": "emoji",
+ "scene": "ill/1224_scene.mp4",
+ "ochi_img": "ill/1224_ochi.mp4",
+ "bgm": "../../../scripts/bgm/bgm_tangoro.wav",
+ "bgm_vol": 0.14,
+ "T": {
+  "cd": 2.41,
+  "ans": 5.41,
+  "ex": 7.3100000000000005,
+  "ochi": 9.89,
+  "end": 12.09
+ },
+ "voices": [
+  [
+   "voice/1224_q_hochan.wav",
+   0.1
+  ],
+  [
+   "voice/1224_w.wav",
+   5.51
+  ],
+  [
+   "voice/1224_w.wav",
+   6.41
+  ],
+  [
+   "voice/1224_e.wav",
+   7.61
+  ]
+ ],
+ "karaoke_at": 7.61,
+ "karaoke_len": 1.38
+}

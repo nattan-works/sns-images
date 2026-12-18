@@ -1,0 +1,62 @@
+{
+ "accent": "#F2547D",
+ "q_badge": "中1英単語｜3秒クイズ",
+ "badge_en": false,
+ "q_big": "「かんたんな」",
+ "q_big_size": 110,
+ "q_small": "は英語で？",
+ "sub_en": false,
+ "ans_replaces_big": true,
+ "answer_big": "easy",
+ "answer_sub": "＝ かんたんな",
+ "choices": [
+  "easy"
+ ],
+ "answer": 0,
+ "choice_en": true,
+ "blank": true,
+ "power": "これは言えるよね？",
+ "teaser": "次：この単語、どう使う？ ▶",
+ "teaser_delay": 0.5,
+ "ex_head": "easy",
+ "example_en": "This test is easy.",
+ "example_ja": "このテストはかんたんです。",
+ "ochi": [
+  "1語なら easy ホー🦉",
+  "かんたんから始めよう"
+ ],
+ "ochi_en": false,
+ "send": "今日もがんばる人は 💪 をコメントしてね",
+ "request": "emoji",
+ "scene": "ill/1227_scene.mp4",
+ "ochi_img": "ill/1227_ochi.mp4",
+ "bgm": "../../../scripts/bgm/bgm_tangoro.wav",
+ "bgm_vol": 0.14,
+ "T": {
+  "cd": 3.01,
+  "ans": 6.01,
+  "ex": 7.91,
+  "ochi": 10.95,
+  "end": 13.15
+ },
+ "voices": [
+  [
+   "voice/1227_q_hochan.wav",
+   0.1
+  ],
+  [
+   "voice/1227_w.wav",
+   6.109999999999999
+  ],
+  [
+   "voice/1227_w.wav",
+   7.01
+  ],
+  [
+   "voice/1227_e.wav",
+   8.21
+  ]
+ ],
+ "karaoke_at": 8.21,
+ "karaoke_len": 1.84
+}
