@@ -1,0 +1,59 @@
+{
+ "accent": "#E53935",
+ "q_badge": "3-sec quiz",
+ "badge_en": true,
+ "q_big": "お守り",
+ "q_big_size": 140,
+ "q_small": "omamori means...?",
+ "q_small_size": 74,
+ "sub_en": true,
+ "answer_sub": "= lucky charm",
+ "choices": [
+  "Paper fortune",
+  "Prayer bell",
+  "Lucky charm"
+ ],
+ "answer": 2,
+ "choice_en": true,
+ "ex_overlay_dir": "frames/1222_omamori",
+ "ochi": [
+  "Kanjii got 12 charms.",
+  "For one exam. 😅"
+ ],
+ "ochi_en": true,
+ "send": "Got it right? Drop a ⛩️!",
+ "scene": "scene/omamori.mp4",
+ "ochi_img": "scene/omamori_ochi.mp4",
+ "bgm": "../../../scripts/bgm/bgm_kanjii.wav",
+ "bgm_vol": 0.14,
+ "T": {
+  "cd": 2.5,
+  "ans": 5.5,
+  "ex": 8.5,
+  "ochi": 12.05,
+  "end": 17.59
+ },
+ "voices": [
+  [
+   "voice/omamori_q.wav",
+   0.05
+  ],
+  [
+   "voice/omamori_a.wav",
+   5.55
+  ],
+  [
+   "voice/omamori_e.wav",
+   8.55
+  ],
+  [
+   "voice/omamori_ochi.wav",
+   12.15
+  ]
+ ],
+ "karaoke_at": 8.6,
+ "karaoke_len": 3.05,
+ "request": "comment",
+ "teaser": "Next: How do you use it? ▶",
+ "teaser_delay": 0.5
+}

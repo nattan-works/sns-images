@@ -1,0 +1,59 @@
+{
+ "accent": "#E53935",
+ "q_badge": "3-sec quiz",
+ "badge_en": true,
+ "q_big": "仲間",
+ "q_big_size": 150,
+ "q_small": "nakama means...?",
+ "q_small_size": 74,
+ "sub_en": true,
+ "answer_sub": "= teammates",
+ "choices": [
+  "Rivals",
+  "Teachers",
+  "Teammates"
+ ],
+ "answer": 2,
+ "choice_en": true,
+ "ex_overlay_dir": "frames/1220_nakama",
+ "ochi": [
+  "…but someone has to",
+  "carry Kanjii. 😅"
+ ],
+ "ochi_en": true,
+ "send": "Send this to a friend learning Japanese 👀",
+ "scene": "scene/nakama.mp4",
+ "ochi_img": "scene/nakama_ochi.mp4",
+ "bgm": "../../../scripts/bgm/bgm_kanjii.wav",
+ "bgm_vol": 0.14,
+ "T": {
+  "cd": 2.5,
+  "ans": 5.5,
+  "ex": 8.5,
+  "ochi": 11.84,
+  "end": 17.1
+ },
+ "voices": [
+  [
+   "voice/nakama_q.wav",
+   0.05
+  ],
+  [
+   "voice/nakama_a.wav",
+   5.55
+  ],
+  [
+   "voice/nakama_e.wav",
+   8.55
+  ],
+  [
+   "voice/nakama_ochi.wav",
+   11.94
+  ]
+ ],
+ "karaoke_at": 8.6,
+ "karaoke_len": 2.84,
+ "request": "send",
+ "teaser": "Next: How do you use it? ▶",
+ "teaser_delay": 0.5
+}

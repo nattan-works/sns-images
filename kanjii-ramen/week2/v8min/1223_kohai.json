@@ -1,0 +1,59 @@
+{
+ "accent": "#E53935",
+ "q_badge": "3-sec quiz",
+ "badge_en": true,
+ "q_big": "Senpai ↔ ?",
+ "q_big_size": 120,
+ "q_small": "the younger one is...?",
+ "q_small_size": 74,
+ "sub_en": true,
+ "answer_sub": "= Kohai!",
+ "choices": [
+  "Kohai",
+  "Sensei",
+  "Nakama"
+ ],
+ "answer": 0,
+ "choice_en": true,
+ "ex_overlay_dir": "frames/1223_kohai",
+ "ochi": [
+  "Kanjii says he's everyone's senpai.",
+  "Even the noodles. 🍜"
+ ],
+ "ochi_en": true,
+ "send": "Send this to a friend learning Japanese 👀",
+ "scene": "scene/kohai.mp4",
+ "ochi_img": "scene/kohai_ochi.mp4",
+ "bgm": "../../../scripts/bgm/bgm_kanjii.wav",
+ "bgm_vol": 0.14,
+ "T": {
+  "cd": 2.67,
+  "ans": 5.67,
+  "ex": 8.67,
+  "ochi": 12.51,
+  "end": 18.26
+ },
+ "voices": [
+  [
+   "voice/kohai_q.wav",
+   0.05
+  ],
+  [
+   "voice/kohai_a.wav",
+   5.72
+  ],
+  [
+   "voice/kohai_e.wav",
+   8.72
+  ],
+  [
+   "voice/kohai_ochi.wav",
+   12.61
+  ]
+ ],
+ "karaoke_at": 8.77,
+ "karaoke_len": 3.34,
+ "request": "send",
+ "teaser": "Next: How do you use it? ▶",
+ "teaser_delay": 0.5
+}
