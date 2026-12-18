@@ -83,7 +83,7 @@ def draw_question(c, sp, state, show_badge=True):
         c.rrect(540 - bw / 2, 290, 540 + bw / 2, 358, 34, acc)
         c.text(540, 324, sp["q_badge"], fb, white, anchor="mm")
     if state == "q" and sp.get("power"):  # パワーワード（2026-12-18 本人「合うものだけ、合う回だけ」）：学年の札の上に小さく
-        fp = font(JP, 56)
+        fp = font(EN, 46) if sp["power"].isascii() else font(JP, 56)  # かんじいは英語（2026-12-18）
         pw = c.text_w(sp["power"], fp) + 64
         c.rrect(540 - pw / 2, 186, 540 + pw / 2, 266, 18, (255, 214, 64, 255), outline=dark, width=4)
         c.text(540, 226, sp["power"], fp, (214, 40, 40, 255), anchor="mm")

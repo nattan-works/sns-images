@@ -1,0 +1,60 @@
+{
+ "accent": "#E53935",
+ "q_badge": "3-sec quiz",
+ "badge_en": true,
+ "q_big": "After a meal…",
+ "q_big_size": 104,
+ "q_small": "Japanese people say...?",
+ "q_small_size": 74,
+ "sub_en": true,
+ "answer_sub": "= Gochisosama!",
+ "choices": [
+  "Itadakimasu",
+  "Gochisosama",
+  "Oyasumi"
+ ],
+ "answer": 1,
+ "choice_en": true,
+ "ex_overlay_dir": "../v8min/frames/1221_gochisosama",
+ "ochi": [
+  "Kanjii said it…",
+  "then asked for seconds. 🍜"
+ ],
+ "ochi_en": true,
+ "send": "Got it right? Drop a 🍜!",
+ "scene": "../v8min/scene/gochisosama.mp4",
+ "ochi_img": "../v8min/scene/gochisosama_ochi.mp4",
+ "bgm": "../../../scripts/bgm/bgm_kanjii.wav",
+ "bgm_vol": 0.14,
+ "T": {
+  "cd": 2.5,
+  "ans": 5.5,
+  "ex": 8.58,
+  "ochi": 12.6,
+  "end": 17.21
+ },
+ "voices": [
+  [
+   "../v8min/voice/gochi_q.wav",
+   0.05
+  ],
+  [
+   "../v8min/voice/gochi_a.wav",
+   5.55
+  ],
+  [
+   "../v8min/voice/gochi_e.wav",
+   8.63
+  ],
+  [
+   "../v8min/voice/gochi_ochi.wav",
+   12.7
+  ]
+ ],
+ "karaoke_at": 8.68,
+ "karaoke_len": 3.52,
+ "request": "comment",
+ "teaser": "Next: How do you use it? ▶",
+ "teaser_delay": 0.5,
+ "power": "You'll hear this every day in Japan!"
+}
