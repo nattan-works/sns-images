@@ -118,8 +118,49 @@ def draw_timer(c, sp, n, frac):
     c.text(cx, cy + 3, str(n), font(EN, 70), acc, anchor="mm")
 
 
+def blank_reveal(sp):
+    """穴埋めで見せる文字の場所（2026-12-18 本人「ランダムにできる？」）。
+    文字数の3分の1くらいを、ランダムな場所で見せる（最低1文字、最低2文字は空ける）。
+    spec の "reveal" があればそれを使う。ないときは単語から決まる乱数なので、作り直しても同じになる"""
+    w = sp["answer_big"]
+    if "reveal" in sp:
+        return set(sp["reveal"])
+    import random, hashlib
+    n = len(w)
+    k = max(1, min(round(n / 3), n - 2))
+    rnd = random.Random(int(hashlib.md5(w.encode()).hexdigest(), 16))
+    return set(rnd.sample(range(n), k))
+
+
+def draw_blank(c, sp, state):
+    """穴埋め（a _ _ _ n）を、文字のマスで横1列に。答えのページで空いていたマスが色つきで埋まる"""
+    acc = hexc(sp["accent"])
+    w = sp["answer_big"]
+    shown = blank_reveal(sp)
+    n = len(w)
+    gap = 14
+    tw = min(112, (900 - gap * (n - 1)) / n)
+    th = 112
+    f = font(EN, int(tw * 0.68))
+    x = 540 - (tw * n + gap * (n - 1)) / 2
+    y0 = 612
+    for i, ch in enumerate(w):
+        if i in shown:
+            c.rrect(x, y0, x + tw, y0 + th, 22, (255, 255, 255, 245))
+            c.text(x + tw / 2, y0 + th / 2 + 2, ch, f, (35, 30, 45, 255), anchor="mm")
+        elif state == "ans":
+            c.rrect(x, y0, x + tw, y0 + th, 22, acc)
+            c.text(x + tw / 2, y0 + th / 2 + 2, ch, f, (255, 255, 255, 255), anchor="mm")
+        else:
+            c.rrect(x, y0, x + tw, y0 + th, 22, (255, 255, 255, 150), outline=acc, width=5)
+            c.rrect(x + tw * 0.22, y0 + th - 26, x + tw * 0.78, y0 + th - 18, 4, acc)
+        x += tw + gap
+
+
 def draw_choices(c, sp, state):
-    """3択を横1列に（上の空いている所）。長いときは文字を小さくする"""
+    """3択を横1列に（上の空いている所）。長いときは文字を小さくする。spec に "blank": true があれば穴埋めにする"""
+    if sp.get("blank"):
+        return draw_blank(c, sp, state)
     acc = hexc(sp["accent"])
     size = 46
     while True:
