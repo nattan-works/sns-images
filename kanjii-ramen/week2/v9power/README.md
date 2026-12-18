@@ -15,3 +15,9 @@
 ## Buffer 差し替え（2026-12-18 夜）
 インスタ4本（BGMなし）・Threads 2本（仲間・お守り、BGMあり）・X 4本（スレッド2つ目の動画、BGMあり）を v9power に差し替え。予約の時間・文はそのまま。インスタの曲は本人が確認。
 YouTube Studio はまだ前の版。
+
+## YouTube Studio（2026-12-18 夜）
+- 新しい ID：12/20 pRZwijwiKss／12/21 qCEA0qVh7t8／12/22 CtFvqNRkgKQ／12/23 KmYlEDjkmGc（8:00、サムネは v8min/out の cover、説明文は前の版と同じ）
+- タイトル：仲間「Anime fans know this one! …」・お守り「Every shrine in Japan sells this! …」、ほかは前と同じ
+- 前の版（a_tTAgKHTto・f852CkaolkU・02CaZm09khc・8R-h1pOc9fQ）は非公開にして残した
+- Studio の手順メモ：内蔵ブラウザで raw.githubusercontent から fetch → DataTransfer で input[type=file] に入れる。日付は日付ピッカーの文字欄に「2026/12/22」と打って Enter、時間も打って Enter
