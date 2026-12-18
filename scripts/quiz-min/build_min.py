@@ -88,7 +88,8 @@ def draw_question(c, sp, state, show_badge=True):
         c.rrect(540 - pw / 2, 186, 540 + pw / 2, 266, 18, (255, 214, 64, 255), outline=dark, width=4)
         c.text(540, 226, sp["power"], fp, (214, 40, 40, 255), anchor="mm")
     if state == "ans" and sp.get("ans_replaces_big"):
-        c.text(540, 455, sp["answer_big"], font(EN, 150), acc, stroke=7, stroke_fill=white, anchor="mm")
+        fa = font(EN, sp.get("answer_big_size", 150)) if sp["answer_big"].isascii() else font(JP, sp.get("answer_big_size", 130))  # かんじいは答えを日本語の文字で（2026-12-18）
+        c.text(540, 455, sp["answer_big"], fa, acc, stroke=7, stroke_fill=white, anchor="mm")
     else:
         c.text(540, 455, sp["q_big"], font(JP, sp.get("q_big_size", 130)), white, stroke=8, stroke_fill=dark, anchor="mm")
     fsub = font(EN if sp["sub_en"] else JP, sp.get("q_small_size", 58))  # 問いかけの1行の大きさ（かんじいは大きめ 2026-12-17）

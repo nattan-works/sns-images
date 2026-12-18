@@ -56,5 +56,8 @@
  "request": "comment",
  "teaser": "Next: How do you use it? ▶",
  "teaser_delay": 0.5,
- "power": "You'll hear this every day in Japan!"
+ "power": "You'll hear this every day in Japan!",
+ "ans_replaces_big": true,
+ "answer_big": "ごちそうさま",
+ "answer_big_size": 120
 }
