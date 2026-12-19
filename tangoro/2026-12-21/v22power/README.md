@@ -27,3 +27,16 @@
 - 学年の札：vacation は小学校の単語なので「中1までに覚えたい」
 - クレジット：絵12枚＋動く絵2本＋声18本 約80
 - 12/27 easy：ほーちゃんの声の最初に「イントゥ」と聞こえる余計な音が入っていた（本人指摘）。「かんたんって、英語で言えるホー？」で作り直し（「〜な」で終わる言葉は読みがくずれやすいので、声は「な」を取る）
+
+## YouTube 差し替え（2026-12-19 実施・各日 19:15 公開予約）
+| 日 | 新 | 旧（非公開にした） |
+|---|---|---|
+| 12/21 | rKDoWg86CQ0 | TgpS1PMcVQ4 |
+| 12/22 | AsvJCKEEnus | zEQLiAMDmr4 |
+| 12/23 | 1YW68dokchI | rcyATfqQ0cw |
+| 12/24 | yH2e9oRR9l8 | 7dyR2wJBj8M |
+| 12/25 | SAmoCo1rYoA | GJFBfKQY8bc |
+| 12/26 | zQ42AVERfFw | HselMFpBTDQ |
+| 12/27 | 97aCnNH7g4Y | LNNZHcdWPmA |
+
+Buffer（IG・X 19:00）も 12/21〜27 差し替え済み。IGの音楽はそのまま残っている。
