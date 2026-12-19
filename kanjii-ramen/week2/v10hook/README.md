@@ -8,3 +8,7 @@ v9power の 12/22 お守りからの変更：
 - 絵を 250 下へずらして、文字の場所を広げた（下の何もない雪が切れる）
 - 作り方：`scripts/quiz-min/build_min.py` に spec の `scene_shift`・`q_big_y`・`q_small_y`・`choices_col`・`choices_y` を足した（前の spec はそのまま動く）
 - インスタ用（BGMなし）だけ作った。本人が見て OK なら、12/22 のインスタを差し替え、来週の型にする
+
+## Buffer 差し替え（2026-12-20 朝）
+本人「差し替えてみよう」。インスタ 12/22 02:00（Buffer 6b24daab93eccca857bb9e7c）の動画を v10hook に差し替え。文・時間はそのまま。Buffer 側の曲は空（audio: null）。
+比べる数字：平均で見られた秒数（前の形 2.4〜3.4 秒）。
