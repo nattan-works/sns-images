@@ -1,0 +1,68 @@
+{
+ "accent": "#E53935",
+ "q_badge": "3-sec quiz",
+ "badge_en": true,
+ "q_big": "お守り",
+ "q_big_size": 190,
+ "q_small": "omamori means...?",
+ "q_small_size": 78,
+ "sub_en": true,
+ "answer_sub": "= lucky charm",
+ "choices": [
+  "Paper fortune",
+  "Prayer bell",
+  "Lucky charm"
+ ],
+ "answer": 2,
+ "choice_en": true,
+ "ex_overlay_dir": "../v8min/frames/1222_omamori",
+ "ochi": [
+  "Kanjii got 12 charms.",
+  "For one exam. 😅"
+ ],
+ "ochi_en": true,
+ "send": "Got it right? Drop a ⛩️!",
+ "scene": "../v8min/scene/omamori.mp4",
+ "ochi_img": "../v8min/scene/omamori_ochi.mp4",
+ "bgm": "../../../scripts/bgm/bgm_kanjii.wav",
+ "bgm_vol": 0.14,
+ "T": {
+  "cd": 0.0,
+  "ans": 3.0,
+  "ex": 5.4,
+  "ochi": 8.95,
+  "end": 14.3
+ },
+ "voices": [
+  [
+   "../v8min/voice/omamori_q.wav",
+   0.05
+  ],
+  [
+   "../v8min/voice/omamori_a.wav",
+   3.05
+  ],
+  [
+   "../v8min/voice/omamori_e.wav",
+   5.45
+  ],
+  [
+   "../v8min/voice/omamori_ochi.wav",
+   9.05
+  ]
+ ],
+ "karaoke_at": 5.5,
+ "karaoke_len": 3.05,
+ "request": "comment",
+ "teaser": "Next: How do you use it? ▶",
+ "teaser_delay": 0.5,
+ "power": "Every shrine in Japan sells this!",
+ "hook": true,
+ "q_big_y": 460,
+ "q_small_y": 628,
+ "choices_col": true,
+ "choice_size": 56,
+ "choice_h": 92,
+ "choices_y": 688,
+ "scene_shift": 250
+}

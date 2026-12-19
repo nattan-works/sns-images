@@ -13,6 +13,7 @@ S = 2  # 2倍で描いて縮める（なめらかにするため）
 JP = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
 JPB = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
 EN = "/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf"
+SHIFT = 0  # spec の "scene_shift"（絵を下へずらす量）
 SAFE_R = 900  # 右のボタンの範囲（x>920）に入れない
 
 
@@ -89,14 +90,14 @@ def draw_question(c, sp, state, show_badge=True):
         c.text(540, 226, sp["power"], fp, (214, 40, 40, 255), anchor="mm")
     if state == "ans" and sp.get("ans_replaces_big"):
         fa = font(EN, sp.get("answer_big_size", 150)) if sp["answer_big"].isascii() else font(JP, sp.get("answer_big_size", 130))  # かんじいは答えを日本語の文字で（2026-12-18）
-        c.text(540, 455, sp["answer_big"], fa, acc, stroke=7, stroke_fill=white, anchor="mm")
+        c.text(540, sp.get("q_big_y", 455), sp["answer_big"], fa, acc, stroke=7, stroke_fill=white, anchor="mm")
     else:
-        c.text(540, 455, sp["q_big"], font(JP, sp.get("q_big_size", 130)), white, stroke=8, stroke_fill=dark, anchor="mm")
+        c.text(540, sp.get("q_big_y", 455), sp["q_big"], font(JP, sp.get("q_big_size", 130)), white, stroke=8, stroke_fill=dark, anchor="mm")
     fsub = font(EN if sp["sub_en"] else JP, sp.get("q_small_size", 58))  # 問いかけの1行の大きさ（かんじいは大きめ 2026-12-17）
     if state == "ans":
-        c.text(540, 565, sp["answer_sub"], fsub, acc, stroke=6, stroke_fill=white, anchor="mm")
+        c.text(540, sp.get("q_small_y", 565), sp["answer_sub"], fsub, acc, stroke=6, stroke_fill=white, anchor="mm")
     else:
-        c.text(540, 565, sp["q_small"], fsub, white, stroke=5, stroke_fill=dark, anchor="mm")
+        c.text(540, sp.get("q_small_y", 565), sp["q_small"], fsub, white, stroke=5, stroke_fill=dark, anchor="mm")
 
 
 def draw_teaser(c, sp, arrow_dx=0):
@@ -167,6 +168,8 @@ def draw_choices(c, sp, state):
     """3択を横1列に（上の空いている所）。長いときは文字を小さくする。spec に "blank": true があれば穴埋めにする"""
     if sp.get("blank"):
         return draw_blank(c, sp, state)
+    if sp.get("choices_col"):
+        return draw_choices_col(c, sp, state)
     acc = hexc(sp["accent"])
     size = 46
     while True:
@@ -190,6 +193,39 @@ def draw_choices(c, sp, state):
         c.text(x + 38, y0 + 40, "ABC"[i], font(EN, 30), lt, anchor="mm")
         c.text(x + 70, y0 + 40, ch, f, tc, anchor="lm")
         x += ws[i] + 14
+
+
+def draw_choices_col(c, sp, state):
+    """3択をたてに大きく並べる（2026-12-20 hook 版。横1列だと文字が小さくてスマホで読めなかったため）"""
+    acc = hexc(sp["accent"])
+    size = sp.get("choice_size", 54)
+    f = font(EN if sp["choice_en"] else JP, size)
+    bw = max(c.text_w(ch, f) for ch in sp["choices"]) + 170
+    bh, gap = sp.get("choice_h", 88), 16
+    x0 = 540 - bw / 2
+    y = sp.get("choices_y", 660)
+    for i, ch in enumerate(sp["choices"]):
+        ok = i == sp["answer"]
+        if state == "ans" and ok:
+            fill, tc, lc, lt = acc, (255, 255, 255, 255), (255, 255, 255, 255), acc
+        elif state == "ans":
+            fill, tc, lc, lt = (255, 255, 255, 110), (60, 60, 70, 150), (120, 120, 130, 150), (255, 255, 255, 210)
+        else:
+            fill, tc, lc, lt = (255, 255, 255, 242), (35, 30, 45, 255), (35, 30, 45, 255), (255, 255, 255, 255)
+        c.rrect(x0, y, x0 + bw, y + bh, bh / 2, fill, outline=(30, 25, 40, 255) if state != "ans" else None, width=4 if state != "ans" else 0)
+        r = bh * 0.34
+        c.circle(x0 + bh / 2, y + bh / 2, r, lc)
+        c.text(x0 + bh / 2, y + bh / 2 + 2, "ABC"[i], font(EN, int(r * 1.15)), lt, anchor="mm")
+        c.text(x0 + bh + 10, y + bh / 2 + 2, ch, f, tc, anchor="lm")
+        y += bh + gap
+
+
+def shift_down(fr, d):
+    """絵を d だけ下へずらす（上のすき間は絵のいちばん上を引きのばしてぼかす）。下の何もない雪の所が切れる"""
+    if not d:
+        return fr
+    top = cv2.GaussianBlur(cv2.resize(fr[:24], (W, d), interpolation=cv2.INTER_LINEAR), (0, 0), 6)
+    return np.vstack([top, fr[:H - d]])
 
 
 def draw_example(c, sp, k):
@@ -295,13 +331,13 @@ def load_video(path):
         ok, f = cap.read()
         if not ok:
             break
-        fr.append(cv2.resize(f, (W, H), interpolation=cv2.INTER_LINEAR))
+        fr.append(shift_down(cv2.resize(f, (W, H), interpolation=cv2.INTER_LINEAR), SHIFT))
     vfps = cap.get(cv2.CAP_PROP_FPS) or 24
     return fr, vfps
 
 
 def load_img(path):
-    return cv2.resize(cv2.imread(path), (W, H), interpolation=cv2.INTER_AREA)
+    return shift_down(cv2.resize(cv2.imread(path), (W, H), interpolation=cv2.INTER_AREA), SHIFT)
 
 
 def over(bg, ov):
@@ -311,7 +347,9 @@ def over(bg, ov):
 
 
 def main():
+    global SHIFT
     sp = json.load(open(sys.argv[1], encoding="utf-8"))
+    SHIFT = int(sp.get("scene_shift", 0))
     out = sys.argv[2]
     use_bgm = "--no-bgm" not in sys.argv
     base = os.path.dirname(os.path.abspath(sys.argv[1]))
