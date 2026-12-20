@@ -15,7 +15,7 @@
  "answer": 0,
  "choice_en": true,
  "blank": true,
- "power": "毎日1語で計画どおり",
+ "power": "計画倒れしがちな人へ",
  "teaser": "次：この単語、どう使う？ ▶",
  "teaser_delay": 0.5,
  "ex_head": "plan",
@@ -71,5 +71,6 @@
  "blank_y": 715,
  "hook": true,
  "callout_pain": "計画倒れしがちな人へ",
- "example_en_old": "What are your plans for tomorrow?"
+ "example_en_old": "What are your plans for tomorrow?",
+ "callout_type": "悩み"
 }

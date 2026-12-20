@@ -15,7 +15,7 @@
  "answer": 0,
  "choice_en": true,
  "blank": true,
- "power": "忙しくても3秒で1語",
+ "power": "忙しくて続かない人へ",
  "teaser": "次：この単語、どう使う？ ▶",
  "teaser_delay": 0.5,
  "ex_head": "busy",
@@ -70,5 +70,6 @@
  "blank_size": 140,
  "blank_y": 715,
  "hook": true,
- "callout_pain": "忙しくて続かない人へ"
+ "callout_pain": "忙しくて続かない人へ",
+ "callout_type": "悩み"
 }

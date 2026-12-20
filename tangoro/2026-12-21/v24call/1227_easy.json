@@ -15,7 +15,7 @@
  "answer": 0,
  "choice_en": true,
  "blank": true,
- "power": "1語ずつなら続けられる",
+ "power": "英語が苦手な人へ",
  "teaser": "次：この単語、どう使う？ ▶",
  "teaser_delay": 0.5,
  "ex_head": "easy",
@@ -60,7 +60,7 @@
  "karaoke_at": 5.2,
  "karaoke_len": 1.84,
  "power_word": "これは言えるよね？",
- "power_size": 81,
+ "power_size": 88,
  "power_y": 250,
  "dy": 80,
  "cd_keep_badge": true,
@@ -70,5 +70,6 @@
  "blank_size": 140,
  "blank_y": 715,
  "hook": true,
- "callout_pain": "英語が苦手な人へ"
+ "callout_pain": "英語が苦手な人へ",
+ "callout_type": "悩み"
 }

@@ -70,5 +70,6 @@
  "blank_size": 140,
  "blank_y": 715,
  "hook": true,
- "callout_pain": "遊びたいけど焦る人へ"
+ "callout_pain": "遊びたいけど焦る人へ",
+ "callout_type": "少し焦らせる"
 }
