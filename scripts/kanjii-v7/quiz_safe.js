@@ -1,0 +1,92 @@
+// Kanjii Ramen ショート v7（2026-12-12）: v6 と同じ流れ・素材で、配置だけ「アプリの表示で隠れない範囲」に収めた版
+// 安全範囲（1080x1920）: 上 y<250・下 y>1480・右 x>920（y>700）は大事なものを置かない。左右端60pxも避ける
+// usage: PW=$(npm root -g)/playwright node quiz_safe.js quiz.json - outDir [file1,file2]
+// quiz.json: [{file:"03_oshi", word, reading, romaji, short, hook, qhook, choices:[A,B,C], answer:0|1|2, example_ja, example_en, culture, meaning_en}]
+const { chromium } = require(process.env.PW || 'playwright');
+const fs = require('fs'); const path = require('path');
+const [,, dataPath, _ill, outDir, only] = process.argv;
+let items = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
+if(only) items=items.filter(x=>only.split(',').includes(x.file));
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const RED='#C8452C', CREAM='#FBF2E9', INK='#2B2420', MUTED='#6F655D', YEL='#FFE3A3', GREEN='#2E9E5B';
+const FONT=`<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=block" rel="stylesheet">`;
+const hasKanji = s => /[一-鿿]/.test(s);
+const L=['A','B','C'];
+// 枠（動くイラストが入る場所）。build_safe.py と同じ値
+const G={main:[250,690,580,474], ex:[280,262,520,425], end:[215,900,650,531]};
+const box=k=>{const [x,y,w,h]=G[k];return `<div class="box" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"></div>`};
+const choices=(p,rev)=>`<div class="chs">${p.choices.map((c,i)=>{const ok=i===p.answer;const cl=!rev?'':ok?' ok':' no';
+  return `<div class="ch${cl}"><span class="lt">${rev&&ok?'✓':L[i]}</span><span class="ct">${esc(c)}</span></div>`}).join('')}</div>`;
+function page(p,s){
+  const rd = hasKanji(p.word)?`<div class="rd">${esc(p.reading)}</div>`:'';
+  let bg=CREAM, body='';
+  const CH=`<div style="position:absolute;top:1182px;left:70px;width:830px">`;
+  if(['q','q3','q2','q1'].includes(s)){
+    const n={q3:'3',q2:'2',q1:'1'}[s];
+    body=`<div class="tag">🍜 QUIZ · What does it mean?</div><div class="hook">${esc(p.qhook||p.hook)}</div>
+     <div class="wbox" style="top:405px"><div class="word fit" style="--max:180px">${esc(p.word)}</div>${rd}</div>
+     ${box('main')}${CH}${choices(p,false)}</div>
+     ${n?`<div class="count">${n}</div>`:`<div class="sec">3 seconds!</div>`}`;
+  } else if(s==='ans'){
+    body=`<div class="tag">✅ ANSWER</div><div class="hook" style="color:${RED};font-weight:900">🔊 Say it: ${esc(p.romaji)}!</div>
+     <div class="wbox" style="top:405px"><div class="word fit" style="--max:180px">${esc(p.word)}</div>
+     <div class="rr">${rd?`<span class="rd2">${esc(p.reading)}</span>`:''}<span class="ro">${esc(p.romaji)}</span></div></div>
+     ${box('main')}${CH}${choices(p,true)}</div>`;
+  } else if(s==='example'){
+    body=`<div class="tag">EXAMPLE</div>${box('ex')}
+     <div class="wbox" style="top:700px"><div class="word fit" style="--max:140px">${esc(p.word)}</div>
+     <div class="ro">${esc(p.romaji)} = ${esc(p.short)}</div></div>
+     <div class="card"><div class="ja">${esc(p.example_ja)}</div><div class="en">${esc(p.example_en)}</div>
+     ${p.culture?`<div class="cu">💡 ${esc(p.culture)}</div>`:''}</div>`;
+  } else {
+    bg=RED;
+    body=`<div class="wbox" style="top:270px"><div class="word fit" style="color:#fff;--max:200px">${esc(p.word)}</div>
+     <div class="ro" style="color:${YEL}">Answer: ${L[p.answer]} · ${esc(p.short)}</div>
+     <div class="cta">Did you get it right?<br>Comment A, B or C 👇</div>
+     <div class="cta2">Follow for a Japanese quiz every day</div></div>${box('end')}`;
+  }
+  return `<html><head><meta charset="utf-8">${FONT}<style>
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:${bg};color:${INK};font-family:'Noto Sans JP','Noto Color Emoji',sans-serif;position:relative}
+.tag{position:absolute;top:258px;left:0;right:0;margin:0 auto;width:max-content;background:${RED};color:#fff;font-weight:900;font-size:40px;padding:10px 38px;border-radius:60px}
+.hook{position:absolute;top:342px;left:60px;right:60px;text-align:center;font-weight:700;font-size:38px;color:${MUTED}}
+.wbox{position:absolute;left:60px;right:60px;display:flex;flex-direction:column;align-items:center}
+.word{width:100%;text-align:center;font-weight:900;line-height:1.1;white-space:nowrap;letter-spacing:4px}
+.rd{font-weight:900;font-size:50px;color:${RED};line-height:1.2}
+.rr{display:flex;gap:30px;align-items:baseline}
+.rd2{font-weight:900;font-size:52px;color:${RED}}
+.ro{font-weight:700;font-size:48px;color:${MUTED};line-height:1.3}
+.chs{display:flex;flex-direction:column;gap:14px}
+.ch{display:flex;align-items:center;background:#fff;border:4px solid #E8DFD4;border-radius:26px;padding:8px 22px;font-weight:900;font-size:42px;line-height:1.15;height:88px}
+.ct{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lt{flex:none;width:64px;height:64px;border-radius:50%;background:${INK};color:#fff;display:flex;align-items:center;justify-content:center;font-size:38px;margin-right:22px}
+.ch.ok{background:${GREEN};border-color:${GREEN};color:#fff}.ch.ok .lt{background:#fff;color:${GREEN}}
+.ch.no{opacity:.35}
+.count{position:absolute;top:420px;right:70px;width:170px;height:170px;border-radius:50%;background:${RED};color:#fff;font-weight:900;font-size:120px;display:flex;align-items:center;justify-content:center;border:8px solid #fff}
+.sec{position:absolute;top:450px;right:60px;background:${RED};color:#fff;font-weight:900;font-size:40px;padding:12px 26px;border-radius:40px;transform:rotate(6deg)}
+.box{position:absolute;border-radius:36px;box-shadow:0 10px 0 rgba(0,0,0,.08)}
+.card{position:absolute;top:955px;left:70px;width:830px;background:#fff;border-radius:32px;padding:32px 40px}
+.ja{font-weight:900;font-size:44px;line-height:1.42}.en{font-weight:500;font-size:35px;color:${MUTED};margin-top:12px;line-height:1.35}
+.cu{font-weight:700;font-size:33px;color:${RED};margin-top:18px;line-height:1.35}
+.cta{margin-top:34px;text-align:center;color:#fff;font-weight:900;font-size:56px;line-height:1.3}
+.cta2{margin-top:20px;text-align:center;color:${YEL};font-weight:700;font-size:40px}
+</style></head><body>${body}
+
+</body></html>`;
+}
+// 文字の大きさを枠に合わせる（setContent のあとに page.evaluate で動かす。インラインの script は2回目以降の setContent で動かないことがあった）
+const fitAll=()=>{document.querySelectorAll('.fit').forEach(el=>{let s=parseInt(getComputedStyle(el).getPropertyValue('--max'));el.style.fontSize=s+'px';while(el.scrollWidth>el.clientWidth&&s>60){s-=4;el.style.fontSize=s+'px';}});
+document.querySelectorAll('.ct').forEach(el=>{let s=42;while(el.scrollWidth>el.clientWidth&&s>28){s-=2;el.style.fontSize=s+'px';}});
+const c=document.querySelector('.card');if(c){let k=1;while(c.getBoundingClientRect().bottom>1470&&k>0.7){k-=0.03;c.style.zoom=k;}}};
+(async()=>{
+  const b=await chromium.launch(); const pg=await b.newPage({viewport:{width:1080,height:1920}});
+  for(const p of items){
+    const d=path.join(outDir,p.file); fs.mkdirSync(d,{recursive:true});
+    for(const s of ['q','q3','q2','q1','ans','example','end']){
+      await pg.setContent(page(p,s),{waitUntil:'networkidle'}); await pg.evaluate(()=>document.fonts.ready); await pg.evaluate(fitAll); await pg.waitForTimeout(150);
+      await pg.screenshot({path:path.join(d,s+'.png')});
+    }
+    console.log('frames',p.file);
+  }
+  await b.close();
+})();

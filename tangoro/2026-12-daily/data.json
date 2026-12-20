@@ -1,0 +1,46 @@
+[
+{
+"id": "1201",
+"word": "deadline",
+"meaning": "締め切り",
+"example": "The deadline is Friday.",
+"example_ja": "締め切りは金曜日です。",
+"scene": "📅",
+"scene_label": "提出物の締め切り",
+"hook": "提出物、<br>いつも<span style=\"color:#F7D27F\">ギリギリ</span>な<br>きみへ。",
+"cta_sub": "チャンネルページのリンクから▶"
+},
+{
+"id": "1202",
+"word": "improve",
+"meaning": "上達させる",
+"example": "I want to improve my English.",
+"example_ja": "英語を上達させたいです。",
+"scene": "📈",
+"scene_label": "ちょっとずつ上達",
+"hook": "英語<span style=\"color:#F7D27F\">ニガテ</span>。<br>でもちょっとは<br>できたいきみへ。",
+"cta_sub": "チャンネルページのリンクから▶"
+},
+{
+"id": "1204",
+"word": "weekend",
+"meaning": "週末",
+"example": "What are you doing this weekend?",
+"example_ja": "今週末は何をしますか？",
+"scene": "🎮",
+"scene_label": "土日はのんびり",
+"hook": "週末は<br>勉強<span style=\"color:#F7D27F\">ゼロ</span>な<br>きみへ。",
+"cta_sub": "チャンネルページのリンクから▶"
+},
+{
+"id": "1206",
+"word": "review",
+"meaning": "復習する",
+"example": "Let's review this week's words.",
+"example_ja": "今週の単語を復習しよう。",
+"scene": "🔁",
+"scene_label": "今週の単語をもう一回",
+"hook": "覚えたそばから<br><span style=\"color:#F7D27F\">忘れちゃう</span><br>きみへ。",
+"cta_sub": "チャンネルページのリンクから▶"
+}
+]

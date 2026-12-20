@@ -1,0 +1,59 @@
+{
+ "accent": "#F2547D",
+ "q_badge": "3秒クイズ",
+ "badge_en": false,
+ "q_big": "「もう一度」",
+ "q_big_size": 130,
+ "q_small": "は英語で？",
+ "sub_en": false,
+ "ans_replaces_big": true,
+ "answer_big": "again",
+ "answer_sub": "＝ もう一度",
+ "choices": [
+  "goal",
+  "again",
+  "slowly"
+ ],
+ "answer": 1,
+ "choice_en": true,
+ "ex_head": "again",
+ "example_en": "Please say it again.",
+ "example_ja": "もう一度言ってください。",
+ "ochi": [
+  "転んでも again！",
+  "何度でも立ち上がるでござる"
+ ],
+ "ochi_en": false,
+ "send": "友だちにも出してみて",
+ "scene": "../2026-12-14/v15edo/ill/1218_scene_b_anim.mp4",
+ "ochi_img": "../2026-12-14/v15edo/ill/1218_ochi.png",
+ "bgm": "../../scripts/bgm/bgm_tangoro.wav",
+ "bgm_vol": 0.14,
+ "T": {
+  "cd": 2.3,
+  "ans": 5.3,
+  "ex": 7.2,
+  "ochi": 9.5,
+  "end": 11.6
+ },
+ "voices": [
+  [
+   "../2026-12-14/v15edo/voice/1218_q_hochan.wav",
+   0.1
+  ],
+  [
+   "../2026-12-14/v15edo/voice/1218_w.wav",
+   5.4
+  ],
+  [
+   "../2026-12-14/v15edo/voice/1218_w.wav",
+   6.3
+  ],
+  [
+   "../2026-12-14/v15edo/voice/1218_e.wav",
+   7.5
+  ]
+ ],
+ "karaoke_at": 7.5,
+ "karaoke_len": 0.95
+}

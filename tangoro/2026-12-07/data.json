@@ -1,0 +1,130 @@
+[
+{
+"id": "1207",
+"n": 1,
+"word": "step",
+"meaning": "一歩",
+"q": "「一歩」って<br>英語で<em>言える？</em>",
+"hint": "s _ _ _",
+"example": "Take one step forward.",
+"example_ja": "一歩前に進んで。",
+"msg": "まずは、<br><em>1語</em>から。",
+"chars": {
+"q": "e-thinking.webp",
+"ans": "owl-iko.webp",
+"ex": "iza.webp",
+"msg": "wakatta.webp",
+"end": "nice.webp"
+}
+},
+{
+"id": "1208",
+"n": 2,
+"word": "daily",
+"meaning": "毎日の",
+"q": "「毎日の」って<br>英語で<em>言える？</em>",
+"hint": "d _ _ _ _",
+"example": "Walking is part of my daily life.",
+"example_ja": "歩くことは私の毎日の生活の一部です。",
+"msg": "毎日、<br><em>ちょっとだけ</em>。",
+"chars": {
+"q": "mumu.webp",
+"ans": "nice.webp",
+"ex": "owl-kyou.webp",
+"msg": "oboeta.webp",
+"end": "sugoi.webp"
+}
+},
+{
+"id": "1209",
+"n": 3,
+"word": "tired",
+"meaning": "疲れた",
+"q": "「疲れた」って<br>英語で<em>言える？</em>",
+"hint": "t _ _ _ _",
+"example": "I am very tired today.",
+"example_ja": "今日はとても疲れています。",
+"msg": "<em>疲れた日</em>も、<br>あっていい。",
+"chars": {
+"q": "mumu.webp",
+"ans": "owl.webp",
+"ex": "yururi.webp",
+"msg": "owl-arigato.webp",
+"end": "wakatta.webp"
+},
+"ansline": "今日もおつかれホー"
+},
+{
+"id": "1210",
+"n": 4,
+"word": "relax",
+"meaning": "くつろぐ",
+"q": "「くつろぐ」って<br>英語で<em>言える？</em>",
+"hint": "r _ _ _ _",
+"example": "I like to relax by listening to music after school.",
+"example_ja": "放課後は、音楽を聞いてくつろぐのが好きです。",
+"msg": "<em>休む</em>のも、<br>勉強のうち。",
+"chars": {
+"q": "e-thinking.webp",
+"ans": "owl-arigato.webp",
+"ex": "owl.webp",
+"msg": "yururi.webp",
+"end": "oboeta.webp"
+}
+},
+{
+"id": "1211",
+"n": 5,
+"word": "back",
+"meaning": "もとへ・もどって",
+"q": "Please come<br>＿＿ soon.<small>（すぐもどってきてね）</small>",
+"hint": "b _ _ _",
+"example": "Please come back soon.",
+"example_ja": "すぐにもどってきてください。",
+"msg": "休んでも、<br><em>もどれば</em>OK。",
+"chars": {
+"q": "mumu.webp",
+"ans": "owl-iko.webp",
+"ex": "owl-arigato.webp",
+"msg": "sugoi.webp",
+"end": "iza.webp"
+},
+"ansline": "おかえりホー！"
+},
+{
+"id": "1212",
+"n": 6,
+"word": "try",
+"meaning": "やってみる",
+"q": "「やってみる」って<br>英語で<em>言える？</em>",
+"hint": "t _ _",
+"example": "Let's try again!",
+"example_ja": "もう一度やってみよう！",
+"msg": "何回でも、<br><em>やり直せる</em>。",
+"chars": {
+"q": "e-thinking.webp",
+"ans": "nice.webp",
+"ex": "iza.webp",
+"msg": "owl-iko.webp",
+"end": "oboeta.webp"
+}
+},
+{
+"id": "1213",
+"n": 7,
+"word": "progress",
+"meaning": "進歩",
+"q": "「進歩」って<br>英語で<em>言える？</em>",
+"hint": "p _ _ _ _ _ _ _",
+"example": "Ken is making good progress in English.",
+"example_ja": "ケンは英語がどんどん進歩しています。",
+"msg": "少しずつでも、<br><em>進んでる</em>。",
+"chars": {
+"q": "mumu.webp",
+"ans": "excellent.webp",
+"ex": "owl-kyou.webp",
+"msg": "sugoi.webp",
+"end": "wakatta.webp"
+}
+}
+]

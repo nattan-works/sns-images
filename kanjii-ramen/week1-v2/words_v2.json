@@ -1,0 +1,122 @@
+[
+ {
+  "id": "c-0019",
+  "file": "02_itadakimasu",
+  "hook": "Say this before you eat in Japan",
+  "hook_sub": "",
+  "word": "いただきます",
+  "reading": "いただきます",
+  "romaji": "itadakimasu",
+  "meaning_en": "said before eating (like \"Let's eat\")",
+  "example_ja": "食べる前に、みんなで「いただきます」と言いました。",
+  "example_en": "Before eating, we all said \"itadakimasu.\"",
+  "culture": "It shows thanks for the food and for the people who made it.",
+  "kanjii_says": "Try it at your next meal!",
+  "ill": [
+   "🍚",
+   "🙏",
+   "🥢"
+  ],
+  "short": "before eating"
+ },
+ {
+  "id": "c-0029",
+  "file": "03_oshi",
+  "hook": "Anime fans use this word every day",
+  "hook_sub": "Do you know it?",
+  "word": "推し",
+  "reading": "おし",
+  "romaji": "oshi",
+  "meaning_en": "your favorite (member, character…) that you support",
+  "example_ja": "私の推しは、このグループの一番若いメンバーです。",
+  "example_en": "My favorite is the youngest member of this group.",
+  "culture": "Spending time and money on your oshi is called oshikatsu.",
+  "kanjii_says": "Who is your oshi? Tell me!",
+  "ill": [
+   "💖",
+   "🎤",
+   "✨"
+  ],
+  "short": "my favorite!"
+ },
+ {
+  "id": "c-0023",
+  "file": "04_senpai",
+  "hook": "What \"senpai\" REALLY means",
+  "hook_sub": "It's not just anime.",
+  "word": "先輩",
+  "reading": "せんぱい",
+  "romaji": "senpai",
+  "meaning_en": "senior (at school or work)",
+  "example_ja": "部活の先輩が、練習の方法を教えてくれました。",
+  "example_en": "A senior in my school club taught me how to practice.",
+  "culture": "Use it after a name, like Tanaka-senpai. The opposite is kohai (後輩).",
+  "kanjii_says": "I'm everyone's senpai!",
+  "ill": [
+   "🎓",
+   "🏫",
+   "📚"
+  ],
+  "short": "senior"
+ },
+ {
+  "id": "c-0005",
+  "file": "05_onsen",
+  "hook": "Do this BEFORE a Japanese hot spring",
+  "hook_sub": "Most visitors don't know.",
+  "word": "温泉",
+  "reading": "おんせん",
+  "romaji": "onsen",
+  "meaning_en": "hot spring",
+  "example_ja": "冬は温泉に入ると体が温まります。",
+  "example_en": "In winter, soaking in a hot spring warms your body.",
+  "culture": "Wash your body first, then get in the bath.",
+  "kanjii_says": "Perfect for winter!",
+  "ill": [
+   "♨️",
+   "🛁",
+   "❄️"
+  ],
+  "short": "hot spring"
+ },
+ {
+  "id": "c-0016",
+  "file": "06_mochi",
+  "hook": "Japan's New Year food",
+  "hook_sub": "Eat it slowly!",
+  "word": "餅",
+  "reading": "もち",
+  "romaji": "mochi",
+  "meaning_en": "mochi, rice cake",
+  "example_ja": "お正月に家族で餅を食べます。",
+  "example_en": "My family eats rice cakes at New Year.",
+  "culture": "Mochi is made by pounding sticky rice. Take small bites. It's very sticky!",
+  "kanjii_says": "Small bites, please!",
+  "ill": [
+   "🍡",
+   "🎍",
+   "🥢"
+  ],
+  "short": "rice cake"
+ },
+ {
+  "id": "c-0001",
+  "file": "07_jinja",
+  "hook": "Where people in Japan go on January 1st",
+  "hook_sub": "",
+  "word": "神社",
+  "reading": "じんじゃ",
+  "romaji": "jinja",
+  "meaning_en": "Shinto shrine",
+  "example_ja": "初詣で近くの神社に行きました。",
+  "example_en": "I went to a nearby shrine for my first visit of the new year.",
+  "culture": "The first shrine visit of the year is called hatsumode (初詣).",
+  "kanjii_says": "Make a wish for the new year!",
+  "ill": [
+   "⛩️",
+   "🎍",
+   "🙏"
+  ],
+  "short": "shrine"
+ }
+]
