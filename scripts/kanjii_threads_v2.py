@@ -45,7 +45,11 @@ for i,c in enumerate(S['choices']):
     d.text((570,y+40),c,font=fit(d,c,B,48,600),fill=INK,anchor='mm')
     y+=100
 # 下のお願い帯
-d.rectangle((0,H-150,W,H),fill=(58,31,26,238))
-d.text((540,H-106),S['ask'],font=fit(d,S['ask'],B,46,1000),fill='white',anchor='mm')
-d.text((540,H-46),S['save'],font=fit(d,S['save'],B,38,1000),fill='#FFD93B',anchor='mm')
+# 下の帯：絵が透けて見えるよう、下に向かって少しずつ暗くする
+sh=Image.new('RGBA',(W,H),(0,0,0,0)); sd=ImageDraw.Draw(sh)
+for yy in range(H-230,H):
+    a=int(175*min(1,(yy-(H-230))/150)); sd.line((0,yy,W,yy),fill=(40,20,16,a))
+im=Image.alpha_composite(im,sh); d=ImageDraw.Draw(im)
+d.text((540,H-106),S['ask'],font=fit(d,S['ask'],B,46,1000),fill='white',anchor='mm',stroke_width=6,stroke_fill='#3A1F1A')
+d.text((540,H-46),S['save'],font=fit(d,S['save'],B,38,1000),fill='#FFD93B',anchor='mm',stroke_width=6,stroke_fill='#3A1F1A')
 im.convert('RGB').save(out,quality=92)
