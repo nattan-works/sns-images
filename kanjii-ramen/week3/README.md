@@ -19,3 +19,27 @@
 - 例文カラオケ：`frames/`（scripts/kanjii-v9/frames_world.js）
 - 寿司・やばい・コンビニは絵が上に寄っていたので scene_shift を 400／420／340 に
 - 確認用：`week_check.jpg`
+
+## 予約の記録（2026-12-20）
+
+### YouTube（かんじい チャンネル）
+| 日付 | 単語 | 動画ID |
+|---|---|---|
+| 12/24 | ありがとう | 7I-hZxAhGjo |
+| 12/25 | ラーメン | lrtxOUEcY0I |
+| 12/26 | すみません | ajfrGYnG-zw |
+| 12/27 | 寿司 | -N-GvQGyfQY |
+| 12/28 | コンビニ | O8CVYvxAqYU |
+| 12/29 | やばい | FWjzCMCaX_0 |
+| 12/30 | お正月 | zJBnmyuaCqM |
+
+すべて朝8:00 公開予約。
+言語設定：チャンネルの「アップロード動画のデフォルト設定」で 動画の言語＝英語／タイトルと説明の言語＝英語／カテゴリ＝教育。
+予約中10本と過去動画（抜き取り）も英語になっていることを確認済み（見る人が英語の人なので英語が最適。日本語の単語は中身として出ているだけ）。
+
+### Buffer（タグ「新しい形」）
+- インスタ：リール、表紙は1.2秒の所、音楽は著作権フリー（音量15／動画の音100）
+  - 12/24 Warm Memories（Vestevent）／12/25 Pretty Chill（Max Holm）／12/26 Soft Saturday（Sbvce）／12/27 Drift Away（Giulio Cercato）／12/28 Lazy River（Phury）／12/29 Midnight Dreamer（Giulio Cercato）／12/30 Life Is Beautiful（Trendify）
+  - 時刻：前日 17:00 UTC（日本時間 当日 2:00）
+- X：3つ続きの投稿（問題＋表紙画像 → 答え＋BGM動画 → アプリのリンク）。前日 15:00 UTC（日本 0:00）
+- Threads：12/24・26・28・30 は動画1本、12/25・27・29 は画像＋答え＋リンクの3つ続き。当日 13:00 UTC（日本 22:00、12/21〜23とそろえた）
