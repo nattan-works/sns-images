@@ -433,7 +433,7 @@ def main():
             return ex_tz[dx]
     ex_in = sp.get("ex_teaser_at", sp["karaoke_at"] + sp["karaoke_len"] - 0.1)
 
-    def pop(f, u, patch_fn, y0):
+    def pop(f, u, patch_fn, y0, loop=False):
         """札をポンと出し（小→少し大→元）、▶ を右へ小さく3回動かす。u は出してからの秒"""
         if u < 0.18:
             sc = 0.55 + (1.1 - 0.55) * (u / 0.18) ** 0.7; al = min(1, u / 0.1)
@@ -442,7 +442,7 @@ def main():
         else:
             sc, al = 1.0, 1
         w_ = u - 0.4
-        dx = int(round(12 * max(0, math.sin(2 * math.pi * 2.4 * w_)))) if 0 <= w_ < 1.25 else 0
+        dx = int(round(12 * max(0, math.sin(2 * math.pi * 2.4 * w_)))) if 0 <= w_ and (loop or w_ < 1.25) else 0  # loop：止めずに動かし続ける（画面が止まって見えないように 2026-12-20）
         pt = patch_fn(dx)
         if sc != 1.0:
             ph, pw = pt.shape[:2]
@@ -540,7 +540,7 @@ def main():
                 k = int(np.searchsorted(cum, p, side="right")) if p < 1 else len(kara) - 1
             f = over(f, kara[min(k, len(kara) - 1)])
             if ex_tz is not None and sp.get("ex_teaser") and t >= ex_in:
-                f = pop(f, t - ex_in, ex_patch, EY0)
+                f = pop(f, t - ex_in, ex_patch, EY0, loop=bool(sp.get("ex_teaser_loop")))
         else:
             f = over(f, ov_ochi)
         if i == 0:
