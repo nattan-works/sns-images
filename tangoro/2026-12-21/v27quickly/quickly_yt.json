@@ -1,0 +1,86 @@
+{
+ "accent": "#F2547D",
+ "q_badge": "中2英単語｜3秒クイズ",
+ "badge_en": false,
+ "q_big": "「はやく」",
+ "q_big_size": 165,
+ "q_small": "は英語で？",
+ "sub_en": false,
+ "ans_replaces_big": true,
+ "answer_big": "quickly",
+ "answer_sub": "＝ はやく",
+ "choices": [
+  "quickly"
+ ],
+ "answer": 0,
+ "choice_en": true,
+ "blank": true,
+ "power": "時間がない人へ",
+ "teaser": "次：この単語、どう使う？ ▶",
+ "teaser_delay": 0.5,
+ "ex_head": "quickly",
+ "example_en": "Come here quickly!",
+ "example_ja": "はやくこっちに来て！",
+ "ochi": [
+  "quickly でも slowly でもいいホー🦉",
+  "自分のペースで、1日1語"
+ ],
+ "ochi_en": false,
+ "send": "わからなかったら、もう1回見てね！",
+ "request": "heart",
+ "scene": "ill/quickly_scene.mp4",
+ "ochi_img": "ill/quickly_ochi.mp4",
+ "bgm": "../../../scripts/bgm/bgm_tangoro.wav",
+ "bgm_vol": 0.14,
+ "T": {
+  "cd": 0.0,
+  "ans": 3.0,
+  "ex": 4.9,
+  "ochi": 7.4,
+  "end": 10.79
+ },
+ "voices": [
+  [
+   "voice/quickly_q_hochan.wav",
+   0.05
+  ],
+  [
+   "voice/quickly_w.wav",
+   3.1
+  ],
+  [
+   "voice/quickly_w.wav",
+   4.0
+  ],
+  [
+   "voice/quickly_e.wav",
+   5.2
+  ],
+  [
+   "voice/yt_end_hochan.wav",
+   7.5
+  ]
+ ],
+ "karaoke_at": 5.2,
+ "karaoke_len": 0.85,
+ "power_word": "ゆっくりの反対は？",
+ "power_size": 88,
+ "power_y": 250,
+ "dy": 80,
+ "cd_keep_badge": true,
+ "q_big_y": 545,
+ "q_small_size": 58,
+ "q_small_y": 665,
+ "blank_size": 95,
+ "blank_y": 715,
+ "hook": true,
+ "callout_pain": "時間がない人へ",
+ "callout_type": "悩み",
+ "ask_char": "ho",
+ "ask_voice": "わからなかったら、もう1回見てね！（YouTube の固定の締め）",
+ "ex_teaser": "次：わかった？わからなかった？ ▶",
+ "ex_teaser_at": 5.4,
+ "ex_teaser_y": 680,
+ "ex_teaser_size": 34,
+ "ex_teaser_loop": true
+}

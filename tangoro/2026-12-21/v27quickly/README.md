@@ -12,3 +12,8 @@
 - インスタ 12/22 19:00 の busy を quickly に入れ替え（Buffer の動画と説明文。曲・表紙・時間はそのまま）。busy は翌週に回す
 - 説明文：1行目「時間がない人へ」、「ゆっくり」の反対はこれ…。ほーちゃんの声だけなので VOICEVOX のクレジットは外した
 - X・YouTube・スレッズの 12/22 は busy のまま（この作業では変えていない）
+
+## X・スレッズ・YouTube もそろえた（2026-12-20 本人「揃えよう」）
+- Buffer：X 12/22 7:30（問題の画像＋本文）・19:00（リール＋本文）、スレッズ 12/22 7:30・18:30（画像＋本文）を quickly に。スレッズ 12/21 18:30 の「明日の朝7:30は…」を「はやく」に直した
+- 画像：`threads/1222-1-mondai.jpg`・`threads/1222-2-kotae.jpg`（tangoro_threads_v2.py／_pm.py、spec は threads/quickly_am.json・quickly_pm.json）
+- YouTube：`quickly_tangoro_yt.mp4`（BGM＋ループ、最後の声は固定の「わからなかったら、もう1回見てね！」）、サムネ `yt_thumb/1222_thumb.jpg`、タイトル・説明は `yt_upload.json`。Studio の 12/22（oOXt2GM3trU, busy）と入れ替える
