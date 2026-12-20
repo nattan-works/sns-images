@@ -120,6 +120,8 @@ def draw_teaser(c, sp, arrow_dx=0):
 def draw_timer(c, sp, n, frac):
     acc = hexc(sp["accent"])
     cx, cy, r = 540, 322, 52
+    if sp.get("cd_keep_badge"):  # 2026-12-20 hook 版：学年の札は消さず、タイマーを右に置く
+        cx, r = 860, 46
     c.circle(cx, cy, r + 9, (255, 255, 255, 245))
     c.d.arc([(cx - r) * S, (cy - r) * S, (cx + r) * S, (cy + r) * S], -90, -90 + 360 * (1 - frac), fill=acc, width=11 * S)
     c.text(cx, cy + 3, str(n), font(EN, 70), acc, anchor="mm")
@@ -146,11 +148,12 @@ def draw_blank(c, sp, state):
     shown = blank_reveal(sp)
     n = len(w)
     gap = 14
-    tw = min(112, (900 - gap * (n - 1)) / n)
-    th = 112
+    big = sp.get("blank_size", 112)  # 2026-12-20 hook 版は大きく（1秒で穴埋めだと分かるように）
+    tw = min(big, (960 - gap * (n - 1)) / n)
+    th = tw
     f = font(EN, int(tw * 0.68))
     x = 540 - (tw * n + gap * (n - 1)) / 2
-    y0 = 612
+    y0 = sp.get("blank_y", 612)
     for i, ch in enumerate(w):
         if i in shown:
             c.rrect(x, y0, x + tw, y0 + th, 22, (255, 255, 255, 245))
@@ -421,7 +424,7 @@ def main():
             frac = (t - T["cd"]) % 1.0
             key = (n, int(frac * 30))
             if key not in ov_cd:
-                ov_cd[key] = mk(lambda c: (draw_question(c, sp, "q", show_badge=False), draw_choices(c, sp, "q"), draw_timer(c, sp, n, frac)))
+                ov_cd[key] = mk(lambda c: (draw_question(c, sp, "q", show_badge=bool(sp.get("cd_keep_badge"))), draw_choices(c, sp, "q"), draw_timer(c, sp, n, frac)))
             f = over(f, ov_cd[key])
         elif t < T["ex"]:
             if ov_ans_t is not None and t >= t_in:
