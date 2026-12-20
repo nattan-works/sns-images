@@ -15,3 +15,12 @@ v11call（穴埋め）は使わない。理由：日本語を学ぶ外国人は�
 - 絵・動く絵・声は v8min のまま（クレジットなし）。全体 約14〜15秒
 - `_ig_`＝インスタ用（BGMなし）、`_bgm_`＝X・Threads 用（BGMあり）
 - 確認用：`week_check.jpg`（上：1秒目、下：答え）
+
+## かんじいの黄色い札の型（2026-12-20 本人案）
+「いいこと」型を、単語に合わせて4つから選ぶ。
+| 型 | 例 | 合う単語 |
+|---|---|---|
+| アニメ | Understand anime in Japanese! / Heard in every school anime! | アニメによく出る言葉 |
+| 訪日 | Must-know before visiting Japan! / Visiting a shrine? Know this! | 食べ物・場所・お店 |
+| 日本人の使い方 | This is how Japanese people say it! / Not in your textbook! | あいさつ・決まり文句・くだけた言い方 |
+| 日本人と話せる | Talk with Japanese people! / Use this with Japanese friends! | 会話でよく使う言葉 |
