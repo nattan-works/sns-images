@@ -82,7 +82,7 @@
  "ask_char": "ho",
  "ask_voice": "わからなかったら、保存してね！（ほーちゃん）",
  "ex_teaser": "次：わかった？わからなかった？ ▶",
- "ex_teaser_at": 7.0,
+ "ex_teaser_at": 6.2,
  "ex_teaser_y": 680,
  "ex_teaser_size": 34
 }
