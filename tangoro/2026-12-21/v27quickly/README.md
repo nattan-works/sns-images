@@ -7,3 +7,8 @@
 - 絵：Nano Banana 3（参考 ref_tangoro・ref_owl・world/winter/2_street）`ill/quickly_scene.png`（雪の町を走る）・`ill/quickly_ochi.png`（単語カードを掲げる）。動く絵：seedance（5秒、前に走ってくる。前だけ再生して最後のコマで止める）`ill/quickly_anim_raw.mp4` → `ill/quickly_scene.mp4`。オチは雪＋寄せる（snow_scene.py）
 - 声：ほーちゃん Luna「はやくって、英語で言えるホー？」、Zoe「The word is: quickly.」から quickly を切り出し、例文 Zoe。文字起こしで確認
 - 確認用：`check.jpg`（1秒・答え・例文・最後）
+
+## 予約（2026-12-20 本人「そうする」）
+- インスタ 12/22 19:00 の busy を quickly に入れ替え（Buffer の動画と説明文。曲・表紙・時間はそのまま）。busy は翌週に回す
+- 説明文：1行目「時間がない人へ」、「ゆっくり」の反対はこれ…。ほーちゃんの声だけなので VOICEVOX のクレジットは外した
+- X・YouTube・スレッズの 12/22 は busy のまま（この作業では変えていない）
