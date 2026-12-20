@@ -40,7 +40,7 @@
   "ans": 3.0,
   "ex": 4.9,
   "ochi": 8.31,
-  "end": 11.31
+  "end": 11.93
  },
  "voices": [
   [
@@ -60,8 +60,8 @@
    5.2
   ],
   [
-   "voice/1221_save_hochan.wav",
-   8.61
+   "voice/save_ho_mikaesu.wav",
+   8.51
   ]
  ],
  "karaoke_at": 5.2,
@@ -80,7 +80,7 @@
  "callout_pain": "冬休みだらけそうな人へ",
  "callout_type": "少し焦らせる",
  "ask_char": "ho",
- "ask_voice": "わからなかったら、保存してね！（ほーちゃん）",
+ "ask_voice": "わからなかったら保存して、見返すホー！",
  "ex_teaser": "次：わかった？わからなかった？ ▶",
  "ex_teaser_at": 5.4,
  "ex_teaser_y": 680,

@@ -40,7 +40,7 @@
   "ans": 3.0,
   "ex": 4.9,
   "ochi": 7.48,
-  "end": 10.48
+  "end": 11.25
  },
  "voices": [
   [
@@ -60,8 +60,8 @@
    5.2
   ],
   [
-   "voice/1221_save_hochan.wav",
-   7.78
+   "voice/save_ho_mouikkai.wav",
+   7.68
   ]
  ],
  "karaoke_at": 5.2,
@@ -80,7 +80,7 @@
  "callout_pain": "遊びたいけど焦る人へ",
  "callout_type": "少し焦らせる",
  "ask_char": "ho",
- "ask_voice": "わからなかったら、保存してね！（ほーちゃん）",
+ "ask_voice": "わからなかったら保存して、もう一回やるホー！",
  "ex_teaser": "次：わかった？わからなかった？ ▶",
  "ex_teaser_at": 5.4,
  "ex_teaser_y": 680,
