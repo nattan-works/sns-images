@@ -43,3 +43,21 @@
 | 12/26 | 悩み | やる気が出ない人へ |
 | 12/27 | 悩み | 英語が苦手な人へ |
 例文は「決め直し」の表のまま（12/23 I have a plan.・12/25 I like winter vacation.）
+
+## YouTube 入れ替え（2026-12-20 実施・各日 20:00 公開予約）
+新しい形（1秒目に黄色い札）・BGMあり・サムネは1秒目（1.2秒の画面、`yt_thumb/`）・タイトルの最初は黄色い札と同じ言葉。
+12/20 goal も新しい形で作り直し（黄色い札「目標が続かない人へ」、例文を簡単に What is your goal?、声 Zoe 約0.45クレジット）。
+
+| 日 | 新 | 旧（非公開にした） |
+|---|---|---|
+| 12/20 | 7AY91pKxDrw | hssZWZs_HdM |
+| 12/21 | Dql0BRW_6s0 | rKDoWg86CQ0 |
+| 12/22 | oOXt2GM3trU | AsvJCKEEnus |
+| 12/23 | MRi3jKm0ypg | 1YW68dokchI |
+| 12/24 | pUDmWyyZd4Q | yH2e9oRR9l8 |
+| 12/25 | AHnXCHa2D-I | SAmoCo1rYoA |
+| 12/26 | jdh2F2kHwQ0 | zQ42AVERfFw |
+| 12/27 | lDF1B6Y8RH8 | 97aCnNH7g4Y |
+
+- 12/22 は1回目のアップが途中で止まった（「動画をアップロードできませんでした」の行が一覧に残っている）。2回目で予約できた
+- タイトル・説明文は `yt_upload.json`
