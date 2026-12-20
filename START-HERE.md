@@ -18,6 +18,7 @@
 | たんごろう | `tangoro/2026-12-21/v24call/`（spec の json） | `scripts/quiz-min/build_min.py spec.json 出力.mp4`（YouTube は BGM あり、インスタは `--no-bgm`） |
 | かんじい | `kanjii-ramen/week2/v13en/`（3択＋英語の声。前の形 v11call・v12merit も同じ週にある） | 同じ `scripts/quiz-min/build_min.py` |
 
+- たんごろうの語源回（月・水・金）の見本：`tangoro/gogen-trial/`（telescope、spec の `parts`）
 - YouTube のループの終わり方：`scripts/yt-loop/loop_end.sh`
 - BGM：`scripts/bgm/`、効果音：`scripts/sfx/`
 - 見本の spec は、同じ週の古い版のフォルダ（`tangoro/2026-12-21/v22power`、`tangoro/2026-12-14/v15edo`、`kanjii-ramen/week2/v8min`）の絵や声を使っている。**この3つは動かさない・消さない**（v22power は古い動画・設定を archive へ移し、絵と声だけ残した。2026-12-20）

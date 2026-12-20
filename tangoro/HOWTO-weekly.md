@@ -28,7 +28,7 @@
 
 ## 手順
 1. **どこまで予約済みかを見る**：Buffer（My organization のたんごろうの3チャンネル：インスタ・X・スレッズ）と YouTube Studio（ショート一覧の「公開予約」）でいちばん先の予約日を確かめ、その次の日から7日分を作る。YouTube は 2026-12-13 に Buffer からつながりを外した（本人決定。予約は Studio だけ、Buffer の YouTube の記録は消えた）
-2. **単語を7つ選ぶ**：過去の週（`tangoro/` の各週の `data.json`）と重ならない語
+2. **単語を7つ選ぶ**：過去の週（`tangoro/` の各週の `data.json`）と重ならない語。**月・水・金の3日は語源回**（パーツに分けられる語。形は `VIDEO-RULES.md` の「語源回」、見本 `tangoro/gogen-trial/`。2026-12-27 の週づくりから）
 3. **作る**（2026-12-20 更新。前の `reel_v6.js`／`build_reel_v6.sh` は古い形）：`tangoro/2026-12-21/v24call/` の spec（`MMDD_単語.json`）を手本に7日分の spec を作り、`scripts/quiz-min/build_min.py spec.json 出力.mp4` で作る（YouTube は BGM あり、インスタは `--no-bgm`）。中身の決まりは `VIDEO-RULES.md`、YouTube の仕上げは下の「YouTube ショートの作り方（まとめ）」。スレッズ用画像も前の週と同じ見た目で作る。隠れる範囲に入らないように配置を直す（`kanjii-ramen` の `zones.py` と同じ赤の重ねで確認）
 4. **保存**：`tangoro/YYYY-MM-DD/`（動画・画像・`data.json`・`posts.md`）にコミット
 5. **予約**：Buffer で前の週と同じ形・時間で予約（画像は raw.githubusercontent.com の URL でもよい）。YouTube は Buffer に入れず、内蔵ブラウザで YouTube Studio を開き、動画とサムネをページの中で読み込ませて予約する（タイトル・説明は下の「YouTube ショートの作り方（まとめ）」の形。カテゴリ教育、子ども向けではない）
