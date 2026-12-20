@@ -39,3 +39,9 @@
 | 12/23 23:00 | Threads | 後輩 | 表紙 |
 - 仲間のインスタ・X は 12/19〜20 にもう出ているのでそのまま
 - YouTube Studio の 12/20〜23 は前の版のまま（パソコンで差し替えが必要）
+
+## インスタの曲（2026-12-20、本人「基本お願いしたい」で Claude が付けた）
+音量：曲 15・動画 100
+- 12/21 2:00 ごちそうさま：Matcha Latte（Giulio Cercato）
+- 12/22 2:00 お守り：Cherry Blossom（Ella Joy Meir）
+- 12/23 2:00 後輩：Shibuya (Instrumental)（Sugartapes）
