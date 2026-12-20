@@ -336,22 +336,28 @@ def draw_ochi(c, sp):
     fo = EN if sp["ochi_en"] else JP
     fs = EN if sp["ochi_en"] else JPB
     s1, s2 = 54, 38
+    # send は1行（文字）でも、複数行（リスト：最後のお願い＋わからなかったら保存）でもよい
+    sends = sp["send"] if isinstance(sp["send"], list) else [sp["send"]]
     while True:
         f1, f2 = font(fo, s1), font(fs, s2)
-        ws = [line_width(c, ln, f1, s1) for ln in sp["ochi"]] + [line_width(c, sp["send"], f2, s2)]
+        ws = [line_width(c, ln, f1, s1) for ln in sp["ochi"]] + [line_width(c, ln, f2, s2) for ln in sends]
         if max(ws) <= 800 or s1 <= 40:
             break
         s1 -= 2; s2 = max(30, s2 - 1)
     lh1, lh2 = int(s1 * 1.45), int(s2 * 1.6)
     w = max(ws) + 90
-    h = len(sp["ochi"]) * lh1 + lh2 + 56
+    h = len(sp["ochi"]) * lh1 + lh2 * len(sends) + 56
     top = 280
     c.rrect(540 - w / 2, top, 540 + w / 2, top + h, 36, (255, 255, 255, 240))
     y = top + 28 + lh1 / 2
     for ln in sp["ochi"]:
         line_with_emoji(c, 540, y, ln, f1, (35, 30, 45, 255), s1)
         y += lh1
-    line_with_emoji(c, 540, y - lh1 / 2 + lh2 / 2 + 4, sp["send"], f2, acc, s2)
+    y2 = y - lh1 / 2 + lh2 / 2 + 4
+    for i, ln in enumerate(sends):
+        # 1行目＝わかった子へのお願い（色）、2行目から＝わからなかった子へ（こい灰色）
+        line_with_emoji(c, 540, y2, ln, f2, acc if i == 0 else (70, 64, 80, 255), s2)
+        y2 += lh2
 
 
 def load_video(path):
