@@ -82,11 +82,14 @@ def draw_question(c, sp, state, show_badge=True):
     elif show_badge:  # 「3秒クイズ」の印（カウントダウン中はタイマーに変わる）
         fb = font(EN if sp["badge_en"] else JP, 38)
         bw = c.text_w(sp["q_badge"], fb) + 60
-        c.rrect(540 - bw / 2, 290, 540 + bw / 2, 358, 34, acc)
-        c.text(540, 324, sp["q_badge"], fb, white, anchor="mm")
+        c.rrect(540 - bw / 2, 290 + dy, 540 + bw / 2, 358 + dy, 34, acc)  # dy で下げる（2026-12-20 かんじいの黄色い札の形）
+        c.text(540, 324 + dy, sp["q_badge"], fb, white, anchor="mm")
     if state == "q" and sp.get("power"):  # パワーワード（2026-12-18 本人「合うものだけ、合う回だけ」）：学年の札の上に小さく
         psz = sp.get("power_size", 46 if sp["power"].isascii() else 56)
         fp = font(EN, psz) if sp["power"].isascii() else font(JP, psz)  # かんじいは英語（2026-12-18）
+        while c.text_w(sp["power"], fp) + 64 > 960 and psz > 40:  # 長い札は画面に収まるまで小さく（2026-12-20）
+            psz -= 2
+            fp = font(EN, psz) if sp["power"].isascii() else font(JP, psz)
         pw = c.text_w(sp["power"], fp) + 64
         py, ph = sp.get("power_y", 226), psz + 24
         c.rrect(540 - pw / 2, py - ph / 2, 540 + pw / 2, py + ph / 2, 18, (255, 214, 64, 255), outline=dark, width=4)
@@ -143,7 +146,15 @@ def blank_reveal(sp):
     """穴埋めで見せる文字の場所（2026-12-18 本人「ランダムにできる？」）。
     文字数の3分の1くらいを、ランダムな場所で見せる（最低1文字、最低2文字は空ける）。
     spec の "reveal" があればそれを使う。ないときは単語から決まる乱数なので、作り直しても同じになる"""
-    w = sp["answer_big"]
+    w = (sp.get("blank_word") or sp["answer_big"])  # かんじいは答えのローマ字・英語の意味を穴埋めに（2026-12-20）
+    if "reveal" in sp:
+        return set(sp["reveal"])
+    if " " in w:  # 空白はマスにしない（lucky charm など）。見せる文字は空白以外から選ぶ
+        import random, hashlib
+        idx = [i for i, ch in enumerate(w) if ch != " "]
+        k = max(1, min(round(len(idx) / 3), len(idx) - 2))
+        rnd = random.Random(int(hashlib.md5(w.encode()).hexdigest(), 16))
+        return set(rnd.sample(idx, k))
     if "reveal" in sp:
         return set(sp["reveal"])
     import random, hashlib
@@ -156,17 +167,21 @@ def blank_reveal(sp):
 def draw_blank(c, sp, state):
     """穴埋め（a _ _ _ n）を、文字のマスで横1列に。答えのページで空いていたマスが色つきで埋まる"""
     acc = hexc(sp["accent"])
-    w = sp["answer_big"]
+    w = (sp.get("blank_word") or sp["answer_big"])
     shown = blank_reveal(sp)
     n = len(w)
     gap = 14
     big = sp.get("blank_size", 112)  # 2026-12-20 hook 版は大きく（1秒で穴埋めだと分かるように）
-    tw = min(big, (960 - gap * (n - 1)) / n)
+    nsp = w.count(" ")  # 空白はマス半分の幅のすき間
+    tw = min(big, (960 - gap * (n - 1)) / (n - nsp * 0.5))
     th = tw
     f = font(EN, int(tw * 0.68))
-    x = 540 - (tw * n + gap * (n - 1)) / 2
+    x = 540 - (tw * (n - nsp * 0.5) + gap * (n - 1)) / 2
     y0 = sp.get("blank_y", 612)
     for i, ch in enumerate(w):
+        if ch == " ":
+            x += tw * 0.5 + gap
+            continue
         if i in shown:
             c.rrect(x, y0, x + tw, y0 + th, 22, (255, 255, 255, 245))
             c.text(x + tw / 2, y0 + th / 2 + 2, ch, f, (35, 30, 45, 255), anchor="mm")

@@ -1,0 +1,78 @@
+{
+ "accent": "#E53935",
+ "q_badge": "3-sec quiz",
+ "badge_en": true,
+ "q_big": "Senpai ↔ ?",
+ "q_big_size": 120,
+ "q_small": "the younger one is...?",
+ "q_small_size": 62,
+ "sub_en": true,
+ "answer_sub": "= Kohai!",
+ "choices": [
+  "Kohai",
+  "Sensei",
+  "Nakama"
+ ],
+ "answer": 0,
+ "choice_en": true,
+ "ex_overlay_dir": "../v8min/frames/1223_kohai",
+ "ochi": [
+  "Kanjii says he's everyone's senpai.",
+  "Even the noodles. 🍜"
+ ],
+ "ochi_en": true,
+ "send": "Send this to a friend learning Japanese 👀",
+ "scene": "../v8min/scene/kohai.mp4",
+ "ochi_img": "../v8min/scene/kohai_ochi.mp4",
+ "bgm": "../../../scripts/bgm/bgm_kanjii.wav",
+ "bgm_vol": 0.14,
+ "T": {
+  "cd": 0.0,
+  "ans": 3.0,
+  "ex": 5.66,
+  "ochi": 9.5,
+  "end": 15.05
+ },
+ "voices": [
+  [
+   "../v8min/voice/kohai_q.wav",
+   0.05
+  ],
+  [
+   "../v8min/voice/kohai_a.wav",
+   3.05
+  ],
+  [
+   "../v8min/voice/kohai_e.wav",
+   5.71
+  ],
+  [
+   "../v8min/voice/kohai_ochi.wav",
+   9.6
+  ]
+ ],
+ "karaoke_at": 5.76,
+ "karaoke_len": 3.34,
+ "request": "send",
+ "teaser": "Next: How do you use it? ▶",
+ "teaser_delay": 0.5,
+ "power": "Only know \"senpai\"?",
+ "ans_replaces_big": true,
+ "answer_big": "後輩",
+ "answer_big_size": 150,
+ "power_word": "Senpai has a partner word!",
+ "callout_pain": "Only know \"senpai\"?",
+ "callout_type": "悩み",
+ "power_size": 74,
+ "power_y": 250,
+ "dy": 80,
+ "cd_keep_badge": true,
+ "hook": true,
+ "blank": true,
+ "blank_word": "kohai",
+ "blank_size": 140,
+ "q_big_y": 545,
+ "q_small_y": 660,
+ "blank_y": 715,
+ "scene_shift": 250
+}
