@@ -1,0 +1,89 @@
+{
+ "accent": "#F2547D",
+ "q_badge": "中1までに覚えたい｜3秒クイズ",
+ "badge_en": false,
+ "q_big": "「休み」",
+ "q_big_size": 165,
+ "q_small": "は英語で？",
+ "sub_en": false,
+ "ans_replaces_big": true,
+ "answer_big": "vacation",
+ "answer_sub": "＝ 休み",
+ "choices": [
+  "vacation"
+ ],
+ "answer": 0,
+ "choice_en": true,
+ "blank": true,
+ "power": "冬休み明けに差がつく",
+ "teaser": "次：この単語、どう使う？ ▶",
+ "teaser_delay": 0.5,
+ "ex_head": "vacation",
+ "example_en": "I like winter vacation.",
+ "example_ja": "冬休みが好きです。",
+ "ochi": [
+  "休みの日も、1語だけホー🦉",
+  "3秒で終わるよ"
+ ],
+ "ochi_en": false,
+ "send": [
+  "わかったら ❤️ で教えてホー！",
+  "わからなかったら もう1回見てね 🔁"
+ ],
+ "request": "rewatch_voice",
+ "scene": "../v22power/ill/1225_scene.mp4",
+ "ochi_img": "../v22power/ill/1225_ochi.mp4",
+ "bgm": "../../../scripts/bgm/bgm_tangoro.wav",
+ "bgm_vol": 0.14,
+ "T": {
+  "cd": 0.0,
+  "ans": 3.0,
+  "ex": 4.9,
+  "ochi": 8.31,
+  "end": 11.85
+ },
+ "voices": [
+  [
+   "../v22power/voice/1225_q_hochan.wav",
+   0.05
+  ],
+  [
+   "../v22power/voice/1225_w.wav",
+   3.1
+  ],
+  [
+   "../v22power/voice/1225_w.wav",
+   4.0
+  ],
+  [
+   "../v24call/voice/1225_e_simple.wav",
+   5.2
+  ],
+  [
+   "../v25voice/voice/1221_end_hochan.wav",
+   8.51
+  ]
+ ],
+ "karaoke_at": 5.2,
+ "karaoke_len": 1.45,
+ "power_word": "冬休みにぴったり！",
+ "power_size": 88,
+ "power_y": 250,
+ "dy": 80,
+ "cd_keep_badge": true,
+ "q_big_y": 545,
+ "q_small_size": 58,
+ "q_small_y": 665,
+ "blank_size": 140,
+ "blank_y": 715,
+ "hook": true,
+ "callout_pain": "冬休みだらけそうな人へ",
+ "callout_type": "少し焦らせる",
+ "ask_char": "ho",
+ "ask_voice": "わからなかったら保存して、見返すホー！",
+ "ex_teaser": "次：わかった？わからなかった？ ▶",
+ "ex_teaser_at": 5.4,
+ "ex_teaser_y": 680,
+ "ex_teaser_size": 34,
+ "ex_teaser_loop": true
+}
