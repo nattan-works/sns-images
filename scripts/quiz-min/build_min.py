@@ -106,14 +106,17 @@ def draw_question(c, sp, state, show_badge=True):
         c.text(540, sp.get("q_small_y", 565), sp["q_small"], fsub, white, stroke=5, stroke_fill=dark, anchor="mm")
 
 
-def draw_teaser(c, sp, arrow_dx=0):
+def draw_teaser(c, sp, arrow_dx=0, text=None, cy=None):
     """答えのページで「次は例文」と予告する札（2026-12-17 本人決定）。「3秒クイズ」の印と同じ場所に、白地＋色文字で出す。
     ▶ だけ arrow_dx だけ右にずらせる（ピョコピョコ動かすため。札の幅は変えない）"""
     acc = hexc(sp["accent"])
     ft = font(JP, 40)
     dy = sp.get("dy", 0)
-    body = sp["teaser"].rstrip("▶ ").rstrip()
-    arrow = "▶" if sp["teaser"].rstrip().endswith("▶") else ""
+    txt = text if text is not None else sp["teaser"]
+    body = txt.rstrip("▶ ").rstrip()
+    arrow = "▶" if txt.rstrip().endswith("▶") else ""
+    if cy is not None:  # 例文のページの予告（2026-12-20）：札のまん中の高さを cy にする
+        dy = cy - 324
     bw = c.text_w(body, ft)
     aw = c.text_w(" " + arrow, ft) if arrow else 0
     tw = bw + aw + 70 + (14 if arrow else 0)
@@ -419,6 +422,42 @@ def main():
                 tz[dx] = mk(lambda c: draw_teaser(c, sp, dx))[BY0:BY1].copy()
             return tz[dx]
     t_in = T["ans"] + sp.get("teaser_delay", 0.5)
+    # 例文のページの予告（"ex_teaser" があるときだけ。例文を読み終わるころにポンと出して ▶ を動かす 2026-12-20）
+    ex_tz, EY0 = {}, 0
+    if sp.get("ex_teaser"):
+        ecy = int(sp.get("ex_teaser_y", 660)); EY0 = ecy - 64
+
+        def ex_patch(dx):
+            if dx not in ex_tz:
+                ex_tz[dx] = mk(lambda c: draw_teaser(c, sp, dx, text=sp["ex_teaser"], cy=ecy))[EY0:EY0 + 130].copy()
+            return ex_tz[dx]
+    ex_in = sp.get("ex_teaser_at", sp["karaoke_at"] + sp["karaoke_len"] - 0.1)
+
+    def pop(f, u, patch_fn, y0):
+        """札をポンと出し（小→少し大→元）、▶ を右へ小さく3回動かす。u は出してからの秒"""
+        if u < 0.18:
+            sc = 0.55 + (1.1 - 0.55) * (u / 0.18) ** 0.7; al = min(1, u / 0.1)
+        elif u < 0.32:
+            sc = 1.1 - 0.1 * (u - 0.18) / 0.14; al = 1
+        else:
+            sc, al = 1.0, 1
+        w_ = u - 0.4
+        dx = int(round(12 * max(0, math.sin(2 * math.pi * 2.4 * w_)))) if 0 <= w_ < 1.25 else 0
+        pt = patch_fn(dx)
+        if sc != 1.0:
+            ph, pw = pt.shape[:2]
+            sz = cv2.resize(pt, (max(1, int(pw * sc)), max(1, int(ph * sc))), interpolation=cv2.INTER_LINEAR)
+            canvas = np.zeros_like(pt)
+            sh, sw = sz.shape[:2]
+            yy0, xx0 = 64 - sh // 2, 540 - sw // 2
+            ys, xs = max(0, -yy0), max(0, -xx0)
+            yy1, xx1 = min(ph, yy0 + sh), min(pw, xx0 + sw)
+            canvas[max(0, yy0):yy1, max(0, xx0):xx1] = sz[ys:ys + yy1 - max(0, yy0), xs:xs + xx1 - max(0, xx0)]
+            pt = canvas
+        if al < 1:
+            pt = pt.copy(); pt[:, :, 3] = (pt[:, :, 3].astype(np.uint16) * int(al * 255) // 255).astype(np.uint8)
+        f[y0:y0 + pt.shape[0]] = over(f[y0:y0 + pt.shape[0]], pt)
+        return f
     ov_ochi = mk(lambda c: draw_ochi(c, sp))
     kara = []
     if sp.get("ex_overlay_dir"):  # かんじい：既存のカラオケ重ね絵
@@ -500,6 +539,8 @@ def main():
                 p = (t - kv0) / (kv1 - kv0)
                 k = int(np.searchsorted(cum, p, side="right")) if p < 1 else len(kara) - 1
             f = over(f, kara[min(k, len(kara) - 1)])
+            if ex_tz is not None and sp.get("ex_teaser") and t >= ex_in:
+                f = pop(f, t - ex_in, ex_patch, EY0)
         else:
             f = over(f, ov_ochi)
         if i == 0:

@@ -80,5 +80,8 @@
  "callout_pain": "ついサボっちゃう人へ",
  "callout_type": "悩み",
  "ask_char": "ho",
- "ask_voice": "わからなかったら、保存してね！（ほーちゃん）"
+ "ask_voice": "わからなかったら、保存してね！（ほーちゃん）",
+ "ex_teaser": "次：わからない子へ ▶",
+ "ex_teaser_at": 7.0,
+ "ex_teaser_y": 680
 }
