@@ -1,0 +1,91 @@
+{
+ "accent": "#E53935",
+ "q_badge": "3-sec quiz",
+ "badge_en": true,
+ "q_big": "ありがとう",
+ "q_big_size": 152,
+ "q_small": "arigato means...?",
+ "q_small_size": 74,
+ "sub_en": true,
+ "answer_sub": "= thank you",
+ "choices": [
+  "Thank you",
+  "Good night",
+  "Excuse me"
+ ],
+ "answer": 0,
+ "choice_en": true,
+ "ex_overlay_dir": "../frames/1224_arigato",
+ "ochi": [
+  "The gift was…",
+  "more noodles. 🍜"
+ ],
+ "ochi_en": true,
+ "send": [
+  "Send this to a friend learning Japanese 👀",
+  "Didn't get it? Save 📌 for later!"
+ ],
+ "scene": "../scene/arigato.mp4",
+ "ochi_img": "../scene/arigato_ochi.mp4",
+ "bgm": "../../../scripts/bgm/bgm_kanjii.wav",
+ "bgm_vol": 0.14,
+ "T": {
+  "cd": 0.0,
+  "ans": 3.0,
+  "ex": 5.52,
+  "ochi": 8.34,
+  "end": 15.04
+ },
+ "voices": [
+  [
+   "../voice/arigato_q.wav",
+   0.05
+  ],
+  [
+   "../voice/arigato_a.wav",
+   3.05
+  ],
+  [
+   "../voice/arigato_e.wav",
+   5.569999999999999
+  ],
+  [
+   "../voice/arigato_ochi.wav",
+   8.44
+  ],
+  [
+   "../../week2/v13en/voice/save_guru.wav",
+   12.45
+  ]
+ ],
+ "karaoke_at": 5.62,
+ "karaoke_len": 2.32,
+ "request": "send",
+ "teaser": "Next: How do you use it? ▶",
+ "teaser_delay": 0.5,
+ "power": "Talk with Japanese people!",
+ "power_word": null,
+ "power_size": 74,
+ "power_y": 222,
+ "cd_keep_badge": true,
+ "hook": true,
+ "q_big_y": 460,
+ "q_small_y": 628,
+ "scene_shift": 250,
+ "power_type": "日本人と話せる",
+ "choices_col": true,
+ "choice_size": 56,
+ "choice_h": 92,
+ "choices_y": 688,
+ "voice_cast": {
+  "れんげ（問い・アメリカ英語）": "Juno a3ce02fe-4d3e-55bc-b4d4-a4801b9acdb4",
+  "ぐる（答え・イギリス英語）": "Maeve 64cf4f1a-61c8-5938-9aea-83d12b2e1d13",
+  "かんじい（オチ）": "Holden 3c9d6053-6334-592c-8997-4e325286af3f",
+  "単語・例文": "アプリの音声（日本語）"
+ },
+ "ex_teaser": "Next: Got it? Or not? ▶",
+ "ex_teaser_at": 5.82,
+ "ex_teaser_loop": true,
+ "ex_teaser_size": 34,
+ "ex_teaser_y": 775
+}
