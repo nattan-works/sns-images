@@ -45,3 +45,13 @@
 - 12/21 2:00 ごちそうさま：Matcha Latte（Giulio Cercato）
 - 12/22 2:00 お守り：Cherry Blossom（Ella Joy Meir）
 - 12/23 2:00 後輩：Shibuya (Instrumental)（Sugartapes）
+
+## YouTube 入れ替え（2026-12-20 夕方、パソコンのアプリ内ブラウザで実施・各日 8:00 公開予約）
+新しい形（英語の声・BGMあり・ループ付き）。サムネは1秒目（`*_cover_v13en.jpg`）。タイトルの最初は黄色い札と同じ言葉。タイトル・説明文は `yt_upload.json`。
+| 日 | 新 | 旧（非公開にした） |
+|---|---|---|
+| 12/21 ごちそうさま | m1eln9ogCZw | qCEA0qVh7t8 |
+| 12/22 お守り | lG2fDw4A0Fg | CtFvqNRkgKQ |
+| 12/23 後輩 | IPalTpwnKKk | KmYlEDjkmGc |
+- 12/20 仲間（pRZwijwiKss）はもう公開済みなのでそのまま
+- メモ：YouTube Studio のページは eval できないので、`studio_upload.js` の中身を直接 javascript_tool に貼って使った
