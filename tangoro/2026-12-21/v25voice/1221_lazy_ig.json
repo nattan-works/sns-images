@@ -1,0 +1,84 @@
+{
+ "accent": "#F2547D",
+ "q_badge": "中1英単語｜3秒クイズ",
+ "badge_en": false,
+ "q_big": "「なまけた」",
+ "q_big_size": 160,
+ "q_small": "は英語で？",
+ "sub_en": false,
+ "ans_replaces_big": true,
+ "answer_big": "lazy",
+ "answer_sub": "＝ なまけた",
+ "choices": [
+  "lazy"
+ ],
+ "answer": 0,
+ "choice_en": true,
+ "blank": true,
+ "power": "ついサボっちゃう人へ",
+ "teaser": "次：この単語、どう使う？ ▶",
+ "teaser_delay": 0.5,
+ "ex_head": "lazy",
+ "example_en": "My cat is very lazy.",
+ "example_ja": "うちのねこはとてもなまけものです。",
+ "ochi": [
+  "lazy な日も、1語だけホー🦉",
+  "だらだらしても、続けたら勝ち"
+ ],
+ "ochi_en": false,
+ "send": [
+  "わかったら ❤️ で教えてホー！",
+  "わからなかったら保存 📌 見返すホー"
+ ],
+ "request": "heart",
+ "scene": "../v22power/ill/1221_scene.mp4",
+ "ochi_img": "../v22power/ill/1221_ochi.mp4",
+ "bgm": "../../../scripts/bgm/bgm_tangoro.wav",
+ "bgm_vol": 0.14,
+ "T": {
+  "cd": 0.0,
+  "ans": 3.0,
+  "ex": 4.9,
+  "ochi": 8.3,
+  "end": 11.3
+ },
+ "voices": [
+  [
+   "../v22power/voice/1221_q_hochan.wav",
+   0.05
+  ],
+  [
+   "../v22power/voice/1221_w.wav",
+   3.1
+  ],
+  [
+   "../v22power/voice/1221_w.wav",
+   4.0
+  ],
+  [
+   "../v22power/voice/1221_e.wav",
+   5.2
+  ],
+  [
+   "voice/1221_save_hochan.wav",
+   8.6
+  ]
+ ],
+ "karaoke_at": 5.2,
+ "karaoke_len": 2.2,
+ "power_word": "だらけた日こそ！",
+ "power_size": 88,
+ "power_y": 250,
+ "dy": 80,
+ "cd_keep_badge": true,
+ "q_big_y": 545,
+ "q_small_size": 58,
+ "q_small_y": 665,
+ "blank_size": 140,
+ "blank_y": 715,
+ "hook": true,
+ "callout_pain": "ついサボっちゃう人へ",
+ "callout_type": "悩み",
+ "ask_char": "ho",
+ "ask_voice": "わからなかったら、保存してね！（ほーちゃん）"
+}
