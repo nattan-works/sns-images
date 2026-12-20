@@ -21,3 +21,6 @@
 
 ## 次の単語の候補（アプリの単語データにあり、パーツに分けられる）
 export・import・transport（port＝運ぶ）／predict（dict＝言う）／forecast（fore＝前に）／unknown・unfair・impossible（un・im＝〜ない）／disappear・disagree（dis＝反対）／international（inter＝間）／inspect・expect・respect（spect＝見る）／overseas・underground／uniform・bicycle
+
+## 決めたこと
+- 学年の札は「英検2級」のままでよい（2026-12-20 本人「英検もウェブアプリでは扱ってるからこれはこれで良しとしよう」）。語源回は中学の単語にしぼらず、英検の単語も使う
