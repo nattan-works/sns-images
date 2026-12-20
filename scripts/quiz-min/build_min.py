@@ -106,11 +106,11 @@ def draw_question(c, sp, state, show_badge=True):
         c.text(540, sp.get("q_small_y", 565), sp["q_small"], fsub, white, stroke=5, stroke_fill=dark, anchor="mm")
 
 
-def draw_teaser(c, sp, arrow_dx=0, text=None, cy=None):
+def draw_teaser(c, sp, arrow_dx=0, text=None, cy=None, size=40):
     """答えのページで「次は例文」と予告する札（2026-12-17 本人決定）。「3秒クイズ」の印と同じ場所に、白地＋色文字で出す。
     ▶ だけ arrow_dx だけ右にずらせる（ピョコピョコ動かすため。札の幅は変えない）"""
     acc = hexc(sp["accent"])
-    ft = font(JP, 40)
+    ft = font(JP, size)
     dy = sp.get("dy", 0)
     txt = text if text is not None else sp["teaser"]
     body = txt.rstrip("▶ ").rstrip()
@@ -429,7 +429,7 @@ def main():
 
         def ex_patch(dx):
             if dx not in ex_tz:
-                ex_tz[dx] = mk(lambda c: draw_teaser(c, sp, dx, text=sp["ex_teaser"], cy=ecy))[EY0:EY0 + 130].copy()
+                ex_tz[dx] = mk(lambda c: draw_teaser(c, sp, dx, text=sp["ex_teaser"], cy=ecy, size=sp.get("ex_teaser_size", 40)))[EY0:EY0 + 130].copy()
             return ex_tz[dx]
     ex_in = sp.get("ex_teaser_at", sp["karaoke_at"] + sp["karaoke_len"] - 0.1)
 
