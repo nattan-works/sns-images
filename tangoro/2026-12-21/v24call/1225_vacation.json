@@ -30,7 +30,7 @@
  "request": "send",
  "scene": "../v22power/ill/1225_scene.mp4",
  "ochi_img": "../v22power/ill/1225_ochi.mp4",
- "bgm": "../../../../scripts/bgm/bgm_tangoro.wav",
+ "bgm": "../../../scripts/bgm/bgm_tangoro.wav",
  "bgm_vol": 0.14,
  "T": {
   "cd": 0.0,

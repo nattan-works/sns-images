@@ -1,0 +1,76 @@
+{
+ "accent": "#F2547D",
+ "q_badge": "中1英単語｜3秒クイズ",
+ "badge_en": false,
+ "q_big": "「目標」",
+ "q_big_size": 165,
+ "q_small": "は英語で？",
+ "sub_en": false,
+ "ans_replaces_big": true,
+ "answer_big": "goal",
+ "answer_sub": "＝ 目標",
+ "choices": [
+  "goal"
+ ],
+ "answer": 0,
+ "choice_en": true,
+ "blank": true,
+ "power": "目標が続かない人へ",
+ "teaser": "次：この単語、どう使う？ ▶",
+ "teaser_delay": 0.5,
+ "ex_head": "goal",
+ "example_en": "What is your goal?",
+ "example_ja": "あなたの目標は何？",
+ "ochi": [
+  "目標は goal！",
+  "1日1語で、きっと届くでござる⚔️"
+ ],
+ "ochi_en": false,
+ "send": "今日もがんばる人は 💪 をコメントしてね",
+ "request": "emoji",
+ "scene": "../../2026-12-14/v15edo/ill/1220_scene_snow.mp4",
+ "ochi_img": "../../2026-12-14/v15edo/ill/1220_ochi_snow.mp4",
+ "bgm": "../../../scripts/bgm/bgm_tangoro.wav",
+ "bgm_vol": 0.14,
+ "T": {
+  "cd": 0.0,
+  "ans": 3.0,
+  "ex": 4.9,
+  "ochi": 8.3,
+  "end": 10.5
+ },
+ "voices": [
+  [
+   "../../2026-12-14/v15edo/voice/1220_q_hochan.wav",
+   0.05
+  ],
+  [
+   "../../2026-12-14/v15edo/voice/1220_w.wav",
+   3.1
+  ],
+  [
+   "../../2026-12-14/v15edo/voice/1220_w.wav",
+   4.0
+  ],
+  [
+   "voice/1220_e_simple.wav",
+   5.2
+  ]
+ ],
+ "karaoke_at": 5.2,
+ "karaoke_len": 1.5,
+ "power_word": "意外と言えない！",
+ "power_size": 88,
+ "power_y": 250,
+ "dy": 80,
+ "cd_keep_badge": true,
+ "q_big_y": 545,
+ "q_small_size": 58,
+ "q_small_y": 665,
+ "blank_size": 140,
+ "blank_y": 715,
+ "hook": true,
+ "callout_pain": "目標が続かない人へ",
+ "callout_type": "悩み",
+ "example_en_old": "My goal this year is to read fifty books."
+}
