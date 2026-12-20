@@ -69,25 +69,28 @@ def draw_question(c, sp, state, show_badge=True):
     acc = hexc(sp["accent"])
     white = (255, 255, 255, 255)
     dark = (30, 25, 40, 255)
+    dy = sp.get("dy", 0)
     if show_badge and "｜" in sp["q_badge"]:  # 学年つきの印（2026-12-17）：左の学年を白地に大きく、右に「3秒クイズ」
         g, q = sp["q_badge"].split("｜", 1)
         fg, fq = font(JP, 50), font(JP, 36)
         gw, qw = c.text_w(g, fg) + 50, c.text_w(q, fq) + 44
         x0 = 540 - (gw + qw) / 2
-        c.rrect(x0, 280, x0 + gw + qw, 368, 44, acc)
-        c.rrect(x0 + 6, 286, x0 + gw, 362, 38, white)
-        c.text(x0 + 6 + (gw - 6) / 2, 324, g, fg, acc, anchor="mm")
-        c.text(x0 + gw + qw / 2, 324, q, fq, white, anchor="mm")
+        c.rrect(x0, 280 + dy, x0 + gw + qw, 368 + dy, 44, acc)
+        c.rrect(x0 + 6, 286 + dy, x0 + gw, 362 + dy, 38, white)
+        c.text(x0 + 6 + (gw - 6) / 2, 324 + dy, g, fg, acc, anchor="mm")
+        c.text(x0 + gw + qw / 2, 324 + dy, q, fq, white, anchor="mm")
     elif show_badge:  # 「3秒クイズ」の印（カウントダウン中はタイマーに変わる）
         fb = font(EN if sp["badge_en"] else JP, 38)
         bw = c.text_w(sp["q_badge"], fb) + 60
         c.rrect(540 - bw / 2, 290, 540 + bw / 2, 358, 34, acc)
         c.text(540, 324, sp["q_badge"], fb, white, anchor="mm")
     if state == "q" and sp.get("power"):  # パワーワード（2026-12-18 本人「合うものだけ、合う回だけ」）：学年の札の上に小さく
-        fp = font(EN, 46) if sp["power"].isascii() else font(JP, 56)  # かんじいは英語（2026-12-18）
+        psz = sp.get("power_size", 46 if sp["power"].isascii() else 56)
+        fp = font(EN, psz) if sp["power"].isascii() else font(JP, psz)  # かんじいは英語（2026-12-18）
         pw = c.text_w(sp["power"], fp) + 64
-        c.rrect(540 - pw / 2, 186, 540 + pw / 2, 266, 18, (255, 214, 64, 255), outline=dark, width=4)
-        c.text(540, 226, sp["power"], fp, (214, 40, 40, 255), anchor="mm")
+        py, ph = sp.get("power_y", 226), psz + 24
+        c.rrect(540 - pw / 2, py - ph / 2, 540 + pw / 2, py + ph / 2, 18, (255, 214, 64, 255), outline=dark, width=4)
+        c.text(540, py, sp["power"], fp, (214, 40, 40, 255), anchor="mm")
     if state == "ans" and sp.get("ans_replaces_big"):
         fa = font(EN, sp.get("answer_big_size", 150)) if sp["answer_big"].isascii() else font(JP, sp.get("answer_big_size", 130))  # かんじいは答えを日本語の文字で（2026-12-18）
         c.text(540, sp.get("q_big_y", 455), sp["answer_big"], fa, acc, stroke=7, stroke_fill=white, anchor="mm")
@@ -105,21 +108,22 @@ def draw_teaser(c, sp, arrow_dx=0):
     ▶ だけ arrow_dx だけ右にずらせる（ピョコピョコ動かすため。札の幅は変えない）"""
     acc = hexc(sp["accent"])
     ft = font(JP, 40)
+    dy = sp.get("dy", 0)
     body = sp["teaser"].rstrip("▶ ").rstrip()
     arrow = "▶" if sp["teaser"].rstrip().endswith("▶") else ""
     bw = c.text_w(body, ft)
     aw = c.text_w(" " + arrow, ft) if arrow else 0
     tw = bw + aw + 70 + (14 if arrow else 0)
-    c.rrect(540 - tw / 2, 286, 540 + tw / 2, 362, 38, (255, 255, 255, 250), outline=acc, width=4)
+    c.rrect(540 - tw / 2, 286 + dy, 540 + tw / 2, 362 + dy, 38, (255, 255, 255, 250), outline=acc, width=4)
     x = 540 - (bw + aw) / 2 - (7 if arrow else 0)
-    c.text(x, 324, body, ft, acc, anchor="lm")
+    c.text(x, 324 + dy, body, ft, acc, anchor="lm")
     if arrow:
-        c.text(x + bw + c.text_w(" ", ft) + arrow_dx, 324, arrow, ft, acc, anchor="lm")
+        c.text(x + bw + c.text_w(" ", ft) + arrow_dx, 324 + dy, arrow, ft, acc, anchor="lm")
 
 
 def draw_timer(c, sp, n, frac):
     acc = hexc(sp["accent"])
-    cx, cy, r = 540, 322, 52
+    cx, cy, r = 540, 322 + sp.get("dy", 0), 52
     if sp.get("cd_keep_badge"):  # 2026-12-20 hook 版：学年の札は消さず、タイマーを右に置く
         cx, r = 860, 46
     c.circle(cx, cy, r + 9, (255, 255, 255, 245))
