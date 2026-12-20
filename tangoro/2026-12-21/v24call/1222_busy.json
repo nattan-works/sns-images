@@ -1,0 +1,73 @@
+{
+ "accent": "#F2547D",
+ "q_badge": "中1英単語｜3秒クイズ",
+ "badge_en": false,
+ "q_big": "「いそがしい」",
+ "q_big_size": 137,
+ "q_small": "は英語で？",
+ "sub_en": false,
+ "ans_replaces_big": true,
+ "answer_big": "busy",
+ "answer_sub": "＝ いそがしい",
+ "choices": [
+  "busy"
+ ],
+ "answer": 0,
+ "choice_en": true,
+ "blank": true,
+ "power": "忙しくて続かない人へ",
+ "teaser": "次：この単語、どう使う？ ▶",
+ "teaser_delay": 0.5,
+ "ex_head": "busy",
+ "example_en": "I am busy today.",
+ "example_ja": "今日は私はいそがしいです。",
+ "ochi": [
+  "busy な日も、1語なら3秒ホー🦉",
+  "いそがしい日は、この1語だけ"
+ ],
+ "ochi_en": false,
+ "send": "友だちにも出してみて 👀",
+ "request": "send",
+ "scene": "../v22power/ill/1222_scene.mp4",
+ "ochi_img": "../v22power/ill/1222_ochi.mp4",
+ "bgm": "../../../../scripts/bgm/bgm_tangoro.wav",
+ "bgm_vol": 0.14,
+ "T": {
+  "cd": 0.0,
+  "ans": 3.0,
+  "ex": 4.9,
+  "ochi": 7.44,
+  "end": 9.64
+ },
+ "voices": [
+  [
+   "../v22power/voice/1222_q_hochan.wav",
+   0.05
+  ],
+  [
+   "../v22power/voice/1222_w.wav",
+   3.1
+  ],
+  [
+   "../v22power/voice/1222_w.wav",
+   4.0
+  ],
+  [
+   "../v22power/voice/1222_e.wav",
+   5.2
+  ]
+ ],
+ "karaoke_at": 5.2,
+ "karaoke_len": 1.34,
+ "power_word": "忙しい人ほど！",
+ "power_size": 88,
+ "power_y": 250,
+ "dy": 80,
+ "cd_keep_badge": true,
+ "q_big_y": 545,
+ "q_small_size": 58,
+ "q_small_y": 665,
+ "blank_size": 140,
+ "blank_y": 715,
+ "hook": true
+}

@@ -124,8 +124,16 @@ def draw_teaser(c, sp, arrow_dx=0):
 def draw_timer(c, sp, n, frac):
     acc = hexc(sp["accent"])
     cx, cy, r = 540, 322 + sp.get("dy", 0), 52
-    if sp.get("cd_keep_badge"):  # 2026-12-20 hook 版：学年の札は消さず、タイマーを右に置く
-        cx, r = 860, 46
+    if sp.get("cd_keep_badge"):  # 2026-12-20 hook 版：学年の札は消さず、タイマーを札のすぐ右に置く
+        r = 46
+        if "｜" in sp["q_badge"]:
+            g, q = sp["q_badge"].split("｜", 1)
+            bw = c.text_w(g, font(JP, 50)) + 50 + c.text_w(q, font(JP, 36)) + 44
+        else:
+            bw = c.text_w(sp["q_badge"], font(JP, 38)) + 60
+        cx = 540 + bw / 2 + 20 + r + 9
+        if cx + r + 9 > 1020:  # はみ出すときは札ごと左へよせる代わりに、少し小さく
+            r = 40; cx = 1020 - r - 9
     c.circle(cx, cy, r + 9, (255, 255, 255, 245))
     c.d.arc([(cx - r) * S, (cy - r) * S, (cx + r) * S, (cy + r) * S], -90, -90 + 360 * (1 - frac), fill=acc, width=11 * S)
     c.text(cx, cy + 3, str(n), font(EN, 70), acc, anchor="mm")
