@@ -176,12 +176,35 @@ def draw_blank(c, sp, state):
     gap = 14
     big = sp.get("blank_size", 112)  # 2026-12-20 hook 版は大きく（1秒で穴埋めだと分かるように）
     nsp = w.count(" ")  # 空白はマス半分の幅のすき間
-    tw = min(big, (960 - gap * (n - 1)) / (n - nsp * 0.5))
+    parts = sp.get("parts")  # 語源回（2026-12-20 試作）：[["tele","遠く"],["scope","見る"]]。パーツごとにすき間をあけ、下に意味を出す
+    pgap = sp.get("parts_gap", 34) if parts else 0
+    npg = len(parts) - 1 if parts else 0
+    tw = min(big, (960 - gap * (n - 1) - pgap * npg) / (n - nsp * 0.5))
     th = tw
     f = font(EN, int(tw * 0.68))
-    x = 540 - (tw * (n - nsp * 0.5) + gap * (n - 1)) / 2
+    x = 540 - (tw * (n - nsp * 0.5) + gap * (n - 1) + pgap * npg) / 2
     y0 = sp.get("blank_y", 612)
+    if parts:
+        bounds, k = [], 0
+        for pw_, _ in parts:
+            bounds.append((k, k + len(pw_) - 1)); k += len(pw_)
+        starts = {b[0] for b in bounds[1:]}
+        xs = []
+        xx = x
+        for i in range(n):
+            if i in starts:
+                xx += pgap
+            xs.append(xx); xx += tw + gap
+        fl = font(JP, sp.get("parts_label_size", 50))
+        ly = y0 + th + sp.get("parts_label_dy", 46)
+        for (a, b), (pw_, mean) in zip(bounds, parts):
+            cx = (xs[a] + xs[b] + tw) / 2
+            c.rrect(xs[a], y0 + th + 10, xs[b] + tw, y0 + th + 16, 3, acc)  # パーツの下線
+            lab = (pw_ + "＝" + mean) if state == "ans" else mean
+            c.text(cx, ly, lab, fl, (255, 255, 255, 255), stroke=6, stroke_fill=(30, 25, 40, 255), anchor="mm")
     for i, ch in enumerate(w):
+        if parts and i in starts:
+            x += pgap
         if ch == " ":
             x += tw * 0.5 + gap
             continue

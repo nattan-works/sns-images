@@ -1,0 +1,105 @@
+{
+ "accent": "#F2547D",
+ "q_badge": "英検2級｜3秒クイズ",
+ "badge_en": false,
+ "q_big": "「望遠鏡」",
+ "q_small": "は英語で？",
+ "sub_en": false,
+ "ans_replaces_big": true,
+ "answer_big": "telescope",
+ "answer_sub": "＝ 望遠鏡",
+ "choices": [
+  "telescope"
+ ],
+ "answer": 0,
+ "choice_en": true,
+ "blank": true,
+ "power": "長い単語が苦手な人へ",
+ "teaser": "次：この単語、どう使う？ ▶",
+ "teaser_delay": 0.5,
+ "ex_head": "telescope",
+ "example_en": "We looked at the moon through a telescope.",
+ "example_ja": "私たちは望遠鏡で月を見ました。",
+ "ochi": [
+  "tele＝遠く の仲間ホー🦉",
+  "telephone 電話／television テレビ"
+ ],
+ "ochi_en": false,
+ "send": [
+  "わかったら ❤️ で教えてホー！",
+  "わからなかったら保存 📌 見返すホー"
+ ],
+ "request": "heart",
+ "scene": "ill/telescope_scene.mp4",
+ "ochi_img": "ill/telescope_ochi.mp4",
+ "bgm": "../../scripts/bgm/bgm_tangoro.wav",
+ "bgm_vol": 0.14,
+ "T": {
+  "cd": 0.0,
+  "ans": 3.0,
+  "ex": 4.9,
+  "ochi": 7.4,
+  "end": 11.02
+ },
+ "voices": [
+  [
+   "voice/telescope_q_hochan.wav",
+   0.05
+  ],
+  [
+   "voice/telescope_w.wav",
+   3.1
+  ],
+  [
+   "voice/telescope_w.wav",
+   4.0
+  ],
+  [
+   "voice/telescope_e.wav",
+   5.2
+  ],
+  [
+   "voice/save_ho_mikaesu.wav",
+   7.6
+  ]
+ ],
+ "karaoke_at": 5.2,
+ "karaoke_len": 1.5,
+ "power_word": "分けたら一瞬！",
+ "power_size": 88,
+ "power_y": 250,
+ "dy": 80,
+ "cd_keep_badge": true,
+ "q_big_y": 545,
+ "q_small_size": 58,
+ "q_small_y": 665,
+ "blank_size": 68,
+ "blank_y": 715,
+ "hook": true,
+ "callout_pain": "長い単語が苦手な人へ",
+ "callout_type": "悩み",
+ "ask_char": "ho",
+ "ask_voice": "わからなかったら保存して、見返すホー！",
+ "ex_teaser": "次：わかった？わからなかった？ ▶",
+ "ex_teaser_at": 5.4,
+ "ex_teaser_y": 680,
+ "ex_teaser_size": 34,
+ "ex_teaser_loop": true,
+ "parts": [
+  [
+   "tele",
+   "遠く"
+  ],
+  [
+   "scope",
+   "見る"
+  ]
+ ],
+ "gogen": true,
+ "q_big_size": 165,
+ "reveal": [
+  0,
+  4,
+  8
+ ]
+}
