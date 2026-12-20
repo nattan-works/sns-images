@@ -200,7 +200,7 @@ I am busy today.（今日は私はいそがしいです。）
 ```
 今朝のクイズの答え合わせ。
 「計画」は… plan でした。
-What are your plans for tomorrow?（明日の予定は何？）
+I have a plan.（ぼくには計画がある。）
 
 冬休みの計画は「1日1語」くらい小さくていい。
 まだの人も、コメントに plan と書いてみてね✍️
@@ -209,7 +209,7 @@ What are your plans for tomorrow?（明日の予定は何？）
 ```
 今朝のクイズの答え合わせ。
 「計画」は… plan でした。
-What are your plans for tomorrow?（明日の予定は何？）
+I have a plan.（ぼくには計画がある。）
 
 冬休みの計画は「1日1語」くらい小さくていい。
 
@@ -228,7 +228,7 @@ What are your plans for tomorrow?（明日の予定は何？）
 ```
 【中1英単語】「計画」って英語で言える？⏱
 plan ＝ 計画
-What are your plans for tomorrow?（明日の予定は何？）
+I have a plan.（ぼくには計画がある。）
 
 冬休みの計画は「1日1語」くらい小さくていい。
 
@@ -246,7 +246,7 @@ What are your plans for tomorrow?（明日の予定は何？）
 #英単語 #中1英単語 #たんごろう
 
 今日の英単語は「plan」（計画）。
-What are your plans for tomorrow?（明日の予定は何？）
+I have a plan.（ぼくには計画がある。）
 冬休みの計画は「1日1語」くらい小さくていい。
 コメントに plan って書いて、スペルを練習してみてね✍️
 👀 友だちにも出してみてください。3秒で言えるかな？
@@ -364,7 +364,7 @@ Thank you for the nice gift.（すてきなプレゼントをありがとう。�
 ```
 今朝のクイズの答え合わせ。
 「休み」は… vacation でした。
-We went to the beach during summer vacation.（夏休みに海へ行きました。）
+I like winter vacation.（冬休みが好きです。）
 
 休みの日も、1語だけなら3秒で終わる。
 まだの人も、コメントに vacation と書いてみてね✍️
@@ -373,7 +373,7 @@ We went to the beach during summer vacation.（夏休みに海へ行きました
 ```
 今朝のクイズの答え合わせ。
 「休み」は… vacation でした。
-We went to the beach during summer vacation.（夏休みに海へ行きました。）
+I like winter vacation.（冬休みが好きです。）
 
 休みの日も、1語だけなら3秒で終わる。
 
@@ -392,7 +392,7 @@ We went to the beach during summer vacation.（夏休みに海へ行きました
 ```
 【小学校で習う英単語】「休み」って英語で言える？⏱
 vacation ＝ 休み
-We went to the beach during summer vacation.（夏休みに海へ行きました。）
+I like winter vacation.（冬休みが好きです。）
 
 休みの日も、1語だけなら3秒で終わる。
 
@@ -410,7 +410,7 @@ We went to the beach during summer vacation.（夏休みに海へ行きました
 #英単語 #小学校で習う英単語 #たんごろう
 
 今日の英単語は「vacation」（休み）。
-We went to the beach during summer vacation.（夏休みに海へ行きました。）
+I like winter vacation.（冬休みが好きです。）
 休みの日も、1語だけなら3秒で終わる。
 コメントに vacation って書いて、スペルを練習してみてね✍️
 👀 友だちにも出してみてください。3秒で言えるかな？
