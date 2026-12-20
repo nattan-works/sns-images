@@ -29,9 +29,9 @@
  "T": {
   "cd": 0.0,
   "ans": 3.0,
-  "ex": 6.15,
-  "ochi": 9.49,
-  "end": 14.66
+  "ex": 5.76,
+  "ochi": 9.1,
+  "end": 13.39
  },
  "voices": [
   [
@@ -44,14 +44,14 @@
   ],
   [
    "../v8min/voice/nakama_e.wav",
-   6.2
+   5.81
   ],
   [
    "voice/nakama_ochi_en.wav",
-   9.59
+   9.2
   ]
  ],
- "karaoke_at": 6.25,
+ "karaoke_at": 5.86,
  "karaoke_len": 2.84,
  "request": "send",
  "teaser": "Next: How do you use it? ▶",

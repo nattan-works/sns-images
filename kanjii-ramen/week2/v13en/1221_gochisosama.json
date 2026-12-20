@@ -1,0 +1,82 @@
+{
+ "accent": "#E53935",
+ "q_badge": "3-sec quiz",
+ "badge_en": true,
+ "q_big": "After a meal…",
+ "q_big_size": 110,
+ "q_small": "Japanese people say...?",
+ "q_small_size": 74,
+ "sub_en": true,
+ "answer_sub": "= Gochisosama!",
+ "choices": [
+  "Itadakimasu",
+  "Gochisosama",
+  "Oyasumi"
+ ],
+ "answer": 1,
+ "choice_en": true,
+ "ex_overlay_dir": "../v8min/frames/1221_gochisosama",
+ "ochi": [
+  "Kanjii said it…",
+  "then asked for seconds. 🍜"
+ ],
+ "ochi_en": true,
+ "send": "Got it right? Drop a 🍜!",
+ "scene": "../v8min/scene/gochisosama.mp4",
+ "ochi_img": "../v8min/scene/gochisosama_ochi.mp4",
+ "bgm": "../../../scripts/bgm/bgm_kanjii.wav",
+ "bgm_vol": 0.14,
+ "T": {
+  "cd": 0.0,
+  "ans": 3.0,
+  "ex": 6.98,
+  "ochi": 11.0,
+  "end": 16.28
+ },
+ "voices": [
+  [
+   "voice/gochi_q_en.wav",
+   0.05
+  ],
+  [
+   "voice/gochi_a_en.wav",
+   3.05
+  ],
+  [
+   "../v8min/voice/gochi_e.wav",
+   7.03
+  ],
+  [
+   "voice/gochi_ochi_en.wav",
+   11.1
+  ]
+ ],
+ "karaoke_at": 7.08,
+ "karaoke_len": 3.52,
+ "request": "comment",
+ "teaser": "Next: How do you use it? ▶",
+ "teaser_delay": 0.5,
+ "power": "Must-know before visiting Japan!",
+ "ans_replaces_big": true,
+ "answer_big": "ごちそうさま",
+ "answer_big_size": 120,
+ "power_word": "You'll hear this every day in Japan!",
+ "power_size": 74,
+ "power_y": 222,
+ "cd_keep_badge": true,
+ "hook": true,
+ "q_big_y": 460,
+ "q_small_y": 628,
+ "scene_shift": 250,
+ "power_type": "いいこと（アニメ・訪日）",
+ "choices_col": true,
+ "choice_size": 56,
+ "choice_h": 92,
+ "choices_y": 688,
+ "voice_cast": {
+  "れんげ（問い・アメリカ英語）": "Juno a3ce02fe-4d3e-55bc-b4d4-a4801b9acdb4",
+  "ぐる（答え・イギリス英語）": "Maeve 64cf4f1a-61c8-5938-9aea-83d12b2e1d13",
+  "かんじい（オチ）": "Holden 3c9d6053-6334-592c-8997-4e325286af3f",
+  "単語・例文": "アプリの音声（日本語）"
+ }
+}
