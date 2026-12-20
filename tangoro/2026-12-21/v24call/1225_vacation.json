@@ -15,12 +15,12 @@
  "answer": 0,
  "choice_en": true,
  "blank": true,
- "power": "冬休みだらけそうな人へ",
+ "power": "冬休み明けに差がつく",
  "teaser": "次：この単語、どう使う？ ▶",
  "teaser_delay": 0.5,
  "ex_head": "vacation",
- "example_en": "We went to the beach during summer vacation.",
- "example_ja": "夏休みに海へ行きました。",
+ "example_en": "I like winter vacation.",
+ "example_ja": "冬休みが好きです。",
  "ochi": [
   "休みの日も、1語だけホー🦉",
   "3秒で終わるよ"
@@ -53,14 +53,14 @@
    4.0
   ],
   [
-   "../v22power/voice/1225_e.wav",
+   "voice/1225_e_simple.wav",
    5.2
   ]
  ],
  "karaoke_at": 5.2,
- "karaoke_len": 2.21,
+ "karaoke_len": 1.45,
  "power_word": "冬休みにぴったり！",
- "power_size": 82,
+ "power_size": 88,
  "power_y": 250,
  "dy": 80,
  "cd_keep_badge": true,
@@ -69,5 +69,7 @@
  "q_small_y": 665,
  "blank_size": 140,
  "blank_y": 715,
- "hook": true
+ "hook": true,
+ "callout_pain": "冬休みだらけそうな人へ",
+ "example_en_old": "We made a snowman during winter vacation."
 }

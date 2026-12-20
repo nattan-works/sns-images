@@ -15,7 +15,7 @@
  "answer": 0,
  "choice_en": true,
  "blank": true,
- "power": "やる気が出ない人へ",
+ "power": "3秒で今日のスタート",
  "teaser": "次：この単語、どう使う？ ▶",
  "teaser_delay": 0.5,
  "ex_head": "start",
@@ -69,5 +69,6 @@
  "q_small_y": 665,
  "blank_size": 140,
  "blank_y": 715,
- "hook": true
+ "hook": true,
+ "callout_pain": "やる気が出ない人へ"
 }

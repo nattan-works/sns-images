@@ -15,12 +15,12 @@
  "answer": 0,
  "choice_en": true,
  "blank": true,
- "power": "計画倒れしがちな人へ",
+ "power": "毎日1語で計画どおり",
  "teaser": "次：この単語、どう使う？ ▶",
  "teaser_delay": 0.5,
  "ex_head": "plan",
- "example_en": "What are your plans for tomorrow?",
- "example_ja": "明日の予定は何？",
+ "example_en": "I have a plan.",
+ "example_ja": "ぼくには計画がある。",
  "ochi": [
   "plan は小さくていいホー🦉",
   "冬休みの計画は1日1語"
@@ -53,12 +53,12 @@
    4.0
   ],
   [
-   "../v22power/voice/1223_e.wav",
+   "voice/1223_e_simple.wav",
    5.2
   ]
  ],
  "karaoke_at": 5.2,
- "karaoke_len": 1.65,
+ "karaoke_len": 0.89,
  "power_word": "冬休み前に！",
  "power_size": 88,
  "power_y": 250,
@@ -69,5 +69,7 @@
  "q_small_y": 665,
  "blank_size": 140,
  "blank_y": 715,
- "hook": true
+ "hook": true,
+ "callout_pain": "計画倒れしがちな人へ",
+ "example_en_old": "What are your plans for tomorrow?"
 }
