@@ -382,11 +382,12 @@ def main():
     if sp.get("teaser"):
         ov_ans_t = True
         ov_ans_nb = mk(lambda c: (draw_question(c, sp, "ans", show_badge=False), draw_choices(c, sp, "ans")))
-        tz = {}  # ▶ のずれごとの札だけの絵（帯 y=260〜390 だけ使う）
+        tz = {}  # ▶ のずれごとの札だけの絵（帯 y=260〜390 だけ使う。dy で札を下げたときは帯も同じだけ下げる 2026-12-20）
+        BY0 = 260 + int(sp.get("dy", 0)); BY1 = BY0 + 130
 
         def teaser_patch(dx):
             if dx not in tz:
-                tz[dx] = mk(lambda c: draw_teaser(c, sp, dx))[260:390].copy()
+                tz[dx] = mk(lambda c: draw_teaser(c, sp, dx))[BY0:BY1].copy()
             return tz[dx]
     t_in = T["ans"] + sp.get("teaser_delay", 0.5)
     ov_ochi = mk(lambda c: draw_ochi(c, sp))
@@ -460,7 +461,7 @@ def main():
                         pt = canvas
                     if al < 1:
                         pt = pt.copy(); pt[:, :, 3] = (pt[:, :, 3].astype(np.uint16) * int(al * 255) // 255).astype(np.uint8)
-                    f[260:390] = over(f[260:390], pt)
+                    f[BY0:BY1] = over(f[BY0:BY1], pt)
             else:
                 f = over(f, ov_ans)
         elif t < T["ochi"]:
