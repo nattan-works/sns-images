@@ -36,3 +36,11 @@
 | 12/23 0:00 | X | 後輩 | `_bgm_v14save` |
 | 12/23 2:00 | インスタ | 後輩 | `_ig_v14save` |
 - `_bgm_v14save` は YouTube 用のループなし版（X・スレッズ用）
+
+## YouTube 入れ替え（2026-12-21 0:00ごろ、パソコンのアプリ内ブラウザ・各日 8:00 公開予約）
+タイトルは「Learning Japanese?」から始める形。説明文の1行目に「Learning Japanese? 🇯🇵」、🔁 Didn't get it? Watch it again! を追加。サムネは前と同じ1秒目（`../v13en/*_cover_v13en.jpg`）。
+| 日 | 新 | 旧（非公開にした） |
+|---|---|---|
+| 12/21 ごちそうさま | XTbK2J_in_Y | m1eln9ogCZw |
+| 12/22 お守り | s7CR2hXEo8w | lG2fDw4A0Fg |
+| 12/23 後輩 | BnvBFk71pu4 | IPalTpwnKKk |
