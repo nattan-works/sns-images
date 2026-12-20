@@ -1,0 +1,212 @@
+[
+ {
+  "id": "1224_arigato",
+  "aid": "h-0004",
+  "word": "ありがとう",
+  "romaji": "arigato",
+  "short": "thank you",
+  "q_big": "ありがとう",
+  "q_small": "arigato means...?",
+  "choices": [
+   "Thank you",
+   "Good night",
+   "Excuse me"
+  ],
+  "answer": 0,
+  "answer_sub": "= thank you",
+  "power": "Talk with Japanese people!",
+  "ptype": "日本人と話せる",
+  "example_ja": "てつだってくれて、ありがとう。",
+  "example_ruby": "てつだってくれて、ありがとう。",
+  "example_en": "Thank you for helping me.",
+  "ochi": [
+   "The gift was…",
+   "more noodles. 🍜"
+  ],
+  "ochi_voice": "Ho ho. The gift was... more noodles!",
+  "send": "Send this to a friend learning Japanese 👀",
+  "request": "send",
+  "q_voice": "Hey! What does arigato mean?",
+  "a_voice": "It means thank you!"
+ },
+ {
+  "id": "1225_ramen",
+  "aid": "c-0011",
+  "word": "ラーメン",
+  "romaji": "ramen",
+  "short": "ramen",
+  "q_big": "ラーメン",
+  "q_small": "ramen is...?",
+  "choices": [
+   "Rice ball",
+   "Noodle soup",
+   "Fried rice"
+  ],
+  "answer": 1,
+  "answer_sub": "= noodle soup",
+  "power": "Must-try in Japan!",
+  "ptype": "訪日",
+  "example_ja": "この店のラーメンは、スープがとてもおいしいです。",
+  "example_ruby": "この店[みせ]のラーメンは、スープがとてもおいしいです。",
+  "example_en": "The ramen at this shop has very tasty soup.",
+  "ochi": [
+   "Kanjii IS ramen.",
+   "Everyone's staring. 😳"
+  ],
+  "ochi_voice": "Ho ho. Wait... I'm ramen too!",
+  "send": "Got it right? Drop a 🍜!",
+  "request": "comment",
+  "q_voice": "Hey! What is ramen?",
+  "a_voice": "It's noodle soup!"
+ },
+ {
+  "id": "1226_sumimasen",
+  "aid": "h-0051",
+  "word": "すみません",
+  "romaji": "sumimasen",
+  "short": "excuse me",
+  "q_big": "すみません",
+  "q_small": "sumimasen means...?",
+  "choices": [
+   "Delicious",
+   "See you",
+   "Excuse me"
+  ],
+  "answer": 2,
+  "answer_sub": "= excuse me / sorry",
+  "power": "Not just \"sorry\" in Japan!",
+  "ptype": "日本人の使い方",
+  "example_ja": "すみません、えきはどこですか。",
+  "example_ruby": "すみません、えきはどこですか。",
+  "example_en": "Excuse me, where is the station?",
+  "ochi": [
+   "Kanjii said it 10 times…",
+   "to a vending machine. 😅"
+  ],
+  "ochi_voice": "Ho ho. Sumimasen, sumimasen... oh, it's a vending machine!",
+  "send": "Send this to a friend going to Japan 👀",
+  "request": "send",
+  "q_voice": "Hey! What does sumimasen mean?",
+  "a_voice": "It means excuse me, or sorry!"
+ },
+ {
+  "id": "1227_sushi",
+  "aid": "c-0007",
+  "word": "寿司",
+  "romaji": "sushi",
+  "short": "sushi",
+  "q_big": "寿司",
+  "q_small": "sushi is...?",
+  "choices": [
+   "Noodle soup",
+   "Rice with fish",
+   "Sweet bean cake"
+  ],
+  "answer": 1,
+  "answer_sub": "= sushi",
+  "power": "Must-know before visiting Japan!",
+  "ptype": "訪日",
+  "example_ja": "回転寿司で好きなネタを選びました。",
+  "example_ruby": "回転寿司[かいてんずし]で好[す]きなネタを選[えら]びました。",
+  "example_en": "I chose my favorite toppings at a conveyor-belt sushi restaurant.",
+  "ochi": [
+   "Kanjii stacked 30 plates.",
+   "Still hungry. 😂"
+  ],
+  "ochi_voice": "Ho ho. Thirty plates... and still hungry!",
+  "send": "Got it right? Drop a 🍣!",
+  "request": "comment",
+  "q_voice": "Hey! What is sushi?",
+  "a_voice": "Rice with fish on top!"
+ },
+ {
+  "id": "1228_konbini",
+  "aid": "t-0046",
+  "word": "コンビニ",
+  "romaji": "konbini",
+  "short": "convenience store",
+  "q_big": "コンビニ",
+  "q_small": "konbini is...?",
+  "choices": [
+   "Train station",
+   "Hot spring",
+   "Convenience store"
+  ],
+  "answer": 2,
+  "answer_sub": "= convenience store",
+  "power": "You'll see this everywhere in Japan!",
+  "ptype": "訪日",
+  "example_ja": "コンビニでおにぎりを買います。",
+  "example_ruby": "コンビニでおにぎりを買[か]います。",
+  "example_en": "I buy rice balls at the convenience store.",
+  "ochi": [
+   "Went in for 1 onigiri…",
+   "came out with 20. 🍙"
+  ],
+  "ochi_voice": "Ho ho. I only wanted one onigiri... I got twenty!",
+  "send": "Send this to a friend going to Japan 👀",
+  "request": "send",
+  "q_voice": "Hey! What is a konbini?",
+  "a_voice": "It's a convenience store!"
+ },
+ {
+  "id": "1229_yabai",
+  "aid": "t-0038",
+  "word": "やばい",
+  "romaji": "yabai",
+  "short": "awesome / terrible",
+  "q_big": "やばい",
+  "q_small": "yabai means...?",
+  "choices": [
+   "Awesome! / Oh no!",
+   "Thank you",
+   "Good morning"
+  ],
+  "answer": 0,
+  "answer_sub": "= awesome! / oh no!",
+  "power": "Heard in every anime!",
+  "ptype": "アニメ・日本人の使い方",
+  "example_ja": "このケーキ、やばい！",
+  "example_ruby": "このケーキ、やばい！",
+  "example_en": "This cake is amazing!",
+  "ochi": [
+   "Kanjii ate the whole cake.",
+   "Yabai. 😱"
+  ],
+  "ochi_voice": "Ho ho. I ate the whole cake... yabai!",
+  "send": "Got it right? Drop a 😱!",
+  "request": "comment",
+  "q_voice": "Hey! What does yabai mean?",
+  "a_voice": "It can mean awesome... or oh no!"
+ },
+ {
+  "id": "1230_oshogatsu",
+  "aid": "c-0036",
+  "word": "お正月",
+  "romaji": "oshogatsu",
+  "short": "New Year",
+  "q_big": "お正月",
+  "q_small": "oshogatsu is...?",
+  "choices": [
+   "Summer festival",
+   "New Year",
+   "Birthday"
+  ],
+  "answer": 1,
+  "answer_sub": "= New Year",
+  "power": "Visiting Japan in January? Know this!",
+  "ptype": "訪日・行事",
+  "example_ja": "お正月は、家族と一緒に過ごします。",
+  "example_ruby": "お正月[しょうがつ]は、家族[かぞく]と一緒[いっしょ]に過[す]ごします。",
+  "example_en": "I spend the New Year holidays with my family.",
+  "ochi": [
+   "Kanjii got super lucky.",
+   "12 years in a row. 🎍"
+  ],
+  "ochi_voice": "Ho ho. Super lucky... twelve years in a row!",
+  "send": "Got it right? Drop a 🎍!",
+  "request": "comment",
+  "q_voice": "Hey! What is oshogatsu?",
+  "a_voice": "It's the New Year!"
+ }
+]

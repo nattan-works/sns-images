@@ -1,0 +1,286 @@
+{
+ "requests": [
+  {
+   "index": 0,
+   "params": {
+    "model": "gpt_image_2_6",
+    "aspect_ratio": "9:16",
+    "use_case": "illustration",
+    "prompt": "Christmas Eve in a snowy shopping street with warm lights. Guru-chan happily hands a small wrapped gift box to Kanjii; Kanjii bows deeply with a big thankful smile; Renge-chan claps. Same characters and same glossy, rich-color illustration style as the first reference image (Kanjii: a red ramen-bowl grandpa with white eyebrows, long noodle beard and a ramen on his head; Guru-chan: round white naruto fishcake with a pink swirl; Renge-chan: a red ramen spoon with a white headband). Use the second reference image as the background place, winter version, soft blurred depth, sparkles. Present-day Japan, late December. Composition for a vertical 9:16 phone video: top 25% is empty plain wall or sky with nothing in it; the three characters stand side by side in one row, full body visible, all inside the band from 26% to 60% of the height, big and centered; below 62% is plain empty floor or ground. No text, no letters, no signs with writing.",
+    "medias": [
+     {
+      "value": "acc8eaae-487a-4337-a570-7d04c2e325c1",
+      "role": "image_references"
+     },
+     {
+      "value": "f8cd687b-e3fe-4a65-a2c9-16c2683689d1",
+      "role": "image_references"
+     }
+    ]
+   }
+  },
+  {
+   "index": 1,
+   "params": {
+    "model": "gpt_image_2_6",
+    "aspect_ratio": "9:16",
+    "use_case": "illustration",
+    "prompt": "Kanjii opens the gift box and finds it is full of ramen noodles; he looks shocked and funny while Guru-chan and Renge-chan laugh. Same characters and same glossy, rich-color illustration style as the first reference image (Kanjii: a red ramen-bowl grandpa with white eyebrows, long noodle beard and a ramen on his head; Guru-chan: round white naruto fishcake with a pink swirl; Renge-chan: a red ramen spoon with a white headband). Use the second reference image as the background place, winter version, soft blurred depth, sparkles. Present-day Japan, late December. Composition for a vertical 9:16 phone video: top 25% is empty plain wall or sky with nothing in it; the three characters stand side by side in one row, full body visible, all inside the band from 26% to 60% of the height, big and centered; below 62% is plain empty floor or ground. No text, no letters, no signs with writing.",
+    "medias": [
+     {
+      "value": "acc8eaae-487a-4337-a570-7d04c2e325c1",
+      "role": "image_references"
+     },
+     {
+      "value": "f8cd687b-e3fe-4a65-a2c9-16c2683689d1",
+      "role": "image_references"
+     }
+    ]
+   }
+  },
+  {
+   "index": 2,
+   "params": {
+    "model": "gpt_image_2_6",
+    "aspect_ratio": "9:16",
+    "use_case": "illustration",
+    "prompt": "A cozy ramen shop counter at night with steam. Guru-chan and Renge-chan slurp big bowls of ramen happily with chopsticks, cheeks full; Kanjii holds chopsticks too. Same characters and same glossy, rich-color illustration style as the first reference image (Kanjii: a red ramen-bowl grandpa with white eyebrows, long noodle beard and a ramen on his head; Guru-chan: round white naruto fishcake with a pink swirl; Renge-chan: a red ramen spoon with a white headband). Use the second reference image as the background place, winter version, soft blurred depth, sparkles. Present-day Japan, late December. Composition for a vertical 9:16 phone video: top 25% is empty plain wall or sky with nothing in it; the three characters stand side by side in one row, full body visible, all inside the band from 26% to 60% of the height, big and centered; below 62% is plain empty floor or ground. No text, no letters, no signs with writing.",
+    "medias": [
+     {
+      "value": "acc8eaae-487a-4337-a570-7d04c2e325c1",
+      "role": "image_references"
+     },
+     {
+      "value": "f8cd687b-e3fe-4a65-a2c9-16c2683689d1",
+      "role": "image_references"
+     }
+    ]
+   }
+  },
+  {
+   "index": 3,
+   "params": {
+    "model": "gpt_image_2_6",
+    "aspect_ratio": "9:16",
+    "use_case": "illustration",
+    "prompt": "Guru-chan and Renge-chan stare at Kanjii (who is himself a ramen bowl) holding chopsticks over him; Kanjii sweats nervously, funny. Same characters and same glossy, rich-color illustration style as the first reference image (Kanjii: a red ramen-bowl grandpa with white eyebrows, long noodle beard and a ramen on his head; Guru-chan: round white naruto fishcake with a pink swirl; Renge-chan: a red ramen spoon with a white headband). Use the second reference image as the background place, winter version, soft blurred depth, sparkles. Present-day Japan, late December. Composition for a vertical 9:16 phone video: top 25% is empty plain wall or sky with nothing in it; the three characters stand side by side in one row, full body visible, all inside the band from 26% to 60% of the height, big and centered; below 62% is plain empty floor or ground. No text, no letters, no signs with writing.",
+    "medias": [
+     {
+      "value": "acc8eaae-487a-4337-a570-7d04c2e325c1",
+      "role": "image_references"
+     },
+     {
+      "value": "f8cd687b-e3fe-4a65-a2c9-16c2683689d1",
+      "role": "image_references"
+     }
+    ]
+   }
+  },
+  {
+   "index": 4,
+   "params": {
+    "model": "gpt_image_2_6",
+    "aspect_ratio": "9:16",
+    "use_case": "illustration",
+    "prompt": "Inside a small Japanese restaurant. Renge-chan politely raises one hand to call the staff, Guru-chan smiles, Kanjii bows a little, polite and friendly mood. Same characters and same glossy, rich-color illustration style as the first reference image (Kanjii: a red ramen-bowl grandpa with white eyebrows, long noodle beard and a ramen on his head; Guru-chan: round white naruto fishcake with a pink swirl; Renge-chan: a red ramen spoon with a white headband). Use the second reference image as the background place, winter version, soft blurred depth, sparkles. Present-day Japan, late December. Composition for a vertical 9:16 phone video: top 25% is empty plain wall or sky with nothing in it; the three characters stand side by side in one row, full body visible, all inside the band from 26% to 60% of the height, big and centered; below 62% is plain empty floor or ground. No text, no letters, no signs with writing.",
+    "medias": [
+     {
+      "value": "acc8eaae-487a-4337-a570-7d04c2e325c1",
+      "role": "image_references"
+     },
+     {
+      "value": "f8cd687b-e3fe-4a65-a2c9-16c2683689d1",
+      "role": "image_references"
+     }
+    ]
+   }
+  },
+  {
+   "index": 5,
+   "params": {
+    "model": "gpt_image_2_6",
+    "aspect_ratio": "9:16",
+    "use_case": "illustration",
+    "prompt": "Kanjii keeps bowing politely again and again to a red drink vending machine on the street, while Guru-chan and Renge-chan face-palm, funny. Same characters and same glossy, rich-color illustration style as the first reference image (Kanjii: a red ramen-bowl grandpa with white eyebrows, long noodle beard and a ramen on his head; Guru-chan: round white naruto fishcake with a pink swirl; Renge-chan: a red ramen spoon with a white headband). Use the second reference image as the background place, winter version, soft blurred depth, sparkles. Present-day Japan, late December. Composition for a vertical 9:16 phone video: top 25% is empty plain wall or sky with nothing in it; the three characters stand side by side in one row, full body visible, all inside the band from 26% to 60% of the height, big and centered; below 62% is plain empty floor or ground. No text, no letters, no signs with writing.",
+    "medias": [
+     {
+      "value": "acc8eaae-487a-4337-a570-7d04c2e325c1",
+      "role": "image_references"
+     },
+     {
+      "value": "f8cd687b-e3fe-4a65-a2c9-16c2683689d1",
+      "role": "image_references"
+     }
+    ]
+   }
+  },
+  {
+   "index": 6,
+   "params": {
+    "model": "gpt_image_2_6",
+    "aspect_ratio": "9:16",
+    "use_case": "illustration",
+    "prompt": "A bright conveyor-belt sushi restaurant counter. The three characters happily pick colorful sushi plates from the moving belt; Kanjii's eyes sparkle. Same characters and same glossy, rich-color illustration style as the first reference image (Kanjii: a red ramen-bowl grandpa with white eyebrows, long noodle beard and a ramen on his head; Guru-chan: round white naruto fishcake with a pink swirl; Renge-chan: a red ramen spoon with a white headband). Use the second reference image as the background place, winter version, soft blurred depth, sparkles. Present-day Japan, late December. Composition for a vertical 9:16 phone video: top 25% is empty plain wall or sky with nothing in it; the three characters stand side by side in one row, full body visible, all inside the band from 26% to 60% of the height, big and centered; below 62% is plain empty floor or ground. No text, no letters, no signs with writing.",
+    "medias": [
+     {
+      "value": "acc8eaae-487a-4337-a570-7d04c2e325c1",
+      "role": "image_references"
+     },
+     {
+      "value": "f8cd687b-e3fe-4a65-a2c9-16c2683689d1",
+      "role": "image_references"
+     }
+    ]
+   }
+  },
+  {
+   "index": 7,
+   "params": {
+    "model": "gpt_image_2_6",
+    "aspect_ratio": "9:16",
+    "use_case": "illustration",
+    "prompt": "Kanjii sits behind a very tall stack of empty sushi plates, proud and full; Guru-chan and Renge-chan are amazed. Same characters and same glossy, rich-color illustration style as the first reference image (Kanjii: a red ramen-bowl grandpa with white eyebrows, long noodle beard and a ramen on his head; Guru-chan: round white naruto fishcake with a pink swirl; Renge-chan: a red ramen spoon with a white headband). Use the second reference image as the background place, winter version, soft blurred depth, sparkles. Present-day Japan, late December. Composition for a vertical 9:16 phone video: top 25% is empty plain wall or sky with nothing in it; the three characters stand side by side in one row, full body visible, all inside the band from 26% to 60% of the height, big and centered; below 62% is plain empty floor or ground. No text, no letters, no signs with writing.",
+    "medias": [
+     {
+      "value": "acc8eaae-487a-4337-a570-7d04c2e325c1",
+      "role": "image_references"
+     },
+     {
+      "value": "f8cd687b-e3fe-4a65-a2c9-16c2683689d1",
+      "role": "image_references"
+     }
+    ]
+   }
+  },
+  {
+   "index": 8,
+   "params": {
+    "model": "gpt_image_2_6",
+    "aspect_ratio": "9:16",
+    "use_case": "illustration",
+    "prompt": "Inside a bright Japanese convenience store. Guru-chan holds an onigiri, Renge-chan holds a warm drink, Kanjii looks around excited at the shelves. Same characters and same glossy, rich-color illustration style as the first reference image (Kanjii: a red ramen-bowl grandpa with white eyebrows, long noodle beard and a ramen on his head; Guru-chan: round white naruto fishcake with a pink swirl; Renge-chan: a red ramen spoon with a white headband). Use the second reference image as the background place, winter version, soft blurred depth, sparkles. Present-day Japan, late December. Composition for a vertical 9:16 phone video: top 25% is empty plain wall or sky with nothing in it; the three characters stand side by side in one row, full body visible, all inside the band from 26% to 60% of the height, big and centered; below 62% is plain empty floor or ground. No text, no letters, no signs with writing.",
+    "medias": [
+     {
+      "value": "acc8eaae-487a-4337-a570-7d04c2e325c1",
+      "role": "image_references"
+     },
+     {
+      "value": "ac1d25ee-4de8-4cd5-a29f-77f1660baa74",
+      "role": "image_references"
+     }
+    ]
+   }
+  },
+  {
+   "index": 9,
+   "params": {
+    "model": "gpt_image_2_6",
+    "aspect_ratio": "9:16",
+    "use_case": "illustration",
+    "prompt": "Kanjii walks out of the convenience store carrying a huge pile of onigiri in his arms; Guru-chan and Renge-chan are shocked. Same characters and same glossy, rich-color illustration style as the first reference image (Kanjii: a red ramen-bowl grandpa with white eyebrows, long noodle beard and a ramen on his head; Guru-chan: round white naruto fishcake with a pink swirl; Renge-chan: a red ramen spoon with a white headband). Use the second reference image as the background place, winter version, soft blurred depth, sparkles. Present-day Japan, late December. Composition for a vertical 9:16 phone video: top 25% is empty plain wall or sky with nothing in it; the three characters stand side by side in one row, full body visible, all inside the band from 26% to 60% of the height, big and centered; below 62% is plain empty floor or ground. No text, no letters, no signs with writing.",
+    "medias": [
+     {
+      "value": "acc8eaae-487a-4337-a570-7d04c2e325c1",
+      "role": "image_references"
+     },
+     {
+      "value": "ac1d25ee-4de8-4cd5-a29f-77f1660baa74",
+      "role": "image_references"
+     }
+    ]
+   }
+  },
+  {
+   "index": 10,
+   "params": {
+    "model": "gpt_image_2_6",
+    "aspect_ratio": "9:16",
+    "use_case": "illustration",
+    "prompt": "A cozy Japanese living room with a kotatsu. A big beautiful strawberry shortcake sits on the kotatsu; all three characters gasp with sparkling eyes, amazed. Same characters and same glossy, rich-color illustration style as the first reference image (Kanjii: a red ramen-bowl grandpa with white eyebrows, long noodle beard and a ramen on his head; Guru-chan: round white naruto fishcake with a pink swirl; Renge-chan: a red ramen spoon with a white headband). Use the second reference image as the background place, winter version, soft blurred depth, sparkles. Present-day Japan, late December. Composition for a vertical 9:16 phone video: top 25% is empty plain wall or sky with nothing in it; the three characters stand side by side in one row, full body visible, all inside the band from 26% to 60% of the height, big and centered; below 62% is plain empty floor or ground. No text, no letters, no signs with writing.",
+    "medias": [
+     {
+      "value": "acc8eaae-487a-4337-a570-7d04c2e325c1",
+      "role": "image_references"
+     },
+     {
+      "value": "07fb7473-60d4-4010-87f3-3e59aa24a757",
+      "role": "image_references"
+     }
+    ]
+   }
+  },
+  {
+   "index": 11,
+   "params": {
+    "model": "gpt_image_2_6",
+    "aspect_ratio": "9:16",
+    "use_case": "illustration",
+    "prompt": "The cake plate is empty and Kanjii has white cream on his beard, looking guilty; Guru-chan and Renge-chan stare in shock. Same characters and same glossy, rich-color illustration style as the first reference image (Kanjii: a red ramen-bowl grandpa with white eyebrows, long noodle beard and a ramen on his head; Guru-chan: round white naruto fishcake with a pink swirl; Renge-chan: a red ramen spoon with a white headband). Use the second reference image as the background place, winter version, soft blurred depth, sparkles. Present-day Japan, late December. Composition for a vertical 9:16 phone video: top 25% is empty plain wall or sky with nothing in it; the three characters stand side by side in one row, full body visible, all inside the band from 26% to 60% of the height, big and centered; below 62% is plain empty floor or ground. No text, no letters, no signs with writing.",
+    "medias": [
+     {
+      "value": "acc8eaae-487a-4337-a570-7d04c2e325c1",
+      "role": "image_references"
+     },
+     {
+      "value": "07fb7473-60d4-4010-87f3-3e59aa24a757",
+      "role": "image_references"
+     }
+    ]
+   }
+  },
+  {
+   "index": 12,
+   "params": {
+    "model": "gpt_image_2_6",
+    "aspect_ratio": "9:16",
+    "use_case": "illustration",
+    "prompt": "New Year's visit at a Japanese shrine with a torii gate and kadomatsu decorations, light snow. The three characters stand together and bow to pray, happy festive mood. Same characters and same glossy, rich-color illustration style as the first reference image (Kanjii: a red ramen-bowl grandpa with white eyebrows, long noodle beard and a ramen on his head; Guru-chan: round white naruto fishcake with a pink swirl; Renge-chan: a red ramen spoon with a white headband). Use the second reference image as the background place, winter version, soft blurred depth, sparkles. Present-day Japan, late December. Composition for a vertical 9:16 phone video: top 25% is empty plain wall or sky with nothing in it; the three characters stand side by side in one row, full body visible, all inside the band from 26% to 60% of the height, big and centered; below 62% is plain empty floor or ground. No text, no letters, no signs with writing.",
+    "medias": [
+     {
+      "value": "acc8eaae-487a-4337-a570-7d04c2e325c1",
+      "role": "image_references"
+     },
+     {
+      "value": "758f124d-2253-4049-b703-612849ba8f8f",
+      "role": "image_references"
+     }
+    ]
+   }
+  },
+  {
+   "index": 13,
+   "params": {
+    "model": "gpt_image_2_6",
+    "aspect_ratio": "9:16",
+    "use_case": "illustration",
+    "prompt": "Kanjii jumps for joy holding a paper fortune slip (blank paper, no writing) high above his head; Guru-chan and Renge-chan cheer. Same characters and same glossy, rich-color illustration style as the first reference image (Kanjii: a red ramen-bowl grandpa with white eyebrows, long noodle beard and a ramen on his head; Guru-chan: round white naruto fishcake with a pink swirl; Renge-chan: a red ramen spoon with a white headband). Use the second reference image as the background place, winter version, soft blurred depth, sparkles. Present-day Japan, late December. Composition for a vertical 9:16 phone video: top 25% is empty plain wall or sky with nothing in it; the three characters stand side by side in one row, full body visible, all inside the band from 26% to 60% of the height, big and centered; below 62% is plain empty floor or ground. No text, no letters, no signs with writing.",
+    "medias": [
+     {
+      "value": "acc8eaae-487a-4337-a570-7d04c2e325c1",
+      "role": "image_references"
+     },
+     {
+      "value": "758f124d-2253-4049-b703-612849ba8f8f",
+      "role": "image_references"
+     }
+    ]
+   }
+  }
+ ],
+ "keys": [
+  "1224_arigato_scene",
+  "1224_arigato_ochi",
+  "1225_ramen_scene",
+  "1225_ramen_ochi",
+  "1226_sumimasen_scene",
+  "1226_sumimasen_ochi",
+  "1227_sushi_scene",
+  "1227_sushi_ochi",
+  "1228_konbini_scene",
+  "1228_konbini_ochi",
+  "1229_yabai_scene",
+  "1229_yabai_ochi",
+  "1230_oshogatsu_scene",
+  "1230_oshogatsu_ochi"
+ ]
+}

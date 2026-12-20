@@ -1,0 +1,79 @@
+{
+ "accent": "#E53935",
+ "q_badge": "3-sec quiz",
+ "badge_en": true,
+ "q_big": "やばい",
+ "q_big_size": 165,
+ "q_small": "yabai means...?",
+ "q_small_size": 74,
+ "sub_en": true,
+ "answer_sub": "= awesome! / oh no!",
+ "choices": [
+  "Awesome! / Oh no!",
+  "Thank you",
+  "Good morning"
+ ],
+ "answer": 0,
+ "choice_en": true,
+ "ex_overlay_dir": "frames/1229_yabai",
+ "ochi": [
+  "Kanjii ate the whole cake.",
+  "Yabai. 😱"
+ ],
+ "ochi_en": true,
+ "send": "Got it right? Drop a 😱!",
+ "scene": "scene/yabai.mp4",
+ "ochi_img": "scene/yabai_ochi.mp4",
+ "bgm": "../../scripts/bgm/bgm_kanjii.wav",
+ "bgm_vol": 0.14,
+ "T": {
+  "cd": 0.0,
+  "ans": 3.0,
+  "ex": 6.94,
+  "ochi": 9.4,
+  "end": 13.89
+ },
+ "voices": [
+  [
+   "voice/yabai_q.wav",
+   0.05
+  ],
+  [
+   "voice/yabai_a.wav",
+   3.05
+  ],
+  [
+   "voice/yabai_e.wav",
+   6.99
+  ],
+  [
+   "voice/yabai_ochi.wav",
+   9.5
+  ]
+ ],
+ "karaoke_at": 7.04,
+ "karaoke_len": 1.96,
+ "request": "comment",
+ "teaser": "Next: How do you use it? ▶",
+ "teaser_delay": 0.5,
+ "power": "Heard in every anime!",
+ "power_word": null,
+ "power_size": 74,
+ "power_y": 222,
+ "cd_keep_badge": true,
+ "hook": true,
+ "q_big_y": 460,
+ "q_small_y": 628,
+ "scene_shift": 420,
+ "power_type": "アニメ・日本人の使い方",
+ "choices_col": true,
+ "choice_size": 56,
+ "choice_h": 92,
+ "choices_y": 688,
+ "voice_cast": {
+  "れんげ（問い・アメリカ英語）": "Juno a3ce02fe-4d3e-55bc-b4d4-a4801b9acdb4",
+  "ぐる（答え・イギリス英語）": "Maeve 64cf4f1a-61c8-5938-9aea-83d12b2e1d13",
+  "かんじい（オチ）": "Holden 3c9d6053-6334-592c-8997-4e325286af3f",
+  "単語・例文": "アプリの音声（日本語）"
+ }
+}

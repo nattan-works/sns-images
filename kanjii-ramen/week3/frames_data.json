@@ -1,0 +1,114 @@
+[
+ {
+  "id": "1224_arigato",
+  "word": "ありがとう",
+  "romaji": "arigato",
+  "short": "thank you",
+  "choices": [
+   "Thank you",
+   "Good night",
+   "Excuse me"
+  ],
+  "answer": 0,
+  "example_ja": "てつだってくれて、ありがとう。",
+  "example_en": "Thank you for helping me.",
+  "example_ruby": "てつだってくれて、ありがとう。",
+  "ochi": "The gift was… more noodles. 🍜"
+ },
+ {
+  "id": "1225_ramen",
+  "word": "ラーメン",
+  "romaji": "ramen",
+  "short": "ramen",
+  "choices": [
+   "Noodle soup",
+   "Rice ball",
+   "Fried rice"
+  ],
+  "answer": 0,
+  "example_ja": "この店のラーメンは、スープがとてもおいしいです。",
+  "example_en": "The ramen at this shop has very tasty soup.",
+  "example_ruby": "この店[みせ]のラーメンは、スープがとてもおいしいです。",
+  "ochi": "Kanjii IS ramen. Everyone's staring. 😳"
+ },
+ {
+  "id": "1226_sumimasen",
+  "word": "すみません",
+  "romaji": "sumimasen",
+  "short": "excuse me",
+  "choices": [
+   "Excuse me",
+   "Delicious",
+   "See you"
+  ],
+  "answer": 0,
+  "example_ja": "すみません、えきはどこですか。",
+  "example_en": "Excuse me, where is the station?",
+  "example_ruby": "すみません、えきはどこですか。",
+  "ochi": "Kanjii said it 10 times… to a vending machine. 😅"
+ },
+ {
+  "id": "1227_sushi",
+  "word": "寿司",
+  "romaji": "sushi",
+  "short": "sushi",
+  "choices": [
+   "Rice with fish",
+   "Noodle soup",
+   "Sweet bean cake"
+  ],
+  "answer": 0,
+  "example_ja": "回転寿司で好きなネタを選びました。",
+  "example_en": "I chose my favorite toppings at a conveyor-belt sushi restaurant.",
+  "example_ruby": "回転寿司[かいてんずし]で好[す]きなネタを選[えら]びました。",
+  "ochi": "Kanjii stacked 30 plates. Still hungry. 😂"
+ },
+ {
+  "id": "1228_konbini",
+  "word": "コンビニ",
+  "romaji": "konbini",
+  "short": "convenience store",
+  "choices": [
+   "Convenience store",
+   "Train station",
+   "Hot spring"
+  ],
+  "answer": 0,
+  "example_ja": "コンビニでおにぎりを買います。",
+  "example_en": "I buy rice balls at the convenience store.",
+  "example_ruby": "コンビニでおにぎりを買[か]います。",
+  "ochi": "Went in for 1 onigiri… came out with 20. 🍙"
+ },
+ {
+  "id": "1229_yabai",
+  "word": "やばい",
+  "romaji": "yabai",
+  "short": "awesome / terrible",
+  "choices": [
+   "Awesome! / Oh no!",
+   "Thank you",
+   "Good morning"
+  ],
+  "answer": 0,
+  "example_ja": "このケーキ、やばい！",
+  "example_en": "This cake is amazing!",
+  "example_ruby": "このケーキ、やばい！",
+  "ochi": "Kanjii ate the whole cake. Yabai. 😱"
+ },
+ {
+  "id": "1230_oshogatsu",
+  "word": "お正月",
+  "romaji": "oshogatsu",
+  "short": "New Year",
+  "choices": [
+   "New Year",
+   "Summer festival",
+   "Birthday"
+  ],
+  "answer": 0,
+  "example_ja": "お正月は、家族と一緒に過ごします。",
+  "example_en": "I spend the New Year holidays with my family.",
+  "example_ruby": "お正月[しょうがつ]は、家族[かぞく]と一緒[いっしょ]に過[す]ごします。",
+  "ochi": "Kanjii got super lucky. 12 years in a row. 🎍"
+ }
+]
