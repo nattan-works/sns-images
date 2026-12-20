@@ -1,0 +1,37 @@
+# ここから読む（今使うものの一覧）
+
+2026-12-20 に整理しました。**ここに書いてあるものだけが「今の形」**です。迷ったらここに戻ってください。
+週づくり・振り返り・Duet など、だれが作業するときも最初にこれを読みます。
+
+## 1. 方針と型（まずこの3つ）
+| ファイル | 中身 |
+|---|---|
+| `SNS-STRATEGY.md` | 何をねらうか（方針・今わかっていること） |
+| `VIDEO-RULES.md` | 動画の型（1秒目・黄色の札・パワーワード・本数など。たんごろう・かんじい共通） |
+| `tangoro/HOWTO-weekly.md` | たんごろうの毎週の手順と、YouTube ショートの作り方（まとめ） |
+
+かんじいの毎週の手順は `kanjii-ramen` リポジトリの `docs/sns-weekly.md`。
+
+## 2. 今の見本（新しい週はここをコピーして作る）
+| アプリ | 今の見本 | 作るスクリプト |
+|---|---|---|
+| たんごろう | `tangoro/2026-12-21/v24call/`（spec の json） | `scripts/quiz-min/build_min.py spec.json 出力.mp4`（YouTube は BGM あり、インスタは `--no-bgm`） |
+| かんじい | `kanjii-ramen/week2/v13en/`（3択＋英語の声。前の形 v11call・v12merit も同じ週にある） | 同じ `scripts/quiz-min/build_min.py` |
+
+- YouTube のループの終わり方：`scripts/yt-loop/loop_end.sh`
+- BGM：`scripts/bgm/`、効果音：`scripts/sfx/`
+- 見本の spec は、同じ週の古い版のフォルダ（`tangoro/2026-12-21/v22power`、`tangoro/2026-12-14/v15edo`、`kanjii-ramen/week2/v8min`）の絵や声を使っている。**この3つは動かさない・消さない**
+- `scripts/` のほかのファイル（reel_v5・reel_v6・kanjii_quiz_ill・buffer/ など）は前の形の道具。新しく作るときは使わない
+
+## 3. 背景・キャラ・決まり
+- たんごろうの世界：`tangoro/WORLD.md`、背景 `tangoro/world/`、ブランド `tangoro/brand/`
+- かんじいの世界：`kanjii-ramen/world/WORLD.md`、背景 `kanjii-ramen/world/`
+- 隠れる範囲のガイド：`kanjii-ramen/guide/`
+- YouTube の説明欄のひな形：`youtube/upload_default_description.md`、チャンネル説明 `youtube/channel_description_v4.md`
+
+## 4. 振り返り
+- `tangoro/reviews/NEXT.md`（次の週に活かすこと）と `tangoro/reviews/` の各週のまとめ
+
+## 5. 古いもの
+- `archive/` に、今は使わない昔の週・昔の版をそのままの場所の形で移しました（中身は `archive/README.md`）。**新しく作るときは見ない**
+- 今の週のフォルダ（`tangoro/2026-12-14`・`2026-12-21`・`kanjii-ramen/week2`）に残っている版のフォルダは、予約・見本・分析で使っているもの
