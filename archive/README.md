@@ -18,6 +18,8 @@
 - kanjii-ramen/week1-v2
 - kanjii-ramen/week1-v6-old
 - tangoro/2026-12-14/threads-edo
+- tangoro/2026-12-21/v22power の古い動画・設定（mp4・json・old/）※絵と声（ill・voice）は v24call が使うので元の場所に残す（2026-12-20）
+- scripts/yt-loop/replace_2026-12-14.json（12/14の差し替えで使った古い説明文。夏の例文が入っていた）（2026-12-20）
 - tangoro/2026-12-14/v16
 - tangoro/2026-12-14/v16bgm
 - tangoro/2026-12-14/v16hook

@@ -20,7 +20,7 @@
 
 - YouTube のループの終わり方：`scripts/yt-loop/loop_end.sh`
 - BGM：`scripts/bgm/`、効果音：`scripts/sfx/`
-- 見本の spec は、同じ週の古い版のフォルダ（`tangoro/2026-12-21/v22power`、`tangoro/2026-12-14/v15edo`、`kanjii-ramen/week2/v8min`）の絵や声を使っている。**この3つは動かさない・消さない**
+- 見本の spec は、同じ週の古い版のフォルダ（`tangoro/2026-12-21/v22power`、`tangoro/2026-12-14/v15edo`、`kanjii-ramen/week2/v8min`）の絵や声を使っている。**この3つは動かさない・消さない**（v22power は古い動画・設定を archive へ移し、絵と声だけ残した。2026-12-20）
 - `scripts/` のほかのファイル（reel_v5・reel_v6・kanjii_quiz_ill・buffer/ など）は前の形の道具。新しく作るときは使わない
 
 ## 3. 背景・キャラ・決まり
