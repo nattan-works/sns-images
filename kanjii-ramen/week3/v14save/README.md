@@ -16,3 +16,20 @@
 
 - 直した所：コンビニの例文ページは題字「= convenience store」が左右で切れていた（前の版から）→ `fix_konbini.py` で縮めた。ラーメンは例文カードが高いので予告の札を下げた（y 812）
 - 作り方：`make_week.py` → `fix_konbini.py` → `build_all.sh`。確認用：`week_check.jpg`（1秒目・例文・インスタの最後・X/YouTubeの最後）
+
+## 予約の差し替え（2026-12-21、本人「OKこれで差し替え」）
+### Buffer（時間・曲・表紙1200msはそのまま）
+- インスタ7本：`_ig_v14save`。投稿文に保存の一言を1行足した
+- X7本：答え（2つ目）の動画を `_bgm_v14save` に
+- Threads：動画の日（12/24・26・28・30）を `_bgm_v14save` に。画像の日（12/25・27・29）はそのまま
+### YouTube（各日8:00公開予約。タイトルは「Learning Japanese?」から）
+| 日 | 新 | 旧（非公開にした。消していない） |
+|---|---|---|
+| 12/24 ありがとう | kYj09nKEhL8 | 7I-hZxAhGjo |
+| 12/25 ラーメン | E6-6A5ucdPU | lrtxOUEcY0I |
+| 12/26 すみません | zFYV4fHsn84 | ajfrGYnG-zw |
+| 12/27 寿司 | XLUSNMer4rM | -N-GvQGyfQY |
+| 12/28 コンビニ | MgptDQdD_5I | O8CVYvxAqYU |
+| 12/29 やばい | WFowc4A2rSI | FWjzCMCaX_0 |
+| 12/30 お正月 | kXEqE8fbQh4 | zJBnmyuaCqM |
+- Studioのコツ：日付はカレンダーを押すより「2026/12/25」と打ち込むほうが確実。時刻は欄を1回押してから全選択して打つ
