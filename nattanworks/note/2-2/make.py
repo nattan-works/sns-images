@@ -1,6 +1,6 @@
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 W,H=1280,670
-src=Image.open('a.png').convert('RGB')
+src=Image.open('g1.png').convert('RGB')
 sw,sh=src.size
 # scale to width W, crop vertically (keep a bit more of the bottom floor)
 s=W/sw; im=src.resize((W,round(sh*s)),Image.LANCZOS)
