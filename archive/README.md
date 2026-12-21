@@ -40,3 +40,7 @@
 - youtube/buffer_schedule_youtube_intro.py
 - youtube/buffer_schedule_youtube_tangoro.py
 - tangoro/2026-12-14 の投稿済みの古い版の動画（v6・v7・v9・v10main・v12）と、tangoro/2026-12-21 の v13 の動画
+- kanjii-ramen/week2 の v6・v9power・v10hook・v11call・v12merit と、week2 直下の動画（mp4）（2026-12-21）
+- kanjii-ramen/week2/v13en と kanjii-ramen/week3/out の前の版の動画（mp4）。声・表紙・設定は今の形（v14save）が使うので元の場所に残す（2026-12-21）
+  - YouTube で非公開だった前の版10本（12/21〜30）は、本人OKで2026-12-21に YouTube から消した。動画の元はここにある
+- v6loop は 12/22 の効果の分析で使うので、まだ動かしていない

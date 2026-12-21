@@ -16,12 +16,12 @@
 | アプリ | 今の見本 | 作るスクリプト |
 |---|---|---|
 | たんごろう | `tangoro/2026-12-21/v24call/`（spec の json） | `scripts/quiz-min/build_min.py spec.json 出力.mp4`（YouTube は BGM あり、インスタは `--no-bgm`） |
-| かんじい | `kanjii-ramen/week2/v13en/`（3択＋英語の声。前の形 v11call・v12merit も同じ週にある） | 同じ `scripts/quiz-min/build_min.py` |
+| かんじい | `kanjii-ramen/week3/v14save/`（3択＋英語の声＋最後の予告と「わからなかったら」の一言。作り方は同じ場所の `make_week.py`・README） | 同じ `scripts/quiz-min/build_min.py` |
 
 - たんごろうの語源回（月・水・金）の見本：`tangoro/gogen-trial/`（telescope、spec の `parts`）
 - YouTube のループの終わり方：`scripts/yt-loop/loop_end.sh`
 - BGM：`scripts/bgm/`、効果音：`scripts/sfx/`
-- 見本の spec は、同じ週の古い版のフォルダ（`tangoro/2026-12-21/v22power`、`tangoro/2026-12-14/v15edo`、`kanjii-ramen/week2/v8min`）の絵や声を使っている。**この3つは動かさない・消さない**（v22power は古い動画・設定を archive へ移し、絵と声だけ残した。2026-12-20）
+- 見本の spec は、同じ週の古い版のフォルダ（`tangoro/2026-12-21/v22power`、`tangoro/2026-12-14/v15edo`、`kanjii-ramen/week2/v8min`・`kanjii-ramen/week2/v13en` の声と表紙）の絵や声を使っている。**この4つは動かさない・消さない**（v22power は古い動画・設定を archive へ移し、絵と声だけ残した。2026-12-20）
 - `scripts/` のほかのファイル（reel_v5・reel_v6・kanjii_quiz_ill・buffer/ など）は前の形の道具。新しく作るときは使わない
 
 ## 3. 背景・キャラ・決まり
