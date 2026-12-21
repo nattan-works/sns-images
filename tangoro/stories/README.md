@@ -8,3 +8,7 @@
 ## ハイライト「クイズ」の表紙（2026-12-21）
 本人「クイズといてるようなアイコンかな」。たんごろうが机でクイズを考え、ほーちゃんが応援。Nano Banana 3（参考 ref_tangoro・ref_owl）。
 - `highlight_quiz_cover.jpg`：表紙用（1080×1920、真ん中に絵。丸く切っても収まる）／`highlight_quiz_raw.png`：元の絵
+
+## 実施（2026-12-21 午前、本人）
+- 1221_story_goal を投稿：クイズのスタンプは出なかったので**アンケート**（goal／gold／gift）、**リンク**のスタンプで目標のリール（https://www.instagram.com/reel/DhKpWeUhQFO/）へ
+- ハイライト「**クイズ**」を作って入れ、表紙を highlight_quiz_cover.jpg にした。これからクイズのストーリーはここに足していく
