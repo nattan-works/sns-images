@@ -6,5 +6,6 @@
 - 声：ほーちゃん Luna／quickly はアプリの声（Kokoro af_bella）／例文 Zoe／たんごろう VOICEVOX:白上虎太郎（投稿文にクレジットが必要）
 - 作り方：make/ を作業フォルダに置き、tangorou-web の yukigassen/art.js・img/*.webp と npm の @fontsource/mochiy-pop-one・m-plus-rounded-1c を並べる → `python3 rec.py v.mp4` → `python3 audio.py` → ffmpeg で合わせる。単語は scene.html の W、時間は T と audio.py を変える
 - 冒頭だけ「遊びながら英単語 覚えちゃった！」がぱっと出て、約1.4秒でぱっと消える版（2026-12-22 本人「出しっぱなしじゃなくてぱっと出てぱっと消えて」）：`quickly_game_pop_bgm.mp4`、make/scene_pop.html・audio_pop.py。「この敵、〜」と「きかない！」は外し、1発目から命中。見本。採用はまだ
-- **いちばん新しい見本**（2026-12-22 本人案「今日の英単語で、敵を倒せ！」＋「ほーちゃんも登場させて」）：`quickly_today_hochan_bgm.mp4`、make/scene_today.html・audio_pop.py。冒頭の言葉は HOOK（毎日変える）、単語は W。冒頭は約1.4秒で消える。ほーちゃんは町の中でずっと横にいて、問題を出し、命中で跳ねる。採用はまだ
+- **いちばん新しい見本**（2026-12-22 本人案「今日の英単語で、敵を倒せ！」＋「ほーちゃんも登場させて」）：`quickly_today_onegai_bgm.mp4`、make/scene_today.html・audio_pop.py。冒頭の言葉は HOOK（毎日変える）、単語は W。冒頭は約1.4秒で消える。ほーちゃんは町の中でずっと横にいて、問題を出し、命中で跳ねる。採用はまだ
 - パワーワードは毎日変えて順に出していく（2026-12-22 本人）
+- 必ず入れるもの（2026-12-22 本人「紹介・保存など必要事項は入れておきたい」）：最後の約2.7秒に「友だちにも出してみて」「わからなかったら保存」＋ほーちゃんの保存の声。全体15.4秒。投稿文は caption_ig.txt（フォロー・コメント・アプリの案内・声のクレジットは投稿文に入れる）

@@ -1,6 +1,6 @@
 # 声・効果音・BGM を重ねて mix.wav を作る（時間は scene.html の T と同じにする）
 import numpy as np,subprocess,os,wave
-SR=44100;D=12.6;V=os.path.join(os.path.dirname(os.path.abspath(__file__)),"../voice/");BG=os.path.join(V,"../../../../scripts/bgm/bgm_tangoro.wav")
+SR=44100;D=15.4;V=os.path.join(os.path.dirname(os.path.abspath(__file__)),"../voice/");BG=os.path.join(V,"../../../../scripts/bgm/bgm_tangoro.wav")
 mix=np.zeros(int(SR*D));vo=np.zeros_like(mix)
 def add(b,a,t,v=1):
     i=int(t*SR);n=min(len(a),len(b)-i);b[i:i+n]+=a[:n]*v
@@ -18,9 +18,9 @@ for t in (1.5,2.5,3.5,7.05,8.05): add(mix,tone(1050,.07),t,.16)      # カウン
 for t in (4.58,9.13): add(mix,tone(420,.2,900),t,.13)                # 投げる
 hit(4.82);hit(9.37,1.25)
 for k,f in enumerate((523,659,784,1047)): add(mix,tone(f,.12 if k<3 else .4),9.5+.08*k,.12)
-add(mix,tone(420,.16,900),12.45,.12)
-for f,t in (("quickly_q_hochan.wav",1.47),("quickly.mp3",4.84),("quickly_e.wav",5.75),("quickly.mp3",9.4),("tan_oboechatta.ogg",9.95)): add(vo,norm(rd(V+f)),t)
-b=norm(rd(BG),.12)[:len(mix)];b=np.pad(b,(0,len(mix)-len(b)));k=np.ones(4410)/4410
+add(mix,tone(420,.16,900),15.25,.12)
+for f,t in (("quickly_q_hochan.wav",1.47),("quickly.mp3",4.84),("quickly_e.wav",5.75),("quickly.mp3",9.4),("tan_oboechatta.ogg",9.9),("save_ho_mikaesu_short.wav",12.08)): add(vo,norm(rd(V+f)),t)
+b=norm(rd(BG),.12);b=np.tile(b,int(np.ceil(len(mix)/len(b))))[:len(mix)];b=np.pad(b,(0,len(mix)-len(b)));k=np.ones(4410)/4410
 duck=1-.45*np.clip(np.convolve(np.abs(vo),k,"same")/.05,0,1);x=vo+mix+b*.28*duck
 x=np.tanh(x*1.5)*.62;print("peak",abs(x).max())
 w=wave.open("mix.wav","wb");w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((x*32767).astype("<i2").tobytes());w.close()
