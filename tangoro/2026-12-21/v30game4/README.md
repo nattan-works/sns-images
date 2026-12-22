@@ -32,7 +32,7 @@ _ig＝BGMなし（インスタは Buffer で曲を付ける）、_bgm＝BGMあ�
 ## YouTube（Studio、全部 20:00。前の版は非公開で残した）
 | 日 | 今の版 | 前の版 |
 |---|---|---|
-| 12/22 | TlQWWMfQohI | epE4WR-cwtE・jNCMDOeB9wk・eGFJInj602A |
+| 12/22 | eVnS4RMfpIA | TlQWWMfQohI（札が1枚足りない版）・epE4WR-cwtE・jNCMDOeB9wk・eGFJInj602A |
 | 12/23 | tBnkyM6IdsQ | iPJ6PX9sdQo・LPEjJbnBOM0・MRi3jKm0ypg |
 | 12/24 | aXZGLKW427A | 2--NtJG3eh4・b-wHOA09Bzo・pUDmWyyZd4Q |
 | 12/25 | HjIwfairY3g | JsdE0KQdzsE・x_REe-L28x8・AHnXCHa2D-I |
