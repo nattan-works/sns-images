@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 import shutil
 DAY=sys.argv.pop(1);C=json.load(open("days.json"))[DAY];BASE="/home/claude/sns-images/tangoro/2026-12-21/"
 WORD,JA,PREV=C["en"],C["ja"],C["prev"][0]
-HOOK=["今日の英単語ゲーム｜"+C["grade"]]+C["hook"]+[C["end"]]
+HOOK=["今日の英単語｜"+C["grade"]]+C["hook"]+[C["end"]]
 SITE="site_"+DAY;shutil.rmtree(SITE,ignore_errors=True);shutil.copytree("site",SITE,symlinks=True)
 w=lambda i,e,j,x="It.",y="。":dict(id=i,word=e,ja=j,ex=x,exja=y)
 json.dump({"sets":[{"from":"2020-01-01T00:00:00+09:00","game":"yukigassen","label":"a","words":[w("p",*C["prev"]),w("q",WORD,JA,C["ex"],C["exja"])]+[w(k,*d) for k,d in zip("abc",C["dec"])],"extra":[]}]},open(SITE+"/try/week.json","w"))
