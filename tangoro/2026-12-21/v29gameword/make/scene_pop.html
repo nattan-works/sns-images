@@ -4,8 +4,7 @@
 // ===== 1語ごとに変えるところ =====
 const W={en:"quickly",ja:"はやく",hint:[0],ex:"Come here quickly!",exja:"はやくこっちに来て！",grade:"中2英単語"};
 const T={bounce:.25,q:1.42,thr:4.5,hit:4.82,ex:5.55,exv:5.75,exlen:.78,again:7.0,thr2:9.05,hit2:9.37,got:9.75,out:11.85,D:12.6};
-const BAN="遊びながら英単語、覚えちゃった！";const DY=40; // 上に出しっぱなしの帯
-const HOOK=["この敵、","英単語でしか倒せない。"];
+const HOOK=["遊びながら英単語","覚えちゃった！"]; // ぱっと出て、ぱっと消える
 // ==================================
 const g=document.getElementById("c").getContext("2d"),VW=390,U=1080/VW,H=1920/U,K="#1d1a2c",RED="#d8382f",NAVY="#26346b",GOLD="#ffd24a";
 const P="'Mochiy Pop One','Noto Color Emoji'",M="800 %px 'M PLUS Rounded 1c','Noto Color Emoji'";
@@ -24,10 +23,10 @@ function txt(s,x,y,size,col,{f=0,al="center",out=0,oc=K}={}){g.font=f?M.replace(
 function at(x,y,s,fn){if(s<=0)return;g.save();g.translate(x,y);g.scale(s,s);fn();g.restore()}
 function burst(t0,t,x,y,n,pw){const u=t-t0;if(u<0||u>.7)return;g.globalAlpha=1-u/.7;for(const b of BITS.slice(0,n)){g.fillStyle="#fff";g.strokeStyle="#8fb2d3";g.lineWidth=1.5;g.beginPath();g.arc(x+b.vx*u*pw,y+b.vy*u*pw+330*u*u,b.r*Math.sqrt(pw),0,7);g.fill();g.stroke()}g.globalAlpha=1}
 function star(t0,t,x,y){const u=(t-t0)/.22;if(u<0||u>1)return;g.save();g.translate(x,y);g.globalAlpha=1-u;g.fillStyle=GOLD;g.strokeStyle=K;g.lineWidth=3;g.beginPath();for(let i=0;i<24;i++){const r=(i%2?46:96)*(.6+u*.7),a=i*TAU/24;g.lineTo(Math.cos(a)*r,Math.sin(a)*r)}g.closePath();g.fill();g.stroke();g.restore()}
-const GY=H*.435+30,HX=80,HY=H*.755+24,BX=278,BY=H*.665+30;
+const GY=H*.435,HX=80,HY=H*.755,BX=278,BY=H*.665;
 function cells(cy,show,col){const n=W.en.length,w=Math.min(43,(330-(n-1)*5)/n),x0=195-(n*w+(n-1)*5)/2;[...W.en].forEach((ch,i)=>{const x=x0+i*(w+5);box(x,cy-25,w,50,9,"#fff",3);if(show(i))txt(ch,x+w/2,cy-1,34,col(i))})}
 function ring(x,y,n,p){g.beginPath();g.arc(x,y,23,0,7);g.fillStyle="#fff";g.fill();g.lineWidth=6;g.strokeStyle="#e3e6ee";g.stroke();g.strokeStyle=RED;g.beginPath();g.arc(x,y,23,-Math.PI/2,-Math.PI/2+TAU*p);g.stroke();txt(n,x,y,25,RED)}
-function hook(k){at(195,112+DY,k,()=>{const w=130;box(-w/2,-23,w,44,12,GOLD,4);txt(HOOK[0],3,-2,27,RED);txt(HOOK[1],0,50,31.5,"#fff",{out:10})})}
+function hook(k){at(195,140,k,()=>{box(-150,-52,300,46,13,GOLD,4);txt(HOOK[0],0,-29,31,RED);txt(HOOK[1],0,27,46,"#fff",{out:12})})}
 function bossAt(t){ // 出る→倒れる→次の敵
  if(t<T.hit2)return{x:BX,hp:t<T.hit?1:.5,show:1};
  if(t>T.out-.1){const e=1-(1-cl((t-T.out+.1)/.5))**3;return{x:lerp(520,BX,e),hp:1,show:1}}return{show:0}}
@@ -42,9 +41,9 @@ function draw(t){
  const zoom=1+.05*Math.max(0,1-Math.abs(hitA-.05)/.2)+.06*Math.max(0,1-Math.abs(hitB-.05)/.25);g.translate(195,400);g.scale(zoom,zoom);g.translate(-195,-400);
  // 敵
  const b=bossAt(t);
- if(b.show){const j=(hitA>=0&&hitA<.5?Math.sin(hitA*46)*11*(1-hitA*2):0),sq=(t>T.bounce&&t<T.bounce+.2)?.96:1,k=t>T.hit&&t<T.hit2?.93:1,puff=t>T.again&&t<T.again+.35?1+.13*Math.sin((t-T.again)/.35*Math.PI):1;
+ if(b.show){const h0=t-T.bounce,j=(h0>=0&&h0<.4?Math.sin(h0*46)*8*(1-h0*2.5):0)+(hitA>=0&&hitA<.5?Math.sin(hitA*46)*11*(1-hitA*2):0),sq=(t>T.bounce&&t<T.bounce+.2)?.96:1,k=t>T.hit&&t<T.hit2?.93:1,puff=t>T.again&&t<T.again+.35?1+.13*Math.sin((t-T.again)/.35*Math.PI):1;
   shadow(b.x,BY,82);sprite(IMG.boss,b.x+j,BY,212*k*puff,Math.sin(t*TAU*4/T.D)*.025,1,sq+Math.sin(t*TAU*7/T.D)*.012);
-  const hy=BY-212*k-10;box(b.x-52,hy-7,104,14,7,"#fff",3);const hp=t<T.hit?1:lerp(1,b.hp,cl(hitA/.3));box(b.x-50,hy-5,100*hp,10,5,hp>.6?"#58b85c":RED,0);
+  const hy=BY-212*k-10;box(b.x-52,hy-7,104,14,7,"#fff",3);const hp=t>T.out-.1?1:t<T.hit?lerp(1,.8,cl((t-T.bounce)/.3)):lerp(.8,.4,cl(hitA/.3));box(b.x-50,hy-5,100*hp,10,5,hp>.6?"#58b85c":RED,0);
   const tagS=(t>=T.q&&t<T.hit)?pop(t-T.q):t>=T.again?t<T.hit2?pop(t-T.again):0:0;
   at(b.x,BY-38,tagS,()=>{box(-66,-27,132,54,13,"#fff",4);txt(W.ja,0,-1,35,K)});
  }else{const u=t-T.hit2;shadow(BX,BY,40);if(t<T.out)sprite(IMG.man,BX,BY,112*pop(u-.1),0);else sprite(IMG.man,BX-(t-T.out)*900,BY,112)}
@@ -56,27 +55,25 @@ function draw(t){
  const x0=HX+52,y0=HY-105,x1=BX-42,y1=BY-105;
  const fly=(a,b,r,word)=>{const u=(t-a)/(b-a);if(u<0||u>=1)return;const x=lerp(x0,x1,u),y=lerp(y0,y1,u)-Math.sin(u*Math.PI)*46;snowball(x,y,r);if(word)txt(W.en,x-6,y-r-20,31,RED,{out:9,oc:"#fff"})};
  fly(-.12,T.bounce,13);fly(T.D-.12,T.D+T.bounce,13);fly(T.thr+.1,T.hit,23,1);fly(T.thr2+.1,T.hit2,27,1);
- {const u=(t-T.bounce)/.55;if(u>=0&&u<1){snowball(x1-u*95,y1-Math.sin(u*Math.PI)*62+u*u*130,11*(1-u*.3));}}
- burst(T.bounce,t,x1,y1,7,.45);star(T.hit,t,x1+8,y1);burst(T.hit,t,x1+10,y1,34,1);star(T.hit2,t,BX-10,y1);burst(T.hit2,t,BX,BY-90,60,1.6);
+ star(T.bounce,t,x1+8,y1);
+ burst(T.bounce,t,x1+10,y1,26,.9);star(T.hit,t,x1+8,y1);burst(T.hit,t,x1+10,y1,34,1);star(T.hit2,t,BX-10,y1);burst(T.hit2,t,BX,BY-90,60,1.6);
  g.restore();g.setTransform(U,0,0,U,0,0);
  g.fillStyle="rgba(255,255,255,.92)";for(const f of FL){const y=(f.y*(H+10)+t/T.D*f.k*(H+10))%(H+10)-5,x=((f.x+Math.sin(t*TAU*3/T.D+f.p)*12)%400+400)%400-5;g.beginPath();g.arc(x,y,f.r,0,7);g.fill()}
  // ふきだし
  const bub=(s,a,z,w,lines,size)=>{if(t<a||t>z)return;at(HX+w/2-60,HY-222,pop(t-a),()=>{g.beginPath();g.moveTo(-w/2+48,18);g.lineTo(-w/2+54,46);g.lineTo(-w/2+76,18);g.closePath();g.fillStyle="#fff";g.strokeStyle=K;g.lineWidth=7;g.stroke();const h=lines.length*size*1.3+16;box(-w/2,20-h,w,h,16,"#fff",4);g.beginPath();g.moveTo(-w/2+49,16);g.lineTo(-w/2+55,42);g.lineTo(-w/2+74,16);g.closePath();g.fill();lines.forEach((l,i)=>txt(l,0,20-h+8+size*.65+i*size*1.3,size,K))})};
- bub(0,T.bounce+.08,T.q-.05,150,["きかない！"],25);
  bub(0,T.got,T.out,226,["あれ？覚えちゃった","でござる！"],21);
- box(24,86,342,38,19,NAVY,4);txt(BAN,195,104,19.5,GOLD);
  // 上の文字
- if(t<T.q)hook(1);else if(t>=T.out+.05)hook(pop(t-T.out-.05));
- const card=(a,h,fill,fn,own=1)=>{at(195,92+DY+h/2,pop(t-a),()=>{g.translate(-195,-92-h/2);g.fillStyle="rgba(29,26,44,.18)";g.beginPath();g.roundRect(16,100,358,h,20);g.fill();box(16,92,358,h,20,fill,4);fn()});};
+ if(t<T.q){const e=t-(T.q-.16);hook(e>0?Math.max(0,1.12-(e/.16)**2*1.12):1+.07*Math.max(0,1-Math.abs(t-.33)/.12))}else if(t>=T.out+.05)hook(pop(t-T.out-.05));
+ const card=(a,h,fill,fn,own=1)=>{at(195,92+h/2,pop(t-a),()=>{g.translate(-195,-92-h/2);g.fillStyle="rgba(29,26,44,.18)";g.beginPath();g.roundRect(16,100,358,h,20);g.fill();box(16,92,358,h,20,fill,4);fn()});};
  if(t>=T.q&&t<T.ex){const ok=t>=T.hit;card(T.q,136,ok?"#fff1b0":"#fff8e6",()=>{
    txt(ok?"命中！":W.grade+"｜3秒クイズ",195,111,15,ok?RED:"#5b5670",{f:1});txt("「"+W.ja+"」は英語で？",195,141,28,K);
    cells(191,i=>ok||W.hint.includes(i),i=>ok&&!W.hint.includes(i)?RED:K)});
-   if(t<T.thr){const u=Math.max(0,t-T.thr+3);ring(350,100+DY,3-Math.min(2,Math.floor(u)),1-u%1)}}
+   if(t<T.thr){const u=Math.max(0,t-T.thr+3);ring(350,100,3-Math.min(2,Math.floor(u)),1-u%1)}}
  if(t>=T.ex&&t<T.again)card(T.ex,136,"#fff1b0",()=>{txt(W.en+" ＝ "+W.ja,195,121,30,RED);
    g.font=M.replace("%",30);const ws=W.ex.split(" "),sp=9,wd=ws.map(w=>g.measureText(w).width),tot=wd.reduce((a,b)=>a+b)+sp*(ws.length-1);let x=195-tot/2,n=0;const all=W.ex.length,r=(t-T.exv+.1)/(T.exlen*.9);
    ws.forEach((w,i)=>{txt(w,x,167,30,r>0&&n/all<r?RED:K,{f:1,al:"left"});x+=wd[i]+sp;n+=w.length+1});txt(W.exja,195,205,17,"#5b5670",{f:1})});
  if(t>=T.again&&t<T.got){const ok=t>=T.hit2;card(T.again,136,ok?"#fff1b0":"#fff8e6",()=>{txt(ok?"たおした！":"もう1回！ヒントなし",195,111,17,RED,{f:1});txt("「"+W.ja+"」は？",195,141,28,K);cells(191,()=>ok,()=>RED)});
-   if(t<T.thr2){const u=Math.max(0,t-T.thr2+2);ring(350,100+DY,2-Math.min(1,Math.floor(u)),1-u%1)}}
+   if(t<T.thr2){const u=Math.max(0,t-T.thr2+2);ring(350,100,2-Math.min(1,Math.floor(u)),1-u%1)}}
  if(t>=T.got&&t<T.out)card(T.got,136,"#fff8e6",()=>{g.drawImage(IMG.hochan,14,112,104,104*IMG.hochan.height/IMG.hochan.width);txt("いつの間にか、",238,127,27,K);txt("だホー！",238,161,27,K);box(122,183,236,32,16,GOLD,3);txt("わからなかったら保存 📌",240,199,17,K,{f:1})});
 }
 window.ready=(async()=>{for(const k of ["town","far","boss","man"]){const i=await load("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(ART[k]));IMG[k]=k==="town"||k==="far"?i:sticker(i)}
