@@ -1,0 +1,88 @@
+<!DOCTYPE html><meta charset=utf-8>
+<link rel=stylesheet href="node_modules/@fontsource/mochiy-pop-one/index.css"><link rel=stylesheet href="node_modules/@fontsource/m-plus-rounded-1c/800.css">
+<style>body{margin:0}</style><canvas id=c width=1080 height=1920></canvas><script src="art.js"></script><script>
+// ===== 1語ごとに変えるところ =====
+const W={en:"quickly",ja:"はやく",hint:[0],ex:"Come here quickly!",exja:"はやくこっちに来て！",grade:"中2英単語"};
+const T={bounce:.25,q:1.42,thr:4.5,hit:4.82,ex:5.55,exv:5.75,exlen:.78,again:7.0,thr2:9.05,hit2:9.37,got:9.75,out:11.85,D:12.6};
+const HOOK=["今日の英単語で、","敵を倒せ！"]; // ぱっと出て、ぱっと消える
+// ==================================
+const g=document.getElementById("c").getContext("2d"),VW=390,U=1080/VW,H=1920/U,K="#1d1a2c",RED="#d8382f",NAVY="#26346b",GOLD="#ffd24a";
+const P="'Mochiy Pop One','Noto Color Emoji'",M="800 %px 'M PLUS Rounded 1c','Noto Color Emoji'";
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,TAU=Math.PI*2;
+const pop=u=>u<0?0:u<.14?.5+.62*u/.14:u<.26?1.12-.12*(u-.14)/.12:1;
+let sd=7;const R=()=>(sd=sd*16807%2147483647)/2147483647;
+const FL=[...Array(44)].map(()=>({x:R()*390,y:R(),r:1.4+R()*2.6,k:1+(R()*2|0),p:R()*6})),ST=[...Array(9)].map((_,i)=>({x:i*48+R()*8,y:i%2?.17:.3,w:34+R()*8}));
+const BITS=[...Array(60)].map(()=>({vx:(R()-.5)*420,vy:-330*R()+40,r:4+R()*9}));
+const IMG={},load=s=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=s});
+function sticker(im){const p=8,w=im.width,h=im.height,c=document.createElement("canvas"),m=document.createElement("canvas");c.width=m.width=w+16;c.height=m.height=h+16;const a=m.getContext("2d");a.drawImage(im,p,p);a.globalCompositeOperation="source-in";a.fillStyle="#fff";a.fillRect(0,0,c.width,c.height);const x=c.getContext("2d");for(let i=0;i<16;i++)x.drawImage(m,Math.cos(i*Math.PI/8)*6,Math.sin(i*Math.PI/8)*6);x.drawImage(im,p,p);return c}
+const shadow=(x,y,w)=>{g.fillStyle="rgba(60,90,140,.22)";g.beginPath();g.ellipse(x,y,w,w*.2,0,0,7);g.fill()};
+function sprite(im,x,y,h,rot=0,sx=1,sy=1){const w=h*im.width/im.height;g.save();g.translate(x,y);g.rotate(rot);g.scale(sx,sy);g.drawImage(im,-w/2,-h,w,h);g.restore()}
+function snowball(x,y,r){g.fillStyle="#fff";g.strokeStyle=K;g.lineWidth=3;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.stroke();g.strokeStyle="#b9d3ea";g.beginPath();g.arc(x,y,r*.62,.4,1.7);g.stroke()}
+function box(x,y,w,h,r,fill,lw=4,st=K){g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=fill;g.fill();if(lw){g.lineWidth=lw;g.strokeStyle=st;g.stroke()}}
+function txt(s,x,y,size,col,{f=0,al="center",out=0,oc=K}={}){g.font=f?M.replace("%",size):`${size}px ${P}`;g.textAlign=al;g.textBaseline="middle";g.lineJoin="round";if(out){g.strokeStyle=oc;g.lineWidth=out;g.strokeText(s,x,y)}g.fillStyle=col;g.fillText(s,x,y);return g.measureText(s).width}
+function at(x,y,s,fn){if(s<=0)return;g.save();g.translate(x,y);g.scale(s,s);fn();g.restore()}
+function burst(t0,t,x,y,n,pw){const u=t-t0;if(u<0||u>.7)return;g.globalAlpha=1-u/.7;for(const b of BITS.slice(0,n)){g.fillStyle="#fff";g.strokeStyle="#8fb2d3";g.lineWidth=1.5;g.beginPath();g.arc(x+b.vx*u*pw,y+b.vy*u*pw+330*u*u,b.r*Math.sqrt(pw),0,7);g.fill();g.stroke()}g.globalAlpha=1}
+function star(t0,t,x,y){const u=(t-t0)/.22;if(u<0||u>1)return;g.save();g.translate(x,y);g.globalAlpha=1-u;g.fillStyle=GOLD;g.strokeStyle=K;g.lineWidth=3;g.beginPath();for(let i=0;i<24;i++){const r=(i%2?46:96)*(.6+u*.7),a=i*TAU/24;g.lineTo(Math.cos(a)*r,Math.sin(a)*r)}g.closePath();g.fill();g.stroke();g.restore()}
+const GY=H*.435,HX=80,HY=H*.755,BX=278,BY=H*.665;
+function cells(cy,show,col){const n=W.en.length,w=Math.min(43,(330-(n-1)*5)/n),x0=195-(n*w+(n-1)*5)/2;[...W.en].forEach((ch,i)=>{const x=x0+i*(w+5);box(x,cy-25,w,50,9,"#fff",3);if(show(i))txt(ch,x+w/2,cy-1,34,col(i))})}
+function ring(x,y,n,p){g.beginPath();g.arc(x,y,23,0,7);g.fillStyle="#fff";g.fill();g.lineWidth=6;g.strokeStyle="#e3e6ee";g.stroke();g.strokeStyle=RED;g.beginPath();g.arc(x,y,23,-Math.PI/2,-Math.PI/2+TAU*p);g.stroke();txt(n,x,y,25,RED)}
+function hook(k){at(195,150,k,()=>{box(-52,-76,104,25,12,NAVY,3);txt(W.grade,0,-64,15,GOLD,{f:1});box(-148,-46,296,46,13,GOLD,4);txt(HOOK[0],6,-23,33,RED);txt(HOOK[1],8,36,58,"#fff",{out:13})})}
+function bossAt(t){ // 出る→倒れる→次の敵
+ if(t<T.hit2)return{x:BX,hp:t<T.hit?1:.5,show:1};
+ if(t>T.out-.1){const e=1-(1-cl((t-T.out+.1)/.5))**3;return{x:lerp(520,BX,e),hp:1,show:1}}return{show:0}}
+function draw(t){
+ g.setTransform(U,0,0,U,0,0);
+ const hitA=t-T.hit,hitB=t-T.hit2,shake=Math.max(0,1-Math.max(0,hitA)/.3)*(hitA>=0)*6+Math.max(0,1-Math.max(0,hitB)/.35)*(hitB>=0)*9;
+ g.save();g.translate(Math.sin(t*95)*shake,Math.cos(t*80)*shake*.6);
+ let s=g.createLinearGradient(0,0,0,GY);s.addColorStop(0,"#8fc6ea");s.addColorStop(1,"#eef6f6");g.fillStyle=s;g.fillRect(-20,-20,430,GY+24);
+ g.drawImage(IMG.far,-120,GY-150,700,119);g.drawImage(IMG.town,-150,GY-219,1100,227);
+ s=g.createLinearGradient(0,GY,0,H);s.addColorStop(0,"#e3eef8");s.addColorStop(.25,"#fff");s.addColorStop(1,"#dfeaf6");g.fillStyle=s;g.fillRect(-20,GY,430,H);
+ for(const q of ST){const y=GY+(H-GY)*q.y;g.fillStyle="#c9c5bf";g.strokeStyle="#9a958f";g.lineWidth=2;g.beginPath();g.ellipse(q.x,y,q.w*.5,8,0,0,7);g.fill();g.stroke()}
+ const zoom=1+.05*Math.max(0,1-Math.abs(hitA-.05)/.2)+.06*Math.max(0,1-Math.abs(hitB-.05)/.25);g.translate(195,400);g.scale(zoom,zoom);g.translate(-195,-400);
+ // 敵
+ const b=bossAt(t);
+ if(b.show){const h0=t-T.bounce,j=(h0>=0&&h0<.4?Math.sin(h0*46)*8*(1-h0*2.5):0)+(hitA>=0&&hitA<.5?Math.sin(hitA*46)*11*(1-hitA*2):0),sq=(t>T.bounce&&t<T.bounce+.2)?.96:1,k=t>T.hit&&t<T.hit2?.93:1,puff=t>T.again&&t<T.again+.35?1+.13*Math.sin((t-T.again)/.35*Math.PI):1;
+  shadow(b.x,BY,82);sprite(IMG.boss,b.x+j,BY,212*k*puff,Math.sin(t*TAU*4/T.D)*.025,1,sq+Math.sin(t*TAU*7/T.D)*.012);
+  const hy=BY-212*k-10;box(b.x-52,hy-7,104,14,7,"#fff",3);const hp=t>T.out-.1?1:t<T.hit?lerp(1,.8,cl((t-T.bounce)/.3)):lerp(.8,.4,cl(hitA/.3));box(b.x-50,hy-5,100*hp,10,5,hp>.6?"#58b85c":RED,0);
+  const tagS=(t>=T.q&&t<T.hit)?pop(t-T.q):t>=T.again?t<T.hit2?pop(t-T.again):0:0;
+  at(b.x,BY-38,tagS,()=>{box(-66,-27,132,54,13,"#fff",4);txt(W.ja,0,-1,35,K)});
+ }else{const u=t-T.hit2;shadow(BX,BY,40);if(t<T.out)sprite(IMG.man,BX,BY,112*pop(u-.1),0);else sprite(IMG.man,BX-(t-T.out)*900,BY,112)}
+ // たんごろう
+ const thr=[-.2,T.thr,T.thr2,T.D-.2].map(a=>t-a).find(u=>u>=0&&u<.4),th=thr!=null?Math.sin(thr/.4*Math.PI):0,joy=t>T.got&&t<T.out?Math.abs(Math.sin((t-T.got)*7))*13:0,sq=1+.014*Math.sin(t*TAU*6/T.D);
+ shadow(HX,HY,48);sprite(IMG.tangoro,HX+th*8,HY-joy,182,th*.13,1/sq,sq);
+ if(thr!=null){g.save();g.translate(HX+28+th*10,HY-joy-68);g.rotate(lerp(-2.3,.35,cl(thr/.2)));g.lineWidth=3;g.strokeStyle=K;g.fillStyle=NAVY;g.beginPath();g.moveTo(-5,-9);g.quadraticCurveTo(20,-17,34,-15);g.lineTo(36,13);g.quadraticCurveTo(16,14,-5,9);g.closePath();g.fill();g.stroke();g.fillStyle="#f6c93a";g.beginPath();g.arc(40,-1,10,0,7);g.fill();g.stroke();g.restore()}
+ // 雪玉
+ const x0=HX+52,y0=HY-105,x1=BX-42,y1=BY-105;
+ const fly=(a,b,r,word)=>{const u=(t-a)/(b-a);if(u<0||u>=1)return;const x=lerp(x0,x1,u),y=lerp(y0,y1,u)-Math.sin(u*Math.PI)*46;snowball(x,y,r);if(word)txt(W.en,x-6,y-r-20,31,RED,{out:9,oc:"#fff"})};
+ fly(-.12,T.bounce,13);fly(T.D-.12,T.D+T.bounce,13);fly(T.thr+.1,T.hit,23,1);fly(T.thr2+.1,T.hit2,27,1);
+ star(T.bounce,t,x1+8,y1);
+ burst(T.bounce,t,x1+10,y1,26,.9);star(T.hit,t,x1+8,y1);burst(T.hit,t,x1+10,y1,34,1);star(T.hit2,t,BX-10,y1);burst(T.hit2,t,BX,BY-90,60,1.6);
+ g.restore();g.setTransform(U,0,0,U,0,0);
+ g.fillStyle="rgba(255,255,255,.92)";for(const f of FL){const y=(f.y*(H+10)+t/T.D*f.k*(H+10))%(H+10)-5,x=((f.x+Math.sin(t*TAU*3/T.D+f.p)*12)%400+400)%400-5;g.beginPath();g.arc(x,y,f.r,0,7);g.fill()}
+ // ほーちゃん：ずっと横で飛んでいて、問題を出し、命中で跳ねる
+ {const jp=[T.bounce,T.hit,T.hit2,T.got+.5].map(a=>t-a).find(u=>u>=0&&u<.5),up=jp!=null?Math.sin(jp/.5*Math.PI)*24:0,talk=(t>T.q+.05&&t<T.q+2.1)?Math.sin(t*22)*.05:0;
+  const ox=182,oy=538-6-Math.sin(t*TAU*10/T.D)*5-up;shadow(ox,541,26);sprite(IMG.hochan,ox,oy,86,Math.sin(t*TAU*5/T.D)*.05+talk+(jp!=null?Math.sin(jp*25)*.1:0));
+  const say=(a,z,tx,w)=>{if(t<a||t>=z)return;at(230+w/2,508,pop(t-a),()=>{g.beginPath();g.moveTo(-w/2+6,-8);g.lineTo(-w/2-15,2);g.lineTo(-w/2+6,9);g.closePath();g.fillStyle="#fff";g.strokeStyle=K;g.lineWidth=7;g.stroke();box(-w/2,-20,w,40,14,"#fff",3.5);g.beginPath();g.moveTo(-w/2+7,-7);g.lineTo(-w/2-11,2);g.lineTo(-w/2+7,8);g.closePath();g.fill();txt(tx,0,-1,17,K)})};
+  say(T.q+.05,T.thr,"言えるホー？",126);say(T.hit+.1,T.ex+.6,"命中だホー！",126);say(T.again+.1,T.thr2,"もう1回ホー！",134);say(T.hit2+.1,T.got+.1,"たおしたホー！",136);say(T.got+.5,T.out,"いつの間にかホー！",152)}
+ // ふきだし
+ const bub=(s,a,z,w,lines,size)=>{if(t<a||t>z)return;at(HX+w/2-60,HY-222,pop(t-a),()=>{g.beginPath();g.moveTo(-w/2+48,18);g.lineTo(-w/2+54,46);g.lineTo(-w/2+76,18);g.closePath();g.fillStyle="#fff";g.strokeStyle=K;g.lineWidth=7;g.stroke();const h=lines.length*size*1.3+16;box(-w/2,20-h,w,h,16,"#fff",4);g.beginPath();g.moveTo(-w/2+49,16);g.lineTo(-w/2+55,42);g.lineTo(-w/2+74,16);g.closePath();g.fill();lines.forEach((l,i)=>txt(l,0,20-h+8+size*.65+i*size*1.3,size,K))})};
+ bub(0,T.got,T.out,226,["あれ？覚えちゃった","でござる！"],21);
+ // 上の文字
+ if(t<T.q){const e=t-(T.q-.16);hook(e>0?Math.max(0,1.12-(e/.16)**2*1.12):1+.07*Math.max(0,1-Math.abs(t-.33)/.12))}else if(t>=T.out+.05)hook(pop(t-T.out-.05));
+ const card=(a,h,fill,fn,own=1)=>{at(195,92+h/2,pop(t-a),()=>{g.translate(-195,-92-h/2);g.fillStyle="rgba(29,26,44,.18)";g.beginPath();g.roundRect(16,100,358,h,20);g.fill();box(16,92,358,h,20,fill,4);fn()});};
+ if(t>=T.q&&t<T.ex){const ok=t>=T.hit;card(T.q,136,ok?"#fff1b0":"#fff8e6",()=>{
+   txt(ok?"命中！":W.grade+"｜3秒クイズ",195,111,15,ok?RED:"#5b5670",{f:1});txt("「"+W.ja+"」は英語で？",195,141,28,K);
+   cells(191,i=>ok||W.hint.includes(i),i=>ok&&!W.hint.includes(i)?RED:K)});
+   if(t<T.thr){const u=Math.max(0,t-T.thr+3);ring(350,100,3-Math.min(2,Math.floor(u)),1-u%1)}}
+ if(t>=T.ex&&t<T.again)card(T.ex,136,"#fff1b0",()=>{txt(W.en+" ＝ "+W.ja,195,121,30,RED);
+   g.font=M.replace("%",30);const ws=W.ex.split(" "),sp=9,wd=ws.map(w=>g.measureText(w).width),tot=wd.reduce((a,b)=>a+b)+sp*(ws.length-1);let x=195-tot/2,n=0;const all=W.ex.length,r=(t-T.exv+.1)/(T.exlen*.9);
+   ws.forEach((w,i)=>{txt(w,x,167,30,r>0&&n/all<r?RED:K,{f:1,al:"left"});x+=wd[i]+sp;n+=w.length+1});txt(W.exja,195,205,17,"#5b5670",{f:1})});
+ if(t>=T.again&&t<T.got){const ok=t>=T.hit2;card(T.again,136,ok?"#fff1b0":"#fff8e6",()=>{txt(ok?"たおした！":"もう1回！ヒントなし",195,111,17,RED,{f:1});txt("「"+W.ja+"」は？",195,141,28,K);cells(191,()=>ok,()=>RED)});
+   if(t<T.thr2){const u=Math.max(0,t-T.thr2+2);ring(350,100,2-Math.min(1,Math.floor(u)),1-u%1)}}
+ if(t>=T.got&&t<T.out)card(T.got,136,"#fff8e6",()=>{txt("今日の英単語",195,113,16,"#5b5670",{f:1});txt(W.en+" ＝ "+W.ja,195,146,33,RED);box(75,178,240,34,17,GOLD,3);txt("わからなかったら保存 📌",195,195,18,K,{f:1})});
+}
+window.ready=(async()=>{for(const k of ["town","far","boss","man"]){const i=await load("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(ART[k]));IMG[k]=k==="town"||k==="far"?i:sticker(i)}
+ IMG.tangoro=await load("tangoro.webp");IMG.hochan=await load("hochan.webp");
+ const all=document.querySelector("body").textContent+Object.values(W).join("")+"0123456789";await Promise.all([document.fonts.load("30px 'Mochiy Pop One'",all),document.fonts.load("800 30px 'M PLUS Rounded 1c'",all)]);return T.D})();
+window.shot=t=>{draw(t);return document.getElementById("c").toDataURL("image/jpeg",.93).slice(23)};
+</script>
