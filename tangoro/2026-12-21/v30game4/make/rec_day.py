@@ -24,6 +24,7 @@ OV="""([t,T,H])=>{const o=document.getElementById('ov');let h='';const pop=u=>u<
  const tapAt=(p,t0,from)=>{if(!p)return;const u=t-t0,e=k=>k*k*(3-2*k);let q=p,sc=1.08,op=1;if(u<0){if(u<-.95)return;const k=e(Math.min(1,Math.max(0,(u+.32)/.32)));q={x:from.x+(p.x-from.x)*k,y:from.y+(p.y-from.y)*k};op=Math.min(1,(u+.95)/.15);sc=1.08-.0*k}else{sc=u<.16?.84:u<.3?.84+.24*(u-.16)/.14:1.08;op=u>.55?Math.max(0,1-(u-.55)/.2):1;if(!op)return}h+=ring(p.x,p.y,u)+hand(q.x,q.y,sc,op)};
  tapAt(window.__p0,-.1,{x:0,y:0});tapAt(window.__p1,T.hit,{x:300,y:560});
  const press=(w,a)=>{const b=[...document.querySelectorAll('#foes button')].find(b=>b.textContent.trim()===w),s=b&&(b.querySelector('span')||b);if(!s)return;s.style.setProperty('background',a?'#ffb39c':'','important');s.style.setProperty('border-color',a?'#d8382f':'','important');s.style.setProperty('color',a?'#1d1a2c':'','important');s.style.setProperty('opacity',a?'1':'','important')};
+ for(const b of document.querySelectorAll('#foes button')){const x=b.textContent.trim();if((x===window.__w1&&t>=T.hit+1.15&&t<T.out+.5)||(x===window.__w0&&t>=1&&t<1.4))b.style.setProperty('visibility','hidden','important')}
  if(window.__w0)press(window.__w0,t<.7);if(t>=T.hit&&t<T.hit+.6)press(window.__w1,true);
  if(t>=T.out+.12)h+=`<div class=bub style="left:18px;right:auto;top:232px;font-size:19px;transform:scale(${pop(t-T.out-.12)})">${H[4]}</div>`;
  o.innerHTML=h;document.getElementById('ask').style.visibility=(t<T.q||(t>=T.ask&&t<T.out))?'hidden':'visible';
