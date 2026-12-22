@@ -31,7 +31,7 @@ exec(grab("def over","# 腕"));exec(grab("def load","Q_={}"));exec(grab("def pas
 """ """
 S={'w_g.png':([((0,20,62,125),(66,118),1),((322,75,384,168),(322,150),-1)],0,108,0),'w_k.png':([((388,90,469,330),(385,285),1)],0,150,.25),'w_r.png':([((0,190,100,300),(60,300),1)],0,150,.5)}
 exec(grab("Q_={}","from importlib"));OH=load('w_oh.png')
-b=21/32;T1,T2,T3,T4=9*b,15*b,22*b,26*b
+b=21/32;T1,T2,T3,T4=9*b,13*b,20*b,24.5*b
 ez=lambda u:(lambda u:u*u*(3-2*u))(min(1,max(0,u)))
 pop=lambda u:0 if u<=0 else (1 if u>=1 else 1-math.exp(-6*u)*math.cos(9*u))
 def cam(cx,cy,w): z=1080/w;return z,540-z*cx,960-z*cy
@@ -44,7 +44,7 @@ def trio(fr,t,c,x,y,k,p=1.,jump=9,who='grk'):
 WIDE=(660,1008,1132);NEAR=(640,850,760);QUIZ=(640,716,760)
 def frame(t):
     if t<T1:
-        e=ez((t-1.9)/1.3);v=[a*(1-e)+c*e for a,c in zip(WIDE,NEAR)]
+        e=ez((t-2.2)/1.1);v=[a*(1-e)+c*e for a,c in zip(WIDE,NEAR)]
         if e==0: v[2]-=10*max(0,t)
         elif e==1: v[2]-=6*(t-3.2)
     elif t<T2: v=[660,1008,1132-6*(t-T1)]
@@ -53,10 +53,10 @@ def frame(t):
     c=cam(*v);z,ox,oy=c
     fr=cv2.warpAffine(ph,np.float32([[z,0,ox],[0,z,oy]]),(W,Hh),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
     if t<T1:
-        trio(fr,t,c,577,1517,.27*z,1-ez((t-2.3)/.6))
-        trio(fr,t,c,425,858,.30,pop((t-2.9)/.45))
-        if t<2.2: over(fr,ov['A'],min(1,(2.2-t)*5))
-        if t>3.1: over(fr,ov['B'],min(1,(t-3.1)*6))
+        trio(fr,t,c,577,1517,.27*z,1-ez((t-2.4)/.5))
+        trio(fr,t,c,425,858,.30,pop((t-3.0)/.45))
+        if t<2.6: over(fr,ov['A'],min(1,(2.6-t)*5))
+        if t>3.2: over(fr,ov['B'],min(1,(t-3.2)*6))
     elif t<T2: trio(fr,t,c,577,1517,.40,jump=16);over(fr,ov['D'],min(1,(t-T1)*6+.2))
     elif t<T3: trio(fr,t,c,425,858,.30);over(fr,ov['Q%d'%(3-min(2,int((t-T2)/1.53)))],min(1,(t-T2)*8+.3))
     elif t<T4: trio(fr,t,c,425,858,.30,jump=34);over(fr,ov['E'])
@@ -66,7 +66,7 @@ def frame(t):
         shade(fr,X,Y,90);paste(fr,OH,X+sx,Y+12,.55*max(.01,p));over(fr,ov['F'],min(1,(t-T4)*6))
     over(fr,ov['L']);return fr
 if len(sys.argv)<2:
-    ts=[0,2.6,4.8,7.5,11,15.5,18.5,20.5];im=[cv2.resize(frame(t),(480,853),interpolation=cv2.INTER_AREA) for t in ts]
+    ts=[0,2.3,3,4.8,7,11,14.5,18.5];im=[cv2.resize(frame(t),(480,853),interpolation=cv2.INTER_AREA) for t in ts]
     cv2.imwrite('chk.jpg',np.vstack([np.hstack(im[:4]),np.hstack(im[4:])]))
 else:
     a='mix.wav' if len(sys.argv)>2 else 'bgm_walk_21s.wav'
