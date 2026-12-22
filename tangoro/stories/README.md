@@ -12,3 +12,7 @@
 ## 実施（2026-12-21 午前、本人）
 - 1221_story_goal を投稿：クイズのスタンプは出なかったので**アンケート**（goal／gold／gift）、**リンク**のスタンプで目標のリール（https://www.instagram.com/reel/DhKpWeUhQFO/）へ
 - ハイライト「**クイズ**」を作って入れ、表紙を highlight_quiz_cover.jpg にした。これからクイズのストーリーはここに足していく
+
+## 1222_story_quickly（2026-12-22）
+quickly のリール（https://www.instagram.com/reel/DhPy8yRs65w/）へ来てもらう1枚。本人「ストーリーは？」で用意した案（投稿は本人がアプリで。まだ投稿していない）
+- `1222_story_quickly.jpg`：本番／`_guide.jpg`：スタンプの置き場所の目印つき／作り方 `make_story_quickly.py`
