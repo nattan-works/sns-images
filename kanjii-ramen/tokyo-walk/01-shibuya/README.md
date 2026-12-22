@@ -34,5 +34,5 @@
 | Threads | 12/23 22:00 | 6b29db618ce2727aa11341bc |
 - 「後輩」は同じ時刻の 12/31 へ移した（X 0:00／インスタ 2:00／Threads 22:00）
 - インスタも `_bgm` 版を使用（曲を動画の長さと場面に合わせて作ったため、インスタの曲は付けない）
-- YouTube は未対応（Studio で 12/23 8:00 の「後輩」と入れ替える予定）
+- YouTube：OB_VkI7P1nw（12/23 8:00 公開予約、Studio、サムネ＝表紙）。「後輩」BnvBFk71pu4 は 12/31 8:00 へ移した
 - 📍コメントへの返事：It's Shibuya Hikarie, 11th floor! It's free to enter 😊 On a clear day, you can even see Mt. Fuji 🗻
