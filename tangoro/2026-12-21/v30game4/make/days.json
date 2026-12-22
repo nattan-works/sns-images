@@ -134,5 +134,41 @@
    ]
   ],
   "sd": 42
+ },
+ "1222": {
+  "id": "1222",
+  "en": "quickly",
+  "ja": "はやく",
+  "ex": "Come here quickly!",
+  "exja": "はやくこっちに来て！",
+  "ev": "v29gameword/voice/quickly_e.wav",
+  "q": "v29gameword/voice/quickly_q_hochan.wav",
+  "w": "v29gameword/voice/quickly.mp3",
+  "grade": "中2",
+  "open": "miss",
+  "hook": [
+   "英単語まちがえると",
+   "こうなる。",
+   54
+  ],
+  "prev": [
+   "easy",
+   "かんたんな"
+  ],
+  "dec": [
+   [
+    "slowly",
+    "ゆっくりと"
+   ],
+   [
+    "again",
+    "もう一度"
+   ],
+   [
+    "goal",
+    "目標"
+   ]
+  ],
+  "sd": 42
  }
 }

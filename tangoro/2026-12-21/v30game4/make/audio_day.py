@@ -23,8 +23,9 @@ add(mix,tone(420,.16,900),4.5,.13);hit(4.87)                          # 投げ�
 for k,f in enumerate((523,659,784,1047)): add(mix,tone(f,.12 if k<3 else .4),6.9+sh+.08*k,.1)
 add(mix,tone(784,.12),8.95+sh,.1)
 v22=BASE+"v22power/voice/"+DAY
-for f,t in (([(V+"tan_yarareta.ogg",.4)] if C["open"]=="miss" else [])+[(v22+"_q_hochan.wav",1.6),(v22+"_w.wav",4.9),(BASE+C["ev"],5.62),(V+"tan_oboechatta.ogg",6.98+sh),(V+"save_ho_mikaesu_short.wav",9.0+sh)]): add(vo,norm(rd(f)),t)
+for f,t in (([(V+"tan_yarareta.ogg",.4)] if C["open"]=="miss" else [])+[(BASE+C["q"] if "q" in C else v22+"_q_hochan.wav",1.6),(BASE+C["w"] if "w" in C else v22+"_w.wav",4.9),(BASE+C["ev"],5.62),(V+"tan_oboechatta.ogg",6.98+sh),(V+"save_ho_mikaesu_short.wav",9.0+sh)]): add(vo,norm(rd(f)),t)
 b=norm(rd(BG),.12);b=np.tile(b,int(np.ceil(len(mix)/len(b))))[:len(mix)];b=np.pad(b,(0,len(mix)-len(b)));k=np.ones(4410)/4410
-duck=1-.45*np.clip(np.convolve(np.abs(vo),k,"same")/.05,0,1);x=vo+mix+b*.28*duck
-x=np.tanh(x*1.5)*.62;print("peak",abs(x).max())
-w=wave.open(f"mix_{DAY}.wav","wb");w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((x*32767).astype("<i2").tobytes());w.close()
+duck=1-.45*np.clip(np.convolve(np.abs(vo),k,"same")/.05,0,1)
+for name,g in (("mix",.28),("nobgm",0)):
+    x=np.tanh((vo+mix+b*g*duck)*1.5)*.62
+    w=wave.open(f"{name}_{DAY}.wav","wb");w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((x*32767).astype("<i2").tobytes());w.close()
