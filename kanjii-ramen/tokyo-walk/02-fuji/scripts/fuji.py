@@ -12,8 +12,8 @@ kj=lambda t:f'<div style="font-size:42px;margin-top:10px;border-top:4px dashed #
 SENT='<ruby>ふじさん<rt>富士山</rt></ruby>が <span class=red><ruby>みえる<rt>見える</rt></ruby></span>'
 ch=lambda ok:''.join(f'<span class=ch style="{"background:rgba(229,57,53,.9)" if ok==k else ""}"><b>{k}</b>{t}</span>' for k,t in [('A','is tall'),('B','can see'),('C','is far')])
 Q=lambda n:card(335,jp(SENT,92)+ro('Fujisan ga <b class=red>mieru</b>'))+f'<div class="c ol" style="top:612px;font-size:64px">mieru means...? <span style="color:#FFD43B">{n}</span></div><div class=c style="top:722px">{ch("")}</div>'
-P={'A':'<div class="c ol" style="top:325px;font-size:205px;line-height:1.1;font-weight:900;letter-spacing:-2px;-webkit-text-stroke:30px #E53935">SHIBUYA</div><div class=c style="top:562px"><span class=tag style="font-size:70px;line-height:1.15;-webkit-text-stroke:14px rgba(24,34,58,.95)">Mt. Fuji from here...<br>for FREE?! 🗻</span></div>',
-'B':card(340,jp('<ruby>ふじさん<rt>富士山</rt></ruby>')+ro('Fujisan')+kj('<span class="jp red">山</span> (san / yama) = mountain'))+'<div class=c style="top:1165px"><div class=n>Mt. Fuji, seen from Shibuya!<br><small>Only on a clear day. Winter is best!</small></div></div>',
+P={'A':'<div class="c ol" style="top:325px;font-size:205px;line-height:1.1;font-weight:900;letter-spacing:-2px;-webkit-text-stroke:30px #E53935">SHIBUYA</div><div class=c style="top:562px"><span class=tag style="font-size:68px;line-height:1.15;-webkit-text-stroke:14px rgba(24,34,58,.95)">Snowy Mt. Fuji from<br>here... for FREE?! 🗻</span></div>',
+'B':card(340,jp('<ruby>ふじさん<rt>富士山</rt></ruby>')+ro('Fujisan')+kj('<span class="jp red">山</span> (san / yama) = mountain'))+'<div class=c style="top:1090px;left:60px"><div class=ar>▲</div><div class=n style="font-size:52px"><span class="jp" style="color:#FFD43B"><ruby>ゆき<rt style="font-size:28px">雪</rt></ruby></span> (yuki) = snow ❄️<br><small>Best on a clear winter day!</small></div></div>',
 'D':card(335,jp('<ruby>むりょう<rt>無料</rt></ruby>')+'<div style="font-size:54px">muryō = <b class=red>free!</b></div>'+kj('<span class="jp red">無</span> = no　<span class="jp red">料</span> = fee')),
 'L':re.search(r"'L':'(.*?)','K'",S0,re.S).group(1).replace("\\'","'").replace('top:1412px','top:1318px'),
 'Q3':Q(3),'Q2':Q(2),'Q1':Q(1),
@@ -24,8 +24,7 @@ with sync_playwright() as p:
     for k,h in P.items():
         g.set_content(f'<meta charset=utf8><style>{css}</style>{h}');g.wait_for_timeout(300);g.screenshot(path=f'ov{k}.png',omit_background=True)
 ov={k:cv2.imread(f'ov{k}.png',-1) for k in P}
-ph=cv2.cvtColor(np.array(ImageOps.exif_transpose(Image.open('/mnt/user-data/uploads/28c3457b-image.jpg')).convert('RGB')),cv2.COLOR_RGB2BGR)
-R=ph[1138:1180,755:800];R[:]=cv2.GaussianBlur(R,(0,0),9)   # ビルのロゴ
+ph=cv2.imread('ph.png')   # blend.py で作る
 W,Hh,FPS,DUR=1080,1920,30,21.0
 def grab(a,b): i=S0.index(a);return S0[i:S0.index(b,i)]
 exec(grab("def over","# 腕"));exec(grab("def load","Q_={}"));exec(grab("def paste","W,Hh"))
