@@ -52,7 +52,7 @@ with sync_playwright() as p:
     print("open",C["open"],click(mis if C["open"]=="miss" else PREV))
     for i in range(8 if C["open"]=="miss" else 4): step()
     if not still: f=subprocess.Popen(["ffmpeg","-v","error","-y","-f","image2pipe","-c:v","mjpeg","-framerate","30","-i","-","-c:v","libx264","-crf","18","-preset","veryfast","-pix_fmt","yuv420p",sys.argv[1]],stdin=subprocess.PIPE)
-    done=set();last=None;k=0
+    done=set();last=None;k=0;seen3=0;bad=0
     def once(n,t0,fn):
         if t>=t0 and n not in done: done.add(n);r=fn();print(round(t,2),n,r)
     for i in range(int(T["dur"]*30)):
@@ -66,9 +66,17 @@ with sync_playwright() as p:
           const n=x.textContent?x.querySelector('span')?.textContent.length||1:1;f(x,Math.max(15,Math.min(23,238/(n*.55))));}""",[JA,WORD])
         pg.evaluate(OV,[t,T,HOOK])
         st=pg.evaluate("[document.getElementById('lead').textContent,document.getElementById('q').textContent,[...document.querySelectorAll('#foes span')].map(x=>x.textContent).join('/'),document.querySelectorAll('#ex b.on').length?1:0]")
+        if T["hit"]-2.5<=t<T["hit"]-.05: # 問題の場面で、札が3枚とも見えているか（2026-12-22 本人「選択肢が足りないよ」）
+            n=pg.evaluate("""()=>[...document.querySelectorAll('#foes button')].filter(b=>{const s=b.querySelector('span'),c=getComputedStyle(s),r=s.getBoundingClientRect();return c.visibility==='visible'&&+c.opacity>.9&&+getComputedStyle(b).opacity>.9&&s.textContent.trim()&&r.width>20&&r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight}).map(b=>b.textContent.trim())""")
+            seen3+=1
+            if len(set(n))!=3 or WORD not in n: print("ERR 札が3枚見えていない",round(t,2),n);bad=1;break
         if st!=last: last=st;print("  ",round(t,2),st)
         if still:
             if k<len(still) and t>=still[k]-1e-6: pg.screenshot(path=f"r{k:02d}.jpg",type="jpeg",quality=92);k+=1
         else: f.stdin.write(pg.screenshot(type="jpeg",quality=92))
     if not still: f.stdin.close();print("ffmpeg",f.wait())
     b.close()
+    print("札の確認","NG" if bad or not seen3 else "OK",seen3)
+if bad or not seen3:
+    if not still and os.path.exists(sys.argv[1]): os.remove(sys.argv[1]) # NGの動画は残さない
+    sys.exit(1)
