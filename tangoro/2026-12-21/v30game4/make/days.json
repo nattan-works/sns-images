@@ -1,0 +1,138 @@
+{
+ "1223": {
+  "id": "1223",
+  "en": "plan",
+  "ja": "計画",
+  "ex": "I have a plan.",
+  "exja": "ぼくには計画がある。",
+  "ev": "v24call/voice/1223_e_simple.wav",
+  "grade": "中1",
+  "open": "miss",
+  "hook": [
+   "英単語まちがえると",
+   "こうなる。",
+   54
+  ],
+  "prev": [
+   "quickly",
+   "はやく"
+  ],
+  "dec": [
+   [
+    "plant",
+    "植物"
+   ],
+   [
+    "play",
+    "遊ぶ"
+   ],
+   [
+    "plane",
+    "飛行機"
+   ]
+  ],
+  "sd": 42
+ },
+ "1224": {
+  "id": "1224",
+  "en": "gift",
+  "ja": "プレゼント",
+  "ex": "Thank you for the nice gift.",
+  "exja": "すてきなプレゼントをありがとう。",
+  "ev": "v22power/voice/1224_e.wav",
+  "grade": "中1",
+  "open": "hit",
+  "hook": [
+   "実はこれ、",
+   "勉強中です。",
+   52
+  ],
+  "prev": [
+   "plan",
+   "計画"
+  ],
+  "dec": [
+   [
+    "girl",
+    "女の子"
+   ],
+   [
+    "give",
+    "あげる"
+   ],
+   [
+    "game",
+    "試合"
+   ]
+  ],
+  "sd": 7
+ },
+ "1225": {
+  "id": "1225",
+  "en": "vacation",
+  "ja": "休み",
+  "ex": "I like winter vacation.",
+  "exja": "冬休みが好きです。",
+  "ev": "v24call/voice/1225_e_simple.wav",
+  "grade": "小学校",
+  "open": "hit",
+  "hook": [
+   "これ知ってる？",
+   "holidayじゃない「休み」",
+   27
+  ],
+  "prev": [
+   "gift",
+   "プレゼント"
+  ],
+  "dec": [
+   [
+    "station",
+    "駅"
+   ],
+   [
+    "question",
+    "質問"
+   ],
+   [
+    "weather",
+    "天気"
+   ]
+  ],
+  "sd": 11
+ },
+ "1226": {
+  "id": "1226",
+  "en": "start",
+  "ja": "始める",
+  "ex": "School starts at eight.",
+  "exja": "学校は8時に始まる。",
+  "ev": "v22power/voice/1226_e.wav",
+  "grade": "中1",
+  "open": "hit",
+  "hook": [
+   "単語帳を開く前に、",
+   "雪玉を投げろ。",
+   47
+  ],
+  "prev": [
+   "vacation",
+   "休み"
+  ],
+  "dec": [
+   [
+    "stop",
+    "止まる"
+   ],
+   [
+    "stay",
+    "とどまる"
+   ],
+   [
+    "star",
+    "星"
+   ]
+  ],
+  "sd": 42
+ }
+}
