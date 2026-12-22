@@ -18,7 +18,7 @@ _ig＝BGMなし（インスタは Buffer で曲を付ける）、_bgm＝BGMあ�
 - 主役は今日の英単語。ゲームは楽しく覚えるための方法として見せる
 - 「ゲームしに来て」「遊べる」「何人倒せる？」で終わらない。最後は「覚えられた」「楽しい」で終わる
 - 動画の上の札は「今日の英単語｜学年」
-- YouTube の6本は、まだ前の動画と文のまま（新しい動画は yt/ にある。Studio で差しかえが必要）
+- YouTube も 12/22〜27 の6本を新しい動画・題・説明・サムネイル（冒頭の画面）に差しかえずみ（12/22 夕方）。サムネイルは自動だと答えが見えるので、かならず yt_thumb/ を付ける
 
 ## 1日の流れ（2026-12-22 本人「明日からはゲームで単語の配信だけでいい」。スレッズも X も同じ）
 - 12/23 から：インスタ 19:00／Threads 19:30／X 20:00／YouTube 20:00 の、ゲームのリール1本だけ
@@ -32,11 +32,11 @@ _ig＝BGMなし（インスタは Buffer で曲を付ける）、_bgm＝BGMあ�
 ## YouTube（Studio、全部 20:00。前の版は非公開で残した）
 | 日 | 今の版 | 前の版 |
 |---|---|---|
-| 12/22 | epE4WR-cwtE | jNCMDOeB9wk・eGFJInj602A |
-| 12/23 | iPJ6PX9sdQo | LPEjJbnBOM0・MRi3jKm0ypg |
-| 12/24 | 2--NtJG3eh4 | b-wHOA09Bzo・pUDmWyyZd4Q |
-| 12/25 | JsdE0KQdzsE | x_REe-L28x8・AHnXCHa2D-I |
-| 12/26 | PHzVLggIbg8 | rkMgKDwy7HM・jdh2F2kHwQ0 |
-| 12/27 | 1nvQ8Ntel1c | fMWnP8BUD08・lDF1B6Y8RH8 |
+| 12/22 | TlQWWMfQohI | epE4WR-cwtE・jNCMDOeB9wk・eGFJInj602A |
+| 12/23 | tBnkyM6IdsQ | iPJ6PX9sdQo・LPEjJbnBOM0・MRi3jKm0ypg |
+| 12/24 | aXZGLKW427A | 2--NtJG3eh4・b-wHOA09Bzo・pUDmWyyZd4Q |
+| 12/25 | HjIwfairY3g | JsdE0KQdzsE・x_REe-L28x8・AHnXCHa2D-I |
+| 12/26 | i7txqDg2hBI | PHzVLggIbg8・rkMgKDwy7HM・jdh2F2kHwQ0 |
+| 12/27 | zqN_8TOR-J8 | 1nvQ8Ntel1c・fMWnP8BUD08・lDF1B6Y8RH8 |
 - 関連動画はまだ付けていない
 - 予約の一覧ページ（本人だけ）：https://claude.ai/artifact/BuvEH1fgPdVuKQdTZZA8xR （もとは yoyaku-list/）
