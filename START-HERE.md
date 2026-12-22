@@ -31,6 +31,7 @@
 - YouTube の説明欄のひな形：`youtube/upload_default_description.md`、チャンネル説明 `youtube/channel_description_v4.md`
 
 ## 4. 振り返り
+- `kanjii-ramen/tokyo-walk/NEXT.md`（かんじいの街歩きシリーズと、12/31「おおみそか」など年末年始の引き継ぎ。**12/27の週づくりの前に読む**）
 - `tangoro/reviews/NEXT.md`（次の週に活かすこと）と `tangoro/reviews/` の各週のまとめ
 
 ## 5. 古いもの
