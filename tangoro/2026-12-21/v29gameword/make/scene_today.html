@@ -5,7 +5,7 @@
 const W={en:"quickly",ja:"はやく",hint:[0],ex:"Come here quickly!",exja:"はやくこっちに来て！",grade:"中2英単語"};
 const T={bounce:.25,q:1.42,thr:4.5,hit:4.82,ex:5.55,exv:5.75,exlen:.78,again:7.0,thr2:9.05,hit2:9.37,got:9.75,ask:11.95,out:14.65,D:15.4};
 const ASK="友だちにも出してみて 👀",SAVE="わからなかったら保存 📌"; // 必ず入れるお願い
-const HOOK=["今日の英単語で、","敵を倒せ！"]; // ぱっと出て、ぱっと消える
+const HOOK=["英単語ゲームで、","敵を倒せ！"]; // ぱっと出て、ぱっと消える
 // ==================================
 const g=document.getElementById("c").getContext("2d"),VW=390,U=1080/VW,H=1920/U,K="#1d1a2c",RED="#d8382f",NAVY="#26346b",GOLD="#ffd24a";
 const P="'Mochiy Pop One','Noto Color Emoji'",M="800 %px 'M PLUS Rounded 1c','Noto Color Emoji'";
@@ -27,7 +27,7 @@ function star(t0,t,x,y){const u=(t-t0)/.22;if(u<0||u>1)return;g.save();g.transla
 const GY=H*.435,HX=80,HY=H*.755,BX=278,BY=H*.665;
 function cells(cy,show,col){const n=W.en.length,w=Math.min(43,(330-(n-1)*5)/n),x0=195-(n*w+(n-1)*5)/2;[...W.en].forEach((ch,i)=>{const x=x0+i*(w+5);box(x,cy-25,w,50,9,"#fff",3);if(show(i))txt(ch,x+w/2,cy-1,34,col(i))})}
 function ring(x,y,n,p){g.beginPath();g.arc(x,y,23,0,7);g.fillStyle="#fff";g.fill();g.lineWidth=6;g.strokeStyle="#e3e6ee";g.stroke();g.strokeStyle=RED;g.beginPath();g.arc(x,y,23,-Math.PI/2,-Math.PI/2+TAU*p);g.stroke();txt(n,x,y,25,RED)}
-function hook(k){at(195,150,k,()=>{box(-52,-76,104,25,12,NAVY,3);txt(W.grade,0,-64,15,GOLD,{f:1});box(-148,-46,296,46,13,GOLD,4);txt(HOOK[0],6,-23,33,RED);txt(HOOK[1],8,36,58,"#fff",{out:13})})}
+function hook(k){at(195,150,k,()=>{box(-92,-80,184,29,14,NAVY,3);txt("今日の英単語｜"+W.grade.replace("英単語",""),0,-66,18,GOLD,{f:1});box(-148,-46,296,46,13,GOLD,4);txt(HOOK[0],6,-23,33,RED);txt(HOOK[1],8,36,58,"#fff",{out:13})})}
 function bossAt(t){ // 出る→倒れる→次の敵
  if(t<T.hit2)return{x:BX,hp:t<T.hit?1:.5,show:1};
  if(t>T.out-.1){const e=1-(1-cl((t-T.out+.1)/.5))**3;return{x:lerp(520,BX,e),hp:1,show:1}}return{show:0}}
