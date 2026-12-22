@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 import shutil
 DAY=sys.argv.pop(1);C=json.load(open("days.json"))[DAY];BASE="/home/claude/sns-images/tangoro/2026-12-21/"
 WORD,JA,PREV=C["en"],C["ja"],C["prev"][0]
-HOOK=["今日の英単語ゲーム｜"+C["grade"]]+C["hook"]
+HOOK=["今日の英単語ゲーム｜"+C["grade"]]+C["hook"]+[C["end"]]
 SITE="site_"+DAY;shutil.rmtree(SITE,ignore_errors=True);shutil.copytree("site",SITE,symlinks=True)
 w=lambda i,e,j,x="It.",y="。":dict(id=i,word=e,ja=j,ex=x,exja=y)
 json.dump({"sets":[{"from":"2020-01-01T00:00:00+09:00","game":"yukigassen","label":"a","words":[w("p",*C["prev"]),w("q",WORD,JA,C["ex"],C["exja"])]+[w(k,*d) for k,d in zip("abc",C["dec"])],"extra":[]}]},open(SITE+"/try/week.json","w"))
@@ -16,9 +16,16 @@ let cb=null;window.requestAnimationFrame=f=>{cb=f;return 1};window.__now=1000;wi
  for(const a of document.getAnimations()){a.pause();a.currentTime=(a.currentTime||0)+1000/30}}})();"""
 OV="""([t,T,H])=>{const o=document.getElementById('ov');let h='';const pop=u=>u<.14?.5+.62*u/.14:u<.26?1.12-.12*(u-.14)/.12:1;
  if(t<T.q){const e=t-(T.q-.16),s=e>0?Math.max(0,1.1*(1-(e/.16)**2)):1+.06*Math.max(0,1-Math.abs(t-.36)/.14);h+=`<div id=hook style="transform:scale(${s})"><div class=t>${H[0]}</div><div class=a>${H[1]}</div><div class=b style="font-size:${H[3]}px;-webkit-text-stroke-width:${Math.min(13,H[3]*.24)}px">${H[2]}</div></div>`}
- const ring=(z,n)=>{if(t>=z-n&&t<z){const u=t-z+n,f=u%1;h+=`<div id=cd style="--p:${(1-f)*360}deg"><i>${n-Math.floor(u)}</i></div>`}};ring(T.hit,3);
+ const cdr=(z,n)=>{if(t>=z-n&&t<z){const u=t-z+n,f=u%1;h+=`<div id=cd style="--p:${(1-f)*360}deg"><i>${n-Math.floor(u)}</i></div>`}};cdr(T.hit,3);
  if(t>=T.got&&t<T.ask)h+=`<div class="bub" style="top:254px;transform:scale(${pop(t-T.got)})">あれ？覚えちゃった<br>でござる！</div>`;
  if(t>=T.ask&&t<T.out)h+=`<div class=card style="top:92px;transform:scale(${pop(t-T.ask)})"><div class=pill>友だちにも出してみて 👀</div><div class="pill g">わからなかったら保存 📌</div></div><img class=own src=img/hochan.webp style="transform:translateY(${-Math.abs(Math.sin((t-T.ask)*5))*9}px)"><div class=bub style="left:auto;right:112px;top:252px;font-size:18px;transform:scale(${pop(t-T.ask-.1)})">見返すホー！</div>`;
+ const hand=(x,y,sc,op)=>`<svg viewBox="0 0 60 72" style="position:absolute;left:${x-19}px;top:${y-6}px;width:66px;height:79px;z-index:9;opacity:${op};transform-origin:20px 8px;transform:scale(${sc})"><path d="M14 9a6.500 6.500 0 0 1 13 0v22l3-1a5 5 0 0 1 6 3l1 0a5 5 0 0 1 6 3l1 0a5 5 0 0 1 6 5v11c0 11-7 18-18 18-9 0-13-4-17-11L5 43c-3-5 3-10 7-6l2 2z" fill="#fff" stroke="#1d1a2c" stroke-width="3.500" stroke-linejoin="round"/><path d="M30 33v8M37 36v7" stroke="#1d1a2c" stroke-width="2.500" stroke-linecap="round"/></svg>`;
+ const ring=(x,y,u)=>u<0||u>.45?'':[0,.1].map(d=>{const v=Math.max(0,u-d)/.35;return v>1?'':`<div style="position:absolute;z-index:8;left:${x-46}px;top:${y-46}px;width:92px;height:92px;border-radius:50%;border:6px solid #ff5a3c;opacity:${1-v};transform:scale(${.25+v*.95})"></div>`}).join('');
+ const tapAt=(p,t0,from)=>{if(!p)return;const u=t-t0,e=k=>k*k*(3-2*k);let q=p,sc=1.08,op=1;if(u<0){if(u<-.95)return;const k=e(Math.min(1,Math.max(0,(u+.32)/.32)));q={x:from.x+(p.x-from.x)*k,y:from.y+(p.y-from.y)*k};op=Math.min(1,(u+.95)/.15);sc=1.08-.0*k}else{sc=u<.16?.84:u<.3?.84+.24*(u-.16)/.14:1.08;op=u>.55?Math.max(0,1-(u-.55)/.2):1;if(!op)return}h+=ring(p.x,p.y,u)+hand(q.x,q.y,sc,op)};
+ tapAt(window.__p0,-.1,{x:0,y:0});tapAt(window.__p1,T.hit,{x:300,y:560});
+ const press=(w,a)=>{const b=[...document.querySelectorAll('#foes button')].find(b=>b.textContent.trim()===w),s=b&&(b.querySelector('span')||b);if(!s)return;s.style.setProperty('background',a?'#ffb39c':'','important');s.style.setProperty('border-color',a?'#d8382f':'','important');s.style.setProperty('color',a?'#1d1a2c':'','important');s.style.setProperty('opacity',a?'1':'','important')};
+ if(window.__w0)press(window.__w0,t<.7);if(t>=T.hit&&t<T.hit+.6)press(window.__w1,true);
+ if(t>=T.out+.12)h+=`<div class=bub style="left:18px;right:auto;top:232px;font-size:19px;transform:scale(${pop(t-T.out-.12)})">${H[4]}</div>`;
  o.innerHTML=h;document.getElementById('ask').style.visibility=(t<T.q||(t>=T.ask&&t<T.out))?'hidden':'visible';
  document.querySelector('#prize').style.visibility='hidden';}"""
 class Q(http.server.SimpleHTTPRequestHandler):
@@ -35,10 +42,12 @@ with sync_playwright() as p:
     pg.evaluate("Promise.all([document.fonts.load('20px \"Mochiy Pop One\"','あれ？覚えちゃったでござる見返すホー英単語ゲームで、敵を倒せ！'+document.body.textContent),document.fonts.load('800 20px \"M PLUS Rounded 1c\"','今日の英単語中2友だちにも出してみてわからなかったら保存'+document.body.textContent),document.fonts.load('30px \"Noto Color Emoji\"','👀📌')])")
     pg.click("#startBtn");pg.wait_for_timeout(300)
     step=lambda:pg.evaluate("async()=>{__step();await new Promise(r=>setTimeout(r,3))}")
+    pos=lambda v,w:pg.evaluate("([v,w])=>{const b=[...document.querySelectorAll('#foes button')].find(b=>b.textContent.trim()===w),s=b&&(b.querySelector('span')||b),o=document.getElementById('ov').getBoundingClientRect();if(s){const r=s.getBoundingClientRect();window[v.replace('p','w')]=w;window[v]={x:r.right-o.left-14,y:r.bottom-o.top-10}}}",[v,w])
     click=lambda w:pg.evaluate("w=>{const b=[...document.querySelectorAll('#foes button')].find(b=>b.textContent.trim()===w);if(b)b.click();return !!b}",w)
     skip=lambda:pg.evaluate("document.getElementById('skip').onclick&&document.getElementById('skip').onclick()")
     for i in range(130): step()
     mis=pg.evaluate("p=>[...document.querySelectorAll('#foes button')].map(b=>b.textContent.trim()).find(x=>x!==p)",PREV)
+    pos("__p0",mis if C["open"]=="miss" else PREV)
     print("open",C["open"],click(mis if C["open"]=="miss" else PREV))
     for i in range(8 if C["open"]=="miss" else 4): step()
     if not still: f=subprocess.Popen(["ffmpeg","-v","error","-y","-f","image2pipe","-c:v","mjpeg","-framerate","30","-i","-","-c:v","libx264","-crf","18","-preset","veryfast","-pix_fmt","yuv420p",sys.argv[1]],stdin=subprocess.PIPE)
@@ -47,6 +56,7 @@ with sync_playwright() as p:
         if t>=t0 and n not in done: done.add(n);r=fn();print(round(t,2),n,r)
     for i in range(int(T["dur"]*30)):
         t=i/30
+        if T["hit"]-1.2<t<T["hit"]: pos("__p1",WORD)
         once("skip1",.72 if C["open"]=="miss" else 1.17,skip);once("hit",T["hit"],lambda:click(WORD));once("skip3",T["out"]-.07,skip)
         step()
         pg.evaluate("""([ja,en])=>{const a=document.getElementById('ask'),q=document.getElementById('q'),x=document.getElementById('ex'),f=(e,v)=>e.style.setProperty('font-size',v+'px','important');
