@@ -20,3 +20,15 @@ _ig＝BGMなし（インスタは Buffer で曲を付ける）、_bgm＝BGMあ�
 | X | 7:30 | 19:00 | 20:00 |
 | インスタ | なし | なし | 19:00 |
 - 12/23 21:00 の告知3つと 12/26 12:00 のお知らせ4つは、内容が合わなくなったので Buffer の下書きに戻した
+
+## YouTube（2026-12-22 本人「youtubeやってほしい」。Studio で差し替えずみ、全部 20:00）
+| 日 | 新 | 旧（非公開で残した） |
+|---|---|---|
+| 12/22 | jNCMDOeB9wk | eGFJInj602A |
+| 12/23 | LPEjJbnBOM0 | MRi3jKm0ypg |
+| 12/24 | b-wHOA09Bzo | pUDmWyyZd4Q |
+| 12/25 | x_REe-L28x8 | AHnXCHa2D-I |
+| 12/26 | rkMgKDwy7HM | jdh2F2kHwQ0 |
+| 12/27 | fMWnP8BUD08 | lDF1B6Y8RH8 |
+- 動画 yt/（最後に最初の画面へ戻る）、サムネ yt_thumb/、タイトル・説明 yt_upload.json。関連動画はまだ付けていない
+- 予約の一覧ページ（本人だけ）：https://claude.ai/artifact/BuvEH1fgPdVuKQdTZZA8xR （もとは yoyaku-list/）
