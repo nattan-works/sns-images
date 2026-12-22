@@ -1,0 +1,50 @@
+--- /home/claude/tangorou-web/app/public/yukigassen/game.js	2026-12-22 03:55:10.748664506 +0000
++++ site/yukigassen/game.js	2026-12-22 03:59:04.109418393 +0000
+@@ -55,7 +55,7 @@
+ // インスタなどからのゲームは選べない。土曜ごとに順番で入れかわる（2026-12-21 本人）。/try/index.html にも同じ計算がある
+ const ORDER=["yuki-sanpo","yukigassen"], weekGame=s=>s.game||ORDER[((Math.round((Date.parse(s.from)-Date.parse("2026-12-26T12:00:00+09:00"))/6048e5)%ORDER.length)+ORDER.length)%ORDER.length];
+ const STAMP=MODE==="demo"?"stamp/":"/game/stamp/";
+-const newWords=()=>MODE==="demo"?shuffle(POOL).slice(0,N):shuffle(POOL);
++const newWords=()=>POOL.slice();
+ 
+ // ===== 音 =====
+ let ac=null; const buf={};
+@@ -105,7 +105,7 @@
+ let U=1,H=700; const VW=390;
+ function fit(){ const r=box.getBoundingClientRect(),d=Math.min(2.5,devicePixelRatio||1); U=r.width/VW; H=r.height/U; cv.width=r.width*d; cv.height=r.height*d; g.setTransform(U*d,0,0,U*d,0,0); box.style.setProperty("--u",U+"px"); }
+ new ResizeObserver(fit).observe(box); fit();
+-const laneY=i=>H*(.60+.165*i), groundY=()=>H*.505, HERO={x:72,y:()=>H*.865};
++const laneY=i=>H*(.545+.135*i), groundY=()=>H*.435, HERO={x:72,y:()=>H*.745};
+ 
+ // ===== 進みぐあい =====
+ const S={mode:"title",t:0,scroll:0,speed:0,foes:[],balls:[],bits:[],props:[],hearts:HEARTS,T:SLOW,combo:0,queue:[],miss:new Set(),seen:[],done:0,boss:null,hero:{throwT:9,hurtT:9,buried:0,cat:0},run:0,answer:null,day:0};
+@@ -136,7 +136,7 @@
+   $("ex").innerHTML=exHtml(w); $("ex").hidden=false; const run=S.run; let over=false; vWord(w);
+   const src=srcE(w), b=await Promise.race([load(src),new Promise(r=>setTimeout(r,900))]); if(run!==S.run) return;
+   const dur=b?b.duration:2.4; S.sing=null;
+-  wait(1).then(()=>{ if(!over){ vEx(w); S.sing={t0:S.t,dur}; } });
++  wait(.75).then(()=>{ if(!over){ vEx(w); S.sing={t0:S.t,dur}; } });
+   await new Promise(r=>{ wait(.5).then(()=>{ if(!over) $("skip").hidden=false; }); $("skip").onclick=()=>{ if(S.mode==="play") r(); }; wait(Math.max(min,1.9+dur)).then(r); });
+   over=true; S.sing=null; $("skip").hidden=true; try{vNow&&vNow.stop();}catch(e){}
+ }
+@@ -185,7 +185,7 @@
+   words.slice(0,4).forEach(w=>load(srcW(w)));
+   ask("雪合戦だホー！","よーい…"); await wait(1.3);
+   const nb=Math.min(BOSS,words.length), main=words.slice(0,-nb), last=words.slice(-nb);
+-  let again=[]; const ebi=Q.get("ebi")||Math.random()<1/3?Math.max(1,main.length>>1):-1; let k=0; for(const w of main){ if(k++===ebi) await cheer(); if(!await round(w)) again.push(w); }
++  let again=[]; const ebi=-1; let k=0; for(const w of main){ if(k++===ebi) await cheer(); if(!await round(w)) again.push(w); }
+   if(again.length){ ask("にがした単語がもどってきたホー！","リベンジでござる！"); await wait(1.5); while(again.length){ const w=again.shift(); if(!await round(w)) again.push(w); } }
+   SE.boss(); S.boss={hp:nb,max:nb,x:VW+170,hit:9,dead:0}; ask("でっかいのが来たホー！！","大雪だるま登場！","ng"); await wait(2);
+   const q=last.slice(); while(q.length){ const w=q.shift(); if(!await round(w)) q.push(w); }
+@@ -229,9 +229,9 @@
+   S.t+=dt; const due=timers.filter(x=>x.at<=S.t); timers=timers.filter(x=>x.at>S.t); due.forEach(x=>x.f());
+   const want=S.hero.buried||S.chest?.open?0:S.answer||!S.foes.some(f=>f.state==="stop"||f.state==="throw")?64+(SLOW-S.T)*8:0; S.speed+=(want-S.speed)*Math.min(1,dt*5); const mv=S.speed*dt; S.scroll+=mv; S.hero.walk+=mv;
+   S.hero.throwT+=dt; S.hero.hurtT+=dt; if(S.hero.buried) S.hero.buried=Math.min(1,S.hero.buried+dt*3); if(S.hero.cat) S.hero.cat=Math.min(1,S.hero.cat+dt*3);
+-  S.day+=((S.boss||S.chest?1:.75*S.done/S.total)-S.day)*Math.min(1,dt*.8);
++  S.day+=((0)-S.day)*Math.min(1,dt*.8);
+   for(const f of S.foes){ const a=S.t-f.born;
+-    if(f.state==="come"){ const e=1-(1-clamp(a/.65,0,1))**3, p=clamp((a-.65)/S.T,0,1); f.x=lerp(VW+110,lerp(304,190,p)+f.off,e); }
++    if(f.state==="come"){ const e=1-(1-clamp(a/.65,0,1))**3, p=clamp((a-.65)/S.T,0,1); f.x=lerp(VW+110,lerp(272,205,p)+f.off,e); }
+     else if(f.state==="flee") f.x+=dt*(200+(S.t-f.st)*500); else if(f.state==="man") f.x-=mv; }
+   if(S.answer&&S.t-S.start>S.T+.8){ const a=S.answer; S.answer=null; a(null); }
+   if(S.boss){ S.boss.x+=(292-S.boss.x)*Math.min(1,dt*2.2); S.boss.hit+=dt; if(S.boss.dead) S.boss.dead+=dt; }
