@@ -1,0 +1,26 @@
+# 声・効果音・BGM を重ねて mix.wav を作る（時間は scene.html の T と同じにする）
+import numpy as np,subprocess,os,wave
+SR=44100;D=12.6;V=os.path.join(os.path.dirname(os.path.abspath(__file__)),"../voice/");BG=os.path.join(V,"../../../../scripts/bgm/bgm_tangoro.wav")
+mix=np.zeros(int(SR*D));vo=np.zeros_like(mix)
+def add(b,a,t,v=1):
+    i=int(t*SR);n=min(len(a),len(b)-i);b[i:i+n]+=a[:n]*v
+def rd(f): return np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",f,"-f","f32le","-ac","1","-ar",str(SR),"-"],capture_output=True,check=True).stdout,np.float32)
+def norm(a,l=.12): return a*(l/np.sqrt(np.mean(a[np.abs(a)>.01]**2)))
+def tone(f,d,f2=None):
+    n=int(SR*d);fr=np.geomspace(f,f2 or f,n);return np.sin(2*np.pi*np.cumsum(fr)/SR)*np.exp(-5*np.arange(n)/n)
+def puff(d=.22):
+    n=int(SR*d);x=np.random.default_rng(1).uniform(-1,1,n)*(1-np.arange(n)/n)**2;return np.convolve(x,np.ones(14)/14,"same")
+def hit(t,p=1):
+    add(mix,puff(.22*p),t,.8*p)
+    for k,f in enumerate((660,880,1175)): add(mix,tone(f,.09 if k<2 else .25),t+.08*k,.13)
+def ouch(t): add(mix,puff(.3),t,.9);add(mix,tone(240,.22,150),t,.3)
+ouch(.3)                                                              # 1秒目：顔に雪玉
+for t in (1.5,2.45,3.45): add(mix,tone(1050,.07),t,.16)               # カウントダウン
+add(mix,tone(420,.16,900),4.5,.13);hit(4.87)                          # 投げる→命中
+for k,f in enumerate((523,659,784,1047)): add(mix,tone(f,.12 if k<3 else .4),6.9+.08*k,.1)
+add(mix,tone(784,.12),8.95,.1)
+for f,t in (("tan_yarareta.ogg",.4),("quickly_q_hochan.wav",1.62),("quickly.mp3",4.9),("quickly_e.wav",5.62),("tan_oboechatta.ogg",6.98),("save_ho_mikaesu_short.wav",9.0)): add(vo,norm(rd(V+f)),t)
+b=norm(rd(BG),.12);b=np.tile(b,int(np.ceil(len(mix)/len(b))))[:len(mix)];b=np.pad(b,(0,len(mix)-len(b)));k=np.ones(4410)/4410
+duck=1-.45*np.clip(np.convolve(np.abs(vo),k,"same")/.05,0,1);x=vo+mix+b*.28*duck
+x=np.tanh(x*1.5)*.62;print("peak",abs(x).max())
+w=wave.open("mix.wav","wb");w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((x*32767).astype("<i2").tobytes());w.close()

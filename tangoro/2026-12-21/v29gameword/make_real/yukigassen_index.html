@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>たんごろうの雪合戦</title>
+<meta name="claude:search" content="英単語の雪合戦ミニゲーム。雪の江戸の町を自動で進むたんごろうが、日本語の意味に合う英単語の札を持った相手に雪玉を投げる。3択をタップで選び、最後は大雪だるまのボス。ミニキャラの横スクロール風アクション、中学英単語クイズ。">
+
+
+<style>
+  :root{--ink:#1d1a2c;--navy:#26346b;--gold:#ffd24a;--red:#d8382f;--paper:#fff8e6}
+  *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;overflow:hidden;background:#c9dcea;color:var(--ink);font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;font-weight:700;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+  button{font:inherit;color:inherit;cursor:pointer}
+  button:focus-visible{outline:4px solid #2f7de0;outline-offset:2px}
+  [hidden]{display:none!important}
+  .pop{font-family:"Mochiy Pop One","M PLUS Rounded 1c",sans-serif;font-weight:400}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+html,body{background:#eef5fb!important}
+#box{width:100vw!important;height:640px!important;overflow:visible!important}
+#top,#sub,#skip,#combo{display:none!important}
+#ask{top:134px!important;min-height:104px!important}
+#ask small{font-size:16px!important;color:#d8382f!important}
+#q{font-size:42px!important;white-space:nowrap}#q:has(u){font-size:33px!important}#q u{text-decoration:none;font-size:18px}#ask.ok #q{font-size:31px!important}
+#ex{font-size:23px!important}#ex i{font-size:16px!important}
+#foes span{font-size:25px!important;color:#1d1a2c}
+#snow{display:none;position:fixed;left:0;right:0;top:540px;bottom:0;background:linear-gradient(#eef5fb00,#eef5fb 14px)}
+#ov{position:fixed;inset:0;z-index:50;pointer-events:none;font-family:"Mochiy Pop One","Noto Color Emoji";color:#1d1a2c}
+#ask{top:92px!important}
+#q{text-wrap:nowrap!important}#ask.ng #q{font-size:27px!important}#ask small{white-space:nowrap;letter-spacing:-.3px}
+#q:has(u){font-size:30px!important}#q u{font-size:15px!important}#q.fit{font-size:27px!important}
+#hook{position:absolute;left:0;right:0;top:80px;text-align:center}
+#hook .t{display:inline-block;background:#26346b;color:#ffd24a;border:3px solid #1d1a2c;border-radius:99px;font:800 16px/1 "M PLUS Rounded 1c";padding:5px 14px 6px;margin-bottom:5px}
+#hook .a{display:block;width:318px;white-space:nowrap;margin:0 auto;box-sizing:border-box;background:#ffd24a;color:#d8382f;border:4px solid #1d1a2c;border-radius:12px;font-size:30px;line-height:1;padding:6px 0 9px}
+#hook .b{font-size:54px;line-height:1.14;margin-top:3px;white-space:nowrap;color:#fff;-webkit-text-stroke:13px #1d1a2c;paint-order:stroke fill}
+.pill{border:3.5px solid #1d1a2c;border-radius:99px;background:#fff;color:#d8382f;font:800 21px/1 "M PLUS Rounded 1c","Noto Color Emoji";padding:12px 0;margin:4px 8px}
+.pill.g{background:#ffd24a;color:#1d1a2c;margin-top:10px}
+.bub{position:absolute;left:14px;top:226px;background:#fff;border:4px solid #1d1a2c;border-radius:16px;font-size:20px;line-height:1.35;padding:5px 14px 8px;text-align:center}
+.bub::after{content:"";position:absolute;left:42px;bottom:-17px;border:9px solid transparent;border-top:14px solid #1d1a2c;border-bottom:0}
+.own{position:absolute;width:84px;right:20px;top:232px}
+#cd{position:absolute;right:12px;top:78px;width:52px;height:52px;border-radius:50%;background:conic-gradient(#d8382f var(--p),#fff 0);display:grid;place-items:center}
+#cd i{width:39px;height:39px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal;font-size:25px;color:#d8382f}
+.card{position:absolute;left:14px;right:14px;background:#fff8e6;border:4px solid #1d1a2c;border-radius:20px;box-shadow:0 0 0 4px #fff;text-align:center;padding:12px 6px}
+.cells{display:flex;gap:7px;justify-content:center;margin-top:8px}.cells i{font-style:normal;width:56px;height:60px;border-radius:12px;border:3px solid #d8382f;background:#fff;color:#1d1a2c;display:grid;place-items:center;font-size:34px;font-family:"M PLUS Rounded 1c";font-weight:800}
+.cells i.f{background:#d8382f;color:#fff}
+</style><link rel=stylesheet href="/nm/@fontsource/mochiy-pop-one/index.css"><link rel=stylesheet href="/nm/@fontsource/m-plus-rounded-1c/800.css"><link rel=stylesheet href="/nm/@fontsource/m-plus-rounded-1c/700.css"></head>
+<body>
+<style>
+  /* --u は画面の幅を390としたときの1の大きさ（JSで入れる） */
+  #box{--u:1px;position:relative;height:100%;width:min(100vw,62vh);width:min(100vw,62dvh);margin:0 auto;overflow:hidden;background:#dcecf6}
+  #cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+  #top{position:absolute;left:calc(var(--u)*10);right:calc(var(--u)*10);top:calc(var(--u)*8 + env(safe-area-inset-top));display:flex;align-items:center;gap:calc(var(--u)*8);height:44px}
+  .chip{background:#fff;border:3px solid var(--ink);border-radius:999px;min-height:44px;padding:0 12px;display:flex;align-items:center;font-size:14px;white-space:nowrap}
+  /* 2段目：学年の札・こたえた数・案内のボタン（さんぽと同じものを、遊んでいる間も出す） */
+  #sub{position:absolute;z-index:3;left:calc(var(--u)*10);right:calc(var(--u)*10);top:calc(var(--u)*8 + 50px + env(safe-area-inset-top));height:40px;display:flex;align-items:center;gap:6px;pointer-events:none}
+  #rg{min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--navy);color:var(--gold);border:2px solid var(--ink);border-radius:999px;padding:2px 10px;font-size:13px;line-height:1.5}
+  #cnt{flex:none;font-size:13px;color:var(--ink);background:rgba(255,255,255,.88);border-radius:999px;padding:3px 9px;line-height:1.5}
+  #go{flex:none;margin-left:auto;pointer-events:auto;display:flex;align-items:center;min-height:40px;padding:0 12px;background:var(--gold);color:var(--ink);border:3px solid var(--ink);border-radius:999px;font-size:13px;text-decoration:none;white-space:nowrap}
+  #rg[hidden],#go[hidden]{display:none}
+  #title .badge{background:var(--navy);color:var(--gold);border-color:var(--ink);border-radius:999px;padding:3px 16px;font-size:15px}
+  #hearts svg{width:22px;height:22px;display:block}
+  #hearts .off path{fill:#d5dbe4}
+  #road{flex:1;height:14px;background:#fff;border:3px solid var(--ink);border-radius:9px;position:relative}
+  #road i{position:absolute;left:0;top:0;bottom:0;background:var(--gold);border-radius:6px;width:0;transition:width .4s}
+  #road b{position:absolute;right:-6px;top:-15px;width:34px;height:34px}
+  #ask{position:absolute;left:calc(var(--u)*14);right:calc(var(--u)*14);top:calc(var(--u)*8 + 96px + env(safe-area-inset-top));min-height:calc(var(--u)*84);background:var(--paper);border:4px solid var(--ink);border-radius:18px;box-shadow:0 0 0 4px #fff,0 6px 0 4px rgba(29,26,44,.18);padding:8px 12px 10px calc(var(--u)*82);display:flex;flex-direction:column;justify-content:center}
+  #ask img{position:absolute;left:calc(var(--u)*-8);bottom:calc(var(--u)*-8);width:calc(var(--u)*92)}
+  #ask img.hop{animation:hop .45s}
+  #ask small{font-size:calc(var(--u)*13.5);color:#5b5670}
+  #q{font-size:calc(var(--u)*27);line-height:1.25;text-wrap:balance}
+  #q.long{font-size:calc(var(--u)*20)}
+  #ask.ok{background:#fff1b0}#ask.ng{background:#ffe1dc}
+  #q .en{color:var(--red)}
+  #ex{margin-top:calc(var(--u)*5);padding-top:calc(var(--u)*5);border-top:2px dashed #d9c9a0;line-height:1.4;font-size:calc(var(--u)*17);font-weight:800}
+  #ex i{display:block;font-style:normal;font-weight:700;font-size:calc(var(--u)*13.5);color:#5b5670}
+  #ex b{font-weight:800;transition:color .12s}
+  #ex b.on{color:var(--red)}
+  #prize{position:absolute;left:0;right:0;top:34%;display:grid;place-items:center;pointer-events:none;z-index:1}
+  #prize img{width:calc(var(--u)*230);animation:prize .6s}
+  #skip{position:absolute;inset:0;z-index:2;border:0;background:none;display:flex;align-items:flex-end;justify-content:center;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+  #skip span{background:rgba(29,26,44,.72);color:#fff;border-radius:999px;padding:5px 16px;font-size:14px}
+  #top{z-index:3}
+  #foes button{position:absolute;left:0;top:0;width:calc(var(--u)*136);height:calc(var(--u)*100);padding:0;border:0;background:none;display:flex;align-items:flex-end;justify-content:center;will-change:transform}
+  #foes span{background:#fff;border:calc(var(--u)*3.5) solid var(--ink);border-radius:calc(var(--u)*12);box-shadow:0 calc(var(--u)*4) 0 rgba(29,26,44,.25);padding:calc(var(--u)*4) calc(var(--u)*10);min-width:calc(var(--u)*92);font-size:calc(var(--u)*21);line-height:1.25;text-align:center;font-weight:800}
+  #foes button.w1 span{font-size:calc(var(--u)*17)}
+  #foes button.w2 span{font-size:calc(var(--u)*14);padding-inline:calc(var(--u)*5)}
+  #foes .good span{background:var(--gold)}
+  #foes .bad span{background:#e3e6ee;color:#7a7f92}
+  #foes .gone span{opacity:0;transition:opacity .2s}
+  #combo{position:absolute;left:0;right:0;top:44%;text-align:center;font-size:calc(var(--u)*36);color:var(--gold);-webkit-text-stroke:calc(var(--u)*9) var(--ink);paint-order:stroke fill;pointer-events:none;opacity:0;z-index:1}
+  #combo.on{animation:combo .95s}
+  .ph{display:inline-block}
+  .sheet{z-index:5;position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;overflow:auto;padding:calc(20px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom))}
+  .big{background:var(--red);color:#fff;border:4px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 var(--ink);padding:10px 26px;min-height:58px;font-size:22px}
+  .big:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+  .sub{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:14px;min-height:48px;padding:6px 16px;font-size:16px}
+  #title{background:url(img/street.webp) center 72%/cover}
+  #title h1{margin:4vh 0 0;font-weight:400;text-align:center;line-height:1.12;color:#fff;-webkit-text-stroke:calc(var(--u)*11) var(--ink);paint-order:stroke fill}
+  #title h1 small{display:block;font-size:calc(var(--u)*27)}
+  #title h1 em{font-style:normal;font-size:calc(var(--u)*76);color:var(--gold)}
+  #title p{margin:10px 0 0;background:rgba(255,255,255,.94);border:3px solid var(--ink);border-radius:14px;padding:8px 14px;font-size:15.5px;line-height:1.6;text-align:center}
+  #cast{flex:1;min-height:150px;width:100%;position:relative}
+  #cast img{position:absolute;bottom:0}
+  #cast .t{height:min(100%,calc(var(--u)*270));left:10%}
+  #cast .h{width:34%;right:9%;bottom:calc(var(--u)*20)}
+  #title .note{border:0;background:rgba(255,255,255,.85);font-size:13px;padding:4px 12px}
+  #title .big{margin-top:12px}
+  #title a{color:var(--navy)}
+  #title #back{margin-top:6px}
+  #result>*{flex:none}
+  #result a.big,#result a.sub{text-decoration:none;text-align:center;display:block}
+  #result a.big small{display:block;font-size:13px;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:700}
+  #result a.big{max-width:100%;margin-bottom:10px}
+  #btns a.sub{display:flex;align-items:center}
+  #result .noline{font-size:13px;opacity:.9}
+  #result .noline a{color:var(--gold)}
+  #pause,#dig{background:rgba(24,30,58,.62);justify-content:center;gap:16px}
+  #pause h2{color:#fff;margin:0;font-weight:400;font-size:26px}
+  #result{background:#26346b;color:#fff}
+  #result h2{font-weight:400;font-size:25px;margin:4px 0 0;color:var(--gold);text-align:center}
+  #result img{width:min(52%,210px);margin:4px 0}
+  #result p b{color:var(--gold);font-size:22px}
+  #result p{margin:4px 0 10px;text-align:center;font-size:15.5px;line-height:1.6}
+  #btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:16px}
+  #list{width:100%;background:#fff;color:var(--ink);border:4px solid var(--ink);border-radius:16px;overflow:hidden}
+  #list h3{margin:0;padding:8px 14px;font-size:15px;background:#ffe1dc}
+  #list h3.ok{background:#fff1b0}
+  #list button{display:block;width:100%;text-align:left;border:0;border-top:2px dashed #d9d3c2;background:none;padding:8px 14px;min-height:48px;font-size:14px;line-height:1.5}
+  #list button b{font-size:18px;font-weight:800;margin-right:8px}
+  #list button i{display:block;font-style:normal;color:#5b5670;font-size:13px}
+  #list .spk{float:right;width:22px;height:22px;margin-top:3px}
+  @keyframes prize{0%{transform:translateY(90px) scale(.2)}65%{transform:translateY(-10px) scale(1.12)}}
+  @keyframes hop{40%{transform:translateY(-14px) rotate(-6deg)}}
+  @keyframes combo{0%{opacity:0;transform:scale(.4) rotate(-8deg)}25%{opacity:1;transform:scale(1.12) rotate(-4deg)}70%{opacity:1;transform:scale(1) rotate(-4deg)}100%{opacity:0;transform:translateY(-20px)}}
+</style>
+<main id="box">
+  <canvas id="cv" aria-hidden="true"></canvas>
+  <div id="foes"></div>
+  <div id="combo" class="pop"></div>
+  <div id="hud" hidden>
+    <div id="top"><div id="hearts" class="chip" role="img" aria-label="ハート3"></div><div id="road"><i></i><b></b></div><button id="bgmBtn" class="chip">♪小</button><button id="quitBtn" class="chip">休む</button></div>
+    <div id="sub"><span id="rg" hidden></span><span id="cnt"></span><a id="go" class="pop" hidden></a></div>
+    <div id="ask" aria-live="polite"><img src="img/hochan.webp" alt="ほーちゃん"><small id="lead">だれに投げるホー？</small><div id="q" class="pop"></div><div id="ex" hidden></div></div>
+  </div>
+  <div id="prize" hidden></div>
+  <button id="skip" hidden><span>タップで次へ ▶</span></button>
+  <section id="title" class="sheet">
+    <h1 class="pop"><small>たんごろうの</small><em>雪合戦</em></h1>
+    <p><span class="ph">意味に合う英単語を</span><span class="ph">持った子を<b>タップ</b>！</span><br><span class="ph">近くに来るまでに、</span><span class="ph">雪玉を当てるでござる。</span></p>
+    <p class="badge" id="badge" hidden></p>
+    <div id="cast"><img class="t" src="img/tangoro.webp" alt="たんごろう"><img class="h" src="img/hochan.webp" alt="ほーちゃん"></div>
+    <button id="startBtn" class="big pop" disabled>したく中…</button>
+    <p class="note" id="what">音が出ます</p>
+    <p class="note" id="back" hidden></p>
+  </section>
+  <section id="pause" class="sheet" hidden><h2 class="pop">ひとやすみ</h2><button id="goBtn" class="big pop">つづける</button><button id="endBtn" class="sub">やめる（ここまでの記録を見る）</button></section>
+  <section id="result" class="sheet" hidden></section>
+</main><div id="snow"></div><div id="ov"></div>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
