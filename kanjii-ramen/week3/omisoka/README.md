@@ -5,3 +5,4 @@
 - 日本語の声：VOICEVOX:春日部つむぎ → **投稿文に「Voice: VOICEVOX:春日部つむぎ」が必要**
 - ファイル：`_ig`＝インスタ（曲なし）、`_bgm`＝X・Threads、`_yt`＝YouTube（ループつき）、`_cover`＝表紙
 - v2（2026-12-23）：日本語の声をふつうの速さ（1.0）に。X 6b2b29e80e2d6912ecc3e266・インスタ 6b2b2a0726d3a0dbe5588160・Threads 6b2b29e826d3a0dbe5587668 は 12/31 に前の声の版で予約ずみ、本人の確認後に差し替える。YouTube は未予約（BnvBFk71pu4「後輩」が12/31のまま）
+- 2026-12-23 差し替えずみ・予約ずみ（本人「よいと思う」）：4SNSとも v2 で 12/31。YouTube は **FSRNVNgPBKM**（8:00）。インスタの曲は First Snow（Giulio Cercato、音量15）
