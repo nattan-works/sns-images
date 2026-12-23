@@ -20,3 +20,8 @@
 - 英語の声：seed_audio（かんじい Holden 2つ・れんげ Juno 1つ）。日本語：VOICEVOX:春日部つむぎ → **投稿文に「Voice: VOICEVOX:春日部つむぎ」が必要**
 - 作り方：`make/` で bg.py → layers.py → node r.js → mix.sh。表紙は shiin_cover.jpg
 - インスタ用（曲なし）は、OKのあとに作る
+
+## 動画 v2（2026-12-23、本人「アニメでよく出る、これ知らなきゃ、のようなパワーワードがいい」）→ 使うのはこちら
+- 1秒目の黄色い札：In Japanese... → **Anime fans MUST know this!**
+- 答えのページの札：**You'll see it in anime & manga!**
+- `shiin_v2.mp4`。ほかは v1 と同じ
