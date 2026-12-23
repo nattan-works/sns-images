@@ -32,7 +32,9 @@ OV="""([t,T,C])=>{const E=i=>document.getElementById(i),A=E('ask'),D=E('dock'),K
  E('scene').style.clipPath=`circle(${R*R*(3-2*R)*760}px at 50% 215px)`;vis(E('ft'),!hook&&R<.3);vis(E('fc'),!hook&&R<.3);vis(E('cards'),!hook);vis(A,!hook&&!end);vis(D,!hook);E('cards').classList.toggle('show',t>=T.hint);if(t>=T.hint&&t<T.hint+.3)E('cards').querySelectorAll('i').forEach(e=>e.style.transform=`scale(${pop(t-T.hint)})`);
  if(!hook&&t<T.hit){const u=t-T.q;h+=`<div id=cd style="--p:${(1-u%1)*360}deg"><i>${3-Math.floor(u)}</i></div>`}
  if(end){const s=pop(t-T.ask);Object.assign(D.style,{position:'fixed',top:'240px',left:'0',right:'0'});if(N)N.style.display='none';vis(K,1);K.style.transform=`scale(${s})`;
-  h+=`<div class=card style="top:84px;transform:scale(${s})"><div class=pill>${C.ask||'友だちにも出してみて 👀'}</div><div class="pill g">わからなかったら保存 📌</div></div>`;
+  if(C.ho===false)h+=`<div class=card style="top:84px;transform:scale(${s})"><div class=pill>${C.ask||'友だちにも出してみて 👀'}</div><div class="pill g">わからなかったら保存 📌</div></div>`;
+  else{const v=t-T.ask-.1,m=v>0&&v<2.5,y=m?Math.abs(Math.sin(v*7)):0; // 保存の声はほーちゃんなので、札の左に出て、しゃべる間ぴょこぴょこ動く（2026-12-23 本人OK、12/30 の分から）
+   h+=`<div class=card style="top:84px;transform:scale(${s});padding-left:88px"><img src="img/hochan.webp" style="position:absolute;left:-7px;bottom:-5px;width:100px;transform-origin:50% 100%;transform:translateY(${-7*y}px) rotate(${m?4*Math.sin(v*7):0}deg)"><div class=pill style="font-size:15.5px;white-space:nowrap;padding:10px 0">${C.ask||'友だちにも出してみて 👀'}</div><div class="pill g" style="font-size:16.5px;white-space:nowrap;padding:10px 0">わからなかったら保存 📌</div></div>`}
   if(t>T.ask+1)h+=`<div class="bub up" style="left:${C.bub[0]}px;top:${C.bub[1]}px;font-size:16.5px;white-space:nowrap;transform:scale(${pop(t-T.ask-1)})">${C.end}</div>`}
  E('ov').innerHTML=h}"""
 class Q(http.server.SimpleHTTPRequestHandler):
