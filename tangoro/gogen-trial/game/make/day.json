@@ -1,0 +1,7 @@
+{"word":"telescope","sd":7,
+ "hook":["その英単語、","割れます。",62],"crack":[["air","空"],["port","港"]],
+ "badge":"今日の高校英単語",
+ "end":"長い単語も、覚えられた！",
+ "q":"../../voice/telescope_q_hochan.wav","w":"../voice/telescope_w_bella.mp3","ev":"../../voice/telescope_e.wav",
+ "save":"../../../2026-12-21/v29gameword/voice/save_ho_mikaesu_short.wav",
+ "T":{"q":1.3,"hit":4.3,"ask":8.0,"dur":11.0}}
