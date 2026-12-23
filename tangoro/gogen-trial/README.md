@@ -23,5 +23,6 @@
 export・import・transport（port＝運ぶ）／predict（dict＝言う）／forecast（fore＝前に）／unknown・unfair・impossible（un・im＝〜ない）／disappear・disagree（dis＝反対）／international（inter＝間）／inspect・expect・respect（spect＝見る）／overseas・underground／uniform・bicycle
 
 ## 決めたこと
+- **【2026-12-23 変更】高校の回の札は【高校英単語】にそろえる（本人決定）。下は前の決定**
 - 学年の札は「英検2級」のままでよい（2026-12-20 本人「英検もウェブアプリでは扱ってるからこれはこれで良しとしよう」）。語源回は中学の単語にしぼらず、英検の単語も使う
 - この形（3行のオチ・黄色の札「長い単語が苦手な人へ」）でOK。12/27 の週づくりから、月・水・金を語源回にする（2026-12-20 本人「OKそうしよう」）。VIDEO-RULES.md・HOWTO-weekly.md・START-HERE.md に書いた
