@@ -30,7 +30,15 @@
 - X と Threads のクイズを週2本だけ「日本のふつう」の投稿に入れかえる。決まりは `SNS-STRATEGY.md` の「かんじい」、例は `X-THREADS-MEMO.md`
 - 1/4 までの予約はそのまま。空いているのは 1/3 と 1/5 以降
 - 下書きを本人に見せてから予約する
-- **1/3 は「きんつぎ」に決定（2026-12-23 本人OK）**。クイズではなく「日本のふつう」の1本目として出す。割れた器を捨てずに金で直す話 → 正解のない質問で終わる。X は文字だけ、Threads は画像1枚。インスタと YouTube をどうするかは 12/27 に本人と決める。**YouTube の 1/3 8:00 はアプリ紹介（yF5H8_-hDLg）で予約ずみ（2026-12-23）なので、残るのはインスタだけ**
+- **1/3 は「お年玉（otoshidama）」に決定（2026-12-23 本人OK。前の「きんつぎ」から変更。金継ぎは「ひとてま」だけで紹介する）**。「日本のふつう」の1本目
+  - X：文字だけ／Threads：同じ話＋ポチ袋を持ったかんじいたちの絵1枚（12/27の週づくりで作る）／インスタ：お休み／YouTube：アプリ紹介 yF5H8_-hDLg（1/3 8:00 予約ずみ）
+  - 下書き（12/27に本人へもう一度見せてから予約）：
+    > In Japan, kids get money on New Year's. 🎍
+    > It comes in a tiny envelope, from parents, grandparents, even aunts and uncles.
+    > We call it お年玉 (otoshidama).
+    > Do kids get anything for New Year's in your country?
+  - 🧧 は中国の紅包の印なので使わない。いつものクイズの日と「表示」「返信」の数をくらべる
+  - 役割分け：かんじい＝暮らしの日本語、ひとてま＝手仕事と文化
 
 ## お手本さがしの結果（2026-12-23。案はまだ本人のOK待ち）
 - `youtube/research/2026-12-23_kanjii-otehon.md` を 12/27 の週づくりの前に読む。`VIDEO-RULES.md` の「週づくりの5つ」も使う
