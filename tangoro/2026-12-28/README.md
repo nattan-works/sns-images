@@ -37,7 +37,7 @@
 - ほかの日（12/29・12/31・1/3）は 12/27（日）の週づくりで作る（単語とパワーワードの案を先に本人に見せる）。かるたの2本（12/30・1/1）は上のとおり
 
 ## 1/2（土）は雪合戦ではなく remember（文字さがし）
-2026-12-23 本人「これでいこう」。「失敗の場面」から始める回の1本目で、動画はできている（`../shippai/README.md`、`remember_shippai_ig.mp4`・`remember_shippai_bgm.mp4`）。まだ予約していない。1/2 のほかの動画は作らない・予約しない。投稿文は 12/27 の週づくりで本人に見せる
+2026-12-23 本人「これでいこう」。「失敗の場面」から始める回の1本目で、動画はできている（`../shippai/README.md`、`remember_shippai_ig.mp4`・`remember_shippai_bgm.mp4`）。2026-12-23 に予約ずみ（下の表）。1/2 のほかの動画は作らない・予約しない
 
 ## 2026-12-23 夕方：1/1 incredible の黄色い札を直した（本人「直して」）
 「in」より意味の「〜ない」のほうが幅が広く、文字が右に寄って下線が左にはみ出していた。下線を文字の幅にそろえ、2本とも作り直し（`make/days/incredible.json` の css。長さ・声・ほかの画面は前と同じ）。短いパーツ（in・un など）で意味が長いときは、この css を写す
@@ -49,6 +49,7 @@
 | インスタ | 19:00 | Buffer 6b2bcab72bffa8fa055f8541（曲 honobono 25、表紙1.0秒） |
 | Threads | 19:30 | Buffer 6b2bcab82ab7af1bfccc327d（トピック 英語学習） |
 | X | 20:00 | Buffer 6b2bcab8ddcefce61a04aa88 |
+| YouTube | 20:00 | QGJ2RmGJPVM（サムネ・関連動画・教育・子ども向けではない、確認ずみ） |
 
 ## 12/29（火）finish（雪合戦）動画できた、本人の確認待ち（未予約）
 - `1229_finish_game_ig.mp4`（インスタ）・`1229_finish_game_bgm.mp4`（Threads・X）・`1229_finish_yt.mp4`（YouTube、最後に最初の画面へ戻る）。投稿文 `1229_posts.json`、サムネ `yt_thumb/1229_thumb.jpg`、画面 `check_1229.jpg`
