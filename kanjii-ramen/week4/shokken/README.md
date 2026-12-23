@@ -28,4 +28,4 @@
 | YouTube | 8:00 | shokken_v1.mp4＋サムネ shokken_cover.jpg | 2gI13f6FgTs |
 | Threads | 22:00 | shokken_v1.mp4 | 6b2b5731a7f3c17585bcb66c |
 
-- YouTube のチェックは「問題は検出されませんでした」。関連動画はまだ（12/23 21:10 の作業で付ける）
+- YouTube のチェックは「問題は検出されませんでした」。関連動画は「Hi! I'm Kanjii」（1/3 にアプリ紹介へ付け替え）
