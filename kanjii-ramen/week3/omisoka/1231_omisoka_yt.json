@@ -42,7 +42,7 @@
    0.05
   ],
   [
-   "voice/omisoka_w.wav",
+   "voice/omisoka_w2.wav",
    3.1
   ],
   [
@@ -50,7 +50,7 @@
    4.1
   ],
   [
-   "voice/omisoka_e.wav",
+   "voice/omisoka_e2.wav",
    5.65
   ],
   [
@@ -63,7 +63,7 @@
   ]
  ],
  "karaoke_at": 5.7,
- "karaoke_len": 2.2,
+ "karaoke_len": 2.05,
  "request": "comment",
  "teaser": "Next: How do you use it? ▶",
  "teaser_delay": 0.5,
