@@ -15,7 +15,7 @@
 - YouTube の固定コメント（公開のあとに付ける）：air＋port＝airport みたいに合体する英単語、ほかにも知ってる？ コメントで教えてね💬
 - 投稿文と文字数：`1228_posts.json`（`python3 scripts/moji.py` で全部 OK）。インスタは、最初の約125字に大事なことが入るように並べかえた
 
-## 12/30（水）transport・1/1（金）incredible（合体かるた）見本できた、本人の確認待ち（未予約）
+## 12/30（水）transport・1/1（金）incredible（合体かるた）予約ずみ（2026-12-23 本人「よい。」）
 | 日 | 単語 | 冒頭 | 動画 | 投稿文 |
 |---|---|---|---|---|
 | 12/30 | transport（輸送） | 「運ぶ」が、かくれてます。（export が割れる） | `1230_transport_karuta_ig.mp4`・`_bgm.mp4`（11.9秒） | `1230_posts.json` |
@@ -24,7 +24,15 @@
 - 絵：`ill/`（Nano Banana 3、1枚0.75クレジット）。声：`voice/`（ほーちゃん Luna・例文 Zoe、5本で約0.9クレジット。文字起こしで確認ずみ）。VOICEVOX は使っていない
 - 作り方：`../gogen-trial/karuta/make/` で `DAY=days/transport.json bash all.sh 試作版フォルダ node_modules`。`shift`＝絵を下げる、`css`＝その日だけの字の大きさ、`note`・`kin`＝一言と仲間の単語
 - 最後の札に、ほーちゃんが出て話す形（2026-12-23 本人OK。`../gogen-trial/karuta/README.md` のいちばん下）
-- 予約するとき：YouTube の題・説明・サムネ（1.2秒）、関連動画、Threads のトピック、インスタの曲
+
+| SNS | 時間 | 12/30 transport | 1/1 incredible |
+|---|---|---|---|
+| インスタ | 19:00 | Buffer 6b2b822c0b13a9773e294963 | Buffer 6b2b822e0b13a9773e294a1c |
+| Threads | 19:30 | Buffer 6b2b822db381c8984ad629aa | Buffer 6b2b822e0b13a9773e294a1d |
+| X | 20:00 | Buffer 6b2b822df7116d976073f23c | Buffer 6b2b822f7be6ccc734a4e682 |
+| YouTube | 20:00 | rQv8s_Fnk_c | Yo3BDuVLH3Y |
+
+- YouTube は2本とも「公開予約」、サムネ・関連動画（vWo0mZDoGbc）ずみ。固定コメントは公開のあとに付ける
 
 - ほかの日（12/29・12/31・1/3）は 12/27（日）の週づくりで作る（単語とパワーワードの案を先に本人に見せる）。かるたの2本（12/30・1/1）は上のとおり
 
