@@ -15,18 +15,18 @@
 - YouTube の固定コメント（公開のあとに付ける）：air＋port＝airport みたいに合体する英単語、ほかにも知ってる？ コメントで教えてね💬
 - 投稿文と文字数：`1228_posts.json`（`python3 scripts/moji.py` で全部 OK）。インスタは、最初の約125字に大事なことが入るように並べかえた
 
-## 12/30（水）transport（合体かるた）準備中
-- 2026-12-23 本人「よい」。答えの絵 `ill/transport_scene.png`（Nano Banana 3、0.75クレジット、job 4df188c1）。投稿文の下書き `1230_posts.json`
-- 冒頭は「「運ぶ」が、かくれてる。」。動画はこれから
+## 12/30（水）transport・1/1（金）incredible（合体かるた）見本できた、本人の確認待ち（未予約）
+| 日 | 単語 | 冒頭 | 動画 | 投稿文 |
+|---|---|---|---|---|
+| 12/30 | transport（輸送） | 「運ぶ」が、かくれてます。（export が割れる） | `1230_transport_karuta_ig.mp4`・`_bgm.mp4`（11.9秒） | `1230_posts.json` |
+| 1/1 | incredible（信じられない） | 信じられない、英単語です。（unusual が割れる） | `0101_incredible_karuta_ig.mp4`・`_bgm.mp4`（11.4秒） | `0101_posts.json` |
+- 1/1 は revive から変更（2026-12-23 本人OK）。revive は例文が夏祭りで、冬の決まりに合わないため
+- 絵：`ill/`（Nano Banana 3、1枚0.75クレジット）。声：`voice/`（ほーちゃん Luna・例文 Zoe、5本で約0.9クレジット。文字起こしで確認ずみ）。VOICEVOX は使っていない
+- 作り方：`../gogen-trial/karuta/make/` で `DAY=days/transport.json bash all.sh 試作版フォルダ node_modules`。`shift`＝絵を下げる、`css`＝その日だけの字の大きさ、`note`・`kin`＝一言と仲間の単語
+- 最後の札に、ほーちゃんが出て話す形（2026-12-23 本人OK。`../gogen-trial/karuta/README.md` のいちばん下）
+- 予約するとき：YouTube の題・説明・サムネ（1.2秒）、関連動画、Threads のトピック、インスタの曲
 
-## 1/1（金）revive → 本人に確認中
-- アプリの例文が夏祭り（The town revived an old summer festival.）で、「冬の回に summer は使わない」の決まりに合わない。代わりの案：incredible（〜ない＋信じられる。例文 The view from the mountain was incredible. → 初日の出の絵）
-- 決まるまで絵は作らない
-
-- 12/29〜1/3 は 12/27（日）の週づくりで作る（単語とパワーワードの案を先に本人に見せる）。かるたの2本（12/30・1/1）は、答えの絵が1枚ずついる（約0.75クレジット）
+- ほかの日（12/29・12/31・1/3）は 12/27（日）の週づくりで作る（単語とパワーワードの案を先に本人に見せる）。かるたの2本（12/30・1/1）は上のとおり
 
 ## 1/2（土）は雪合戦ではなく remember（文字さがし）
 2026-12-23 本人「これでいこう」。「失敗の場面」から始める回の1本目で、動画はできている（`../shippai/README.md`、`remember_shippai_ig.mp4`・`remember_shippai_bgm.mp4`）。まだ予約していない。1/2 のほかの動画は作らない・予約しない。投稿文は 12/27 の週づくりで本人に見せる
-
-## 12/30（水）・1/1（金）の合体かるた
-最後の札に、ほーちゃんが出て話す形で作る（2026-12-23 本人OK。`../gogen-trial/karuta/README.md` のいちばん下。day.json に `"ho":false` を入れない）

@@ -1,6 +1,6 @@
 # 声・効果音・BGM を重ねる（v30game4/make/audio_day.py の合体かるた版）。mix.wav＝BGMあり（YouTube・X）、nobgm.wav＝BGMなし（インスタ）
-import numpy as np,subprocess,json,wave
-C=json.load(open("day.json"));T=C["T"];J=json.load(open("/tmp/karuta_join.json"))["join"];SR=44100;N=int(SR*T["dur"])
+import numpy as np,subprocess,json,wave,os
+C=json.load(open(os.environ.get("DAY","day.json")));T=C["T"];J=json.load(open("/tmp/karuta_join.json"))["join"];SR=44100;N=int(SR*T["dur"])
 mix=np.zeros(N);vo=np.zeros(N)
 def add(b,a,t,v=1):
     i=int(t*SR);n=min(len(a),len(b)-i);b[i:i+n]+=a[:n]*v

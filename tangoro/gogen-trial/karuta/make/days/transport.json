@@ -1,0 +1,67 @@
+{
+ "word": "transport",
+ "sd": 11,
+ "hook": [
+  "「運ぶ」が、",
+  "かくれてます。",
+  46
+ ],
+ "crack": [
+  [
+   "ex",
+   "外へ"
+  ],
+  [
+   "port",
+   "運ぶ"
+  ]
+ ],
+ "badge": "今日の高校英単語",
+ "others": [
+  [
+   "form",
+   "形"
+  ],
+  [
+   "sub",
+   "下の"
+  ],
+  [
+   "way",
+   "道"
+  ],
+  [
+   "light",
+   "光"
+  ]
+ ],
+ "ask": "ほかの合体単語、教えて 💬",
+ "end": "port の仲間、覚えられた！",
+ "scene": "../../../2026-12-28/ill/transport_scene.png",
+ "bub": [
+  34,
+  500
+ ],
+ "q": "../../../2026-12-28/voice/transport_q_hochan.wav",
+ "w": "../../../2026-12-28/voice/transport_w_bella.mp3",
+ "ev": "../../../2026-12-28/voice/transport_e.wav",
+ "save": "../../../2026-12-21/v29gameword/voice/save_ho_mikaesu_short.wav",
+ "place": 0,
+ "T": {
+  "q": 1.3,
+  "hint": 2.8,
+  "hit": 4.3,
+  "hit2": 4.83,
+  "ask": 8.7,
+  "dur": 11.6
+ },
+ "out": "../../../2026-12-28/1230_transport_karuta",
+ "note": "向こうへ運ぶ",
+ "kin": [
+  "port",
+  "運ぶ",
+  "export・import"
+ ],
+ "shift": 225,
+ "css": "#ex i{text-wrap:balance}"
+}

@@ -1,9 +1,10 @@
 # 本物の合体かるたを1コマずつ動かして録る
+# どの日の分かは環境変数 DAY（例 DAY=days/transport.json。なければ day.json＝telescope）
 # 使い方: rec.py 試作版フォルダ(game/karuta/make-demo.sh の出力) node_modules 出力.mp4 / stills 0.3,2 にすると画像だけ
 import sys,os,json,subprocess,threading,http.server,functools,shutil
 from playwright.sync_api import sync_playwright
-C=json.load(open("day.json"));T=C["T"];SITE="/tmp/site_karuta"
-shutil.rmtree(SITE,ignore_errors=True);shutil.copytree(sys.argv[1],SITE);os.symlink(os.path.abspath(sys.argv[2]),SITE+"/nm");shutil.copy(C["scene"],SITE+"/scene.jpg")
+C=json.load(open(os.environ.get("DAY","day.json")));T=C["T"];SITE="/tmp/site_karuta"
+shutil.rmtree(SITE,ignore_errors=True);shutil.copytree(sys.argv[1],SITE);os.symlink(os.path.abspath(sys.argv[2]),SITE+"/nm");sh=C.get("shift",0);subprocess.run(["ffmpeg","-v","error","-y","-i",C["scene"],"-vf",f"split[a][b];[a]crop=iw:300:0:0,scale=iw:{300+sh}[t];[b]crop=iw:ih-300-{sh}:0:300[u];[t][u]vstack" if sh else "null","-q:v","2",SITE+"/scene.jpg"],check=True) # shift＝絵を下げる（上の空を引きのばす。顔や見せたい物が札にかくれないように）
 import base64;J=json.load(open(SITE+"/audio.json"));J[C["word"]+"_e1"]=base64.b64encode(open(C["ev"],"rb").read()).decode();json.dump(J,open(SITE+"/audio.json","w"))
 F="".join(f'<link rel=stylesheet href="/nm/@fontsource/{x}.css">' for x in("mochiy-pop-one/index","m-plus-rounded-1c/800","m-plus-rounded-1c/700"))
 CSS=open("ov.css").read()+"""
@@ -13,7 +14,7 @@ CSS=open("ov.css").read()+"""
 #q{font-size:32px!important;white-space:nowrap;text-wrap:nowrap!important}#ask.ok #q{font-size:24px!important}#ex{font-size:19px!important}#ex i{font-size:15px!important}
 #cards b{font-size:27px!important}#cards.show b{font-size:25px!important}#cards i{font-size:17px!important;color:#1d1a2c!important}.pc b{font-size:32px}.pc i{font-size:18px}#dock.one .pc i{font-size:15px!important}
 #mean{display:none!important}#kin p{font-size:14px}#kin .k{visibility:hidden}#cards i{animation:none}.bub.up::after{top:-17px;bottom:auto;left:70px;border-top:0;border-bottom:14px solid #1d1a2c}
-#cd{top:62px!important}#hook{top:86px!important}#ck{position:absolute;left:0;right:0;top:300px;display:flex;justify-content:center;--u:.92px}#ck b{font-size:54px}#ck i{font-size:24px;color:#1d1a2c}"""
+#cd{top:62px!important}#hook{top:86px!important}#ck{position:absolute;left:0;right:0;top:300px;display:flex;justify-content:center;--u:.92px}#ck b{font-size:54px}#ck i{font-size:24px;color:#1d1a2c}"""+C.get("css","")
 h=open(SITE+"/index.html").read().replace("</head>",F+"</head>",1).replace("</main>",f'</main><div id="scene"></div><div id="ov"></div><style>{CSS}</style>',1);open(SITE+"/index.html","w").write(h)
 s=open(SITE+"/game.js").read()
 for a,b in (("top0=()=>252","top0=()=>276"),("y:top0()+(H-78-top0())*((i/3|0)+.5)/(S.rows||3)","y:top0()+112*((i/3|0)+.5)"),
@@ -21,6 +22,12 @@ for a,b in (("top0=()=>252","top0=()=>276"),("y:top0()+(H-78-top0())*((i/3|0)+.5
   ("読むホー！どの${n}枚が合体するホー？","どの2枚が合体ホー？")):
     assert a in s,a; s=s.replace(a,b)
 open(SITE+"/game.js","w").write(s)
+# つながりの一言・仲間の単語を、動画だけ変えたいとき（day の note・kin）
+wj=open(SITE+"/words.js").read()
+for k in("note","kin"):
+    if k in C:
+        import re;wj,n=re.subn(r'(\{"w":"%s".*?"%s":)("[^"]*"|\[[^\]]*\]|null)'%(C["word"],k),lambda m:m.group(1)+json.dumps(C[k],ensure_ascii=False),wj,count=1);assert n
+open(SITE+"/words.js","w").write(wj)
 INIT="window.FIXED="+json.dumps([{"words":[C["word"]],"extra":C["others"],"place":C["place"]}],ensure_ascii=False)+";"+"""(()=>{let sd=SEED;Math.random=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
 let cb=null;window.requestAnimationFrame=f=>{cb=f;return 1};window.__now=1000;window.__step=()=>{const f=cb;cb=null;window.__now+=1000/30;f&&f(window.__now);
  for(const a of document.getAnimations()){a.pause();a.currentTime=(a.currentTime||0)+1000/30}}})();""".replace("SEED",str(C["sd"]))
