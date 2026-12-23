@@ -42,5 +42,5 @@ _ig＝BGMなし（インスタは Buffer で曲を付ける）、_bgm＝BGMあ�
 | 12/25 | HjIwfairY3g | JsdE0KQdzsE・x_REe-L28x8・AHnXCHa2D-I |
 | 12/26 | i7txqDg2hBI | PHzVLggIbg8・rkMgKDwy7HM・jdh2F2kHwQ0 |
 | 12/27 | zqN_8TOR-J8 | 1nvQ8Ntel1c・fMWnP8BUD08・lDF1B6Y8RH8 |
-- 関連動画はまだ付けていない
+- 関連動画：6本とも「覚えたら、ほめてくれる英単語アプリ」（vWo0mZDoGbc）を付けた（2026-12-23 本人OK）。これから差し替えたときも付け直す
 - 予約の一覧ページ（本人だけ）：https://claude.ai/artifact/BuvEH1fgPdVuKQdTZZA8xR （もとは yoyaku-list/）
