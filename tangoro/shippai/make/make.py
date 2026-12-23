@@ -1,0 +1,40 @@
+# 「失敗の場面」の回を作る。使い方: make.py たんごろうアプリの public フォルダ node_modules [stills 0,2.5,...]
+# 盤は文字さがしゲームの board.js で作り、部屋・ほーちゃん・盤の見た目もゲームのもの（1コマずつ時間を進めて録る）
+import sys,os,json,subprocess,threading,http.server,functools,shutil,wave
+import numpy as np
+from playwright.sync_api import sync_playwright
+C=json.load(open("day.json"));T=C["T"];S="/tmp/site_shippai";shutil.rmtree(S,ignore_errors=True);os.makedirs(S)
+for a,b in ((sys.argv[1],"web"),(sys.argv[2],"nm"),("../ill","ill")): os.symlink(os.path.abspath(a),f"{S}/{b}")
+shutil.copy("scene.html",S+"/index.html")
+class Q(http.server.SimpleHTTPRequestHandler):
+    def log_message(s,*a): pass
+sv=http.server.ThreadingHTTPServer(("127.0.0.1",0),functools.partial(Q,directory=S));threading.Thread(target=sv.serve_forever,daemon=True).start()
+still=[float(x) for x in sys.argv[4].split(",")] if len(sys.argv)>4 else None
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path="/usr/bin/google-chrome");pg=b.new_context(viewport={"width":360,"height":640},device_scale_factor=3).new_page()
+    pg.on("pageerror",lambda e:print("ERR",e));pg.goto(f"http://127.0.0.1:{sv.server_port}/");print(pg.evaluate("c=>init(c)",C))
+    pg.evaluate("t=>Promise.all(['20px \"Mochiy Pop One\"','800 20px \"M PLUS Rounded 1c\"','700 20px \"M PLUS Rounded 1c\"'].map(f=>document.fonts.load(f,t)))",json.dumps(C,ensure_ascii=False)+open("scene.html").read())
+    pg.evaluate("Promise.all([...document.images].map(i=>i.decode()))");pg.wait_for_timeout(500)
+    if still:
+        for k,t in enumerate(still): pg.evaluate("t=>draw(t)",t);pg.screenshot(path=f"/tmp/s{k:02d}.jpg",type="jpeg",quality=88)
+        sys.exit()
+    f=subprocess.Popen(["ffmpeg","-v","error","-y","-f","image2pipe","-c:v","mjpeg","-framerate","30","-i","-","-c:v","libx264","-crf","18","-preset","veryfast","-pix_fmt","yuv420p","/tmp/sh.mp4"],stdin=subprocess.PIPE)
+    for i in range(round(T["dur"]*30)): pg.evaluate("t=>draw(t)",i/30);f.stdin.write(pg.screenshot(type="jpeg",quality=92))
+    f.stdin.close();f.wait();b.close()
+SR=44100;N=int(SR*T["dur"]);mix=np.zeros(N);vo=np.zeros(N)
+def add(b,a,t,v=1): i=int(t*SR);n=min(len(a),len(b)-i);b[i:i+n]+=a[:n]*v
+def rd(f): return np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",f,"-f","f32le","-ac","1","-ar",str(SR),"-"],capture_output=True,check=True).stdout,np.float32)
+def norm(a,l=.12): return a*(l/np.sqrt(np.mean(a[np.abs(a)>.01]**2)))
+def tone(f,d,f2=None,k=5): n=int(SR*d);fr=np.geomspace(f,f2 or f,n);return np.sin(2*np.pi*np.cumsum(fr)/SR)*np.exp(-k*np.arange(n)/n)
+add(mix,tone(700,.5,170,3),.02,.16);add(mix,tone(1200,.09,600),T["q"],.16)                   # あわてる音、場面が変わる
+for i in range(3): add(mix,tone(1050,.07),T["trace"]-3.35+i,.12)                               # 3・2・1
+for i in range(8): add(mix,tone(600*2**(i/12*1.5),.06),T["trace"]+.085*i,.09)                  # なぞる
+for k,f in enumerate((523,784,1047,1319)): add(mix,tone(f,.1 if k<3 else .4),T["found"]+.06*k,.12)
+for k,f in enumerate((659,880)): add(mix,tone(f,.14),T["end"]+.08*k,.1)
+V="../voice/"
+for f,t in ((V+"hook.wav",.05),(V+"q.wav",T["q"]+.08),(V+C["en"]+".mp3",T["found"]+.12),(V+C["en"]+"_e1.mp3",T["ex"]),(V+"end.wav",T["end"]+.05),("../../2026-12-21/v29gameword/voice/save_ho_mikaesu_short.wav",T["end"]+.95)):
+    a=norm(rd(f));print(f,round(t,2),"→",round(t+len(a)/SR,2));add(vo,a,t)
+b=norm(rd("../../../scripts/bgm/bgm_tangoro.wav"));b=np.tile(b,N//len(b)+1)[:N];duck=1-.45*np.clip(np.convolve(np.abs(vo),np.ones(4410)/4410,"same")/.05,0,1)
+for name,g in (("bgm",.28),("ig",0)):
+    x=np.tanh((vo+mix+b*g*duck)*1.5)*.62;w=wave.open("/tmp/sh.wav","wb");w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((x*32767).astype("<i2").tobytes());w.close()
+    subprocess.run(f'ffmpeg -v error -y -i /tmp/sh.mp4 -i /tmp/sh.wav -c:v copy -c:a aac -b:a 192k -af loudnorm=I=-16:TP=-1.5 -ar 44100 -shortest /tmp/sh_{name}.mp4 && bash ../../../scripts/yt-loop/loop_end.sh /tmp/sh_{name}.mp4 ../{C["en"]}_shippai_{name}.mp4',shell=True,check=True)
