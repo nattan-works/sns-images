@@ -1,1 +1,0 @@
-const {chromium}=require('/opt/npm-tools/node_modules/playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});await p.goto('file:///home/claude/shokken/f.html');await p.waitForTimeout(800);await p.screenshot({path:'shokken_frame1.jpg',type:'jpeg',quality:93});await b.close()})()
