@@ -3,6 +3,8 @@
 2026-12-20 に整理しました。**ここに書いてあるものだけが「今の形」**です。迷ったらここに戻ってください。
 週づくり・振り返り・Duet など、だれが作業するときも最初にこれを読みます。
 
+**たんごろうのSNSの今の状態・残りの作業は `tangoro/HIKITSUGI.md`**（2026-12-23 から）
+
 ## 1. 方針と型（まずこの3つ）
 | ファイル | 中身 |
 |---|---|
@@ -20,7 +22,7 @@
 | たんごろう | **ゲームの動画** `tangoro/2026-12-21/v30game4/`（README を最初に読む）。前の穴埋めクイズ `v24call/` の形は使わない | 同じ場所の `make/`（`days.json`・`all5.sh`） |
 | かんじい | `kanjii-ramen/week3/v14save/`（3択＋英語の声＋最後の予告と「わからなかったら」の一言。作り方は同じ場所の `make_week.py`・README） | 同じ `scripts/quiz-min/build_min.py` |
 
-- たんごろうの語源回（月・水・金、高校の単語）の見本：`tangoro/gogen-trial/karuta/`（合体かるた。**見本の本人OKはこれから**）。`gogen-trial/` 直下の telescope は前の穴埋めの形
+- たんごろうの語源回（月・水・金、高校の単語）の見本：`tangoro/gogen-trial/karuta/`（合体かるた。**2026-12-23 本人OK**）。`gogen-trial/` 直下の telescope は前の穴埋めの形
 - YouTube のループの終わり方：`scripts/yt-loop/loop_end.sh`
 - BGM：`scripts/bgm/`、効果音：`scripts/sfx/`
 - 見本の spec は、同じ週の古い版のフォルダ（`tangoro/2026-12-21/v22power`、`tangoro/2026-12-14/v15edo`、`kanjii-ramen/week2/v8min`・`kanjii-ramen/week2/v13en` の声と表紙）の絵や声を使っている。**この4つは動かさない・消さない**（v22power は古い動画・設定を archive へ移し、絵と声だけ残した。2026-12-20）
