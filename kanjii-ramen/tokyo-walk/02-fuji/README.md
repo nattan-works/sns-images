@@ -20,3 +20,4 @@
 | インスタ | 1/2 2:00（表紙1000ms） | 6b2b2e9d26d3a0dbe55a3649 |
 | YouTube | 1/2 8:00 | Ms7uQhtxQd4 |
 | Threads | 1/2 22:00 | 6b2b2e9ea7f3c17585ae8b4e |
+- 2026-12-23：YouTube のタイトルを「Mt. Fuji from Shibuya for FREE?! 🗻 Learn Japanese」に変更（本人OK。説明欄・動画・日時はそのまま）

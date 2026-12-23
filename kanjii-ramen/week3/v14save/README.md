@@ -36,3 +36,4 @@
 
 ## 2026-12-23 の変更
 - お正月（X・インスタ・Threads・YouTube kXEqE8fbQh4）は 12/30 → 2027/1/1 の同じ時刻へ。12/30 は Tokyo Walk ハチ公編
+- YouTube のタイトルを3本変更（本人OK。最初を「Learning Japanese?」からその回の中身に）：12/26 すみません「Not just "sorry"! …」／12/28 コンビニ「Everywhere in Japan! …」／1/1 お正月「Japan in January! …」。12/24・25・27・29 は前のまま
