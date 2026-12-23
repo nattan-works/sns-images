@@ -49,3 +49,7 @@
 - 次の候補：ガーン、ドキドキ、じーっ、つるつる、ぺこぺこ、ふーふー
 - パワーワードはアニメ好きに向けた言葉（本人の希望）。例：Anime fans MUST know this! / Classic anime scene! / You've heard this in anime!
 - アニメの映像・音声・キャラ・決めゼリフは使わない
+
+## アニメの場所の回（2026-12-24）
+- 1本目の候補：須賀神社の階段「かいだん」。撮影ルールと撮り方は `kanjii-ramen/anime-places/01-suga-kaidan/README.md`
+- 本人の作業待ち：社務所への電話確認 → 1/7以降の平日の朝に撮影。Tokyo Walk（渋谷だけ）とは別のシリーズ
