@@ -7,3 +7,5 @@
 - 作り方：試作版を `game/karuta/make-demo.sh` で作り、`make/all.sh 試作版フォルダ node_modules`。単語・札・時間は `make/day.json`
 - ほかの単語で作るときは、その単語の絵（約0.75クレジット）が1枚いる
 - 声：問題・保存＝Luna、例文＝Zoe、単語＝アプリの声（`../voice/telescope_w.wav` は無音なので使わない）
+- 2026-12-23 本人「意味は最初は出さずにチャレンジ」→ 動画も、はじめは英語だけ。1.5秒後（2.8秒）に意味がポンと出る（day.json の hint）。合体のあとに「遠くを見る道具 → 望遠鏡」の一言
+- 単語はアプリのゲームの136語（tangorou-web の game/karuta/words.txt）から選ぶ

@@ -14,6 +14,7 @@ def puff(d=.22,s=14):
     n=int(SR*d);x=np.random.default_rng(1).uniform(-1,1,n)*(1-np.arange(n)/n)**2;return np.convolve(x,np.ones(s)/s,"same")
 def slap(t): add(mix,puff(.09,4),t,.95);add(mix,tone(190,.13,90),t,.45)
 slap(.4);add(mix,tone(1500,.07,500),.43,.22)                                                          # 札をたたく→割れる
+for k,f in enumerate((880,1320)): add(mix,tone(f,.12),T["hint"]+.07*k,.1)                              # 意味が出る
 for i in range(3): add(mix,tone(1050,.07),T["q"]+i,.16)
 for t,f in ((T["hit"],660),(T["hit2"],880)): slap(t+.13);add(mix,tone(f,.1),t+.48,.14)              # パシッ、パシッ
 add(mix,puff(.14,5),J,.5);add(mix,tone(196,.22),J,.35)                                              # ガチャン
