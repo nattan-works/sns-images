@@ -16,7 +16,7 @@ CSS=open("ov.css").read()+"""
 #cd{top:62px!important}#hook{top:86px!important}#ck{position:absolute;left:0;right:0;top:300px;display:flex;justify-content:center;--u:.92px}#ck b{font-size:54px}#ck i{font-size:24px;color:#1d1a2c}"""
 h=open(SITE+"/index.html").read().replace("</head>",F+"</head>",1).replace("</main>",f'</main><div id="scene"></div><div id="ov"></div><style>{CSS}</style>',1);open(SITE+"/index.html","w").write(h)
 s=open(SITE+"/game.js").read()
-for a,b in (("top0=()=>252","top0=()=>276"),("y:top0()+(H-78-top0())*((i/3|0)+.5)/3","y:top0()+112*((i/3|0)+.5)"),
+for a,b in (("top0=()=>252","top0=()=>276"),("y:top0()+(H-78-top0())*((i/3|0)+.5)/(S.rows||3)","y:top0()+112*((i/3|0)+.5)"),
   ("await example(item,3.6)","window.__join=1;await example(item,99)"),("wait(1).then(()=>{ if(!over){ vEx","wait(.9).then(()=>{ if(!over){ vEx"),
   ("読むホー！どの2枚が合体するホー？","どの2枚が合体ホー？")):
     assert a in s,a; s=s.replace(a,b)
