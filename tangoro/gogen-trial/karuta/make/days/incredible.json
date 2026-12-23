@@ -58,5 +58,5 @@
  "out": "../../../2026-12-28/0101_incredible_karuta",
  "note": "信じることができない",
  "shift": 225,
- "css": "#ask.ok #q{font-size:19px!important}#cards b{font-size:21px!important}#cards.show b{font-size:21px!important}#ck b{font-size:47px}#dock.one .pc:first-child b{text-align:right;justify-self:end}#ex i{text-wrap:balance}#ex{font-size:18px!important}"
+ "css": "#ask.ok #q{font-size:19px!important}#cards b{font-size:21px!important}#cards.show b{font-size:21px!important}#ck b{font-size:47px}#dock.one .pc:first-child i{width:0;min-width:calc(100% - 6px);box-sizing:border-box;padding-left:0;padding-right:0;display:flex;justify-content:center;white-space:nowrap}#dock.one .pc:first-child{position:relative;z-index:1}#dock.one .pc:last-child{box-shadow:none}#dock.one #pcs{filter:drop-shadow(0 4.6px 0 rgba(29,26,44,.3))}#dock.one .pc:first-child{box-shadow:none;background:none}#dock.one .pc:first-child::before{content:'';position:absolute;inset:0;background:#ffd24a;border-radius:9px 0 0 9px;z-index:-1}#ex i{text-wrap:balance}#ex{font-size:18px!important}"
 }
