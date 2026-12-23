@@ -32,7 +32,7 @@ OV="""([t,T,C])=>{const E=i=>document.getElementById(i),A=E('ask'),D=E('dock'),K
  E('scene').style.clipPath=`circle(${R*R*(3-2*R)*760}px at 50% 215px)`;vis(E('ft'),!hook&&R<.3);vis(E('fc'),!hook&&R<.3);vis(E('cards'),!hook);vis(A,!hook&&!end);vis(D,!hook);E('cards').classList.toggle('show',t>=T.hint);if(t>=T.hint&&t<T.hint+.3)E('cards').querySelectorAll('i').forEach(e=>e.style.transform=`scale(${pop(t-T.hint)})`);
  if(!hook&&t<T.hit){const u=t-T.q;h+=`<div id=cd style="--p:${(1-u%1)*360}deg"><i>${3-Math.floor(u)}</i></div>`}
  if(end){const s=pop(t-T.ask);Object.assign(D.style,{position:'fixed',top:'240px',left:'0',right:'0'});if(N)N.style.display='none';vis(K,1);K.style.transform=`scale(${s})`;
-  h+=`<div class=card style="top:84px;transform:scale(${s})"><div class=pill>友だちにも出してみて 👀</div><div class="pill g">わからなかったら保存 📌</div></div>`;
+  h+=`<div class=card style="top:84px;transform:scale(${s})"><div class=pill>${C.ask||'友だちにも出してみて 👀'}</div><div class="pill g">わからなかったら保存 📌</div></div>`;
   if(t>T.ask+1)h+=`<div class="bub up" style="left:${C.bub[0]}px;top:${C.bub[1]}px;font-size:16.5px;white-space:nowrap;transform:scale(${pop(t-T.ask-1)})">${C.end}</div>`}
  E('ov').innerHTML=h}"""
 class Q(http.server.SimpleHTTPRequestHandler):

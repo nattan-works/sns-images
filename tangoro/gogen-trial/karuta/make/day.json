@@ -2,6 +2,7 @@
  "hook":["その英単語、","割れます。",62],"crack":[["air","空"],["port","港"]],
  "badge":"今日の高校英単語",
  "others":[["port","運ぶ"],["phone","音"],["under","下の"],["line","線"]],
+ "ask":"ほかの合体単語、教えて 💬",
  "end":"長い単語も、覚えられた！","scene":"scene.jpg","bub":[34,500],
  "q":"../../voice/telescope_q_hochan.wav","w":"../voice/telescope_w_bella.mp3","ev":"../../voice/telescope_e.wav",
  "save":"../../../2026-12-21/v29gameword/voice/save_ho_mikaesu_short.wav",
