@@ -19,7 +19,8 @@
 #hand{position:absolute;width:62px;filter:drop-shadow(0 3px 2px rgba(29,26,44,.35))}
 #cd{position:absolute;right:14px;top:58px;width:52px;height:52px;border-radius:50%;border:3px solid #1d1a2c;display:grid;place-items:center}#cd i{font:400 24px/1 "Mochiy Pop One";width:36px;height:36px;border-radius:50%;background:#fff;color:#d8382f;display:grid;place-items:center}
 #card{position:absolute;left:16px;right:16px;top:84px;background:#fff8e6;border:4px solid #1d1a2c;border-radius:18px;box-shadow:0 0 0 4px #fff;padding:12px;text-align:center}
-.pill{border:3.5px solid #1d1a2c;border-radius:99px;font:800 21px/1 "M PLUS Rounded 1c","Noto Color Emoji";padding:12px 0;background:#ffd24a}
+#card{padding:8px 10px 11px 92px;height:88px;top:78px}#card small{display:block;font:800 16px/1.4 "M PLUS Rounded 1c";margin-bottom:3px}#ho{position:absolute;left:-9px;bottom:-7px;width:100px;transform-origin:50% 100%}
+.pill{border:3.5px solid #1d1a2c;border-radius:99px;font:800 17.5px/1 "M PLUS Rounded 1c","Noto Color Emoji";padding:9px 0;background:#ffd24a;white-space:nowrap}
 #wd{position:absolute;left:50%;top:176px;background:#ffd24a;border:4px solid #1d1a2c;border-radius:14px;padding:4px 20px 8px;text-align:center;font-weight:800;font-size:36px;line-height:1.15;white-space:nowrap}#wd i{display:block;font:800 18px/1.2 "M PLUS Rounded 1c"}
 #hero{position:absolute;left:50%;top:268px;width:270px}#bub{position:absolute;left:50%;top:508px;background:#fff;border:4px solid #1d1a2c;border-radius:16px;padding:7px 14px 9px;font-size:18px;white-space:nowrap}
 </style>
@@ -27,7 +28,7 @@
 <div id=game class=s><div id=bd><span class=t></span></div><div id=ask><img src="/web/yukigassen/img/hochan.webp"><small id=lead></small><div id=q class=pop></div><div id=mask></div><div id=exx></div></div>
 <div id=board><svg class=l viewBox="0 0 8 8"></svg><div id=cells></div></div>
 <svg id=hand viewBox="0 0 60 70"><path d="M22 34V11a6 6 0 0 1 12 0v18l14 3q8 2 7 11l-2 14q-1 9-10 9H29q-6 0-9-5L8 43q-3-5 1-8t8 1z" fill="#ffe3c7" stroke="#1d1a2c" stroke-width="3.5" stroke-linejoin="round"/></svg><div id=cd><i></i></div></div>
-<div id=fin class=s><div id=card><div class=pill>わからなかったら保存 📌</div></div><div id=wd></div><img id=hero src="/web/emoji/amazed.webp"><div id=bub class=pop></div></div>
+<div id=fin class=s><div id=card><img id=ho src="/web/yukigassen/img/hochan.webp"><small>わからなかったら</small><div class=pill>保存して見返すホー！📌</div></div><div id=wd></div><img id=hero src="/web/emoji/amazed.webp"><div id=bub class=pop></div></div>
 <script src="/web/mojisagashi/board.js"></script>
 <script>
 const $=i=>document.getElementById(i),pop=u=>u<0?0:u<.14?.5+.62*u/.14:u<.26?1.12-.12*(u-.14)/.12:1,cl=v=>Math.max(0,Math.min(1,v)),ez=k=>k*k*(3-2*k);
@@ -49,6 +50,6 @@ window.draw=t=>{const v=(i,o)=>$(i).style.display=o?'':'none',g=t>=T.q&&t<T.end;
   [...$('cells').children].forEach((e,i)=>{const x=i%8,y=i>>3,on=y===A.y&&x>=A.x&&x<=A.x+L,w=t-T.found-.05*(x-A.x);e.className=on&&ok?'on':'';e.style.transform=on&&w>0&&w<.4?`translateY(${-9*Math.sin(w/.4*Math.PI)}px) scale(${1+.25*Math.sin(w/.4*Math.PI)})`:'';e.style.opacity=ok&&!on?.45:1});
   const c=37,px=28+4+c*(A.x+.5+L*k),py=214+4+c*(A.y+.5),q=ez(cl((t-T.trace+.35)/.3)),o=cl((T.found+.35-t)/.2);$('hand').style.opacity=t<T.trace-.35?0:o;$('hand').style.left=px-28+(1-q)*60+'px';$('hand').style.top=py-4+(1-q)*150+'px';
   const r=T.trace-.35-t;v('cd',r>0&&t>T.trace-3.35);const z=Math.max(0,r);$('cd').style.background=`conic-gradient(#d8382f ${(z%1)*360}deg,#fff 0)`;$('cd').firstChild.textContent=Math.ceil(z)}
- if(t>=T.end){const u=t-T.end;$('card').style.transform=`scale(${pop(u-.85)})`;$('wd').style.transform=`translateX(-50%) scale(${pop(u)})`;$('hero').style.transform=`translateX(-50%) translateY(${-14*Math.abs(Math.sin(cl(u/.9)*Math.PI*2))}px)`;$('bub').style.transform=`translateX(-50%) scale(${pop(u-.1)})`}
+ if(t>=T.end){const u=t-T.end;$('card').style.transform=`scale(${pop(u-.85)})`;{const h=u-.95,y=h>0&&h<2.5?Math.abs(Math.sin(h*7)):0;$('ho').style.transform=`translateY(${-7*y}px) rotate(${h>0&&h<2.5?4*Math.sin(h*7):0}deg) scale(${pop(u-.92)})`}$('wd').style.transform=`translateX(-50%) scale(${pop(u)})`;$('hero').style.transform=`translateX(-50%) translateY(${-14*Math.abs(Math.sin(cl(u/.9)*Math.PI*2))}px)`;$('bub').style.transform=`translateX(-50%) scale(${pop(u-.1)})`}
 };
 </script>
