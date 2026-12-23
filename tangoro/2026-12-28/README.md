@@ -42,3 +42,15 @@
 ## 2026-12-23 夕方：1/1 incredible の黄色い札を直した（本人「直して」）
 「in」より意味の「〜ない」のほうが幅が広く、文字が右に寄って下線が左にはみ出していた。下線を文字の幅にそろえ、2本とも作り直し（`make/days/incredible.json` の css。長さ・声・ほかの画面は前と同じ）。短いパーツ（in・un など）で意味が長いときは、この css を写す
 - 差し替えずみ（17:45ごろ）：Buffer の3つは同じIDのまま動画だけ入れかえ、YouTube は新しく上げて予約し直した（サムネ・関連動画・教育・子ども向けではない、確認ずみ）
+
+## 1/2（土）remember 予約（2026-12-23 本人「おｋ」）
+| SNS | 時間 | ID |
+|---|---|---|
+| インスタ | 19:00 | Buffer 6b2bcab72bffa8fa055f8541（曲 honobono 25、表紙1.0秒） |
+| Threads | 19:30 | Buffer 6b2bcab82ab7af1bfccc327d（トピック 英語学習） |
+| X | 20:00 | Buffer 6b2bcab8ddcefce61a04aa88 |
+
+## 12/29（火）finish（雪合戦）動画できた、本人の確認待ち（未予約）
+- `1229_finish_game_ig.mp4`（インスタ）・`1229_finish_game_bgm.mp4`（Threads・X）・`1229_finish_yt.mp4`（YouTube、最後に最初の画面へ戻る）。投稿文 `1229_posts.json`、サムネ `yt_thumb/1229_thumb.jpg`、画面 `check_1229.jpg`
+- 作り方：`../2026-12-21/v30game4/make/` と同じ。日ごとの設定は `make_yuki/days.json`。site/ は tangorou-web の yukigassen・try・game を並べ、index.html と game.js を make の yukigassen_index.html・site_game.js に入れかえ、「fi」がくっつかないように `*{font-variant-ligatures:none}` を足す
+- 声：問題 Luna（間を詰めた）、例文 Zoe（0.88倍）、単語はアプリの声

@@ -1,0 +1,251 @@
+{
+ "1223": {
+  "id": "1223",
+  "en": "plan",
+  "ja": "計画",
+  "ex": "I have a plan.",
+  "exja": "ぼくには計画がある。",
+  "ev": "v24call/voice/1223_e_simple.wav",
+  "grade": "中1",
+  "open": "hit",
+  "hook": [
+   "実はこれ、",
+   "勉強中です。",
+   52
+  ],
+  "prev": [
+   "quickly",
+   "はやく"
+  ],
+  "dec": [
+   [
+    "plant",
+    "植物"
+   ],
+   [
+    "play",
+    "遊ぶ"
+   ],
+   [
+    "plane",
+    "飛行機"
+   ]
+  ],
+  "sd": 42,
+  "end": "ゲームで1語、覚えた！"
+ },
+ "1224": {
+  "id": "1224",
+  "en": "gift",
+  "ja": "プレゼント",
+  "ex": "Thank you for the nice gift.",
+  "exja": "すてきなプレゼントをありがとう。",
+  "ev": "v22power/voice/1224_e.wav",
+  "grade": "中1",
+  "open": "hit",
+  "hook": [
+   "presentじゃない",
+   "プレゼント、言える？",
+   33
+  ],
+  "prev": [
+   "plan",
+   "計画"
+  ],
+  "dec": [
+   [
+    "girl",
+    "女の子"
+   ],
+   [
+    "give",
+    "あげる"
+   ],
+   [
+    "game",
+    "試合"
+   ]
+  ],
+  "sd": 7,
+  "end": "明日も1語、いっしょに！"
+ },
+ "1225": {
+  "id": "1225",
+  "en": "vacation",
+  "ja": "休み",
+  "ex": "I like winter vacation.",
+  "exja": "冬休みが好きです。",
+  "ev": "v24call/voice/1225_e_simple.wav",
+  "grade": "小学校",
+  "open": "hit",
+  "hook": [
+   "単語帳が続かない人、",
+   "雪合戦で1語。",
+   54
+  ],
+  "prev": [
+   "gift",
+   "プレゼント"
+  ],
+  "dec": [
+   [
+    "station",
+    "駅"
+   ],
+   [
+    "question",
+    "質問"
+   ],
+   [
+    "weather",
+    "天気"
+   ]
+  ],
+  "sd": 11,
+  "end": "楽しいと、覚えられる！"
+ },
+ "1226": {
+  "id": "1226",
+  "en": "start",
+  "ja": "始める",
+  "ex": "School starts at eight.",
+  "exja": "学校は8時に始まる。",
+  "ev": "v22power/voice/1226_e.wav",
+  "grade": "中1",
+  "open": "hit",
+  "hook": [
+   "ゲームしてたら、",
+   "単語覚えてた。",
+   47
+  ],
+  "prev": [
+   "vacation",
+   "休み"
+  ],
+  "dec": [
+   [
+    "stop",
+    "止まる"
+   ],
+   [
+    "stay",
+    "とどまる"
+   ],
+   [
+    "star",
+    "星"
+   ]
+  ],
+  "sd": 42,
+  "end": "英単語って、楽しい！"
+ },
+ "1222": {
+  "id": "1222",
+  "en": "quickly",
+  "ja": "はやく",
+  "ex": "Come here quickly!",
+  "exja": "はやくこっちに来て！",
+  "ev": "v29gameword/voice/quickly_e.wav",
+  "q": "v29gameword/voice/quickly_q_hochan.wav",
+  "w": "v29gameword/voice/quickly.mp3",
+  "grade": "中2",
+  "open": "miss",
+  "hook": [
+   "英単語まちがえると",
+   "こうなる。",
+   54
+  ],
+  "prev": [
+   "easy",
+   "かんたんな"
+  ],
+  "dec": [
+   [
+    "slowly",
+    "ゆっくりと"
+   ],
+   [
+    "again",
+    "もう一度"
+   ],
+   [
+    "goal",
+    "目標"
+   ]
+  ],
+  "sd": 42,
+  "end": "quickly、覚えられたね！"
+ },
+ "1227": {
+  "id": "1227",
+  "en": "easy",
+  "ja": "かんたんな",
+  "ex": "This test is easy.",
+  "exja": "このテストはかんたんです。",
+  "ev": "v22power/voice/1227_e.wav",
+  "grade": "中1",
+  "open": "hit",
+  "hook": [
+   "今日の英単語で、",
+   "敵を倒せ！",
+   60
+  ],
+  "prev": [
+   "start",
+   "始める"
+  ],
+  "dec": [
+   [
+    "early",
+    "早く"
+   ],
+   [
+    "busy",
+    "いそがしい"
+   ],
+   [
+    "every",
+    "毎〜"
+   ]
+  ],
+  "sd": 7,
+  "end": "easyは、もうかんたん！"
+ },
+ "1229": {
+  "id": "1229",
+  "en": "finish",
+  "ja": "終える",
+  "ex": "I finished my homework.",
+  "exja": "ぼくは宿題を終えた。",
+  "ev": "../2026-12-28/voice/finish_e.wav",
+  "q": "../2026-12-28/voice/finish_q_hochan.wav",
+  "w": "../2026-12-28/voice/finish.mp3",
+  "grade": "中1",
+  "open": "hit",
+  "hook": [
+   "冬休みの宿題、",
+   "見なかったことに。",
+   36
+  ],
+  "prev": [
+   "clean",
+   "きれいな"
+  ],
+  "dec": [
+   [
+    "fish",
+    "魚"
+   ],
+   [
+    "find",
+    "見つける"
+   ],
+   [
+    "famous",
+    "有名な"
+   ]
+  ],
+  "sd": 42,
+  "end": "finishで、1つ終わった！"
+ }
+}
