@@ -50,3 +50,4 @@
 - かんじい「推し」（3wlI1tc2E2o、非公開・43回）は数字の記録として残した
 - Buffer のたんごろうXの下書き14件（18:30 の画像の答え合わせ 12/14〜27）を削除。画像は `tangoro/2026-12-14/threads/day*-2-reibun.jpg` と `tangoro/2026-12-21/threads/day*-2-reibun.jpg`
 - 残した下書き：かんじいインスタのカルーセル（画像7枚が Buffer にしかないため）、ひとてま2件
+- tangoro/buffer-drafts_2026-12-23（Buffer から消した下書き29件の文と画像・動画。使うときは入れ直す）
