@@ -1,0 +1,3 @@
+// node r.js [確認する秒,秒…]  秒なしなら全部のコマを f/ に出す（390コマ・30fps・13秒）
+const {chromium}=require('/opt/npm-tools/node_modules/playwright');const fs=require('fs');(async()=>{const a=process.argv[2],O='/home/claude/f';fs.mkdirSync(O,{recursive:true});const N=390,L=a?a.split(',').map(s=>Math.round(s*30)):[...Array(N).keys()];const b=await chromium.launch();
+await Promise.all([0,1].map(async w=>{const p=await b.newPage({viewport:{width:1080,height:1920}});await p.goto('file://'+__dirname+'/v.html');await p.waitForTimeout(900);for(const i of L.filter((_,k)=>k%2==w)){await p.evaluate(t=>render(t),i/30);await p.screenshot({path:`${O}/${a?'t_'+i:String(i).padStart(4,'0')}.jpg`,type:'jpeg',quality:92})}}));await b.close()})()
