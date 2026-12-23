@@ -30,7 +30,7 @@
 | インスタ | 19:00 | Buffer 6b2b822c0b13a9773e294963 | Buffer 6b2b822e0b13a9773e294a1c |
 | Threads | 19:30 | Buffer 6b2b822db381c8984ad629aa | Buffer 6b2b822e0b13a9773e294a1d |
 | X | 20:00 | Buffer 6b2b822df7116d976073f23c | Buffer 6b2b822f7be6ccc734a4e682 |
-| YouTube | 20:00 | rQv8s_Fnk_c | Yo3BDuVLH3Y |
+| YouTube | 20:00 | rQv8s_Fnk_c | 2BpP9i46GsM（前の版 Yo3BDuVLH3Y は非公開にした） |
 
 - YouTube は2本とも「公開予約」、サムネ・関連動画（vWo0mZDoGbc）ずみ。固定コメントは公開のあとに付ける
 
@@ -41,3 +41,4 @@
 
 ## 2026-12-23 夕方：1/1 incredible の黄色い札を直した（本人「直して」）
 「in」より意味の「〜ない」のほうが幅が広く、文字が右に寄って下線が左にはみ出していた。下線を文字の幅にそろえ、2本とも作り直し（`make/days/incredible.json` の css。長さ・声・ほかの画面は前と同じ）。短いパーツ（in・un など）で意味が長いときは、この css を写す
+- 差し替えずみ（17:45ごろ）：Buffer の3つは同じIDのまま動画だけ入れかえ、YouTube は新しく上げて予約し直した（サムネ・関連動画・教育・子ども向けではない、確認ずみ）
