@@ -33,3 +33,6 @@
 | 12/29 やばい | WFowc4A2rSI | FWjzCMCaX_0 |
 | 12/30 お正月 | kXEqE8fbQh4 | zJBnmyuaCqM |
 - Studioのコツ：日付はカレンダーを押すより「2026/12/25」と打ち込むほうが確実。時刻は欄を1回押してから全選択して打つ
+
+## 2026-12-23 の変更
+- お正月（X・インスタ・Threads・YouTube kXEqE8fbQh4）は 12/30 → 2027/1/1 の同じ時刻へ。12/30 は Tokyo Walk ハチ公編
