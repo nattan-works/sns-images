@@ -18,7 +18,7 @@ h=open(SITE+"/index.html").read().replace("</head>",F+"</head>",1).replace("</ma
 s=open(SITE+"/game.js").read()
 for a,b in (("top0=()=>252","top0=()=>276"),("y:top0()+(H-78-top0())*((i/3|0)+.5)/(S.rows||3)","y:top0()+112*((i/3|0)+.5)"),
   ("await example(item,3.6)","window.__join=1;await example(item,99)"),("wait(1).then(()=>{ if(!over){ vEx","wait(.9).then(()=>{ if(!over){ vEx"),
-  ("読むホー！どの2枚が合体するホー？","どの2枚が合体ホー？")):
+  ("読むホー！どの${n}枚が合体するホー？","どの2枚が合体ホー？")):
     assert a in s,a; s=s.replace(a,b)
 open(SITE+"/game.js","w").write(s)
 INIT="window.FIXED="+json.dumps([{"words":[C["word"]],"extra":C["others"],"place":C["place"]}],ensure_ascii=False)+";"+"""(()=>{let sd=SEED;Math.random=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
