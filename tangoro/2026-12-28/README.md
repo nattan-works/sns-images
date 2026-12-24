@@ -60,7 +60,7 @@
 | YouTube | 20:00 | Tj3ZdKXq4xA（`1229_finish_yt.mp4`） |
 
 - 4つとも「最後に最初の画面へ戻る版」を使う（2026-12-24 本人）。下の戻らない版（_ig・_bgm）は使っていない
-- YouTubeの説明の #高校英語 は外した（高校の回だけに付ける決まり）
+- タグは新しい形（HOWTO-weekly.md「タグの形」）
 - `1229_finish_game_ig.mp4`（インスタ）・`1229_finish_game_bgm.mp4`（Threads・X）・`1229_finish_yt.mp4`（YouTube、最後に最初の画面へ戻る）。投稿文 `1229_posts.json`、サムネ `yt_thumb/1229_thumb.jpg`、画面 `check_1229.jpg`
 - 作り方：`../2026-12-21/v30game4/make/` と同じ。日ごとの設定は `make_yuki/days.json`。site/ は tangorou-web の yukigassen・try・game を並べ、index.html と game.js を make の yukigassen_index.html・site_game.js に入れかえ、「fi」がくっつかないように `*{font-variant-ligatures:none}` を足す
 - 声：問題 Luna（間を詰めた）、例文 Zoe（0.88倍）、単語はアプリの声
