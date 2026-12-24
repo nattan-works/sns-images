@@ -5,7 +5,7 @@
 | 12/26 | start | まちあるき | 勉強は、明日から。 |
 
 - `_bgm`＝YouTube・Threads・X 用、`_ig`＝BGMなし（インスタ用）。`MMDD_thumb.jpg`＝サムネ、`MMDD_check.jpg`＝確認用
-- 絵は今あるもの（`../../2026-12-21/v22power/ill/`）を切り抜いて使用。新しい絵は作っていない
+- 出だしは絵ではなく、ゲームの画面（文字さがしの盤／町を歩いている画面）にパワーワードを乗せる（json の `gopen`）。下にたんごろう（アプリの絵文字・ゲームの絵）
 - 作り方
   - 声：`cd make; python3 voice.py VOICEVOX一式`（voicevox_core 0.16.3、`9.vvm` は github.com/VOICEVOX/voicevox_vvm の **タグ 0.16.3**。main のものは形式が合わない）
   - まちあるき：`cd make; python3 rec_sanpo.py たんごろうアプリのpublic node_modules 1226.json [machi|yama|ichi]` で本物のゲームを1コマずつ録る（鳴った音・読んだ声の時刻も `log.json` に残る。12/31 の夜の年の市は ichi）

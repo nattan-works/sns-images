@@ -15,13 +15,6 @@
  ],
  "end": "英単語って、楽しい！",
  "seed": 5,
- "pic": [
-  "../2026-12-21/v22power/ill/1221_scene.png",
-  150,
-  900,
-  900
- ],
- "origin": "40% 70%",
  "vo": [
   "../2026-12-28/rotation/voice/1226_hook.wav",
   "../2026-12-28/rotation/voice/1226_q.wav",
@@ -44,6 +37,8 @@
   ]
  ],
  "T": {
-  "q": 1.75
- }
+  "q": 0
+ },
+ "gopen": true,
+ "face": "sleepy"
 }

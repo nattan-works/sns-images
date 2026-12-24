@@ -1,4 +1,5 @@
 # 「まちあるき」（たんごろうと散歩）を、時計を止めて1コマずつ録る。使い方: rec_sanpo.py たんごろうアプリの public フォルダ node_modules 日.json [場面 machi/yama/ichi]
+# 出だしは町を歩いている画面に hook の言葉を乗せる（LEAD 秒。2026-12-24 本人「ゲームの画面からスタート」）
 # 出力: json の game フォルダに 0000.jpg〜 と log.json（問題が出た時刻・選んだ時刻・鳴った音・読んだ声）
 import sys,os,json,threading,http.server,shutil,subprocess,glob
 from playwright.sync_api import sync_playwright
@@ -9,6 +10,7 @@ class H(http.server.SimpleHTTPRequestHandler):
     def log_message(s,*a): pass
 sv=http.server.ThreadingHTTPServer(("127.0.0.1",0),H);threading.Thread(target=sv.serve_forever,daemon=True).start()
 W=[dict(id=i+1,word=w,alt=[],audio=None,example_en=e,example_ja=j,example_seq=1,meanings=[dict(pos="",ja=m)]) for i,(w,m,e,j) in enumerate([(C["en"],C["ja"]," ".join(C["ex"]),C["exja"])]+[(a,b,"","") for a,b in C["dec"]])]
+LEAD=1.75
 dur=lambda f:float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",f]))
 AUD={f"/audio/en/{C['en']}{x}.mp3":dur(f"{P}/audio/en/{C['en']}{x}.mp3") for x in ("","_e1")}
 INIT="""(()=>{let sd=SEED;Math.random=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};localStorage.setItem('tango-bgm-level','3');
@@ -20,6 +22,7 @@ window.AudioContext=window.webkitAudioContext=class{constructor(){this.state='ru
 CSS="""#quitBtn,#lineBtn,#bgmBtn,#pad,#tip,#status,#place{display:none!important}#msg{min-height:0!important;height:148px;bottom:44px!important;font-size:24px!important;line-height:1.5!important}#msgText .dim{font-size:20px}#msgText .en{font-size:1.12em}#msgText .kara{font-size:23px;white-space:nowrap}#menu{bottom:206px!important;min-width:60%!important}#menu button{font-size:27px!important;min-height:50px!important;padding:6px 6px 6px 34px!important}
 #vb{position:absolute;left:0;right:0;top:30px;text-align:center;z-index:20}#vb b{display:inline-block;background:#1d1a2c;color:#fff;font:800 14px/1 "M PLUS Rounded 1c";padding:6px 16px;border-radius:99px}
 #vcd{position:absolute;right:14px;top:58px;width:52px;height:52px;border-radius:50%;border:3px solid #1d1a2c;display:none;place-items:center;z-index:20}#vcd i{font:400 24px/1 "Mochiy Pop One";width:36px;height:36px;border-radius:50%;background:#fff;color:#d8382f;display:grid;place-items:center}
+#hk{position:absolute;left:0;right:0;top:50px;text-align:center;z-index:25;font-family:'Mochiy Pop One'}#hk img{filter:drop-shadow(0 4px 0 rgba(29,26,44,.25))}#hk div{line-height:1.13;white-space:nowrap;color:#fff;-webkit-text-stroke:15px #14121f;paint-order:stroke fill;filter:drop-shadow(0 4px 0 #14121f)}#hk b{font-weight:400;color:#ffe100}
 #vh{position:absolute;width:58px;z-index:30;display:none;filter:drop-shadow(0 3px 2px rgba(0,0,0,.4))}"""
 def api(r):
     u=r.request.url
@@ -41,14 +44,18 @@ with sync_playwright() as p:
     pg.wait_for_timeout(1500);pg.click("#startBtn")
     for _ in range(12): pg.clock.run_for(33);pg.wait_for_timeout(15)
     # 今日の単語を、町の「？」の1つに置き、たんごろうをその少し手前から歩かせる
-    info=pg.evaluate("""w=>{const t=__t,S=t.S,i=t.NPCS.findIndex(n=>n.kind==='girl')<0?0:t.NPCS.findIndex(n=>n.kind==='girl'),k=S.assign.findIndex(a=>a.w===w);[S.assign[i],S.assign[k]]=[S.assign[k],S.assign[i]];S.ebi=-1;const n=t.NPCS[i];S.x=n.x<80?n.x+34:n.x>100?n.x-44:n.x;S.y=n.x<60||n.x>100?n.y:n.y+44;S.dir='u';S.trail=[];S.cam=null;window.__n=n;return [i,n.kind,n.x,n.y,S.x,S.y]}""",C["en"]);print(info)
+    info=pg.evaluate("""async([w,lead,H,FACE])=>{const t=__t,S=t.S,N=t.NPCS,c=N.map((n,i)=>[n,i]).filter(([n])=>n.x>50&&n.x<112&&n.y<t.H-74-46*(lead+.1)-8).sort((a,b)=>b[0].y-a[0].y)[0]||[N[0],0],[n,i]=c,k=S.assign.findIndex(a=>a.w===w);[S.assign[i],S.assign[k]]=[S.assign[k],S.assign[i]];S.ebi=-1;
+      window.__n=n;const d=46*(lead+.35);S.y=Math.min(t.H-74,n.y+d);S.x=n.x<80?n.x+15:n.x-15;S.dir='u';S.trail=[];S.steps=[];S.cam=null;
+      const m=document.createElement('canvas').getContext('2d');m.font='100px "Mochiy Pop One"';document.getElementById('box').insertAdjacentHTML('beforeend','<div id=hk>'+H.map((x,i)=>{const z=Math.min(i?62:66,318/m.measureText(x.replace(/\\*/g,'')).width*100);return `<div style="font-size:${z}px;-webkit-text-stroke-width:${Math.min(15,z*.25)}px">${x.replace(/\\*(.+?)\\*/g,'<b>$1</b>')}</div>`}).join('')+'<img src="/emoji/'+(FACE)+'.webp" style="position:fixed;left:10px;bottom:-6px;width:150px"></div>');await document.querySelector('#hk img').decode();
+      return [i,n.kind,n.x,n.y,S.x,S.y,t.H,N.map(n=>[n.kind,n.x,n.y])]}""",[C["en"],LEAD,C["hook"],C.get("face","smile")]);print(info)
     pg.evaluate("T0=performance.now()/1000;window.__off=T0");st="walk";ask=pick=None;done=None;n=0
     while n<600:
         t=n/30
         s=pg.evaluate("({talk:__t.S.talking,menu:document.getElementById('menu').classList.contains('on'),msg:document.getElementById('msgText').textContent,excl:__t.S.excl,done:__t.S.done.size,sung:document.querySelectorAll('.kara .sung').length,ks:document.querySelectorAll('.kara span').length})")
+        if t>=LEAD: pg.evaluate("document.getElementById('hk').style.display='none'")
         if st=="walk":
             if s["talk"]: st="excl"
-            else: pg.evaluate("()=>{const S=__t.S,n=__n;S.keys.clear();const dx=n.x-S.x,dy=n.y-S.y;if(Math.abs(dy)>3&&Math.abs(dx)<20||Math.abs(dy)>Math.abs(dx))S.keys.add(dy<0?'u':'d');else S.keys.add(dx<0?'l':'r')}")
+            else: pg.evaluate("()=>{const S=__t.S,n=__n;S.keys.clear();const dx=n.x-S.x,dy=n.y-S.y;if(Math.abs(dy)>2)S.keys.add(dy<0?'u':'d');else S.keys.add(dx<0?'l':'r')}")
         if st=="excl" and not s["excl"] and s["msg"]: pg.evaluate("document.getElementById('msg').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true}))")
         if s["menu"] and ask is None: ask=t;pick=t+3.05;st="ask"
         if st=="ask":

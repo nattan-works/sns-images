@@ -16,13 +16,6 @@
  "end": "楽しいと、覚えられる！",
  "exlen": 2.3,
  "seed": 11,
- "pic": [
-  "../2026-12-21/v22power/ill/1225_scene.png",
-  150,
-  860,
-  960
- ],
- "origin": "35% 45%",
  "vo": [
   "../2026-12-28/rotation/voice/1225_hook.wav",
   "../2026-12-28/rotation/voice/1225_q.wav",
@@ -37,5 +30,6 @@
   "ex": 7.15,
   "end": 9.8,
   "dur": 13.4
- }
+ },
+ "gopen": true
 }
