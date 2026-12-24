@@ -32,4 +32,5 @@
 - **YouTube の前の版（非公開）は、新しい版が公開されたら、そのつど消してよい**（本人「適宜その時の最適解の投稿が出たら非公開となったものは消してよい」）。聞かなくてよい。公開中・予約中は消さない。消す前に「非公開」と題名とIDを確かめる
   - 消した：quickly・plan の4本、incredible の Yo3BDuVLH3Y
   - 残り：jNCMDOeB9wk・eGFJInj602A（quickly、もう消してよい）／gift 2--NtJG3eh4・b-wHOA09Bzo／vacation JsdE0KQdzsE・x_REe-L28x8／start PHzVLggIbg8・rkMgKDwy7HM／easy zqN_8TOR-J8・1nvQ8Ntel1c・fMWnP8BUD08・lDF1B6Y8RH8／telescope k9plXDSVVHM／finish Tj3ZdKXq4xA・CcmJuqLSk0I／transport rQv8s_Fnk_c／incredible 2BpP9i46GsM／remember QGJ2RmGJPVM
+- **12/31・1/3 の作る順番**（2026-12-24 本人OK）：12/27 に調べた表を見る → 出だしの画面を1枚ずつ絵にして見せる（前の6本と並べる。`2026-12-28/power/dedashi_6.jpg` の形）→ 本人OK → 動画を作る → 見せて予約。12/31 の出だしは「年越しそばが、のびました。」、次の画面ですぐ「夜中の0時」を英語で聞く
 - 12/31・1/3 を作るとき：タグは HOWTO-weekly.md の「タグの形」、YouTubeの説明の1行目は「中学生・高校生へ。」（2026-12-24 本人決定）
