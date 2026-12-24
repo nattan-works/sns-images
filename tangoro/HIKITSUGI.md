@@ -30,5 +30,5 @@
 
 ## 本人の返事待ち
 1. お知らせの曜日と時間（今は仮で、日曜の朝9:43ごろ）
-2. YouTube に残っている前の版（非公開、12/22〜24 に上げたもの）を、まとめて消してよいか（incredible の Yo3BDuVLH3Y は 12/24 に消した）
+2. YouTube の前の版（非公開）：本人「もう出てる単語だったらいいよ」（2026-12-24）→ 公開ずみの quickly・plan の前の版4本（TlQWWMfQohI・epE4WR-cwtE・iPJ6PX9sdQo・LPEjJbnBOM0）は消した。まだ出ていない単語の前の版14本（gift 2・vacation 2・start 2・easy 3・telescope・finish・transport・incredible・remember）は、新しい版が公開されたら消す。先に消してよいかは返事待ち
 - 12/31・1/3 を作るとき：タグは HOWTO-weekly.md の「タグの形」、YouTubeの説明の1行目は「中学生・高校生へ。」（2026-12-24 本人決定）
