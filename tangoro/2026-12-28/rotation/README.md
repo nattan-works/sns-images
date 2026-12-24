@@ -11,3 +11,12 @@
   - まちあるき：`cd make; python3 rec_sanpo.py たんごろうアプリのpublic node_modules 1226.json [machi|yama|ichi]` で本物のゲームを1コマずつ録る（鳴った音・読んだ声の時刻も `log.json` に残る。12/31 の夜の年の市は ichi）
   - 仕上げ：`cd ../../shippai/make; DAY=../../2026-12-28/rotation/make/1226.json python3 make.py たんごろうアプリのpublic node_modules`
 - 声：VOICEVOX:白上虎太郎（投稿文に入れる）
+
+## 予約（2026-12-24 夜に入れ替え。3回目の版＝ゲームの画面から始まる形）
+| 日 | YouTube | Buffer インスタ／Threads／X | 前の版（YouTube、非公開。公開後に消す） |
+|---|---|---|---|
+| 12/25 | T9TWJRHY-TE | 6b1e9f6c2efac0defc1d23bc／6b2a2c67b3b57be55d2befa2／6b2a2c658ce2727aa13005fa | 0Di6ze7_EeI・UPpo7acJKp4・HjIwfairY3g |
+| 12/26 | uB97DbD0f0k | 6b1e9f6c2efac0defc1d23c0／（文字だけの質問のまま）／6b2a2c658ce2727aa13005fb | XSLGwxzmF6A・i7txqDg2hBI・下書き xrJElFvgVhY |
+投稿文：`1225_posts.json`・`1226_posts.json`
+- 1/2 remember だけ、出だしがまだ絵（テストで頭をかかえる）。ゲームの画面にそろえるか、本人の返事待ち
+- これからの順：12/27 雪合戦・12/28 かるた・12/29 雪合戦・12/30 かるた・12/31 まちあるき（夜の年の市）・1/1 かるた・1/2 文字さがし・1/3 行き止まりでござる！。1/4 から5つを順に
