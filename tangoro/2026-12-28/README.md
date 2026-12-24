@@ -51,7 +51,16 @@
 | X | 20:00 | Buffer 6b2bcab8ddcefce61a04aa88 |
 | YouTube | 20:00 | QGJ2RmGJPVM（サムネ・関連動画・教育・子ども向けではない、確認ずみ） |
 
-## 12/29（火）finish（雪合戦）動画できた、本人の確認待ち（未予約）
+## 12/29（火）finish（雪合戦）4つのSNSに予約ずみ（2026-12-24 本人OK）
+| SNS | 時刻 | 予約 |
+|---|---|---|
+| インスタ | 19:00 | Buffer 6b2c7c64f4651c6202caac2e（`1229_finish_ig_loop.mp4`、曲 cute music free bgm honobono 25） |
+| Threads | 19:30 | Buffer 6b2c7c64a67e7d5caa6424dc（`1229_finish_yt.mp4`、トピック 英語学習） |
+| X | 20:00 | Buffer 6b2c7c65fd474052d296f059（`1229_finish_yt.mp4`） |
+| YouTube | 20:00 | Tj3ZdKXq4xA（`1229_finish_yt.mp4`） |
+
+- 4つとも「最後に最初の画面へ戻る版」を使う（2026-12-24 本人）。下の戻らない版（_ig・_bgm）は使っていない
+- YouTubeの説明の #高校英語 は外した（高校の回だけに付ける決まり）
 - `1229_finish_game_ig.mp4`（インスタ）・`1229_finish_game_bgm.mp4`（Threads・X）・`1229_finish_yt.mp4`（YouTube、最後に最初の画面へ戻る）。投稿文 `1229_posts.json`、サムネ `yt_thumb/1229_thumb.jpg`、画面 `check_1229.jpg`
 - 作り方：`../2026-12-21/v30game4/make/` と同じ。日ごとの設定は `make_yuki/days.json`。site/ は tangorou-web の yukigassen・try・game を並べ、index.html と game.js を make の yukigassen_index.html・site_game.js に入れかえ、「fi」がくっつかないように `*{font-variant-ligatures:none}` を足す
 - 声：問題 Luna（間を詰めた）、例文 Zoe（0.88倍）、単語はアプリの声
