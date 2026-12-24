@@ -14,6 +14,7 @@ with sync_playwright() as p:
     b=p.chromium.launch(executable_path="/usr/bin/google-chrome");pg=b.new_context(viewport={"width":360,"height":640},device_scale_factor=3).new_page()
     pg.on("pageerror",lambda e:print("ERR",e));pg.goto(f"http://127.0.0.1:{sv.server_port}/");print(pg.evaluate("c=>init(c)",C))
     pg.evaluate("t=>Promise.all(['20px \"Mochiy Pop One\"','800 20px \"M PLUS Rounded 1c\"','700 20px \"M PLUS Rounded 1c\"'].map(f=>document.fonts.load(f,t)))",json.dumps(C,ensure_ascii=False)+open("scene.html").read())
+    pg.evaluate("PWS()")
     pg.evaluate("Promise.all([...document.images].map(i=>i.decode()))");pg.wait_for_timeout(500)
     if still:
         for k,t in enumerate(still): pg.evaluate("t=>draw(t)",t);pg.screenshot(path=f"/tmp/s{k:02d}.jpg",type="jpeg",quality=88)

@@ -6,8 +6,9 @@
 #pic{position:absolute;inset:0;background:url(/ill/test_atama.png) center/cover}
 #ti{position:absolute;left:0;right:0;top:50px;text-align:center}
 .t{display:inline-block;background:#1f2a5c;color:#ffd24a;font:800 14px/1 "M PLUS Rounded 1c";padding:6px 16px;border-radius:99px}
-.a{margin:5px 20px 0;background:#ffd24a;border:3.5px solid #1d1a2c;border-radius:10px;color:#d8382f;font-size:27px;line-height:40px}
-.b{font-size:50px;line-height:58px;margin-top:2px;color:#fff;-webkit-text-stroke:10px #1d1a2c;paint-order:stroke fill;white-space:nowrap}
+/* 出だしの新しい形（2026-12-24 本人OK）：白い文字＋太い黒ふち、黄色は *ではさんだ言葉* だけ */
+#ti .t{background:#1d1a2c;color:#fff;margin-bottom:2px}
+#ti .b{display:block;line-height:1.13;margin:0;white-space:nowrap;color:#fff;-webkit-text-stroke:15px #14121f;paint-order:stroke fill;filter:drop-shadow(0 4px 0 #14121f)}#ti .b b{font-weight:400;color:#ffe100}
 #game,#fin{background:url(/web/mojisagashi/img/room.webp) center 100%/cover}#game:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,244,220,.5),rgba(255,240,208,.62))}
 #bd{position:absolute;left:0;right:0;top:46px;text-align:center}
 #ask{position:absolute;left:14px;right:14px;top:80px;height:112px;background:#fff8e6;border:4px solid #1d1a2c;border-radius:18px;box-shadow:0 0 0 4px #fff,0 6px 0 4px rgba(29,26,44,.18);padding:4px 10px 4px 88px;display:flex;flex-direction:column;justify-content:center}
@@ -24,7 +25,7 @@
 #wd{position:absolute;left:50%;top:176px;background:#ffd24a;border:4px solid #1d1a2c;border-radius:14px;padding:4px 20px 8px;text-align:center;font-weight:800;font-size:36px;line-height:1.15;white-space:nowrap}#wd i{display:block;font:800 18px/1.2 "M PLUS Rounded 1c"}
 #hero{position:absolute;left:50%;top:268px;width:270px}#bub{position:absolute;left:50%;top:508px;background:#fff;border:4px solid #1d1a2c;border-radius:16px;padding:7px 14px 9px;font-size:18px;white-space:nowrap}
 </style>
-<div id=hook class=s><div id=pic></div><div id=ti class=pop><div class=t></div><div class=a></div><div class=b></div></div></div>
+<div id=hook class=s><div id=pic></div><div id=ti class=pop><div class=t></div><div id=pw></div></div></div>
 <div id=game class=s><div id=bd><span class=t></span></div><div id=ask><img src="/web/yukigassen/img/hochan.webp"><small id=lead></small><div id=q class=pop></div><div id=mask></div><div id=exx></div></div>
 <div id=board><svg class=l viewBox="0 0 8 8"></svg><div id=cells></div></div>
 <svg id=hand viewBox="0 0 60 70"><path d="M22 34V11a6 6 0 0 1 12 0v18l14 3q8 2 7 11l-2 14q-1 9-10 9H29q-6 0-9-5L8 43q-3-5 1-8t8 1z" fill="#ffe3c7" stroke="#1d1a2c" stroke-width="3.5" stroke-linejoin="round"/></svg><div id=cd><i></i></div></div>
@@ -34,12 +35,12 @@
 const $=i=>document.getElementById(i),pop=u=>u<0?0:u<.14?.5+.62*u/.14:u<.26?1.12-.12*(u-.14)/.12:1,cl=v=>Math.max(0,Math.min(1,v)),ez=k=>k*k*(3-2*k);
 let C,T,A,W;
 window.init=c=>{C=c;T=c.T;let s=c.seed;Math.random=()=>{s=(s*16807)%2147483647;return s/2147483647};W=Board.clean(c.en);let b;do b=Board.make([W],8,[0]);while(b.at[W].y<3||b.at[W].y>5);A=b.at[W];
- document.querySelectorAll('.t').forEach(e=>e.textContent=c.badge);document.querySelector('.a').textContent=c.hook[0];document.querySelector('.b').textContent=c.hook[1];
+ document.querySelectorAll('.t').forEach(e=>e.textContent=c.badge);window.PWS=()=>{const PW=ls=>ls.map((x,i)=>{const c=window.__mc||(window.__mc=document.createElement('canvas').getContext('2d'));c.font='100px "Mochiy Pop One"';const z=Math.min(i?62:66,318/c.measureText(x.replace(/\*/g,'')).width*100);return `<div class=b style="font-size:${z}px;-webkit-text-stroke-width:${Math.min(15,z*.25)}px">${x.replace(/\*(.+?)\*/g,'<b>$1</b>')}</div>`}).join('');$('pw').innerHTML=PW(c.hook)};
  $('cells').innerHTML=b.g.flat().map(x=>`<span>${x}</span>`).join('');$('wd').innerHTML=`${c.en}<i>${c.ja}</i>`;$('bub').textContent=c.end;
  $('exx').innerHTML=c.ex.map(x=>`<b>${x}</b>`).join(' ')+`<i>${c.exja}</i>`;return b.g.map(r=>r.join('')).join('\n')};
 window.draw=t=>{const v=(i,o)=>$(i).style.display=o?'':'none',g=t>=T.q&&t<T.end;v('hook',t<T.q);v('game',g);v('fin',t>=T.end);
  if(t<T.q){const k=1+.07*ez(cl(t/T.q)),sh=t>.05&&t<.75?Math.sin(t*75)*3*(1-t/.75):0;$('pic').style.transform=`translateX(${sh}px) scale(${k})`;$('pic').style.transformOrigin='46% 31%';
-  document.querySelector('.b').style.transform=`scale(${t<.85?1:1+.1*Math.sin(cl((t-.85)/.3)*Math.PI)})`}
+  document.querySelector('#pw .b:last-child').style.transform=`scale(${t<.85?1:1+.1*Math.sin(cl((t-.85)/.3)*Math.PI)})`}
  if(g){const ok=t>=T.found,u=t-T.q;$('ask').style.background=ok?'#fff1b0':'';$('lead').textContent=ok?'見つけたホー！':'どこにかくれてるホー？';
   $('q').innerHTML=ok?`<span style="color:#d8382f">${C.en}</span>`:C.ja;$('q').style.fontSize=ok?'27px':'';
   $('mask').style.display=t<T.ex?'':'none';$('mask').innerHTML=ok?`<span style="letter-spacing:0">${C.ja}</span>`:t>=T.hint?`<span style="color:#d8382f">${C.en[0]}</span>${'＿'.repeat(C.en.length-1)}`:'　';$('mask').style.fontSize=ok?'':'17px';$('mask').style.letterSpacing=ok?'':'-.02em';
