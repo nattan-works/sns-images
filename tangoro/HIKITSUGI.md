@@ -7,7 +7,7 @@
 | 12/23〜26 | 雪合戦（12/24・26 の Threads は文字の質問） | できた | 4つのSNSともずみ | なし |
 | 12/27（日） | easy 雪合戦（新しい出だし「英単語で敵を倒せ！」） | できた（`2026-12-21/v30game4/power1227/`） | 4つとも新しい動画に差しかえずみ（YouTube 5w6laFQnWeA）。前の版 zqN_8TOR-J8 は非公開 | なし |
 | 12/28（月） | telescope 合体かるた | できた | 4つとも新しい出だしの版に差しかえずみ（12/24。YouTube k26Xfg3SeAo） | YouTube の固定コメント（公開のあと） |
-| 12/29（火） | finish 雪合戦「冬休みの宿題、見なかったことに。」 | できた（最初に戻る版） | 4つとも新しい出だしの版に差しかえずみ（12/24。YouTube CcmJuqLSk0I） | なし |
+| 12/29（火） | finish 雪合戦「冬休みの宿題、見てません。」（12/24 に2行目を短く） | できた（最初に戻る版） | 4つとも新しい出だしの版に差しかえずみ（12/24。YouTube ipqLruJ9eDI） | なし |
 | 12/30（水） | transport 合体かるた | できた | 4つとも新しい出だしの版に差しかえずみ（12/24。YouTube WBF-PmyCAXk） | YouTube の固定コメント（公開のあと） |
 | 12/31（木） | midnight 雪合戦「年越しそばが、のびました。」（案は本人OKずみ） | まだ | まだ | finish はOK・予約ずみ。早く作りすぎず、公開の3〜4日前に作る |
 | 1/1（金） | incredible 合体かるた | できた（黄色い札を直した版） | 4つとも新しい出だしの版に差しかえずみ（12/24。YouTube WPEqLjimulg） | YouTube の固定コメント（公開のあと） |
@@ -31,5 +31,5 @@
 ## 決まったこと（2026-12-24）
 - **YouTube の前の版（非公開）は、新しい版が公開されたら、そのつど消してよい**（本人「適宜その時の最適解の投稿が出たら非公開となったものは消してよい」）。聞かなくてよい。公開中・予約中は消さない。消す前に「非公開」と題名とIDを確かめる
   - 消した：quickly・plan の4本、incredible の Yo3BDuVLH3Y
-  - 残り：jNCMDOeB9wk・eGFJInj602A（quickly、もう消してよい）／gift 2--NtJG3eh4・b-wHOA09Bzo／vacation JsdE0KQdzsE・x_REe-L28x8／start PHzVLggIbg8・rkMgKDwy7HM／easy zqN_8TOR-J8・1nvQ8Ntel1c・fMWnP8BUD08・lDF1B6Y8RH8／telescope k9plXDSVVHM／finish Tj3ZdKXq4xA／transport rQv8s_Fnk_c／incredible 2BpP9i46GsM／remember QGJ2RmGJPVM
+  - 残り：jNCMDOeB9wk・eGFJInj602A（quickly、もう消してよい）／gift 2--NtJG3eh4・b-wHOA09Bzo／vacation JsdE0KQdzsE・x_REe-L28x8／start PHzVLggIbg8・rkMgKDwy7HM／easy zqN_8TOR-J8・1nvQ8Ntel1c・fMWnP8BUD08・lDF1B6Y8RH8／telescope k9plXDSVVHM／finish Tj3ZdKXq4xA・CcmJuqLSk0I／transport rQv8s_Fnk_c／incredible 2BpP9i46GsM／remember QGJ2RmGJPVM
 - 12/31・1/3 を作るとき：タグは HOWTO-weekly.md の「タグの形」、YouTubeの説明の1行目は「中学生・高校生へ。」（2026-12-24 本人決定）

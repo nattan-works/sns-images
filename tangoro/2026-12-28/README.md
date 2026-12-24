@@ -5,7 +5,7 @@
 | 日 | 動画（`power/`） | YouTube（新しい版） | 前の版（非公開） |
 |---|---|---|---|
 | 12/28 | 1228_telescope | k26Xfg3SeAo | k9plXDSVVHM |
-| 12/29 | 1229_finish | CcmJuqLSk0I | Tj3ZdKXq4xA |
+| 12/29 | 1229_finish_v2（出だし「冬休みの宿題、見てません。」。12/24 本人「パワーワードにしていいよ」） | ipqLruJ9eDI | CcmJuqLSk0I・Tj3ZdKXq4xA |
 | 12/30 | 1230_transport | WBF-PmyCAXk | rQv8s_Fnk_c |
 | 1/1 | 0101_incredible | WPEqLjimulg | 2BpP9i46GsM（その前の Yo3BDuVLH3Y は消した） |
 | 1/2 | 0102_remember | K9AmhTk95WU | QGJ2RmGJPVM |
