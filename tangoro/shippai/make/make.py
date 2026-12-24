@@ -6,6 +6,10 @@ import numpy as np
 from playwright.sync_api import sync_playwright
 C=json.load(open(os.environ.get("DAY","day.json")));T=C["T"];GM=C.get("game")
 if GM: G=json.load(open(GM+"/log.json"));T.update(end=T["q"]+G["n"]/30,dur=T["q"]+G["n"]/30+3.4,found=99,ex=99,hint=99,trace=99)
+
+wl=lambda f:float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",f]))
+HO=.95 # ほーちゃんの声は、たんごろうが言い終わってから（2026-12-24 本人「最後声が被ってる」）
+if "vo" in C: HO=max(.95,.05+wl("../"+C["vo"][2])+.12);T["dur"]=T["end"]+HO+wl("../../2026-12-21/v29gameword/voice/save_ho_mikaesu_short.wav")+.1
 S="/tmp/site_shippai";shutil.rmtree(S,ignore_errors=True);os.makedirs(S)
 for a,b in ((sys.argv[1],"web"),(sys.argv[2],"nm"),("../ill","ill")): os.symlink(os.path.abspath(a),f"{S}/{b}")
 shutil.copy("scene.html",S+"/index.html")
@@ -18,7 +22,7 @@ sv=http.server.ThreadingHTTPServer(("127.0.0.1",0),functools.partial(Q,directory
 still=[float(x) for x in sys.argv[4].split(",")] if len(sys.argv)>4 else None
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path="/usr/bin/google-chrome");pg=b.new_context(viewport={"width":360,"height":640},device_scale_factor=3).new_page()
-    pg.on("pageerror",lambda e:print("ERR",e));pg.goto(f"http://127.0.0.1:{sv.server_port}/");print(pg.evaluate("c=>init(c)",C))
+    pg.on("pageerror",lambda e:print("ERR",e));pg.goto(f"http://127.0.0.1:{sv.server_port}/");print(pg.evaluate("c=>init(c)",C));pg.evaluate("h=>window.HO=h",HO)
     pg.evaluate("t=>Promise.all(['20px \"Mochiy Pop One\"','800 20px \"M PLUS Rounded 1c\"','700 20px \"M PLUS Rounded 1c\"'].map(f=>document.fonts.load(f,t)))",json.dumps(C,ensure_ascii=False)+open("scene.html").read())
     pg.evaluate("PWS()")
     if "pic" in C: pg.evaluate("async o=>{const i=new Image();i.src='/pic.jpg';await i.decode();document.getElementById('pic').style.backgroundImage='url(/pic.jpg)';window.ORG=o}",C.get("origin","50% 40%"))
@@ -51,8 +55,11 @@ V="../voice/"
 vh,vq,ve=["../"+x for x in C["vo"]] if "vo" in C else [V+x+".wav" for x in ("hook","q","end")]
 ev=[(V+C["en"]+".mp3",T["found"]+.12),(V+C["en"]+"_e1.mp3",T["ex"])] if not GM else [(sys.argv[1]+a["src"],T["q"]+a["t"]) for a in G["audio"]]
 if "vo" in C and not GM: ev=[(f"{sys.argv[1]}/audio/en/{C['en']}{x}.mp3",t) for x,t in (("",T["found"]+.12),("_e1",T["ex"]))]
-for f,t in ((vh,.05),(vq,T["q"]+(G["ask"]+.05 if GM else .08)),*ev,(ve,T["end"]+.05),("../../2026-12-21/v29gameword/voice/save_ho_mikaesu_short.wav",T["end"]+(1.0 if "vo" in C else .95))):
-    a=norm(rd(f));print(f,round(t,2),"→",round(t+len(a)/SR,2));add(vo,a,t)
+vend=0
+for f,t in ((vh,.05),(vq,T["q"]+(G["ask"]+.05 if GM else .08)),*ev,(ve,T["end"]+.05),("../../2026-12-21/v29gameword/voice/save_ho_mikaesu_short.wav",T["end"]+HO)):
+    a=norm(rd(f))
+    if t<vend-.02: sys.exit(f"NG 声が重なっている {f} {t:.2f} < {vend:.2f}（予約しない）")
+    vend=t+len(a)/SR;print(f,round(t,2),"→",round(t+len(a)/SR,2));add(vo,a,t)
 b=norm(rd("../../../scripts/bgm/bgm_tangoro.wav"));b=np.tile(b,N//len(b)+1)[:N];duck=1-.45*np.clip(np.convolve(np.abs(vo),np.ones(4410)/4410,"same")/.05,0,1)
 for name,g in (("bgm",.28),("ig",0)):
     x=np.tanh((vo+mix+b*g*duck)*1.5)*.62;w=wave.open("/tmp/sh.wav","wb");w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((x*32767).astype("<i2").tobytes());w.close()
