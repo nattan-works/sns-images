@@ -7,9 +7,9 @@
 - 上の小さい札は「中1の英単語」（黒地に白）。文字は Mochiy Pop One。幅いっぱい（1行目66px・2行目62px、360幅のとき）
 - 調べたこと：文字だけの出だし・短い言葉・問題や呼びかけがよく届いていた（aubrium.com の語学・テスト勉強の記事）。白文字＋黒ふち、強調は1色（gastroduce-japan・doga-run・zva の記事）
 - 作り方：`v30game4/make/` と同じ。`rec_day.py` と `yukigassen_index.html` をここのものに入れかえる。言葉は `HK="*英単語*で/敵を倒せ！" python3 rec_day.py 1227 v.mp4`（`*`ではさんだ所が黄色、`/`で改行）。音は前の動画からそのまま付ける
-- `1227_easy_power_ig.mp4`＝インスタ（BGMなし）、`_bgm.mp4`＝X・Threads。YouTube 用（最後に最初の画面へ戻る版）はまだ
+- `1227_easy_power_ig.mp4`＝インスタ（BGMなし）、`_bgm.mp4`＝X・Threads。`_yt.mp4`＝YouTube（最後に最初の画面へ戻る）
 
 ## 予約の差しかえ（2026-12-24、「たんごろうのSNSの続き」のチャット）
 - 投稿文は `1227_posts.json`（1行目「英単語で敵を倒せ！」、2行目「「かんたんな」って、英語で言える？」）
-- YouTube 用 `1227_easy_power_yt.mp4`（最後に最初の画面へ戻る）とサムネ `1227_power_thumb.jpg` は、本人の確認待ち。それまでは前の版の予約（zqN_8TOR-J8、12/27 20:00）のまま
+- YouTube 用 `1227_easy_power_yt.mp4`（最後に最初の画面へ戻る）とサムネ `1227_power_thumb.jpg` は、2026-12-24 本人OK。新しい版 5w6laFQnWeA を 12/27 20:00 で予約し、前の版 zqN_8TOR-J8 は非公開にした
 - もとの頼みごと：tangorou-web の tangoro-power ブランチ work/tangoro-power/TANOMI.md
