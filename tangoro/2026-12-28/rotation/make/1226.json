@@ -1,0 +1,49 @@
+{
+ "en": "start",
+ "ja": "始める",
+ "ex": [
+  "School",
+  "starts",
+  "at",
+  "eight."
+ ],
+ "exja": "学校は8時に始まる。",
+ "badge": "中1の英単語",
+ "hook": [
+  "勉強は、",
+  "*明日から*。"
+ ],
+ "end": "英単語って、楽しい！",
+ "seed": 5,
+ "pic": [
+  "../2026-12-21/v22power/ill/1221_scene.png",
+  150,
+  900,
+  900
+ ],
+ "origin": "40% 70%",
+ "vo": [
+  "../2026-12-28/rotation/voice/1226_hook.wav",
+  "../2026-12-28/rotation/voice/1226_q.wav",
+  "../2026-12-28/rotation/voice/1226_end.wav"
+ ],
+ "out": "../2026-12-28/rotation/1226_start_machiaruki",
+ "game": "/tmp/sanpo",
+ "dec": [
+  [
+   "stop",
+   "止まる"
+  ],
+  [
+   "study",
+   "勉強する"
+  ],
+  [
+   "stay",
+   "とどまる"
+  ]
+ ],
+ "T": {
+  "q": 1.75
+ }
+}

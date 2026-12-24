@@ -39,12 +39,12 @@ window.init=c=>{C=c;T=c.T;let s=c.seed;Math.random=()=>{s=(s*16807)%2147483647;r
  $('cells').innerHTML=b.g.flat().map(x=>`<span>${x}</span>`).join('');$('wd').innerHTML=`${c.en}<i>${c.ja}</i>`;$('bub').textContent=c.end;
  $('exx').innerHTML=c.ex.map(x=>`<b>${x}</b>`).join(' ')+`<i>${c.exja}</i>`;return b.g.map(r=>r.join('')).join('\n')};
 window.draw=t=>{const v=(i,o)=>$(i).style.display=o?'':'none',g=t>=T.q&&t<T.end;v('hook',t<T.q);v('game',g);v('fin',t>=T.end);
- if(t<T.q){const k=1+.07*ez(cl(t/T.q)),sh=t>.05&&t<.75?Math.sin(t*75)*3*(1-t/.75):0;$('pic').style.transform=`translateX(${sh}px) scale(${k})`;$('pic').style.transformOrigin='46% 31%';
+ if(t<T.q){const k=1+.07*ez(cl(t/T.q)),sh=t>.05&&t<.75?Math.sin(t*75)*3*(1-t/.75):0;$('pic').style.transform=`translateX(${sh}px) scale(${k})`;$('pic').style.transformOrigin=window.ORG||'46% 31%';
   document.querySelector('#pw .b:last-child').style.transform=`scale(${t<.85?1:1+.1*Math.sin(cl((t-.85)/.3)*Math.PI)})`}
  if(g){const ok=t>=T.found,u=t-T.q;$('ask').style.background=ok?'#fff1b0':'';$('lead').textContent=ok?'見つけたホー！':'どこにかくれてるホー？';
   $('q').innerHTML=ok?`<span style="color:#d8382f">${C.en}</span>`:C.ja;$('q').style.fontSize=ok?'27px':'';
   $('mask').style.display=t<T.ex?'':'none';$('mask').innerHTML=ok?`<span style="letter-spacing:0">${C.ja}</span>`:t>=T.hint?`<span style="color:#d8382f">${C.en[0]}</span>${'＿'.repeat(C.en.length-1)}`:'　';$('mask').style.fontSize=ok?'':'17px';$('mask').style.letterSpacing=ok?'':'-.02em';
-  $('exx').style.display=t>=T.ex?'':'none';const n=t<T.ex?-1:Math.floor((t-T.ex)/(1.4/C.ex.length));$('exx').querySelectorAll('b').forEach((b,i)=>b.className=i<=n?'on':'');
+  $('exx').style.display=t>=T.ex?'':'none';const n=t<T.ex?-1:Math.floor((t-T.ex)/((C.exlen||1.4)/C.ex.length));$('exx').querySelectorAll('b').forEach((b,i)=>b.className=i<=n?'on':'');
   $('lead').style.display=t>=T.ex?'none':'';
   $('board').style.transform=`scale(${pop(u*1.4)})`;const k=ez(cl((t-T.trace)/(T.found-T.trace-.05))),L=W.length-1;
   document.querySelector('svg.l').innerHTML=t>=T.trace?`<line x1="${A.x+.5}" y1="${A.y+.5}" x2="${A.x+.5+L*k}" y2="${A.y+.5}" stroke="${ok?'#ffd86b':'#7fc0ff'}" stroke-width=".78" stroke-linecap="round"/>`:'';
