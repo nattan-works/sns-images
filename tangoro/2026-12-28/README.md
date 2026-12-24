@@ -1,4 +1,19 @@
 # 12/28（月）からの週
+
+## 2026-12-24 新しい出だしに差しかえ（下の表より、ここが新しい）
+本人「もし今入ってるもので今の方針と合ってなかったら差し替える」。12/28・29・30・1/1・1/2 の5本とも、出だしだけ新しい書き方と色（`../../VIDEO-RULES.md`）に作り直した。言葉・ゲーム・声・長さ・曲・投稿文は同じ。Buffer は同じIDのまま動画だけ入れかえ
+| 日 | 動画（`power/`） | YouTube（新しい版） | 前の版（非公開） |
+|---|---|---|---|
+| 12/28 | 1228_telescope | k26Xfg3SeAo | k9plXDSVVHM |
+| 12/29 | 1229_finish | CcmJuqLSk0I | Tj3ZdKXq4xA |
+| 12/30 | 1230_transport | WBF-PmyCAXk | rQv8s_Fnk_c |
+| 1/1 | 0101_incredible | WPEqLjimulg | 2BpP9i46GsM（その前の Yo3BDuVLH3Y は消した） |
+| 1/2 | 0102_remember | K9AmhTk95WU | QGJ2RmGJPVM |
+
+- `_ig`＝インスタ（BGMなし）、`_bgm`＝ほか。サムネ `power/MMDD_thumb.jpg`、画面 `power/check.jpg`。YouTube の題と説明は `yt_upload.json`（1/1・1/2 の説明は「中学生・高校生へ。」から）
+- 作り方：かるたは `gogen-trial/karuta/make/`、文字さがしは `shippai/make/` がはじめから新しい形で作る（`hook` の言葉を `*` ではさむと黄色）。雪合戦は `2026-12-21/v30game4/power1227/`。画面だけ作り直して前の音を付けるときは `scripts/yt-loop/loop_video_keep_audio.sh`
+- YouTube Studio で非公開にするときは「変更を保存しました」が出るまで離れない（すぐ離れると予約のまま残る）
+
 2026-12-23 本人「これでいこう」→ **月・水・金（語源の日）＝合体かるた、火・木・土・日＝雪合戦**。土曜12時の「今週の7問」は今までどおり
 
 ## 12/28（月）telescope（合体かるた）予約ずみ
