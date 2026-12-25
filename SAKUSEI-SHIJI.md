@@ -53,7 +53,7 @@
 - タグ（インスタ・YouTube）：`#中学英語 #高校英語 #英単語 ＋ #学年 ＋ #その回のテーマ`
 - 文字数：`python3 scripts/moji.py 投稿文.json` が全部 OK になるまで直す
 
-見本と作り方：雪合戦 `tangoro/2026-12-21/v30game4/`＋出だし `power1227/`／まちあるき・文字さがし `tangoro/2026-12-28/rotation/`・`tangoro/shippai/make/`／合体かるた `tangoro/gogen-trial/karuta/`
+見本と作り方：雪合戦 `tangoro/2026-12-21/v30game4/`＋出だし `tangoro/2026-12-21/v30game4/power1227/`／まちあるき・文字さがし `tangoro/2026-12-28/rotation/`・`tangoro/shippai/make/`／合体かるた `tangoro/gogen-trial/karuta/`
 
 **今ためしていること**（形を増やさず、これだけ）
 - 1/4からの週：雪合戦の3本で、出だしの言葉だけを変えてくらべる → `tangoro/2027-01-04/README.md`
