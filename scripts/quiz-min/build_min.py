@@ -14,6 +14,7 @@ JP = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
 JPB = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
 EN = "/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf"
 SHIFT = 0  # spec の "scene_shift"（絵を下へずらす量）
+LIGHT = False  # spec の "light": true：白い背景の形（影なし・文字は黒・縁取りは白。2026-12-26 かんじい新デザイン）
 SAFE_R = 900  # 右のボタンの範囲（x>920）に入れない
 
 
@@ -59,6 +60,8 @@ class Canvas:
 def grad(top_dark=True):
     """文字を読みやすくする、上と下のうすい影"""
     a = np.zeros((H, W, 4), np.uint8)
+    if LIGHT:
+        return a
     for y in range(0, 820):
         a[y, :, 3] = int(130 * (1 - y / 820) ** 1.3)
     return a
@@ -69,6 +72,7 @@ def draw_question(c, sp, state, show_badge=True):
     acc = hexc(sp["accent"])
     white = (255, 255, 255, 255)
     dark = (30, 25, 40, 255)
+    qf, qs = (dark, white) if LIGHT else (white, dark)  # 問いの文字と縁取り
     dy = sp.get("dy", 0)
     if show_badge and "｜" in sp["q_badge"]:  # 学年つきの印（2026-12-17）：左の学年を白地に大きく、右に「3秒クイズ」
         g, q = sp["q_badge"].split("｜", 1)
@@ -93,17 +97,17 @@ def draw_question(c, sp, state, show_badge=True):
         pw = c.text_w(sp["power"], fp) + 64
         py, ph = sp.get("power_y", 226), psz + 24
         c.rrect(540 - pw / 2, py - ph / 2, 540 + pw / 2, py + ph / 2, 18, (255, 214, 64, 255), outline=dark, width=4)
-        c.text(540, py, sp["power"], fp, (214, 40, 40, 255), anchor="mm")
+        c.text(540, py, sp["power"], fp, dark if LIGHT else (214, 40, 40, 255), anchor="mm")
     if state == "ans" and sp.get("ans_replaces_big"):
         fa = font(EN, sp.get("answer_big_size", 150)) if sp["answer_big"].isascii() else font(JP, sp.get("answer_big_size", 130))  # かんじいは答えを日本語の文字で（2026-12-18）
         c.text(540, sp.get("q_big_y", 455), sp["answer_big"], fa, acc, stroke=7, stroke_fill=white, anchor="mm")
     else:
-        c.text(540, sp.get("q_big_y", 455), sp["q_big"], font(JP, sp.get("q_big_size", 130)), white, stroke=8, stroke_fill=dark, anchor="mm")
+        c.text(540, sp.get("q_big_y", 455), sp["q_big"], font(JP, sp.get("q_big_size", 130)), qf, stroke=8, stroke_fill=qs, anchor="mm")
     fsub = font(EN if sp["sub_en"] else JP, sp.get("q_small_size", 58))  # 問いかけの1行の大きさ（かんじいは大きめ 2026-12-17）
     if state == "ans":
         c.text(540, sp.get("q_small_y", 565), sp["answer_sub"], fsub, acc, stroke=6, stroke_fill=white, anchor="mm")
     else:
-        c.text(540, sp.get("q_small_y", 565), sp["q_small"], fsub, white, stroke=5, stroke_fill=dark, anchor="mm")
+        c.text(540, sp.get("q_small_y", 565), sp["q_small"], fsub, qf, stroke=5, stroke_fill=qs, anchor="mm")
 
 
 def draw_teaser(c, sp, arrow_dx=0, text=None, cy=None, size=40):
@@ -266,6 +270,7 @@ def draw_choices_col(c, sp, state):
             fill, tc, lc, lt = acc, (255, 255, 255, 255), (255, 255, 255, 255), acc
         elif state == "ans":
             fill, tc, lc, lt = (255, 255, 255, 110), (60, 60, 70, 150), (120, 120, 130, 150), (255, 255, 255, 210)
+            if LIGHT: fill = (226, 226, 230, 255)
         else:
             fill, tc, lc, lt = (255, 255, 255, 242), (35, 30, 45, 255), (35, 30, 45, 255), (255, 255, 255, 255)
         c.rrect(x0, y, x0 + bw, y + bh, bh / 2, fill, outline=(30, 25, 40, 255) if state != "ans" else None, width=4 if state != "ans" else 0)
@@ -409,8 +414,9 @@ def over(bg, ov):
 
 
 def main():
-    global SHIFT
+    global SHIFT, LIGHT
     sp = json.load(open(sys.argv[1], encoding="utf-8"))
+    LIGHT = bool(sp.get("light"))
     SHIFT = int(sp.get("scene_shift", 0))
     out = sys.argv[2]
     use_bgm = "--no-bgm" not in sys.argv

@@ -1,0 +1,96 @@
+{
+ "accent": "#223A6E",
+ "q_badge": "3-sec quiz",
+ "badge_en": true,
+ "q_big": "おおみそか",
+ "q_big_size": 165,
+ "q_small": "omisoka is...?",
+ "q_small_size": 74,
+ "sub_en": true,
+ "answer_sub": "= New Year's Eve",
+ "choices": [
+  "New Year's Eve",
+  "Christmas Eve",
+  "Birthday"
+ ],
+ "answer": 0,
+ "choice_en": true,
+ "ex_overlay_dir": "../week3/omisoka/frames/1231_omisoka",
+ "ochi": [
+  "Everyone eats soba tonight...",
+  "not ramen. 😢"
+ ],
+ "ochi_en": true,
+ "send": [
+  "Got it right? Drop a 🔔!",
+  "Didn't get it? Watch it again! 🔁"
+ ],
+ "scene": "scene/1231_omisoka.mp4",
+ "ochi_img": "scene/1231_omisoka_ochi.mp4",
+ "bgm": "../../scripts/bgm/bgm_kanjii.wav",
+ "bgm_vol": 0.14,
+ "T": {
+  "cd": 0.0,
+  "ans": 3.0,
+  "ex": 5.6,
+  "ochi": 8.6,
+  "end": 15.25
+ },
+ "voices": [
+  [
+   "../week3/omisoka/voice/omisoka_q2.wav",
+   0.05
+  ],
+  [
+   "../week3/omisoka/voice/omisoka_w2.wav",
+   3.1
+  ],
+  [
+   "../week3/omisoka/voice/omisoka_a.wav",
+   4.1
+  ],
+  [
+   "../week3/omisoka/voice/omisoka_e2.wav",
+   5.65
+  ],
+  [
+   "../week3/omisoka/voice/omisoka_ochi.wav",
+   8.7
+  ],
+  [
+   "../week2/v13en/voice/again_renge.wav",
+   12.65
+  ]
+ ],
+ "karaoke_at": 5.7,
+ "karaoke_len": 2.05,
+ "request": "comment",
+ "teaser": "Next: How do you use it? ▶",
+ "teaser_delay": 0.5,
+ "power": "Japan stays up late tonight!",
+ "power_word": null,
+ "power_size": 74,
+ "power_y": 222,
+ "cd_keep_badge": true,
+ "hook": true,
+ "q_big_y": 460,
+ "q_small_y": 628,
+ "scene_shift": 0,
+ "power_type": "訪日・行事",
+ "choices_col": true,
+ "choice_size": 56,
+ "choice_h": 92,
+ "choices_y": 688,
+ "voice_cast": {
+  "れんげ（問い・最後）": "Juno",
+  "ぐる（答え）": "Maeve",
+  "かんじい（オチ）": "Holden",
+  "単語・例文": "VOICEVOX:春日部つむぎ（投稿文にクレジットが必要）"
+ },
+ "ex_teaser": "Next: Got it? Or not? ▶",
+ "ex_teaser_at": 5.9,
+ "ex_teaser_loop": true,
+ "ex_teaser_size": 34,
+ "ex_teaser_y": 775,
+ "light": true
+}
