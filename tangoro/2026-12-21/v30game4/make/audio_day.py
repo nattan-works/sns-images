@@ -3,7 +3,7 @@ import numpy as np,subprocess,os,wave
 import sys,json
 DAY=sys.argv[1];C=json.load(open("days.json"))[DAY];BASE="/home/claude/sns-images/tangoro/2026-12-21/"
 exl=float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",BASE+C["ev"]]));sh=max(0,5.74+exl-6.95)
-SR=44100;D=12.6+sh;V="/home/claude/sns-images/tangoro/2026-12-21/v29gameword/voice/";BG=os.path.join(V,"../../../../scripts/bgm/bgm_tangoro.wav")
+SR=44100;D=12.6+sh;V="/home/claude/sns-images/tangoro/2026-12-21/v29gameword/voice/";BG=os.path.join(V,"../../../../scripts/bgm",os.environ.get("BGM","bgm_tangoro.wav"))
 mix=np.zeros(int(SR*D));vo=np.zeros_like(mix)
 def add(b,a,t,v=1):
     i=int(t*SR);n=min(len(a),len(b)-i);b[i:i+n]+=a[:n]*v

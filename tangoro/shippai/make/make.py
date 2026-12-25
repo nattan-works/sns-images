@@ -63,7 +63,7 @@ for f,t in ((vh,.05),(vq,T["q"]+(G["ask"]+.05 if GM else .08)),*ev,(ve,T["end"]+
     a=norm(rd(f))
     if t<vend-.02: sys.exit(f"NG 声が重なっている {f} {t:.2f} < {vend:.2f}（予約しない）")
     vend=t+len(a)/SR;print(f,round(t,2),"→",round(t+len(a)/SR,2));add(vo,a,t)
-b=norm(rd("../../../scripts/bgm/bgm_tangoro.wav"));b=np.tile(b,N//len(b)+1)[:N];duck=1-.45*np.clip(np.convolve(np.abs(vo),np.ones(4410)/4410,"same")/.05,0,1)
+b=norm(rd("../../../scripts/bgm/"+os.environ.get("BGM","bgm_tangoro.wav")));b=np.tile(b,N//len(b)+1)[:N];duck=1-.45*np.clip(np.convolve(np.abs(vo),np.ones(4410)/4410,"same")/.05,0,1)
 for name,g in (("bgm",.28),("ig",0)):
     x=np.tanh((vo+mix+b*g*duck)*1.5)*.62;w=wave.open("/tmp/sh.wav","wb");w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((x*32767).astype("<i2").tobytes());w.close()
     subprocess.run(f'ffmpeg -v error -y -i /tmp/sh.mp4 -i /tmp/sh.wav -c:v copy -c:a aac -b:a 192k -af loudnorm=I=-16:TP=-1.5 -ar 44100 -shortest /tmp/sh_{name}.mp4 && bash ../../../scripts/yt-loop/loop_end.sh /tmp/sh_{name}.mp4 {"../"+C["out"] if "out" in C else "../"+C["en"]+"_shippai"}_{name}.mp4',shell=True,check=True)

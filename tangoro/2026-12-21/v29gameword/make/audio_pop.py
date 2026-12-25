@@ -1,6 +1,6 @@
 # 声・効果音・BGM を重ねて mix.wav を作る（時間は scene.html の T と同じにする）
 import numpy as np,subprocess,os,wave
-SR=44100;D=15.4;V=os.path.join(os.path.dirname(os.path.abspath(__file__)),"../voice/");BG=os.path.join(V,"../../../../scripts/bgm/bgm_tangoro.wav")
+SR=44100;D=15.4;V=os.path.join(os.path.dirname(os.path.abspath(__file__)),"../voice/");BG=os.path.join(V,"../../../../scripts/bgm",os.environ.get("BGM","bgm_tangoro.wav"))
 mix=np.zeros(int(SR*D));vo=np.zeros_like(mix)
 def add(b,a,t,v=1):
     i=int(t*SR);n=min(len(a),len(b)-i);b[i:i+n]+=a[:n]*v
