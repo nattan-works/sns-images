@@ -30,11 +30,11 @@
  "bgm": "../../scripts/bgm/bgm_kanjii.wav",
  "bgm_vol": 0.14,
  "T": {
-  "cd": 1.3,
-  "ans": 4.3,
-  "ex": 7.01,
-  "ochi": 9.52,
-  "end": 17.41
+  "cd": 0.9,
+  "ans": 3.9,
+  "ex": 6.08,
+  "ochi": 8.17,
+  "end": 13.93
  },
  "voices": [
   [
@@ -42,27 +42,27 @@
    0.05
   ],
   [
-   "../week3/voice/konbini_a.wav",
-   4.35
+   "voice/a.wav",
+   3.9499999999999997
   ],
   [
-   "../week3/voice/konbini_e.wav",
-   7.06
+   "voice/e.wav",
+   6.13
   ],
   [
-   "../week3/voice/konbini_ochi.wav",
-   9.62
+   "voice/ochi.wav",
+   8.25
   ],
   [
-   "../week2/v13en/voice/save_renge.wav",
-   14.26
+   "voice/save.wav",
+   11.47
   ]
  ],
- "karaoke_at": 7.11,
- "karaoke_len": 2.01,
+ "karaoke_at": 6.18,
+ "karaoke_len": 1.74,
  "request": "send",
  "teaser": "Next: How do you use it? ▶",
- "teaser_delay": 0.5,
+ "teaser_delay": 0.35,
  "power": "You'll go here EVERY DAY in Japan!",
  "power_word": null,
  "power_size": 74,
@@ -84,7 +84,7 @@
   "単語・例文": "アプリの音声（日本語）"
  },
  "ex_teaser": "Next: Got it? Or not? ▶",
- "ex_teaser_at": 7.31,
+ "ex_teaser_at": 6.38,
  "ex_teaser_loop": true,
  "ex_teaser_size": 34,
  "ex_teaser_y": 775,
