@@ -21,7 +21,7 @@ add(mix,puff(.14,5),J,.5);add(mix,tone(196,.22),J,.35)                          
 for k,f in enumerate((523,784,1047,1319)): add(mix,tone(f,.1 if k<3 else .4),J+.06*k,.11)
 for k,f in enumerate((659,880)): add(mix,tone(f,.14),T["ask"]+.08*k,.1)
 for f,t in ((C["q"],T["q"]+.08),(C["w"],J+.03),(C["ev"],J+.95),(C["save"],T["ask"]+.1)): add(vo,norm(rd(f)),t)
-b=norm(rd("../../../../scripts/bgm/bgm_tangoro.wav"));b=np.tile(b,N//len(b)+1)[:N]
+b=norm(rd("../../../../scripts/bgm/"+__import__("os").environ.get("BGM","bgm_tangoro.wav")));b=np.tile(b,N//len(b)+1)[:N]
 duck=1-.45*np.clip(np.convolve(np.abs(vo),np.ones(4410)/4410,"same")/.05,0,1)
 for name,g in (("mix",.28),("nobgm",0)):
     x=np.tanh((vo+mix+b*g*duck)*1.5)*.62;w=wave.open(f"/tmp/{name}.wav","wb");w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((x*32767).astype("<i2").tobytes());w.close()
