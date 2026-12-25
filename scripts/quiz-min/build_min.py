@@ -67,7 +67,7 @@ def grad(top_dark=True):
     return a
 
 
-def draw_question(c, sp, state, show_badge=True):
+def draw_question(c, sp, state, show_badge=True, intro=False):
     """問い（上の空いている所だけに置く。キャラにかぶせない）。state: q / ans"""
     acc = hexc(sp["accent"])
     white = (255, 255, 255, 255)
@@ -104,6 +104,8 @@ def draw_question(c, sp, state, show_badge=True):
     else:
         c.text(540, sp.get("q_big_y", 455), sp["q_big"], font(JP, sp.get("q_big_size", 130)), qf, stroke=8, stroke_fill=qs, anchor="mm")
     fsub = font(EN if sp["sub_en"] else JP, sp.get("q_small_size", 58))  # 問いかけの1行の大きさ（かんじいは大きめ 2026-12-17）
+    if intro:
+        return
     if state == "ans":
         c.text(540, sp.get("q_small_y", 565), sp["answer_sub"], fsub, acc, stroke=6, stroke_fill=white, anchor="mm")
     else:
@@ -436,7 +438,11 @@ def main():
     # 重ねる絵を先に作る（状態ごとに1枚）
     def mk(fn):
         c = Canvas(); fn(c); return c.out()
-    ov_q = mk(lambda c: (draw_question(c, sp, "q"), draw_choices(c, sp, "q")))
+    if sp.get("intro_simple"):  # 1秒目は文字を減らす。大きな言葉を少し大きく、少し下に
+        si = dict(sp, q_big_size=sp.get("intro_big_size", 215), q_big_y=sp.get("intro_big_y", 520))
+        ov_q = mk(lambda c: draw_question(c, si, "q", intro=True))
+    else:
+        ov_q = mk(lambda c: (draw_question(c, sp, "q"), draw_choices(c, sp, "q")))
     ov_cd = {}
     ov_ans = mk(lambda c: (draw_question(c, sp, "ans"), draw_choices(c, sp, "ans")))
     ov_ans_t = None  # 答えのページの予告（"teaser" があるときだけ。答えの少しあとに印と入れかわる）
@@ -527,7 +533,10 @@ def main():
             key = (n, int(frac * 30))
             if key not in ov_cd:
                 ov_cd[key] = mk(lambda c: (draw_question(c, sp, "q", show_badge=bool(sp.get("cd_keep_badge"))), draw_choices(c, sp, "q"), draw_timer(c, sp, n, frac)))
-            f = over(f, ov_cd[key])
+            if sp.get("intro_simple") and t - T["cd"] < 0.2:  # 3択がふわっと出る
+                f = cv2.addWeighted(over(f, ov_q), 1 - (t - T["cd"]) / 0.2, over(f, ov_cd[key]), (t - T["cd"]) / 0.2, 0)
+            else:
+                f = over(f, ov_cd[key])
         elif t < T["ex"]:
             if ov_ans_t is not None and t >= t_in:
                 dt = t - t_in  # 「3秒クイズ」を消してから、予告の札をポンと出し、▶ をピョコピョコ動かす
