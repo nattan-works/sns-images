@@ -55,6 +55,9 @@ V="../voice/"
 vh,vq,ve=["../"+x for x in C["vo"]] if "vo" in C else [V+x+".wav" for x in ("hook","q","end")]
 ev=[(V+C["en"]+".mp3",T["found"]+.12),(V+C["en"]+"_e1.mp3",T["ex"])] if not GM else [(sys.argv[1]+a["src"],T["q"]+a["t"]) for a in G["audio"]]
 if "vo" in C and not GM: ev=[(f"{sys.argv[1]}/audio/en/{C['en']}{x}.mp3",t) for x,t in (("",T["found"]+.12),("_e1",T["ex"]))]
+if not GM: # 例文の声は、画面の例文を読んだものを必ず指定する（アプリの _e1.mp3 は別の例文のことがある。2026-12-25 vacation で画面と声がちがった）
+    if "exvo" not in C: sys.exit("NG 例文の声 exvo がない（画面の例文と同じ文を読んだ声を指定する。アプリの声と文が同じと確かめたら exvo:\"app\"）")
+    if C["exvo"]!="app": ev[1]=("../"+C["exvo"],T["ex"])
 vend=0
 for f,t in ((vh,.05),(vq,T["q"]+(G["ask"]+.05 if GM else .08)),*ev,(ve,T["end"]+.05),("../../2026-12-21/v29gameword/voice/save_ho_mikaesu_short.wav",T["end"]+HO)):
     a=norm(rd(f))

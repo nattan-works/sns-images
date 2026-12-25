@@ -20,3 +20,7 @@
 投稿文：`1225_posts.json`・`1226_posts.json`
 - 1/2 remember だけ、出だしがまだ絵（テストで頭をかかえる）。ゲームの画面にそろえるか、本人の返事待ち
 - これからの順：12/27 雪合戦・12/28 かるた・12/29 雪合戦・12/30 かるた・12/31 まちあるき（夜の年の市）・1/1 かるた・1/2 文字さがし・1/3 行き止まりでござる！。1/4 から5つを順に
+
+## 2026-12-25 vacation の例文の声を直した
+- 画面は「I like winter vacation.」、声はアプリの別の例文「We went to the beach during summer vacation.」だった。Kokoro af_bella（0.95）で画面と同じ文を読んだ `voice/1225_ex_kokoro.wav` に差し替え
+- 再発防止：`shippai/make/make.py` は、例文の声 `exvo` が書いていないと止まる

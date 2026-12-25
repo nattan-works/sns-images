@@ -14,7 +14,8 @@
   "*こたつ*。"
  ],
  "end": "楽しいと、覚えられる！",
- "exlen": 2.3,
+ "exlen": 1.45,
+ "exvo": "../2026-12-28/rotation/voice/1225_ex_kokoro.wav",
  "seed": 11,
  "vo": [
   "../2026-12-28/rotation/voice/1225_hook.wav",
