@@ -15,7 +15,7 @@
 ## 予約（2026-12-24 夜に入れ替え。3回目の版＝ゲームの画面から始まる形）
 | 日 | YouTube | Buffer インスタ／Threads／X | 前の版（YouTube、非公開。公開後に消す） |
 |---|---|---|---|
-| 12/25 | 8eGdjYPUbDc | 6b1e9f6c2efac0defc1d23bc／6b2a2c67b3b57be55d2befa2／6b2a2c658ce2727aa13005fa | T9TWJRHY-TE・0Di6ze7_EeI・UPpo7acJKp4・HjIwfairY3g |
+| 12/25 | FZkHnRVwTEY（20:15。声を直した版） | 6b1e9f6c2efac0defc1d23bc／6b2a2c67b3b57be55d2befa2／6b2a2c658ce2727aa13005fa | 8eGdjYPUbDc・T9TWJRHY-TE・0Di6ze7_EeI・UPpo7acJKp4・HjIwfairY3g |
 | 12/26 | uB97DbD0f0k | 6b1e9f6c2efac0defc1d23c0／（文字だけの質問のまま）／6b2a2c658ce2727aa13005fb | XSLGwxzmF6A・i7txqDg2hBI・下書き xrJElFvgVhY |
 投稿文：`1225_posts.json`・`1226_posts.json`
 - 1/2 remember だけ、出だしがまだ絵（テストで頭をかかえる）。ゲームの画面にそろえるか、本人の返事待ち
