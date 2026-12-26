@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>投稿カレンダー</title>
+<meta name="claude:search" content="SNSの投稿予定を週ごとに並べたカレンダー。アカウントごとに色が分かれ、予定を押すと、作り始める言葉が入ったClaudeのチャットを開ける。次に作るもの、作り始める日、予約の期日、状態も分かる。投稿スケジュール、コンテンツカレンダー。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15161a);--ink:light-dark(#1d2026,#f1f1ee);--sub:light-dark(#5b606b,#b0b4bd);--line:light-dark(#dcdfe5,#363a43);--soft:light-dark(#f3f4f6,#20232a);--hot:light-dark(#d6263b,#ff8590)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:auto;padding:0 max(16px,2.5vw)}
+h1,h2,p{margin:0}button,input,select,textarea{font:inherit;color:inherit}
+button,.b{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:8px 14px;cursor:pointer}
+:focus-visible{outline:3px solid #2f7df6;outline-offset:2px}
+.go{display:block;width:100%;text-align:center;text-decoration:none;font-weight:800;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.a-seishun{--c:#c2410c;--t:#fff}.a-tangoro{--c:#0b6fae;--t:#fff}.a-kanjii{--c:#ffce2e;--t:#2b1d00}.a-hitotema{--c:#a3222b;--t:#fff}.a-note{--c:#1f7a68;--t:#fff}.a-x{--c:#4a4f5c;--t:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{padding:22px 0 18px}h1{font-size:clamp(30px,5vw,42px);line-height:1.1;font-weight:800}
+header p{color:var(--sub);margin-top:6px}
+#next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.n{background:var(--c);color:var(--t);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:4px;cursor:pointer;border:0;text-align:left;width:100%}
+.n b{font-size:18px;line-height:1.35;font-weight:800}.n span{font-size:14px}.n i{font-style:normal;margin-top:auto;padding-top:8px;font-weight:700;font-size:14px}
+@media(max-width:620px){#next{grid-template-columns:1fr}}
+</style>
+<header class="w"><h1>投稿カレンダー</h1><p id="msg">予定を読みこんでいます</p><div id="next"></div></header>
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-block:8px}
+.bar strong{margin-right:auto;font-size:20px;font-weight:800}
+#fil{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:12px}
+#fil button{padding:6px 12px;font-size:14px}#fil button[aria-pressed=true]{background:var(--c,var(--ink));color:var(--t,var(--bg));border-color:transparent;font-weight:700}
+#cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.d{border:solid var(--line);border-width:0 1px 1px 0;padding:6px 4px 10px;min-height:120px;display:flex;flex-direction:column;gap:4px}
+.d h2{font-size:14px;font-weight:700;padding:0 4px}.d.sun h2{color:var(--hot)}.d.past{background:var(--soft)}
+.d.now h2{background:var(--ink);color:var(--bg);border-radius:8px}
+.p{min-height:44px;border:2px solid var(--c);background:var(--c);color:var(--t);border-radius:10px;padding:4px 6px;text-align:left;font-size:13px;line-height:1.3;width:100%;overflow:hidden}
+.p b{display:block;font-weight:800}.p span{display:block}
+.p.done{background:var(--bg);color:var(--ink);border-width:1px}.p.done b::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:4px}
+.p.wait{box-shadow:inset 0 0 0 2px var(--bg)}
+.key{color:var(--sub);font-size:14px;padding:12px 0 48px}
+@media(max-width:760px){#cal{display:block;border:0}.d{display:grid;grid-template-columns:64px 1fr;gap:6px 10px;border-width:0 0 1px;padding:12px 0;min-height:0}.d h2{grid-row:1/span 9;padding:8px 0 0;text-align:center;align-self:start}.d.now h2{padding:8px 0}.p{grid-column:2;font-size:15px;padding:8px 12px}.d.past,.d.none{display:none}}
+dialog{border:0;border-radius:20px;padding:20px;width:min(520px,calc(100vw - 24px));max-height:92dvh;overflow:auto;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0009}
+.tag{display:inline-block;background:var(--c);color:var(--t);border-radius:8px;padding:3px 10px;font-weight:800}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+dialog h2{font-size:24px;line-height:1.3;margin:10px 0 4px;font-weight:800}
+dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:10px 0}dt{color:var(--sub)}dd{margin:0}
+.say{background:var(--soft);border-radius:12px;padding:12px;margin:12px 0;overflow-wrap:anywhere}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+label{display:block;font-size:14px;color:var(--sub);margin-top:10px}
+input,select,textarea{width:100%;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px;min-height:44px}
+summary{padding:12px 0;cursor:pointer;font-weight:700}.sm{font-size:14px;color:var(--sub)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;display:flex;gap:12px;align-items:center;z-index:9;width:max-content;max-width:92vw}#toast[hidden]{display:none}
+#toast button{min-height:36px;color:var(--ink)}
+</style>
+<main class="w"><div class="bar"><strong id="span"></strong><button id="prev">前の週</button><button id="today">今週</button><button id="fwd">次の週</button><button id="add">予定を足す</button></div>
+<div id="fil"></div><div id="cal"></div>
+<p class="key">色で塗った予定は、これから作るもの、または返事を待っているもの。白い予定は、予約ずみか公開ずみです。</p></main>
+<dialog id="dlg"></dialog><div id="toast" role="status" hidden></div>
+<script>
+{
+const A={seishun:['青春のつづき','YouTube'],tangoro:['たんごろう','インスタ・Threads・X・YouTube'],kanjii:['かんじい','X・インスタ・YouTube・Threads'],hitotema:['ひとてまじゃぱん','インスタ'],note:['なったんワークス note','note'],x:['なったんワークスのX','X']};
+const S={todo:'これから作る',wait:'返事待ち',doing:'作っている',done:'予約ずみ'};
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const D=s=>{const[a,b,c]=String(s).split('-').map(Number);return new Date(a,b-1,c)},plus=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const md=s=>{if(!s)return'未定';const d=D(s);return`${d.getMonth()+1}/${d.getDate()}（${'日月火水木金土'[d.getDay()]}）`};
+let items=[],db=null,fil='',off=0,tt;
+const acc=p=>A[p.acc]?p.acc:'x',open=p=>p.status!=='done';
+const said=p=>p.say||`sns-toukou-dukuriで、${A[acc(p)][0]}の「${p.title}」（${md(p.date)}公開）を始めて。`;
+const st=p=>p.status==='done'&&p.date<iso(new Date)?'公開ずみ':S[p.status]||S.todo;
+function draw(){
+ const t=iso(new Date),s0=plus(new Date,-new Date().getDay()+off*7),end=plus(s0,20);
+ $('span').textContent=`${s0.getMonth()+1}/${s0.getDate()}〜${end.getMonth()+1}/${end.getDate()}`;
+ $('fil').innerHTML=`<button data-f="" aria-pressed="${!fil}">全部</button>`+Object.keys(A).map(k=>`<button class="a-${k}" data-f="${k}" aria-pressed="${fil===k}">${A[k][0]}</button>`).join('');
+ let h='';for(let i=0;i<21;i++){const d=plus(s0,i),k=iso(d),l=items.filter(p=>p.date===k&&(!fil||p.acc===fil)).sort((a,b)=>open(b)-open(a)||String(a.time).localeCompare(String(b.time)));
+  h+=`<div class="d${i%7?'':' sun'}${k<t?' past':''}${k===t?' now':''}${l.length?'':' none'}"><h2>${md(k)}</h2>${l.map(p=>`<button class="p a-${acc(p)} ${esc(p.status)}" data-id="${esc(p.id)}"><b>${A[acc(p)][0]}</b><span>${esc(p.title)}</span>${open(p)?`<span>${st(p)}</span>`:''}</button>`).join('')}</div>`}
+ $('cal').innerHTML=h;
+ const q=items.filter(p=>open(p)&&p.date>=t).sort((a,b)=>String(a.start||a.date).localeCompare(String(b.start||b.date))||String(a.due||a.date).localeCompare(String(b.due||b.date))||a.date.localeCompare(b.date)),n=q.filter((p,i)=>q.findIndex(o=>said(o)===said(p))===i).slice(0,3);
+ $('next').innerHTML=n.map(p=>`<button class="n a-${acc(p)}" data-id="${esc(p.id)}"><span>${A[acc(p)][0]}</span><b>${esc(p.title)}</b><span>${md(p.date)}公開 / 予約は${md(p.due)}まで</span><i>${p.start<=t?(p.status==='wait'?'今日、返事をする':p.status==='doing'?'作っているところ':'今日、始める'):md(p.start)+'に始める'}</i></button>`).join('');
+ if(db)$('msg').textContent=n.length?'次にやるものを、急ぐ順に3つ出しています。押すと始められます。':items.length?'これから作るものはありません。':'予定がまだありません。「予定を足す」から入れられます。';
+}
+function show(id){const p=items.find(x=>x.id===id);if(!p)return;const k=acc(p),url=/^https:\/\/claude\.ai\/chat\//.test(p.chat||'')?p.chat:'https://claude.ai/new?q='+encodeURIComponent(said(p));
+ $('dlg').innerHTML=`<div class="top"><span class="tag a-${k}">${A[k][0]}</span><button id="cl">閉じる</button></div><h2>${esc(p.title)}</h2><dl><dt>公開</dt><dd>${md(p.date)} ${esc(p.time)}</dd><dt>出す所</dt><dd>${A[k][1]}</dd>${open(p)?`<dt>始める日</dt><dd>${md(p.start)}</dd><dt>予約の期日</dt><dd>${md(p.due)}</dd>`:''}<dt>状態</dt><dd>${st(p)}</dd></dl>${p.memo?`<p>${esc(p.memo)}</p>`:''}
+ ${open(p)?`<p class="say" id="say">${esc(said(p))}</p><a class="b go" id="go" target="_blank" rel="noopener" href="${esc(url)}">${p.chat?'続きのチャットを開く':'スキルで始める'}</a><p class="sm" style="margin-top:8px">${p.chat?'上の言葉をコピーして、作業中のチャットを開きます。貼って送ってください。':'言葉が入った新しいチャットが開きます。送信を押すと始まります。入っていないときは、コピーずみなので貼ってください。'}</p><button id="cp" style="width:100%;margin-top:8px">言葉だけコピー</button>`:''}
+ <details${p.fresh?' open':''}><summary>予定を直す</summary><label>題<input id="e-title" value="${esc(p.title)}"></label><label>アカウント<select id="e-acc">${Object.keys(A).map(x=>`<option value="${x}"${x===k?' selected':''}>${A[x][0]}</option>`).join('')}</select></label><label>状態<select id="e-status">${Object.keys(S).map(x=>`<option value="${x}"${x===p.status?' selected':''}>${S[x]}</option>`).join('')}</select></label><div class="two"><label>公開日<input type="date" id="e-date" value="${esc(p.date)}"></label><label>時間<input type="time" id="e-time" value="${esc(p.time)}"></label><label>始める日<input type="date" id="e-start" value="${esc(p.start)}"></label><label>予約の期日<input type="date" id="e-due" value="${esc(p.due)}"></label></div><label>メモ<textarea id="e-memo" rows="3">${esc(p.memo)}</textarea></label><button id="del" style="margin-top:14px;color:var(--hot)">この予定を消す</button></details>`;
+ const d=$('dlg');d.dataset.id=id;if(!d.open)d.showModal();
+}
+const toast=(m,undo)=>{clearTimeout(tt);const t=$('toast');t.textContent=m;if(undo){const b=document.createElement('button');b.textContent='元に戻す';b.onclick=()=>{undo();t.hidden=true};t.append(b)}t.hidden=false;tt=setTimeout(()=>t.hidden=true,undo?8000:2500)};
+const fail=()=>toast('保存できませんでした。もう一度お試しください');
+const copy=async s=>{try{await navigator.clipboard.writeText(s);return true}catch{return false}};
+const clean=({id,fresh,...p})=>p;
+document.addEventListener('click',async e=>{const t=e.target.closest('button,a');if(e.target===$('dlg'))return $('dlg').close();if(!t)return;
+ const cur=items.find(x=>x.id===$('dlg').dataset.id);
+ if(t.dataset.id)show(t.dataset.id);else if('f'in t.dataset){fil=t.dataset.f;draw()}
+ else if(t.id==='prev'){off--;draw()}else if(t.id==='fwd'){off++;draw()}else if(t.id==='today'){off=0;draw()}
+ else if(t.id==='cl')$('dlg').close();else if(t.id==='go')copy(said(cur));
+ else if(t.id==='cp')toast(await copy(said(cur))?'コピーしました':'コピーできませんでした。上の言葉を長押しして選んでください');
+ else if(t.id==='add'){if(!db)return toast('まだ予定を読みこめていません');const n=iso(new Date),p={acc:fil||'tangoro',title:'新しい予定',date:n,time:'',start:n,due:n,status:'todo',memo:''},r='p'+Date.now();try{await db.doc('posts/'+r).set(p);if(!items.some(x=>x.id===r))items.push({id:r,...p});items.find(x=>x.id===r).fresh=1;draw();show(r)}catch{fail()}}
+ else if(t.id==='del'&&cur){try{await db.doc('posts/'+cur.id).delete();$('dlg').close();toast('消しました',()=>db.doc('posts/'+cur.id).set(clean(cur)).catch(fail))}catch{fail()}}
+});
+$('dlg').addEventListener('change',async e=>{const f=e.target.id.slice(2),id=$('dlg').dataset.id,v=e.target.value;if(!e.target.id.startsWith('e-')||!db)return;if((f==='date'||f==='title')&&!v)return;
+ const ch={[f]:v},p=items.find(x=>x.id===id);if(p?.say&&['title','date','acc'].includes(f))ch.say='';
+ try{await db.doc('posts/'+id).update(ch);if(p)Object.assign(p,ch);draw();const s=$('say'),g=$('go');if(p&&s){s.textContent=said(p);if(!p.chat)g.href='https://claude.ai/new?q='+encodeURIComponent(said(p))}toast('保存しました')}catch{fail()}});
+draw();
+(async()=>{const slow=setTimeout(()=>$('msg').textContent='予定を読みこめていません。Claudeにログインして開き直してください。',10000);
+ db=await window.claude?.use?.('db')??null;if(!db){clearTimeout(slow);$('msg').textContent='予定を読みこめませんでした。Claudeにログインして開いてください。';return}
+ db.collection('posts').onSnapshot(s=>{clearTimeout(slow);items=s.docs.map(d=>({...d.data(),id:d.id})).filter(p=>/^\d{4}-\d\d-\d\d$/.test(p.date));draw()},()=>{clearTimeout(slow);$('msg').textContent='予定を読みこめませんでした。開き直してください。'});
+})();
+}
+</script></body></html>
