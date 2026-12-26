@@ -78,24 +78,78 @@ def intro(t):
     o=np.asarray(ov).copy();o[...,3]=np.minimum(o[...,3],np.where(PM>250,255,0));im.alpha_composite(Image.fromarray(o))
     e=min(1,t/.22);z=.86+.14*(1-(1-e)**3)+(.06*math.exp(-(t-.22)/.1)*math.cos((t-.22)*20) if t>.22 else 0)
     sh=5*math.exp(-t*3)*math.sin(t*70)
-    put(im,W2,540+sh,470,0,z);put(im,W1,540,310);put(im,W3,540,626);im.alpha_composite(YB_);return im
-OV=[(CD,CD+1,L(q(3))),(CD+1,CD+2,L(q(2))),(CD+2,ANS,L(q(1))),(ANS,EX,L(a)),(OC,OC+1.88,L(oc(0))),(OC+1.88,EN,L(oc(1))),(EN,99,L(oc(2)))]
-KA=[L(ex(k)) for k in range(len(RU)+1)]
+    put(im,W2,540+sh,470,0,z);put(im,W1,540,310);put(im,W3,540,626);hop(im,'おおみそか',J(172),540,800,t-1.66,.13,30,13);return im
+# --- 動き：場面ごとに「画面が揺れる」「文字が動く」を分ける（2026-12-26 本人「画面が揺れるもあれば文字が揺れるもあれば」） ---
 E0=EX+.05;KT=[E0+x for x in(.0,.58,.74,1.12,1.3,1.48,1.56,1.64,1.72,1.86,1.95)]
-pop=lambda a,amp,tau=.08: amp*math.exp(-a/tau)*math.cos(a*22) if 0<=a<.6 else 0
+ease=lambda x:1-(1-min(1,max(0,x)))**3
+bump=lambda v,w:math.sin(math.pi*v/w) if 0<v<w else 0
+pop=lambda a,amp,tau=.1: amp*math.exp(-a/tau)*math.cos(a*22) if 0<=a<.7 else 0
+def hop(im,t,f,cx,y,u,step,h,sw,c=D):   # 1文字ずつ順にぴょんとはねる
+    d=ImageDraw.Draw(im);x=cx-d.textlength(t,font=f)/2
+    for i,k in enumerate(t):
+        d.text((x,y-h*bump(u-step*i,.26)),k,font=f,fill=c,stroke_width=sw,stroke_fill='white',anchor='lm');x+=d.textlength(k,font=f)
+def sprite(f,w,h):
+    im=Image.new('RGBA',(w,h),(0,0,0,0));f(ImageDraw.Draw(im));return im
+CH=["New Year's Eve",'Christmas Eve','Birthday']
+def chs(i,st):   # 選択肢1つ（0=ふつう 1=正解 2=はずれ）
+    def f(d):
+        d.rounded_rectangle((10,9,690,91),41,fill=N if st==1 else (224,224,228) if st==2 else 'white',outline=D if st==0 else None,width=4)
+        d.ellipse((22,20,82,80),fill='white' if st==1 else (160,160,165) if st else D);d.text((52,50),'ABC'[i],font=FX(34),fill=N if st==1 else 'white',anchor='mm')
+        d.text((112,50),CH[i],font=FX(48),fill='white' if st==1 else (130,130,136) if st else D,anchor='lm')
+    return sprite(f,700,100)
+CS={(i,k):chs(i,k) for i in range(3) for k in range(3)}
+def num(n): return sprite(lambda d:(d.ellipse((6,6,174,174),fill=RD if n==1 else N,outline='white',width=10),d.text((90,90),str(n),font=FX(112),fill='white',anchor='mm')),180,180)
+NS={n:num(n) for n in(1,2,3)}
+new_=lambda:Image.new('RGBA',(1080,1100),(0,0,0,0))
+TAGL=L(lambda d,im:PWR(d));QL=L(lambda d,im:(tx(d,520,'omisoka',FX(46),N,8,x=465),tx(d,588,'What does it mean?',FX(54))));AL=L(lambda d,im:tx(d,520,'omisoka',FX(46),N,8))
+AN=sprite(lambda d:d.text((450,50),"= New Year's Eve",font=FX(62),fill=N,stroke_width=10,stroke_fill='white',anchor='mm'),900,100)
+def fr_q(u):
+    im=TAGL.copy();im.alpha_composite(QL);n=max(1,3-int(u));f=u-(3-n)
+    hop(im,'おおみそか',J(148),465,425,u-.05,.07,24,11)
+    for i in range(3):   # 3択は横からすべりこむ
+        e=ease((u-.12*i)/.28)
+        if e>0: put(im,CS[i,0],540-0*e+(1-e)*760,672+94*i)
+    j=5*math.sin(f*45) if n==1 else 0;put(im,NS[n],936+j,425,0,1+.4*math.exp(-f/.1));return im
+def fr_a(u):
+    im=TAGL.copy();im.alpha_composite(AL);tx(ImageDraw.Draw(im),425,'おおみそか',J(160),sw=11);put(im,AN,540,588,0,.3+.7*ease(u/.15)+pop(u-.15,.12) if u>0 else .3)
+    for i in(1,2): put(im,CS[i,2],540,672+94*i)
+    put(im,CS[0,1],540,672,4*math.exp(-u*3)*math.sin(u*24),1+.08*math.exp(-u*3)+pop(u,.12))
+    d=ImageDraw.Draw(im)
+    for k,(x,y,r) in enumerate([(165,640,34),(918,640,40),(140,560,24),(935,570,26)]):
+        v=min(1,max(0,(u-.05*k)/.2));spark(d,x,y,r*v*(.8+.2*math.sin(u*8+k)),1)
+    return im
+def fr_ex(t):   # 読んでいる文字だけがはねる
+    im=new_();d=ImageDraw.Draw(im);tx(d,320,'おおみそか',J(112),sw=9);d.rounded_rectangle((60,425,1020,690),28,fill=(252,249,240))
+    ft=J(68);rf=J(32,'Bold');x=540-sum(d.textlength(c,font=ft) for c,_ in RU)/2+12
+    for i,(c,r) in enumerate(RU):
+        w=d.textlength(c,font=ft);on=t>=KT[i];col=RD if on else D;y=-(16 if i==0 else 20)*bump(t-KT[i],.5 if i==0 else .2);d.text((x,553+y),c,font=ft,fill=col,anchor='lm')
+        if r:d.text((x+w/2,494+y),r,font=rf,fill=col,anchor='mm')
+        x+=w
+    d.text((540,641),"We eat soba on New Year's Eve.",font=FX(44),fill=(90,90,105),anchor='mm');return im
+NR=sprite(lambda d:d.text((400,70),'NOT ramen!',font=FX(100),fill=RD,anchor='mm'),800,140)
+WA=sprite(lambda d:d.text((400,60),'Save it & review!' if IG else 'Watch it again!',font=FX(66),fill=N,anchor='mm'),800,120)
+NT=2.05
+def fr_oc(u,v):   # せりふは声に合わせて出る →「NOT ramen!」がドン
+    im=new_();d=ImageDraw.Draw(im);h=200+130*ease((u-NT+.1)/.15)+200*ease(v/.18)
+    d.rounded_rectangle((90,265,990,265+h),32,fill=(255,255,255,245))
+    for wds,y in((('Everyone',0),('eats',.33)),325),((('soba',.66),('tonight...',1.2)),405):
+        f=FX(64);tot=sum(d.textlength(w+' ',font=f) for w,_ in wds)-d.textlength(' ',font=f);x=540-tot/2
+        for w,at in wds:
+            if u>=at: d.text((x,y-14*bump(u-at,.18)),w,font=f,fill=D,anchor='lm')
+            x+=d.textlength(w+' ',font=f)
+    if u>=NT-.06: put(im,NR,540,520,0,1+1.1*max(0,1-(u-NT+.06)/.12)+pop(u-NT-.06,.08))
+    if v>.1:
+        d.text((540,650),"Didn't get it?",font=FX(54),fill=N,anchor='mm');put(im,WA,540,727,0,1+.05*math.sin((v-.1)*9))
+    return im
+def shake(a,amp,tau): return amp*math.exp(-a/tau)*math.sin(a*62) if a>=0 else 0
 def frame0(t):
-    if t<CD: b=cam(B1,1.02+.03*t/CD+pop(t-.2,.02),0,0);l=intro(t);z=1+(pop(t-1.68,.04) if t>1.6 else 0)
-    elif t<OC: b=cam(B1,1.02+.035*(t-CD)/(OC-CD)+pop(t-ANS,.03),0,3*math.sin(t*5));z=1
-    else:
-        u=t-OC;s=5 if u<1.88 else 4;b=cam(B2,1.02+.03*u/5+pop(u,.05)+pop(u-1.88,.05),s*math.sin(t*38)*math.exp(-(u%1.88)*1.6),0);z=1
-    if t>=CD:
-        if EX<=t<OC: l=KA[sum(t>=k for k in KT)];z=1+pop(t-EX,.1)
-        else: l,z=next((l,1+pop(t-x,.1)) for x,y,l in OV if x<=t<y)
-    o=Image.fromarray(b)
-    if abs(z-1)>.004:
-        w,h=int(1080*z),int(1100*z);l=l.resize((w,h),Image.BILINEAR);o.paste(l,(540-w//2,int(500-500*z)),l)
-    else:o.paste(l,(0,0),l)
-    return o
+    # 画面が揺れるのは「鐘のゴーン」「NOT ramen!のドン」だけ。ほかは背景を止めて文字を動かす
+    if t<CD: b=cam(B1,1.03,0,shake(t-.02,16,.22) if t>0 else 0);l=intro(t)
+    elif t<ANS: b=cam(B1,1.03);l=fr_q(t-CD)
+    elif t<EX: b=cam(B1,1.03+pop(t-ANS,.03));l=fr_a(t-ANS)
+    elif t<OC: b=cam(B1,1.03+.04*ease((t-EX)/1.2));l=fr_ex(t)
+    else: u=t-OC;b=cam(B2,1.03+(.05*math.exp(-(u-NT)/.3) if u>=NT else 0),shake(u-NT,30,.2),shake(u-NT+.01,14,.2));l=fr_oc(u,t-EN)
+    o=Image.fromarray(b);o.paste(l,(0,0),l);return o
 def frame(t):
     f=frame0(t);x=min(1,max(0,(t-(END-.4))/.3));return Image.blend(f,frame0(0),x) if x>0 else f
 SR=44100
