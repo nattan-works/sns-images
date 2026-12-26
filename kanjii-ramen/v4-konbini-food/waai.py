@@ -65,13 +65,13 @@ def tag(d,t,f,y,hh):
 def l1(d): tag(d,'Tourists',FX(94),312,58);tag(d,'LOVE this!',FX(140),460,82)
 def l2(n):
     def f(d):
-        tag(d,'Tourists LOVE this!',FX(54),290,38);tx(d,395,'Say it in',FX(76));tx(d,500,'JAPANESE!',FX(120),(205,30,30))
+        tag(d,'Tourists LOVE this!',FX(54),290,38);tx(d,395,"What's this in",FX(76));tx(d,500,'JAPANESE?',FX(120),(205,30,30))
         d.ellipse((775,615,1005,845),fill=N,outline='white',width=12);d.text((890,730),str(n),font=FX(160),fill='white',anchor='mm')
     return f
 def l3(d):
     tx(d,335,'たまごサンド',J(164));tx(d,465,'tamago sando',FX(80),N)
     d.rounded_rectangle((120,522,960,596),37,fill='white');d.text((540,558),'tamago = egg  /  sando = sandwich',font=FX(41),fill=D,anchor='mm')
-def l4(d): tag(d,'Tourists LOVE this!',FX(54),290,38);tx(d,400,"Didn't get it?",FX(86));tx(d,510,'Watch it again!',FX(98),(205,30,30))
+def l4(d): tag(d,'Tourists LOVE this!',FX(54),290,38);tx(d,405,'Tried it yet?',FX(124),(205,30,30));tx(d,520,"Didn't get it? Watch it again!",FX(52),N)
 LS=[(0,1.1,L(l1)),(1.1,2.1,L(l2(3))),(2.1,3.1,L(l2(2))),(3.1,4.1,L(l2(1))),(4.1,6.6,L(l3)),(6.6,9,L(l4))]
 exec(s[s.index('def paste'):s.index('def frame')])
 def frame0(t):
@@ -81,13 +81,13 @@ def frame0(t):
     for a,b,l in LS:
         if a<=t<b: paste(o,l,1+pop(t-a,.0 if a==0 else .14,.07))
     return o
-END=8.4
+END=8.8
 def frame(t):
     f=frame0(t);x=min(1,max(0,(t-(END-.4))/.3))  # 最後の0.4秒で最初の画面へ戻る
     return Image.blend(f,frame0(0),x) if x>0 else f
 if __name__=='__main__':
     sh=Image.new('RGB',(2160,960));[sh.paste(frame(t).resize((540,960),Image.LANCZOS),(i*540,0)) for i,t in enumerate([.0,1.7,5.5,7.4])];sh.save('waai_sheet.png');frame(.0).save('waai_1.png')
     if len(sys.argv)>1:
-        p=subprocess.Popen('ffmpeg -v error -y -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r 30 -i - -t 8.4 -i /home/claude/sns-images/scripts/bgm/bgm_kanjii.wav -filter:a volume=0.5,afade=t=out:st=8.1:d=0.3 -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p -c:a aac -shortest -movflags +faststart tamagosando_tameshi.mp4'.split(),stdin=subprocess.PIPE)
-        for i in range(252): p.stdin.write(frame(i/30).tobytes())
+        p=subprocess.Popen('ffmpeg -v error -y -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r 30 -i - -t 8.8 -i /home/claude/sns-images/scripts/bgm/bgm_kanjii.wav -filter:a volume=0.5,afade=t=out:st=8.5:d=0.3 -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p -c:a aac -shortest -movflags +faststart tamagosando_tameshi.mp4'.split(),stdin=subprocess.PIPE)
+        for i in range(264): p.stdin.write(frame(i/30).tobytes())
         p.stdin.close();p.wait()
