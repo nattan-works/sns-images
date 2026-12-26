@@ -15,3 +15,4 @@
 - 完成版（本人の確認待ち・予約はまだ）：`1228_tamagosando_bgm.mp4`（X・Threads・YouTube、9.4秒）、`1228_tamagosando_ig.mp4`（インスタ、曲なし、9.7秒、Save & try again!）。作り方 `waai_koe.py`
 - 2026-12-26 本人「３，２，１はピとかなってなかった？」→ 入れ忘れ。3・2・1のピッ（1050Hz）と答えのピーン（1568Hz）を build_min.py と同じ音で入れた。**毎回必ず**
 - 2026-12-26 本人「冒頭1秒の文字が普通過ぎない？パワーワードっぽく見せたい」→ 見せ方3案 `1228_moji_3an.png`（`moji.py`、書体は Anton・Bangers＝OFL、Luckiest Guy＝Apache 2.0）。放射状のしまは旭日旗に見えるおそれがあるので使わず、集中線にする。選んでもらうところ
+- 2026-12-26 本人「最適解で」→ 3案の「TOURISTS GO CRAZY!」に決定。れんげの声も「Tourists go crazy for this!」（0.3クレジット）。冒頭1.6秒、X・Threads・YouTube用 9.6秒／インスタ用 9.9秒。作り方 `waai_koe2.py`＋`moji.py`＋`motsu.py`。表紙 `1228_tamagosando_cover.jpg`（0.8秒目）。**予約の差し替えは本人のOK待ち**

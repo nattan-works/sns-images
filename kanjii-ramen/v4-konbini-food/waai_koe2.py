@@ -53,8 +53,10 @@ Z=.5
 def dn(im): return im.resize((int(im.width*Z/S),int(im.height*Z/S)),Image.LANCZOS)
 B_,H_=dn(C),dn(HL);PW_=int(PWk*Z);P_=pk.resize((PW_*2,int(pk.height*PW_*2/pk.width)),Image.LANCZOS)
 BX,BY=540-int((545+OX)*Z),1090-int(OY*Z)
-def scene(s=1.0,dy=0,rot=0):
-    o=BG.copy();o.paste(B_,(BX,BY+int(dy)),B_)
+def scene(s=1.0,dy=0,rot=0,sp=None):
+    o=BG.copy()
+    if sp is not None: o.paste(sp,(0,0),sp)
+    o.paste(B_,(BX,BY+int(dy)),B_)
     p=P_.resize((int(PW_*s),int(P_.height*PW_*s/P_.width)),Image.LANCZOS).rotate(rot,Image.BICUBIC,expand=True)
     x=540-p.width//2;y=1090+int(dy)+4-p.height
     sd=p.split()[3].point(lambda v:v*70//255).filter(ImageFilter.GaussianBlur(9));o.paste((70,60,60),(x+7,y+9),sd)
@@ -65,25 +67,33 @@ def tag(d,t,f,y,hh):
 def l1(d): tag(d,'Tourists',FX(94),312,58);tag(d,'LOVE this!',FX(140),460,82)
 def l2(n):
     def f(d):
-        tag(d,'Tourists LOVE this!',FX(54),290,38);tx(d,395,"What's this in",FX(76));tx(d,500,'JAPANESE?',FX(120),(205,30,30))
+        tag(d,'Tourists go CRAZY for this!',FX(50),290,38);tx(d,395,"What's this in",FX(76));tx(d,500,'JAPANESE?',FX(120),(205,30,30))
         d.ellipse((775,615,1005,845),fill=N,outline='white',width=12);d.text((890,730),str(n),font=FX(160),fill='white',anchor='mm')
     return f
 def l3(d):
     tx(d,335,'たまごサンド',J(164));tx(d,465,'tamago sando',FX(80),N)
     d.rounded_rectangle((120,522,960,596),37,fill='white');d.text((540,558),'tamago = egg  /  sando = sandwich',font=FX(41),fill=D,anchor='mm')
 IG='ig' in sys.argv
-def l4(d): tag(d,'Tourists LOVE this!',FX(54),290,38);tx(d,405,'Tried it yet?',FX(124),(205,30,30));tx(d,520,("Didn't get it? Save & try again!" if IG else "Didn't get it? Watch it again!"),FX(52),N)
+def l4(d): tag(d,'Tourists go CRAZY for this!',FX(50),290,38);tx(d,405,'Tried it yet?',FX(124),(205,30,30));tx(d,520,("Didn't get it? Save & try again!" if IG else "Didn't get it? Watch it again!"),FX(52),N)
 IG='ig' in sys.argv
-LS=[(0,1.4,L(l1)),(1.4,2.4,L(l2(3))),(2.4,3.4,L(l2(2))),(3.4,4.4,L(l2(1))),(4.4,6.85,L(l3)),(6.85,11,L(l4))]
+LS=[(0,1.6,None),(1.6,2.6,L(l2(3))),(2.6,3.6,L(l2(2))),(3.6,4.6,L(l2(1))),(4.6,7.05,L(l3)),(7.05,11,L(l4))]
 exec(s[s.index('def paste'):s.index('def frame')])
 def frame0(t):
     pop=lambda a,amp,tau=.09: amp*math.exp(-a/tau)*math.cos(a*22) if 0<=a<.6 else 0
     j=lambda a:-38*abs(math.sin(a*math.pi/.45))*math.exp(-a*1.1) if a>=0 else 0  # わーい！のジャンプ
-    dy=j(t) if t<4.4 else j(t-4.4);o=scene(1+pop(t-4.4,.08),dy,2.2*math.sin(t*5))
+    dy=j(t) if t<4.6 else j(t-4.6);o=scene(1+pop(t-4.6,.08),dy,2.2*math.sin(t*5),SP[int(t*10)%3] if t<LS[0][1] else None)
+    if t<LS[0][1]:
+        q=o.convert('RGBA');put(q,TOP,540,292,4,1+.4*pop(t-.06,.16,.12));put(q,BIG,540,470,4,1+pop(t,.16,.13)+.012*math.sin(t*18));return q.convert('RGB')
     for a,b,l in LS:
         if a<=t<b: paste(o,l,1+pop(t-a,.0 if a==0 else .14,.07))
     return o
-END=9.7 if 'ig' in sys.argv else 9.4
+_IG=IG;exec(open('/tmp/moji.py').read());IG=_IG
+import numpy as np
+TOP=word('TOURISTS GO',F2,140,W,(235,235,235),0,K,20,K,12);BIG=word('CRAZY!',F2,300,YT,(255,120,0),0,K,24,R,22,980)
+def lines(seed):
+    ry=speed((1080,1920),540,430,seed);yy=np.clip(1-(np.arange(1920)-560)/300,0,1)[:,None];ry.putalpha(Image.fromarray((np.array(ry.split()[3])*yy).astype('uint8')));return ry
+SP=[lines(3),lines(8),lines(15)]
+END=9.9 if 'ig' in sys.argv else 9.6
 def frame(t):
     f=frame0(t);x=min(1,max(0,(t-(END-.4))/.3))  # 最後の0.4秒で最初の画面へ戻る
     return Image.blend(f,frame0(0),x) if x>0 else f
@@ -96,7 +106,7 @@ if __name__=='__main__':
         r=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i','/tmp/v/'+f,'-filter_complex',fl,'-map','[o]','-ar',str(SR),'-ac','1','-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).copy()
         act=r[np.abs(r)>.01];return r*(10**(db/20)/np.sqrt((act**2).mean()))
     jp=seg('tama.mp3',[(0,.98)]);end=seg('4.wav',[(.46,1.05),(1.72,3.13)],1.08) if IG else seg('3.wav',[(.44,1.06),(2.48,3.58)],1.08)
-    V=[(0.02,seg('0.wav',[(.33,1.95)],1.17)),(1.45,seg('1.wav',[(2.78,3.85)],1.0)),(4.45,jp),(5.65,jp),(6.95,seg('2.wav',[(0,.62)])),(7.62,end)]
+    V=[(0.02,seg('5.wav',[(.41,1.17),(1.35,2.78)],1.33)),(1.68,seg('1.wav',[(2.78,3.85)],1.0)),(4.65,jp),(5.85,jp),(7.15,seg('2.wav',[(0,.62)])),(7.82,end)]
     mix=np.zeros(int(END*SR)+SR,np.float32);last=0
     for t,x in V:
         assert t>=last-.02,(t,last);i=int(t*SR);mix[i:i+len(x)]+=x;last=t+len(x)/SR;print(round(t,2),round(last,2))
@@ -105,7 +115,7 @@ if __name__=='__main__':
     def tone(f,d,v,fade=False):
         t=np.arange(int(d*SR))/SR;x=np.sin(2*np.pi*f*t)*v/8
         return (x*np.clip(1-(t-.05)/.3,0,1) if fade else x).astype(np.float32)
-    for t,x in [(1.4,tone(1050,.07,.35)),(2.4,tone(1050,.07,.35)),(3.4,tone(1050,.07,.35)),(4.4,tone(1568,.35,.4,True))]:
+    for t,x in [(1.6,tone(1050,.07,.35)),(2.6,tone(1050,.07,.35)),(3.6,tone(1050,.07,.35)),(4.6,tone(1568,.35,.4,True))]:
         i=int(t*SR);mix[i:i+len(x)]+=x
     if not IG:
         b=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-stream_loop','-1','-i','/home/claude/sns-images/scripts/bgm/bgm_kanjii.wav','-t',str(END),'-ar',str(SR),'-ac','1','-f','f32le','-'],capture_output=True).stdout,np.float32).copy()
