@@ -23,9 +23,11 @@ header p{color:var(--sub);margin-top:6px}
 #next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
 .n{background:var(--c);color:var(--t);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:4px;cursor:pointer;border:0;text-align:left;width:100%}
 .n small{font-size:14px;line-height:1.45}.n b{font-size:18px;line-height:1.35;font-weight:800}.n span{font-size:14px}.n i{font-style:normal;margin-top:auto;padding-top:8px;font-weight:700;font-size:14px}
-@media(max-width:620px){#next{grid-template-columns:1fr}}
+#early h2{font-size:18px;font-weight:800;margin:18px 0 8px}#early h2 small{font-weight:500;font-size:14px;color:var(--sub);margin-left:8px}#early div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.e{background:var(--bg);border:2px solid light-dark(#3d3a9e,#a9a6ff);text-align:left;font-size:14px;padding:10px 14px;border-radius:16px}.e b{display:block;font-size:16px;line-height:1.35;font-weight:800}.e span{display:block}
+@media(max-width:620px){#next,#early div{grid-template-columns:1fr}}
 </style>
-<header class="w"><h1 id="h">今日やること</h1><p id="msg">予定を読みこんでいます</p><div id="next"></div></header>
+<header class="w"><h1 id="h">今日やること</h1><p id="msg">予定を読みこんでいます</p><div id="next"></div><div id="early" style="display:block"></div></header>
 <style>
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-block:8px}
 .bar strong{margin-right:auto;font-size:20px;font-weight:800}
@@ -98,12 +100,15 @@ function draw(){
  const day=W[0]?.day,n=W.filter(g=>g.day===day);
  $('h').textContent=!day||day===t?'今日やること':md(day)+'にやること';
  $('next').innerHTML=n.map(g=>card(g,'n',`<small>${isDo(g.l[0])?esc(g.l[0].memo||''):`${days(g.l)}に出る`}</small><i>${esc(verb(g)||'開く')}</i>`)).join('');
+ // 余裕があれば：先の日のアプリの作業を、近い順に3つ。待つものがある作業は early:false
+ const y=W.filter(g=>g.day>t&&g.day!==day&&isDo(g.l[0])&&APP.includes(acc(g.l[0]))&&g.l[0].early!==false).slice(0,3);
+ $('early').innerHTML=y.length?`<h2>余裕があれば<small>先の日のアプリの作業です。今日やらなくても大丈夫</small></h2><div>${y.map(g=>card(g,'e',`<span>${md(g.day)}の予定</span>`)).join('')}</div>`:'';
  if(db)$('msg').textContent=n.length?(day===t?`${md(t)}。押すと始められます。`:'今日の分はありません。次はこの日です。'):items.length?'やることはありません。':'予定がまだありません。';
 }
 function show(ids){const l=ids.split(' ').map(i=>items.find(x=>x.id===i)).filter(Boolean),p=l[0],id=p?.id;if(!p)return;const k=acc(p),many=l.length>1;
  if(isDo(p)){const u=/^https:\/\//.test(p.link||'')?p.link:'';$('dlg').innerHTML=`<div class="top"><span class="tag a-${k}">${A[k][0]}</span><button id="cl">閉じる</button></div><h2>${esc(p.title)}</h2><p>${md(p.start||p.date)}${p.time?' '+esc(p.time)+'まで':''}</p>${p.memo?`<p class="say">${esc(p.memo)}</p>`:''}${u?`<p class="how" style="padding:0"><a href="${esc(u)}" target="_blank" rel="noopener">${esc(p.where||'開く場所')}</a></p>`:''}
  ${open(p)?'<button class="go" id="fin">できた</button>':''}
- <details${p.fresh?' open':''}><summary>予定を直す</summary><label>やること<input id="e-title" value="${esc(p.title)}"></label><label>何の<select id="e-acc">${Object.keys(A).map(x=>`<option value="${x}"${x===k?' selected':''}>${A[x][0]}</option>`).join('')}</select></label><label>やる日<input type="date" id="e-start" value="${esc(p.start)}"></label><label>メモ<textarea id="e-memo" rows="3">${esc(p.memo)}</textarea></label><button id="del" style="margin-top:14px;color:var(--hot)">この予定を消す</button></details>`;
+ <details${p.fresh?' open':''}><summary>予定を直す</summary><label>やること<input id="e-title" value="${esc(p.title)}"></label><label>何の<select id="e-acc">${Object.keys(A).map(x=>`<option value="${x}"${x===k?' selected':''}>${A[x][0]}</option>`).join('')}</select></label><label>やる日<input type="date" id="e-start" value="${esc(p.start)}"></label>${APP.includes(k)?`<label>早めに始める<select id="e-early"><option value="1">余裕があれば、早めにやる</option><option value=""${p.early===false?' selected':''}>その日まで待つ</option></select></label>`:''}<label>メモ<textarea id="e-memo" rows="3">${esc(p.memo)}</textarea></label><button id="del" style="margin-top:14px;color:var(--hot)">この予定を消す</button></details>`;
   const d=$('dlg');d.dataset.id=id;if(!d.open)d.showModal();return}
  $('dlg').innerHTML=`<div class="top"><span class="tag a-${k}">${A[k][0]}</span><button id="cl">閉じる</button></div><h2>${esc(many?name({l}):p.title)}</h2><dl><dt>公開</dt><dd>${many?l.map(x=>`${md(x.date)} ${esc(x.time)} ${esc(x.title)}`).join('<br>'):`${md(p.date)} ${esc(p.time)}`}</dd>${p.due&&open(p)?`<dt>予約の期日</dt><dd>${md(p.due)}</dd>`:''}<dt>状態</dt><dd>${st(p)}</dd></dl>${p.memo?`<p>${esc(p.memo)}</p>`:''}
  ${open(p)?`${p.start>iso(new Date)?`<p><b>作る日は${md(p.start)}です。</b></p>`:''}${p.chat?`<p class="say" id="say">${esc(said(p))}</p><p><b>作業中のチャットの続きです。</b>言葉をコピーして、左の一覧の「${esc(CH[p.chat]||'続きのチャット')}」に貼ってください。</p><button id="cp" style="width:100%;margin-top:10px">言葉をコピーする</button>`:`<button class="go" id="start" style="margin-top:14px">${p.startedAt?'もう一度始める':'始める'}</button>`}<p class="msg" id="ok" role="status"${!p.chat&&p.startedAt?'':' hidden'}>${!p.chat&&p.startedAt?began(p):''}</p>${p.chat?'':`<p class="sm" style="margin-top:10px">スキルが動いて、新しいチャットで作り始めます。OKするまで投稿されません。</p><details><summary>ボタンが動かないとき</summary><p class="say" id="say">${esc(said(p))}</p><button id="cp" style="width:100%">言葉をコピーする</button></details>`}`:''}
@@ -141,7 +146,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button,a')
  else if(t.id==='del'&&cur){try{await db.doc('posts/'+cur.id).delete();$('dlg').close();toast('消しました',()=>db.doc('posts/'+cur.id).set(clean(cur)).catch(fail))}catch{fail()}}
 });
 $('dlg').addEventListener('change',async e=>{const f=e.target.id.slice(2),id=$('dlg').dataset.id,v=e.target.value;if(!e.target.id.startsWith('e-')||!db)return;if((f==='date'||f==='title')&&!v)return;
- const ch={[f]:v},p=items.find(x=>x.id===id);if(p&&isDo(p)&&f==='start'){if(!v)return;ch.date=ch.due=v}if(p?.say&&['title','date','acc'].includes(f))ch.say='';
+ const ch={[f]:v},p=items.find(x=>x.id===id);if(f==='early')ch.early=!!v;if(p&&isDo(p)&&f==='start'){if(!v)return;ch.date=ch.due=v}if(p?.say&&['title','date','acc'].includes(f))ch.say='';
  try{await db.doc('posts/'+id).update(ch);if(p)Object.assign(p,ch);draw();const s=$('say');if(p&&s)s.textContent=said(p);toast('保存しました')}catch{fail()}});
 draw();
 (async()=>{const slow=setTimeout(()=>$('msg').textContent='予定を読みこめていません。Claudeにログインして開き直してください。',10000);
