@@ -77,7 +77,7 @@ const D=s=>{const[a,b,c]=String(s).split('-').map(Number);return new Date(a,b-1,
 const md=s=>{if(!s)return'未定';const d=D(s);return`${d.getMonth()+1}/${d.getDate()}（${'日月火水木金土'[d.getDay()]}）`};
 const TR='trig_01XJTpp761bcc6R35CWQwZSw',TA='trig_017HbPFVUhDCR8KTesGCfZA8',SV='Claude Code Remote';
 const CH={'https://claude.ai/chat/cc704c09-6da2-3a07-999b-850df63a3c42':'ラーメンの器の色','https://claude.ai/chat/fb2402c1-5ad8-3a47-bc16-0e24c0ebe7b8':'たんごろうのSNS引き継ぎ'};
-const began=p=>{const d=new Date(p.startedAt);return`${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}に始めました。左の一覧の「${isDo(p)?'カレンダーからアプリの作業を始める':'カレンダーから投稿づくりを始める'}」を開いてください。`};
+const began=p=>{const d=new Date(p.startedAt);return`${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}に始めました。左の一覧の「${chatName(p)}」を開いてください。名前が変わる前は「${isDo(p)?'カレンダーからアプリの作業を始める':'カレンダーから投稿づくりを始める'}」と出ます。`};
 let busy=false,items=[],db=null,fil='',off=0,tt;
 const acc=p=>A[p.acc]?p.acc:'x',open=p=>p.status!=='done';
 const said=p=>p.say||(isDo(p)?`${A[acc(p)][0]}の「${p.title}」を始めて。`:'')||`sns-toukou-dukuriで、${A[acc(p)][0]}の「${p.title}」（${md(p.date)}公開）を始めて。`;
@@ -89,6 +89,8 @@ function works(){const t=iso(new Date),m=new Map();
 const dueOf=g=>g.l.map(p=>p.due||p.date).sort()[0],hit=p=>!fil||(fil==='app')===APP.includes(acc(p));
 const sd=s=>{const d=D(s);return`${d.getMonth()+1}/${d.getDate()}`},days=l=>[...new Set(l.map(p=>sd(p.date)))].join('・');
 const name=g=>{const l=g.l;if(l.length===1&&!/これから/.test(l[0].title))return l[0].title;const n=l.filter(p=>!/英語版$/.test(p.title));return n.length&&!n.some(p=>/これから/.test(p.title))?n.map(p=>p.title.replace(/（.*?）/g,'')).join('・'):days(l)+'の分'};
+// 「始める」で開くチャットの名前。カレンダーの札と同じ
+const chatName=p=>`${N[acc(p)]||A[acc(p)][0]}：${isDo(p)?p.title:name({l:items.filter(x=>!isDo(x)&&open(x)&&said(x)===said(p)).concat(p).filter((x,i,l)=>l.indexOf(x)===i)})}`;
 const verb=g=>isDo(g.l[0])?(g.l[0].status==='doing'?'作業中':g.l[0].time?g.l[0].time+'まで':''):g.l.some(p=>p.status==='wait')?'見てOKする':g.l.some(p=>p.status==='doing')?'作っている':'作る';
 const card=(g,c,x='')=>`<button class="${c} a-${acc(g.l[0])}" data-ids="${esc(g.l.map(p=>p.id).join(' '))}"><span>${N[acc(g.l[0])]||A[acc(g.l[0])][0]}</span><b>${esc(name(g))}</b>${x||(verb(g)?`<span>${esc(verb(g))}</span>`:'')}</button>`;
 function draw(){
@@ -127,7 +129,7 @@ async function begin(p,b){
  tell('始めています。許可を聞かれたら「許可」を押してください。');
  try{
   const m=await window.claude?.use?.('mcp');if(!m)throw{code:'server_not_connected'};
-  await m.callTool(SV,'fire_trigger',{trigger_id:isDo(p)?TA:TR,text:`カレンダーから：${say}\n（予定のID：posts/${p.id}、アカウント：${A[acc(p)][0]}、題：${p.title}、公開：${p.date} ${p.time||''}、予約の期日：${isDo(p)?'なし':p.due||'未定'}、メモ：${p.memo||'なし'}）`});
+  await m.callTool(SV,'fire_trigger',{trigger_id:isDo(p)?TA:TR,text:`カレンダーから：${say}\n（チャットの名前：${chatName(p)}、予定のID：posts/${p.id}、アカウント：${A[acc(p)][0]}、題：${p.title}、公開：${p.date} ${p.time||''}、予約の期日：${isDo(p)?'なし':p.due||'未定'}、メモ：${p.memo||'なし'}）`});
   const at=new Date().toISOString();p.startedAt=at;tell(began(p));b.textContent='始めました';if(isDo(p)){try{await db.doc('posts/'+p.id).update({startedAt:at,status:'doing'})}catch{}return}
   for(const x of items.filter(x=>open(x)&&said(x)===say)){const ch={startedAt:at};if(x.status==='todo')ch.status='doing';try{await db.doc('posts/'+x.id).update(ch)}catch{}}
  }catch(e){
