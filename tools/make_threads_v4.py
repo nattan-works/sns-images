@@ -3,12 +3,12 @@
 import sys
 src=open("make_covers_v3.py").read().split("def tango(")[0];exec(src)
 def base(top,bot):
-    o=Image.new('RGB',(1500*S,1000*S),top);d=ImageDraw.Draw(o);d.rectangle((0,600*S,1500*S,1000*S),fill=bot);return o,d
+    o=Image.new('RGB',(1500*S,1000*S),top);d=ImageDraw.Draw(o);d.rectangle((0,(592 if bot=='white' else 600)*S,1500*S,1000*S),fill=bot);return o,d
 def T(d,x,y,t,f,c): d.text((x*S,y*S),t,font=f,fill=c,anchor='lm');return x+d.textlength(t,font=f)/S
 o,d=base(SKY,'white')
 a=cv2.imread(D+'/tangoro_ex.png');b=cv2.imread(D+'/hochan_ex.png')
-print(put(o,cut(a,0,4,262,243,2048/1054),300,268,600))
-print(T(d,584,352,'ゲームで',J(54*S),NAVY),T(d,580,500,'英単語',J(158*S),NAVY));print(put(o,cut(b,14,10,230,224,2048/950),160,1068,600))
+print(put(o,cut(a,0,4,262,243,2048/1054),300,268,592))
+print(T(d,584,340,'ゲームで',J(54*S),NAVY),T(d,580,484,'英単語',J(152*S),NAVY));print(put(o,cut(b,14,10,230,224,2048/950),155,1068,580))
 o.resize((1500,1000),L).save(OUT+'/tangoro_threads_cover.png')
 o,d=base(CREAM,YEL)
 A=np.asarray(Image.open(D+'/kv2.png').convert('RGB')).astype(np.float32);bg=np.median(A[:80,:80].reshape(-1,3),0)
