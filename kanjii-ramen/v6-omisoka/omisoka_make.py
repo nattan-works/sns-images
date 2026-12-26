@@ -7,7 +7,7 @@ VD=ROOT+'v6-omisoka/voice/';IG='ig' in sys.argv;SC=ROOT+'character-v2/scenes/';B
 FX=lambda s:ImageFont.truetype('/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf',s)
 J=lambda s,b='Black':ImageFont.truetype(f'/usr/share/fonts/opentype/noto/NotoSansCJK-{b}.ttc',s)
 D=(28,24,38);N=(34,58,110);NV=(16,28,78);RD=(205,30,30);YL=(255,212,59)
-CD,ANS,EX,OC,EN,END=2.4,5.4,7.05,9.45,12.42,14.5 if IG else 14.1
+CD,ANS,EX,OC,EN,END=2.4,5.4,7.05,9.45,12.82,14.9 if IG else 14.5
 def bg(f):
     im=cv2.imread(SC+f);im=cv2.resize(im,(1086,1920),interpolation=cv2.INTER_AREA)[:,3:1083];return cv2.cvtColor(im,cv2.COLOR_BGR2RGB)
 B1,B2=bg('1231_omisoka_ie.png'),bg('1231_omisoka_ie_ochi.png')
@@ -106,7 +106,7 @@ def seg(f,parts,tempo=1.0,db=-18):
 if __name__=='__main__':
     jp=seg('omisoka_w2.wav',[(0,.72,0)])
     en=seg('save_kanjii.wav',[(.72,1.5,.08),(1.88,3.45,0)],1.25) if IG else seg('again_kanjii.wav',[(0,.69,.1),(1.2,2.04,0)],1.05)
-    V=[(.12,seg('o0.wav',[(1.24,3.16,0)],1.28)),(1.66,jp),(CD+.12,seg('y1.wav',[(.23,1.19,0)])),(ANS+.06,seg('omisoka_a.wav',[(0,1.22,0)])),(E0,seg('omisoka_e2.wav',[(0,2.24,0)])),(OC+.05,seg('omisoka_ochi.wav',[(0,1.86,.1)],1.1)),(OC+1.9,seg('omisoka_ochi.wav',[(2.28,3.5,0)],1.18)),(EN+.05,en)]
+    V=[(.12,seg('o0.wav',[(1.24,3.16,0)],1.28)),(1.66,jp),(CD+.12,seg('y1.wav',[(.23,1.19,0)])),(ANS+.06,seg('omisoka_a.wav',[(0,1.22,0)])),(E0,seg('omisoka_e2.wav',[(0,2.24,0)])),(OC+.05,seg('omisoka_ochi.wav',[(0,1.86,.1)],1.1)),(OC+1.9,seg('omisoka_ochi.wav',[(2.2,3.84,0)],1.12)),(EN+.05,en)]
     mix=np.zeros(int(END*SR)+SR,np.float32);last=0
     for t,x in V: print(round(t,2),round(t+len(x)/SR,2),'重なり!' if t<last-.03 else '');i=int(t*SR);mix[i:i+len(x)]+=x;last=t+len(x)/SR
     assert last<END-.03
