@@ -11,3 +11,5 @@
 - 2026-12-26 本人「下を引きずるよりもわーいって手を挙げて持っている感じ」→ `waai.py`（両手を上げて頭の上に持ち上げ、ジャンプ。クレジットなし。motsu.py と pack.png を使う）
 - 2026-12-26 本人「最後は最初に戻る」「毎回入れるパワーワードを必ず入れる」→ 終わりに「Didn't get it? Watch it again!」（インスタは「Save & try again!」）を入れ、最後の0.4秒で最初の画面へ戻る。「Tourists LOVE this!」の札も問題と終わりに残した。**この2つは毎回必ず**。文字は隠れない上250より下に
 - 2026-12-26 本人「日本に来たらこれ。これ何かわかる？もう試した？みたいなクイズ」→ 問い「What's this in JAPANESE?」、終わり「Tried it yet?」＋「Didn't get it? Watch it again!」。8.8秒。例文は投稿文に入れる案（返事待ち）
+- **声**（2026-12-26 本人OK）：れんげ Juno／かんじい Holden／ぐる Maeve（seed_audio 5本＝1.5クレジット）。**日本語の発音はいつも無料の VOICEVOX 春日部つむぎ**（本人「日本語の発音はいつも無料のそれを使うでいい」）。Higgsfield の作業サーバー `~/vv/venv/bin/python`、style 8、`0.vvm`
+- 完成版（本人の確認待ち・予約はまだ）：`1228_tamagosando_bgm.mp4`（X・Threads・YouTube、9.4秒）、`1228_tamagosando_ig.mp4`（インスタ、曲なし、9.7秒、Save & try again!）。作り方 `waai_koe.py`
