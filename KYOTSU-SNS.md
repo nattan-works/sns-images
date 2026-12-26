@@ -90,7 +90,7 @@
 - https://claude.ai/artifact/UjAu2f5hr14PVdyEzX59FB （slug `e08a14d8-96aa-4b14-8b7b-5f44d935f6b6`）。本人は、予定を押してチャットを始める
 - 予定は `posts/アカウント-公開日`（英語版は後ろに `-en`）。アカウントは seishun／tangoro／kanjii／hitotema／note／x。項目：acc, title, date, time, status, start（始める日）, due（予約の期日）, memo, say（送る言葉。空なら自動）, chat（続きのチャット。なければ空）
 - **作るチャットがすること**：始めたら status を `doing`、見せて返事を待つときは `wait`、予約を確かめたら `done`。題材・公開日が決まったら title・date も直す。`db_get` で version を見て `db_write` の update（ifVersion つき）で直す
-- 予約したら、作るペースの「ためる分」だけ次の予定を足す。先々まで足さない
+- **毎朝9:43ごろ、自動の作業がカレンダーを直す**（2026-12-26 本人「毎日更新してほしい」）：予約ずみの確認、2週間先までの枠足し、今日やることのお知らせ。枠は日付だけで、中身は「ためる分」より先は作らない
 - 直せなかったときは、本人に「カレンダーのどの予定を、どの状態にするか」を伝える
 - ページは `calendar/index.html`。`calendar/seed.py` は最初の予定で、今の予定はカレンダーのほうが正しい
 
