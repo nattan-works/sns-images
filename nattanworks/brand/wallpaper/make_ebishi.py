@@ -24,19 +24,21 @@ for u,v,q in dots: cv2.circle(big,(round(u/Z*8),round(v/Z*8)),round(q/Z*8),255,-
 k=cv2.resize(big,(250,220),interpolation=cv2.INTER_AREA)[...,None]/255.*.92
 q=im[Y0:Y0+220,X0:X0+250]; im[Y0:Y0+220,X0:X0+250]=(q*(1-k)+np.array([250,252,255])*k).astype(np.uint8)
 # --- えびし ---
-c=cv2.imread(cat,cv2.IMREAD_UNCHANGED); H=330; W=round(c.shape[1]*H/c.shape[0])
+c=cv2.imread(cat,cv2.IMREAD_UNCHANGED); H=185; W=round(c.shape[1]*H/c.shape[0])
 a=c[:,:,3:]/255.; pm=np.dstack([c[:,:,:3]*a,a*255]).astype(np.float32)
 pm=cv2.resize(pm,(W,H),interpolation=cv2.INTER_AREA)
-x,y=775,1010
+x,y=1692,801   # テーブルの上、れんげちゃんの右どなり（ぬいぐるみの大きさ）
 sh=np.zeros(im.shape[:2],np.uint8)
-cv2.ellipse(sh,(x+150,y+H-10),(135,17),0,0,360,120,-1)
-cv2.ellipse(sh,(x+95,y+H-6),(150,20),0,0,360,60,-1)
-sh=cv2.GaussianBlur(sh,(0,0),9)[...,None]/255.
+cv2.ellipse(sh,(x+82,y+H-5),(66,8),0,0,360,130,-1)
+cv2.ellipse(sh,(x+66,y+H-3),(72,10),0,0,360,60,-1)
+sh=cv2.GaussianBlur(sh,(0,0),5)[...,None]/255.
 r=im.astype(np.float32); r=r*(1-sh)+r*np.array([.55,.66,.80])*sh
 al=pm[:,:,3:]/255.
+pm[:,:,:3]=pm[:,:,:3]*.90+np.array([38,52,78])*.10*al   # まわりの絵に線の濃さをなじませる
 r[y:y+H,x:x+W]=r[y:y+H,x:x+W]*(1-al)+pm[:,:,:3]
 r=np.clip(r,0,255).astype(np.uint8)
 cv2.imwrite(out+'_2560x1440.png',r)
 cv2.imwrite(out+'_1920x1080.png',cv2.resize(r,(1920,1080),interpolation=cv2.INTER_AREA))
 f=np.hstack([cv2.resize(p0,None,fx=3,fy=3,interpolation=3),cv2.resize(r[Y0:Y0+220,X0:X0+250],None,fx=3,fy=3,interpolation=3)])
 cv2.imwrite('/tmp/cmp.png',f); cv2.imwrite('/tmp/full.jpg',cv2.resize(r,(1600,900),interpolation=cv2.INTER_AREA))
+cv2.imwrite('/tmp/cat.png',cv2.resize(r[650:1100,1040:1960],None,fx=1.6,fy=1.6,interpolation=3))
