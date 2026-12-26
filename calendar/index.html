@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <title>投稿カレンダー</title>
-<meta name="claude:search" content="SNSの投稿予定を週ごとに並べたカレンダー。アカウントごとに色が分かれ、予定を押すと、作り始める言葉が入ったClaudeのチャットを開ける。次に作るもの、作り始める日、予約の期日、状態も分かる。投稿スケジュール、コンテンツカレンダー。">
+<meta name="claude:search" content="SNSの投稿予定を週ごとに並べたカレンダー。アカウントごとに色が分かれ、予定を押すと、Claudeに送る作り始めの言葉をコピーできる。次に作るもの、作り始める日、予約の期日、状態も分かる。投稿スケジュール、コンテンツカレンダー。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
 <style>
@@ -53,6 +53,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:10px 0}dt{col
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 label{display:block;font-size:14px;color:var(--sub);margin-top:10px}
 input,select,textarea{width:100%;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px;min-height:44px}
+.how{margin:12px 0;padding-left:1.4em}.how li{padding:3px 0}.how a,.sm a{color:inherit;text-underline-offset:3px}.ok{background:var(--soft);border-radius:12px;padding:10px 12px;margin-top:8px;font-weight:700}
 summary{padding:12px 0;cursor:pointer;font-weight:700}.sm{font-size:14px;color:var(--sub)}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;display:flex;gap:12px;align-items:center;z-index:9;width:max-content;max-width:92vw}#toast[hidden]{display:none}
 #toast button{min-height:36px;color:var(--ink)}
@@ -88,7 +89,7 @@ function draw(){
 }
 function show(id){const p=items.find(x=>x.id===id);if(!p)return;const k=acc(p),url=/^https:\/\/claude\.ai\/chat\//.test(p.chat||'')?p.chat:'https://claude.ai/new?q='+encodeURIComponent(said(p));
  $('dlg').innerHTML=`<div class="top"><span class="tag a-${k}">${A[k][0]}</span><button id="cl">閉じる</button></div><h2>${esc(p.title)}</h2><dl><dt>公開</dt><dd>${md(p.date)} ${esc(p.time)}</dd><dt>出す所</dt><dd>${A[k][1]}</dd>${open(p)?`<dt>始める日</dt><dd>${md(p.start)}</dd><dt>予約の期日</dt><dd>${md(p.due)}</dd>`:''}<dt>状態</dt><dd>${st(p)}</dd></dl>${open(p)?`<ol class="st">${P.map((x,i)=>`<li class="${i<P.indexOf(p.step)?'ok':i===P.indexOf(p.step)?'on':''}">${x}</li>`).join('')}</ol>`:''}${p.memo?`<p>${esc(p.memo)}</p>`:''}
- ${open(p)&&p.start>iso(new Date)?`<p><b>${md(p.start)}になったら押してください。</b></p>`:''}${open(p)?`<p class="say" id="say">${esc(said(p))}</p><a class="b go" id="go" target="_blank" rel="noopener" href="${esc(url)}">${p.chat?'続きのチャットを開く':'スキルで始める'}</a><p class="sm" style="margin-top:8px">${p.chat?'上の言葉をコピーして、作業中のチャットを開きます。貼って送ってください。':'新しいチャットが開くので、送信を押してください。下書きや案は、そのチャットに出ます。見て「OK」か、直したいところを返事します。言葉が入っていないときは、コピーずみなので貼ってください。'}</p><button id="cp" style="width:100%;margin-top:8px">言葉だけコピー</button>`:''}
+ ${open(p)&&p.start>iso(new Date)?`<p><b>${md(p.start)}になったら押してください。</b></p>`:''}${open(p)?`<p class="say" id="say">${esc(said(p))}</p><button class="go" id="cp">言葉をコピーする</button><p class="ok" id="ok" role="status" hidden></p><ol class="how">${p.chat?`<li>上のボタンを押す</li><li><a id="go" target="_blank" rel="noopener" href="${esc(url)}">続きのチャット</a>を開く</li>`:`<li>上のボタンを押す</li><li>Claudeの左上の「新規作成」を押す</li>`}<li>入力らんに貼って、送信する</li><li>下書きや案がそのチャットに出るので、「OK」か直したいところを返事する</li></ol>${p.chat?'':`<p class="sm"><a id="go" target="_blank" rel="noopener" href="${esc(url)}">ブラウザで見ているときは、ここから新しいチャットを開けます</a></p>`}`:''}
  <details${p.fresh?' open':''}><summary>予定を直す</summary><label>題<input id="e-title" value="${esc(p.title)}"></label><label>アカウント<select id="e-acc">${Object.keys(A).map(x=>`<option value="${x}"${x===k?' selected':''}>${A[x][0]}</option>`).join('')}</select></label><label>状態<select id="e-status">${Object.keys(S).map(x=>`<option value="${x}"${x===p.status?' selected':''}>${S[x]}</option>`).join('')}</select></label><label>今の段階<select id="e-step"><option value="">まだ</option>${P.map(x=>`<option${x===p.step?' selected':''}>${x}</option>`).join('')}</select></label><div class="two"><label>公開日<input type="date" id="e-date" value="${esc(p.date)}"></label><label>時間<input type="time" id="e-time" value="${esc(p.time)}"></label><label>始める日<input type="date" id="e-start" value="${esc(p.start)}"></label><label>予約の期日<input type="date" id="e-due" value="${esc(p.due)}"></label></div><label>メモ<textarea id="e-memo" rows="3">${esc(p.memo)}</textarea></label><button id="del" style="margin-top:14px;color:var(--hot)">この予定を消す</button></details>`;
  const d=$('dlg');d.dataset.id=id;if(!d.open)d.showModal();
 }
@@ -101,7 +102,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button,a')
  if(t.dataset.id)show(t.dataset.id);else if('f'in t.dataset){fil=t.dataset.f;draw()}
  else if(t.id==='prev'){off--;draw()}else if(t.id==='fwd'){off++;draw()}else if(t.id==='today'){off=0;draw()}
  else if(t.id==='cl')$('dlg').close();else if(t.id==='go')copy(said(cur));
- else if(t.id==='cp')toast(await copy(said(cur))?'コピーしました':'コピーできませんでした。上の言葉を長押しして選んでください');
+ else if(t.id==='cp'){const y=await copy(said(cur)),o=$('ok');o.hidden=false;o.textContent=y?'コピーしました。次は2へ進んでください。':'コピーできませんでした。上の言葉を長押し（パソコンはなぞって選ぶ）してコピーしてください。'}
  else if(t.id==='add'){if(!db)return toast('まだ予定を読みこめていません');const n=iso(new Date),p={acc:fil||'tangoro',title:'新しい予定',date:n,time:'',start:n,due:n,status:'todo',memo:''},r='p'+Date.now();try{await db.doc('posts/'+r).set(p);if(!items.some(x=>x.id===r))items.push({id:r,...p});items.find(x=>x.id===r).fresh=1;draw();show(r)}catch{fail()}}
  else if(t.id==='del'&&cur){try{await db.doc('posts/'+cur.id).delete();$('dlg').close();toast('消しました',()=>db.doc('posts/'+cur.id).set(clean(cur)).catch(fail))}catch{fail()}}
 });
