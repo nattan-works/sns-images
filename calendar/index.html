@@ -36,8 +36,8 @@ header p{color:var(--sub);margin-top:6px}
 .d h2{font-size:14px;font-weight:700;padding:0 4px}.d.sun h2{color:var(--hot)}.d.past{background:var(--soft)}
 .d.now h2{background:var(--ink);color:var(--bg);border-radius:8px}
 .p{min-height:44px;border:2px solid var(--c);background:var(--c);color:var(--t);border-radius:10px;padding:4px 6px;text-align:left;font-size:13px;line-height:1.3;width:100%;overflow:hidden}
-.p b{display:block;font-weight:800}.p span{display:block}
-.p.done{background:var(--bg);color:var(--ink);border-width:1px}.p.done b::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:4px}
+.p b{display:block;font-weight:800;word-break:keep-all}.p span{display:block}
+.p.done{background:var(--bg);color:var(--ink)}
 .p.wait{box-shadow:inset 0 0 0 2px var(--bg)}
 .key{color:var(--sub);font-size:14px;padding:12px 0 48px}
 @media(max-width:760px){#cal{display:block;border:0}.d{display:grid;grid-template-columns:64px 1fr;gap:6px 10px;border-width:0 0 1px;padding:12px 0;min-height:0}.d h2{grid-row:1/span 9;padding:8px 0 0;text-align:center;align-self:start}.d.now h2{padding:8px 0}.p{grid-column:2;font-size:15px;padding:8px 12px}.d.past,.d.none{display:none}}
@@ -64,6 +64,7 @@ summary{padding:12px 0;cursor:pointer;font-weight:700}.sm{font-size:14px;color:v
 <script>
 {
 const A={seishun:['青春のつづき','YouTube'],tangoro:['たんごろう','インスタ・Threads・X・YouTube'],kanjii:['かんじい','X・インスタ・YouTube・Threads'],hitotema:['ひとてまじゃぱん','インスタ'],note:['なったんワークス note','note'],x:['なったんワークスのX','X']};
+const N={hitotema:'ひとてま',note:'なったん note',x:'なったん X'};
 const S={todo:'これから作る',wait:'返事待ち',doing:'作っている',done:'予約ずみ'};
 const P=['調べ中','案・台本','絵・写真','動画・声','完成の確認','予約'];
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
@@ -79,7 +80,7 @@ function draw(){
  $('span').textContent=`${s0.getMonth()+1}/${s0.getDate()}〜${end.getMonth()+1}/${end.getDate()}`;
  $('fil').innerHTML=`<button data-f="" aria-pressed="${!fil}">全部</button>`+Object.keys(A).map(k=>`<button class="a-${k}" data-f="${k}" aria-pressed="${fil===k}">${A[k][0]}</button>`).join('');
  let h='';for(let i=0;i<21;i++){const d=plus(s0,i),k=iso(d),l=items.filter(p=>p.date===k&&(!fil||p.acc===fil)).sort((a,b)=>open(b)-open(a)||String(a.time).localeCompare(String(b.time)));
-  h+=`<div class="d${i%7?'':' sun'}${k<t?' past':''}${k===t?' now':''}${l.length?'':' none'}"><h2>${md(k)}</h2>${l.map(p=>`<button class="p a-${acc(p)} ${esc(p.status)}" data-id="${esc(p.id)}"><b>${A[acc(p)][0]}</b><span>${esc(p.title)}</span>${open(p)?`<span>${st(p)}</span>`:''}</button>`).join('')}</div>`}
+  h+=`<div class="d${i%7?'':' sun'}${k<t?' past':''}${k===t?' now':''}${l.length?'':' none'}"><h2>${md(k)}</h2>${l.map(p=>`<button class="p a-${acc(p)} ${esc(p.status)}" data-id="${esc(p.id)}"><b>${N[acc(p)]||A[acc(p)][0]}</b><span>${esc(p.title)}</span>${open(p)?`<span>${st(p)}</span>`:''}</button>`).join('')}</div>`}
  $('cal').innerHTML=h;
  const q=items.filter(p=>open(p)&&p.date>=t).sort((a,b)=>String(a.start||a.date).localeCompare(String(b.start||b.date))||String(a.due||a.date).localeCompare(String(b.due||b.date))||a.date.localeCompare(b.date)),n=q.filter((p,i)=>q.findIndex(o=>said(o)===said(p))===i).slice(0,3);
  $('next').innerHTML=n.map(p=>`<button class="n a-${acc(p)}" data-id="${esc(p.id)}"><span>${A[acc(p)][0]}</span><b>${esc(p.title)}</b><span>${md(p.date)}公開 / 予約は${md(p.due)}まで</span><i>${p.start<=t?(p.status==='wait'?'返事をする'+(P.includes(p.step)?'：'+p.step:''):p.status==='doing'?st(p):'今日、始める'):md(p.start)+'に始める'}</i></button>`).join('');
