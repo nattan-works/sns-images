@@ -47,6 +47,8 @@ dialog::backdrop{background:#0009}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 dialog h2{font-size:24px;line-height:1.3;margin:10px 0 4px;font-weight:800}
 dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:10px 0}dt{color:var(--sub)}dd{margin:0}
+.st{list-style:none;margin:12px 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;font-size:13px;line-height:1.3;color:var(--sub)}.st li{border-top:6px solid var(--line);padding-top:6px}.st .ok{border-color:var(--ink)}.st .on{border-color:var(--hot);color:var(--ink);font-weight:800}
+@media(max-width:480px){.st{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .say{background:var(--soft);border-radius:12px;padding:12px;margin:12px 0;overflow-wrap:anywhere}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 label{display:block;font-size:14px;color:var(--sub);margin-top:10px}
@@ -63,6 +65,7 @@ summary{padding:12px 0;cursor:pointer;font-weight:700}.sm{font-size:14px;color:v
 {
 const A={seishun:['青春のつづき','YouTube'],tangoro:['たんごろう','インスタ・Threads・X・YouTube'],kanjii:['かんじい','X・インスタ・YouTube・Threads'],hitotema:['ひとてまじゃぱん','インスタ'],note:['なったんワークス note','note'],x:['なったんワークスのX','X']};
 const S={todo:'これから作る',wait:'返事待ち',doing:'作っている',done:'予約ずみ'};
+const P=['調べ中','案・台本','絵・写真','動画・声','完成の確認','予約'];
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const D=s=>{const[a,b,c]=String(s).split('-').map(Number);return new Date(a,b-1,c)},plus=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
@@ -70,7 +73,7 @@ const md=s=>{if(!s)return'未定';const d=D(s);return`${d.getMonth()+1}/${d.getD
 let items=[],db=null,fil='',off=0,tt;
 const acc=p=>A[p.acc]?p.acc:'x',open=p=>p.status!=='done';
 const said=p=>p.say||`sns-toukou-dukuriで、${A[acc(p)][0]}の「${p.title}」（${md(p.date)}公開）を始めて。`;
-const st=p=>p.status==='done'&&p.date<iso(new Date)?'公開ずみ':S[p.status]||S.todo;
+const st=p=>p.status==='done'&&p.date<iso(new Date)?'公開ずみ':(S[p.status]||S.todo)+(open(p)&&P.includes(p.step)?'：'+p.step:'');
 function draw(){
  const t=iso(new Date),s0=plus(new Date,-new Date().getDay()+off*7),end=plus(s0,20);
  $('span').textContent=`${s0.getMonth()+1}/${s0.getDate()}〜${end.getMonth()+1}/${end.getDate()}`;
@@ -79,13 +82,13 @@ function draw(){
   h+=`<div class="d${i%7?'':' sun'}${k<t?' past':''}${k===t?' now':''}${l.length?'':' none'}"><h2>${md(k)}</h2>${l.map(p=>`<button class="p a-${acc(p)} ${esc(p.status)}" data-id="${esc(p.id)}"><b>${A[acc(p)][0]}</b><span>${esc(p.title)}</span>${open(p)?`<span>${st(p)}</span>`:''}</button>`).join('')}</div>`}
  $('cal').innerHTML=h;
  const q=items.filter(p=>open(p)&&p.date>=t).sort((a,b)=>String(a.start||a.date).localeCompare(String(b.start||b.date))||String(a.due||a.date).localeCompare(String(b.due||b.date))||a.date.localeCompare(b.date)),n=q.filter((p,i)=>q.findIndex(o=>said(o)===said(p))===i).slice(0,3);
- $('next').innerHTML=n.map(p=>`<button class="n a-${acc(p)}" data-id="${esc(p.id)}"><span>${A[acc(p)][0]}</span><b>${esc(p.title)}</b><span>${md(p.date)}公開 / 予約は${md(p.due)}まで</span><i>${p.start<=t?(p.status==='wait'?'今日、返事をする':p.status==='doing'?'作っているところ':'今日、始める'):md(p.start)+'に始める'}</i></button>`).join('');
+ $('next').innerHTML=n.map(p=>`<button class="n a-${acc(p)}" data-id="${esc(p.id)}"><span>${A[acc(p)][0]}</span><b>${esc(p.title)}</b><span>${md(p.date)}公開 / 予約は${md(p.due)}まで</span><i>${p.start<=t?(p.status==='wait'?'返事をする'+(P.includes(p.step)?'：'+p.step:''):p.status==='doing'?st(p):'今日、始める'):md(p.start)+'に始める'}</i></button>`).join('');
  if(db)$('msg').textContent=n.length?'次にやるものを、急ぐ順に3つ出しています。押すと始められます。':items.length?'これから作るものはありません。':'予定がまだありません。「予定を足す」から入れられます。';
 }
 function show(id){const p=items.find(x=>x.id===id);if(!p)return;const k=acc(p),url=/^https:\/\/claude\.ai\/chat\//.test(p.chat||'')?p.chat:'https://claude.ai/new?q='+encodeURIComponent(said(p));
- $('dlg').innerHTML=`<div class="top"><span class="tag a-${k}">${A[k][0]}</span><button id="cl">閉じる</button></div><h2>${esc(p.title)}</h2><dl><dt>公開</dt><dd>${md(p.date)} ${esc(p.time)}</dd><dt>出す所</dt><dd>${A[k][1]}</dd>${open(p)?`<dt>始める日</dt><dd>${md(p.start)}</dd><dt>予約の期日</dt><dd>${md(p.due)}</dd>`:''}<dt>状態</dt><dd>${st(p)}</dd></dl>${p.memo?`<p>${esc(p.memo)}</p>`:''}
+ $('dlg').innerHTML=`<div class="top"><span class="tag a-${k}">${A[k][0]}</span><button id="cl">閉じる</button></div><h2>${esc(p.title)}</h2><dl><dt>公開</dt><dd>${md(p.date)} ${esc(p.time)}</dd><dt>出す所</dt><dd>${A[k][1]}</dd>${open(p)?`<dt>始める日</dt><dd>${md(p.start)}</dd><dt>予約の期日</dt><dd>${md(p.due)}</dd>`:''}<dt>状態</dt><dd>${st(p)}</dd></dl>${open(p)?`<ol class="st">${P.map((x,i)=>`<li class="${i<P.indexOf(p.step)?'ok':i===P.indexOf(p.step)?'on':''}">${x}</li>`).join('')}</ol>`:''}${p.memo?`<p>${esc(p.memo)}</p>`:''}
  ${open(p)?`<p class="say" id="say">${esc(said(p))}</p><a class="b go" id="go" target="_blank" rel="noopener" href="${esc(url)}">${p.chat?'続きのチャットを開く':'スキルで始める'}</a><p class="sm" style="margin-top:8px">${p.chat?'上の言葉をコピーして、作業中のチャットを開きます。貼って送ってください。':'言葉が入った新しいチャットが開きます。送信を押すと始まります。入っていないときは、コピーずみなので貼ってください。'}</p><button id="cp" style="width:100%;margin-top:8px">言葉だけコピー</button>`:''}
- <details${p.fresh?' open':''}><summary>予定を直す</summary><label>題<input id="e-title" value="${esc(p.title)}"></label><label>アカウント<select id="e-acc">${Object.keys(A).map(x=>`<option value="${x}"${x===k?' selected':''}>${A[x][0]}</option>`).join('')}</select></label><label>状態<select id="e-status">${Object.keys(S).map(x=>`<option value="${x}"${x===p.status?' selected':''}>${S[x]}</option>`).join('')}</select></label><div class="two"><label>公開日<input type="date" id="e-date" value="${esc(p.date)}"></label><label>時間<input type="time" id="e-time" value="${esc(p.time)}"></label><label>始める日<input type="date" id="e-start" value="${esc(p.start)}"></label><label>予約の期日<input type="date" id="e-due" value="${esc(p.due)}"></label></div><label>メモ<textarea id="e-memo" rows="3">${esc(p.memo)}</textarea></label><button id="del" style="margin-top:14px;color:var(--hot)">この予定を消す</button></details>`;
+ <details${p.fresh?' open':''}><summary>予定を直す</summary><label>題<input id="e-title" value="${esc(p.title)}"></label><label>アカウント<select id="e-acc">${Object.keys(A).map(x=>`<option value="${x}"${x===k?' selected':''}>${A[x][0]}</option>`).join('')}</select></label><label>状態<select id="e-status">${Object.keys(S).map(x=>`<option value="${x}"${x===p.status?' selected':''}>${S[x]}</option>`).join('')}</select></label><label>今の段階<select id="e-step"><option value="">まだ</option>${P.map(x=>`<option${x===p.step?' selected':''}>${x}</option>`).join('')}</select></label><div class="two"><label>公開日<input type="date" id="e-date" value="${esc(p.date)}"></label><label>時間<input type="time" id="e-time" value="${esc(p.time)}"></label><label>始める日<input type="date" id="e-start" value="${esc(p.start)}"></label><label>予約の期日<input type="date" id="e-due" value="${esc(p.due)}"></label></div><label>メモ<textarea id="e-memo" rows="3">${esc(p.memo)}</textarea></label><button id="del" style="margin-top:14px;color:var(--hot)">この予定を消す</button></details>`;
  const d=$('dlg');d.dataset.id=id;if(!d.open)d.showModal();
 }
 const toast=(m,undo)=>{clearTimeout(tt);const t=$('toast');t.textContent=m;if(undo){const b=document.createElement('button');b.textContent='元に戻す';b.onclick=()=>{undo();t.hidden=true};t.append(b)}t.hidden=false;tt=setTimeout(()=>t.hidden=true,undo?8000:2500)};
