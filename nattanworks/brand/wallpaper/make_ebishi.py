@@ -23,22 +23,25 @@ big=np.zeros((220*8,250*8),np.uint8)
 for u,v,q in dots: cv2.circle(big,(round(u/Z*8),round(v/Z*8)),round(q/Z*8),255,-1)
 k=cv2.resize(big,(250,220),interpolation=cv2.INTER_AREA)[...,None]/255.*.92
 q=im[Y0:Y0+220,X0:X0+250]; im[Y0:Y0+220,X0:X0+250]=(q*(1-k)+np.array([250,252,255])*k).astype(np.uint8)
-# --- えびし ---
-c=cv2.imread(cat,cv2.IMREAD_UNCHANGED); H=185; W=round(c.shape[1]*H/c.shape[0])
-a=c[:,:,3:]/255.; pm=np.dstack([c[:,:,:3]*a,a*255]).astype(np.float32)
-pm=cv2.resize(pm,(W,H),interpolation=cv2.INTER_AREA)
-x,y=1692,801   # テーブルの上、れんげちゃんの右どなり（ぬいぐるみの大きさ）
-sh=np.zeros(im.shape[:2],np.uint8)
-cv2.ellipse(sh,(x+82,y+H-5),(66,8),0,0,360,130,-1)
-cv2.ellipse(sh,(x+66,y+H-3),(72,10),0,0,360,60,-1)
-sh=cv2.GaussianBlur(sh,(0,0),5)[...,None]/255.
-r=im.astype(np.float32); r=r*(1-sh)+r*np.array([.55,.66,.80])*sh
-al=pm[:,:,3:]/255.
-pm[:,:,:3]=pm[:,:,:3]*.90+np.array([38,52,78])*.10*al   # まわりの絵に線の濃さをなじませる
-r[y:y+H,x:x+W]=r[y:y+H,x:x+W]*(1-al)+pm[:,:,:3]
+# --- えびし --- 下絵（work/ebishi_shitae.png）をぬいぐるみの質感に描き直した絵から、えびしの部分だけを移す
+g=cv2.resize(cv2.imread(cat),(1200,1200),interpolation=cv2.INTER_AREA)
+X,Y,S=1030,690,400
+m=np.zeros((1200,1200),np.uint8)
+head=[(462,582),(500,578),(560,610),(640,608),(700,576),(735,585),(745,650),(745,735),(762,760),(762,800),(735,812),(700,830),(500,830),(470,815),(430,800),(425,745),(448,735),(450,650)]
+cv2.fillPoly(m,[np.array(head)],255)
+cv2.fillPoly(m,[np.array([(490,815),(725,815),(735,850),(760,808),(800,800),(832,820),(828,860),(790,895),(770,945),(800,965),(740,985),(620,990),(500,985),(420,970),(420,935),(462,925),(470,880)])],255)
+m=cv2.GaussianBlur(cv2.dilate(m,np.ones((7,7),np.uint8)),(0,0),3)
+k=np.zeros_like(m); cv2.ellipse(k,(605,945),(225,42),0,0,360,255,-1); m=np.maximum(m,cv2.GaussianBlur(k,(0,0),14))  # 影のふちをなじませる
+o=cv2.resize(im[Y:Y+S,X:X+S],(1200,1200),interpolation=cv2.INTER_LANCZOS4).astype(np.float32)
+# 色の差は、影のかからない場所（着物・テーブル・スカーフ）でくらべる
+ring=np.zeros(m.shape,bool); ring[850:930,260:400]=1; ring[470:560,560:640]=1; ring[780:1000,850:900]=1; ring[660:700,320:420]=1
+off=(o[ring].mean(0)-g[ring].mean(0))*.6; print('色の差',off)
+A=cv2.resize(m,(S,S),interpolation=cv2.INTER_AREA)[...,None]/255.
+G=cv2.resize(np.clip(g+off,0,255).astype(np.uint8),(S,S),interpolation=cv2.INTER_AREA)
+r=im.astype(np.float32); r[Y:Y+S,X:X+S]=r[Y:Y+S,X:X+S]*(1-A)+G*A
 r=np.clip(r,0,255).astype(np.uint8)
 cv2.imwrite(out+'_2560x1440.png',r)
 cv2.imwrite(out+'_1920x1080.png',cv2.resize(r,(1920,1080),interpolation=cv2.INTER_AREA))
 f=np.hstack([cv2.resize(p0,None,fx=3,fy=3,interpolation=3),cv2.resize(r[Y0:Y0+220,X0:X0+250],None,fx=3,fy=3,interpolation=3)])
 cv2.imwrite('/tmp/cmp.png',f); cv2.imwrite('/tmp/full.jpg',cv2.resize(r,(1600,900),interpolation=cv2.INTER_AREA))
-cv2.imwrite('/tmp/cat.png',cv2.resize(r[650:1100,1040:1960],None,fx=1.6,fy=1.6,interpolation=3))
+cv2.imwrite('/tmp/cat.png',cv2.resize(r[690:1070,1040:1420],None,fx=3,fy=3,interpolation=3))
