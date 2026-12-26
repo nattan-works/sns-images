@@ -24,7 +24,7 @@ header p{color:var(--sub);margin-top:6px}
 .n{background:var(--c);color:var(--t);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:4px;cursor:pointer;border:0;text-align:left;width:100%}
 .n small{font-size:14px;line-height:1.45}.n b{font-size:18px;line-height:1.35;font-weight:800}.n span{font-size:14px}.n i{font-style:normal;margin-top:auto;padding-top:8px;font-weight:700;font-size:14px}
 #early h2{font-size:18px;font-weight:800;margin:18px 0 8px}#early h2 small{font-weight:500;font-size:14px;color:var(--sub);margin-left:8px}#early div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.e{background:var(--bg);border:2px solid light-dark(#3d3a9e,#a9a6ff);text-align:left;font-size:14px;padding:10px 14px;border-radius:16px}.e b{display:block;font-size:16px;line-height:1.35;font-weight:800}.e span{display:block}
+.e{background:var(--bg);border:2px solid light-dark(#3d3a9e,#a9a6ff);text-align:left;font-size:14px;padding:10px 14px;border-radius:16px}.e b{display:block;font-size:16px;line-height:1.35;font-weight:800}.e span{display:block}.e i{display:inline-block;min-width:24px;margin-right:8px;text-align:center;font-style:normal;font-weight:800;border-radius:12px;background:#3d3a9e;color:#fff}
 @media(max-width:620px){#next,#early div{grid-template-columns:1fr}}
 </style>
 <header class="w"><h1 id="h">今日やること</h1><p id="msg">予定を読みこんでいます</p><div id="next"></div><div id="early" style="display:block"></div></header>
@@ -100,9 +100,9 @@ function draw(){
  const day=W[0]?.day,n=W.filter(g=>g.day===day);
  $('h').textContent=!day||day===t?'今日やること':md(day)+'にやること';
  $('next').innerHTML=n.map(g=>card(g,'n',`<small>${isDo(g.l[0])?esc(g.l[0].memo||''):`${days(g.l)}に出る`}</small><i>${esc(verb(g)||'開く')}</i>`)).join('');
- // 余裕があれば：先の日のアプリの作業を、近い順に3つ。待つものがある作業は early:false
- const y=W.filter(g=>g.day>t&&g.day!==day&&isDo(g.l[0])&&APP.includes(acc(g.l[0]))&&g.l[0].early!==false).slice(0,3);
- $('early').innerHTML=y.length?`<h2>余裕があれば<small>先の日のアプリの作業です。今日やらなくても大丈夫</small></h2><div>${y.map(g=>card(g,'e',`<span>${md(g.day)}の予定</span>`)).join('')}</div>`:'';
+ // 余裕があれば：先の日のアプリの作業を、おすすめ順（rank。なければ日にち順）に3つ。待つものがある作業は early:false
+ const y=W.filter(g=>g.day>t&&g.day!==day&&isDo(g.l[0])&&APP.includes(acc(g.l[0]))&&g.l[0].early!==false).sort((a,b)=>(a.l[0].rank||99)-(b.l[0].rank||99)).slice(0,3);
+ $('early').innerHTML=y.length?`<h2>余裕があれば<small>おすすめ順です。今日やらなくても大丈夫</small></h2><div>${y.map((g,i)=>card(g,'e',`${g.l[0].why?`<span>${esc(g.l[0].why)}</span>`:''}<span class="sm">${md(g.day)}の予定</span>`).replace('<span>',`<span><i>${i+1}</i>`)).join('')}</div>`:'';
  if(db)$('msg').textContent=n.length?(day===t?`${md(t)}。押すと始められます。`:'今日の分はありません。次はこの日です。'):items.length?'やることはありません。':'予定がまだありません。';
 }
 function show(ids){const l=ids.split(' ').map(i=>items.find(x=>x.id===i)).filter(Boolean),p=l[0],id=p?.id;if(!p)return;const k=acc(p),many=l.length>1;
