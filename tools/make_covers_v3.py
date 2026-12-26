@@ -17,11 +17,11 @@ def cut(im,x0,y0,x1,y1,k):
 def put(o,c,h,x,floor):
     w=c.width*h//c.height;o.paste(c.resize((w*S,h*S),L),(x*S,(floor-h)*S),c.resize((w*S,h*S),L));return x+w
 def tango(H,dy):
-    o=Image.new('RGB',(1500*S,H*S),SKY);d=ImageDraw.Draw(o);random.seed(4)
+    o=Image.new('RGB',(1500*S,H*S),SKY);d=ImageDraw.Draw(o);random.seed(4);d.rectangle((0,(430+dy)*S,1500*S,H*S),fill='white')
     W='adventure picnic journey winter forest promise dream courage library island music treasure morning future'.split();i=0
     for r,y in enumerate(range(445+dy,H,75)):
         x=-40-(r%2)*110
-        while x<1500: t=W[i%len(W)];i+=1;d.text((x*S,y*S),t,font=P(36*S),fill=(172,213,237));x+=d.textlength(t,font=P(36*S))/S+60
+        while x<1500: t=W[i%len(W)];i+=1;d.text((x*S,y*S),t,font=P(36*S),fill=(190,224,243));x+=d.textlength(t,font=P(36*S))/S+60
     d.rectangle((0,0,1500*S,(430+dy)*S),fill=SKY)
     a=cv2.imread(D+'/tangoro_ex.png');b=cv2.imread(D+'/hochan_ex.png')
     e=put(o,cut(a,0,4,262,243,2048/1054),285,330,430+dy);f=put(o,cut(b,14,10,230,224,2048/950),150,1112,430+dy);print('tangoro',e,f)
