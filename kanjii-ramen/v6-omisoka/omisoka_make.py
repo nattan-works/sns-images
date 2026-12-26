@@ -137,7 +137,7 @@ def fr_oc(u,v):   # せりふは声に合わせて出る →「NOT ramen!」が�
         for w,at in wds:
             if u>=at: d.text((x,y-14*bump(u-at,.18)),w,font=f,fill=D,anchor='lm')
             x+=d.textlength(w+' ',font=f)
-    if u>=NT-.06: put(im,NR,540,520,0,1+1.1*max(0,1-(u-NT+.06)/.12)+pop(u-NT-.06,.08))
+    if u>=NT-.06: put(im,NR,540,520,0,1+.27*max(0,1-(u-NT+.06)/.12)+pop(u-NT-.06,.08))
     if v>.1:
         d.text((540,650),"Didn't get it?",font=FX(54),fill=N,anchor='mm');put(im,WA,540,727,0,1+.05*math.sin((v-.1)*9))
     return im
