@@ -101,6 +101,12 @@ if __name__=='__main__':
     for t,x in V:
         assert t>=last-.02,(t,last);i=int(t*SR);mix[i:i+len(x)]+=x;last=t+len(x)/SR;print(round(t,2),round(last,2))
     assert last<END-.05,last
+    # 3・2・1のピッ、答えのピーン（build_min.py と同じ音）
+    def tone(f,d,v,fade=False):
+        t=np.arange(int(d*SR))/SR;x=np.sin(2*np.pi*f*t)*v/8
+        return (x*np.clip(1-(t-.05)/.3,0,1) if fade else x).astype(np.float32)
+    for t,x in [(1.4,tone(1050,.07,.35)),(2.4,tone(1050,.07,.35)),(3.4,tone(1050,.07,.35)),(4.4,tone(1568,.35,.4,True))]:
+        i=int(t*SR);mix[i:i+len(x)]+=x
     if not IG:
         b=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-stream_loop','-1','-i','/home/claude/sns-images/scripts/bgm/bgm_kanjii.wav','-t',str(END),'-ar',str(SR),'-ac','1','-f','f32le','-'],capture_output=True).stdout,np.float32).copy()
         b=b[:int(END*SR)];b*=10**(-33/20)/np.sqrt((b**2).mean());f=int(.25*SR);b[-f:]*=np.linspace(1,0,f);mix[:len(b)]+=b
