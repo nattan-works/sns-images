@@ -14,3 +14,4 @@
 - **声**（2026-12-26 本人OK）：れんげ Juno／かんじい Holden／ぐる Maeve（seed_audio 5本＝1.5クレジット）。**日本語の発音はいつも無料の VOICEVOX 春日部つむぎ**（本人「日本語の発音はいつも無料のそれを使うでいい」）。Higgsfield の作業サーバー `~/vv/venv/bin/python`、style 8、`0.vvm`
 - 完成版（本人の確認待ち・予約はまだ）：`1228_tamagosando_bgm.mp4`（X・Threads・YouTube、9.4秒）、`1228_tamagosando_ig.mp4`（インスタ、曲なし、9.7秒、Save & try again!）。作り方 `waai_koe.py`
 - 2026-12-26 本人「３，２，１はピとかなってなかった？」→ 入れ忘れ。3・2・1のピッ（1050Hz）と答えのピーン（1568Hz）を build_min.py と同じ音で入れた。**毎回必ず**
+- 2026-12-26 本人「冒頭1秒の文字が普通過ぎない？パワーワードっぽく見せたい」→ 見せ方3案 `1228_moji_3an.png`（`moji.py`、書体は Anton・Bangers＝OFL、Luckiest Guy＝Apache 2.0）。放射状のしまは旭日旗に見えるおそれがあるので使わず、集中線にする。選んでもらうところ
