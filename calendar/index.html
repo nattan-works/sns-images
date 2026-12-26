@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <title>投稿カレンダー</title>
-<meta name="claude:search" content="SNSの投稿予定を週ごとに並べたカレンダー。アカウントごとに色が分かれ、予定を押すと、Claudeに送る作り始めの言葉をコピーできる。次に作るもの、作り始める日、予約の期日、状態も分かる。投稿スケジュール、コンテンツカレンダー。">
+<meta name="claude:search" content="SNSの投稿予定を週ごとに並べたカレンダー。アカウントごとに色が分かれ、予定を開いて「始める」を押すと、Claudeが作り始める。次に作るもの、作り始める日、予約の期日、状態も分かる。投稿スケジュール、コンテンツカレンダー。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
 <style>
@@ -72,7 +72,10 @@ const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const D=s=>{const[a,b,c]=String(s).split('-').map(Number);return new Date(a,b-1,c)},plus=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const md=s=>{if(!s)return'未定';const d=D(s);return`${d.getMonth()+1}/${d.getDate()}（${'日月火水木金土'[d.getDay()]}）`};
-let items=[],db=null,fil='',off=0,tt;
+const TR='trig_01XJTpp761bcc6R35CWQwZSw',SV='Claude Code Remote';
+const CH={'https://claude.ai/chat/cc704c09-6da2-3a07-999b-850df63a3c42':'ラーメンの器の色','https://claude.ai/chat/fb2402c1-5ad8-3a47-bc16-0e24c0ebe7b8':'たんごろうのSNS引き継ぎ'};
+const began=p=>{const d=new Date(p.startedAt);return`${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}に始めました。左の一覧の「カレンダーから投稿づくりを始める」を開いてください。`};
+let busy=false,items=[],db=null,fil='',off=0,tt;
 const acc=p=>A[p.acc]?p.acc:'x',open=p=>p.status!=='done';
 const said=p=>p.say||`sns-toukou-dukuriで、${A[acc(p)][0]}の「${p.title}」（${md(p.date)}公開）を始めて。`;
 const st=p=>p.status==='done'&&p.date<iso(new Date)?'公開ずみ':(S[p.status]||S.todo)+(open(p)&&P.includes(p.step)?'：'+p.step:'');
@@ -89,7 +92,7 @@ function draw(){
 }
 function show(id){const p=items.find(x=>x.id===id);if(!p)return;const k=acc(p),url=/^https:\/\/claude\.ai\/chat\//.test(p.chat||'')?p.chat:'https://claude.ai/new?q='+encodeURIComponent(said(p));
  $('dlg').innerHTML=`<div class="top"><span class="tag a-${k}">${A[k][0]}</span><button id="cl">閉じる</button></div><h2>${esc(p.title)}</h2><dl><dt>公開</dt><dd>${md(p.date)} ${esc(p.time)}</dd><dt>出す所</dt><dd>${A[k][1]}</dd>${open(p)?`<dt>始める日</dt><dd>${md(p.start)}</dd><dt>予約の期日</dt><dd>${md(p.due)}</dd>`:''}<dt>状態</dt><dd>${st(p)}</dd></dl>${open(p)?`<ol class="st">${P.map((x,i)=>`<li class="${i<P.indexOf(p.step)?'ok':i===P.indexOf(p.step)?'on':''}">${x}</li>`).join('')}</ol>`:''}${p.memo?`<p>${esc(p.memo)}</p>`:''}
- ${open(p)&&p.start>iso(new Date)?`<p><b>${md(p.start)}になったら押してください。</b></p>`:''}${open(p)?`<p class="say" id="say">${esc(said(p))}</p><button class="go" id="cp">言葉をコピーする</button><p class="msg" id="ok" role="status" hidden></p><ol class="how">${p.chat?`<li>上のボタンを押す</li><li><a id="go" target="_blank" rel="noopener" href="${esc(url)}">続きのチャット</a>を開く</li>`:`<li>上のボタンを押す</li><li>Claudeの左上の「新規作成」を押す</li>`}<li>入力らんに貼って、送信する</li><li>下書きや案がそのチャットに出るので、「OK」か直したいところを返事する</li></ol>${p.chat?'':`<p class="sm"><a id="go" target="_blank" rel="noopener" href="${esc(url)}">ブラウザで見ているときは、ここから新しいチャットを開けます</a></p>`}`:''}
+ ${open(p)&&p.start>iso(new Date)?`<p><b>${md(p.start)}になったら押してください。</b></p>`:''}${open(p)?`<p class="say" id="say">${esc(said(p))}</p>${p.chat?'':`<button class="go" id="start">${p.startedAt?'もう一度始める':'始める'}</button>`}<p class="msg" id="ok" role="status"${!p.chat&&p.startedAt?'':' hidden'}>${!p.chat&&p.startedAt?began(p):''}</p>${p.chat?`<p><b>これは、作業中のチャットの続きです。</b>言葉をコピーして、左の一覧から「${esc(CH[p.chat]||'続きのチャット')}」を開き、貼って送ってください。</p>`:`<p class="sm" style="margin-top:10px">押すと、Claudeがすぐに作り始めます。左の一覧（スマホはチャットの一覧）に「カレンダーから投稿づくりを始める」という新しいチャットが出ます。下書きや動画はそこに届くので、「OK」か直したいところを返事してください。OKするまで投稿されません。</p>`}<button id="cp" style="width:100%;margin-top:10px">言葉をコピーする</button>`:''}
  <details${p.fresh?' open':''}><summary>予定を直す</summary><label>題<input id="e-title" value="${esc(p.title)}"></label><label>アカウント<select id="e-acc">${Object.keys(A).map(x=>`<option value="${x}"${x===k?' selected':''}>${A[x][0]}</option>`).join('')}</select></label><label>状態<select id="e-status">${Object.keys(S).map(x=>`<option value="${x}"${x===p.status?' selected':''}>${S[x]}</option>`).join('')}</select></label><label>今の段階<select id="e-step"><option value="">まだ</option>${P.map(x=>`<option${x===p.step?' selected':''}>${x}</option>`).join('')}</select></label><div class="two"><label>公開日<input type="date" id="e-date" value="${esc(p.date)}"></label><label>時間<input type="time" id="e-time" value="${esc(p.time)}"></label><label>始める日<input type="date" id="e-start" value="${esc(p.start)}"></label><label>予約の期日<input type="date" id="e-due" value="${esc(p.due)}"></label></div><label>メモ<textarea id="e-memo" rows="3">${esc(p.memo)}</textarea></label><button id="del" style="margin-top:14px;color:var(--hot)">この予定を消す</button></details>`;
  const d=$('dlg');d.dataset.id=id;if(!d.open)d.showModal();
 }
@@ -97,12 +100,28 @@ const toast=(m,undo)=>{clearTimeout(tt);const t=$('toast');t.textContent=m;if(un
 const fail=()=>toast('保存できませんでした。もう一度お試しください');
 const copy=async s=>{try{await navigator.clipboard.writeText(s);return true}catch{return false}};
 const clean=({id,fresh,...p})=>p;
+const ERR={not_granted:'許可がまだのようです。もう一度押して、出てきた画面で許可してください。',approval_required:'許可がまだのようです。もう一度押して、出てきた画面で許可してください。',server_not_connected:'この画面からは始められませんでした。',server_not_found:'この画面からは始められませんでした。',not_in_manifest:'この画面からは始められませんでした。',blocked_by_policy:'この画面からは始められませんでした。',capability_disabled:'この画面からは始められませんでした。',rate_limited:'少し待ってから、もう一度押してください。'};
+async function begin(p,b){
+ if(busy)return;busy=true;b.disabled=true;const o=$('ok'),say=said(p),open1=$('dlg').dataset.id;
+ const tell=m=>{if($('dlg').dataset.id===open1&&$('ok')){$('ok').hidden=false;$('ok').textContent=m}};
+ tell('始めています。許可を聞かれたら「許可」を押してください。');
+ try{
+  const m=await window.claude?.use?.('mcp');if(!m)throw{code:'server_not_connected'};
+  await m.callTool(SV,'fire_trigger',{trigger_id:TR,text:`カレンダーから：${say}\n（予定のID：posts/${p.id}、アカウント：${A[acc(p)][0]}、題：${p.title}、公開：${p.date} ${p.time||''}、予約の期日：${p.due||'未定'}、メモ：${p.memo||'なし'}）`});
+  const at=new Date().toISOString();p.startedAt=at;tell(began(p));b.textContent='始めました';
+  for(const x of items.filter(x=>open(x)&&said(x)===say)){const ch={startedAt:at};if(x.status==='todo')ch.status='doing';try{await db.doc('posts/'+x.id).update(ch)}catch{}}
+ }catch(e){
+  const k=ERR[e?.code];b.disabled=false;
+  tell(k?k+(/_not_|blocked|manifest|disabled/.test(e.code)&&e.code!=='not_granted'?'下の「言葉をコピーする」を使ってください。':''):e?.code==='tool_error'?'始められませんでした。下の「言葉をコピーする」を使ってください。':'始まったか確かめられませんでした。左の一覧に新しいチャットがあるか見てください。なければ、もう一度押してください。');
+ }finally{busy=false}
+}
 document.addEventListener('click',async e=>{const t=e.target.closest('button,a');if(e.target===$('dlg'))return $('dlg').close();if(!t)return;
  const cur=items.find(x=>x.id===$('dlg').dataset.id);
  if(t.dataset.id)show(t.dataset.id);else if('f'in t.dataset){fil=t.dataset.f;draw()}
  else if(t.id==='prev'){off--;draw()}else if(t.id==='fwd'){off++;draw()}else if(t.id==='today'){off=0;draw()}
  else if(t.id==='cl')$('dlg').close();else if(t.id==='go')copy(said(cur));
- else if(t.id==='cp'){const y=await copy(said(cur)),o=$('ok');o.hidden=false;o.textContent=y?'コピーしました。次は2へ進んでください。':'コピーできませんでした。上の言葉を長押し（パソコンはなぞって選ぶ）してコピーしてください。'}
+ else if(t.id==='start'&&cur)begin(cur,t);
+ else if(t.id==='cp'){const y=await copy(said(cur)),o=$('ok');o.hidden=false;o.textContent=y?'コピーしました。Claudeの「新規作成」か、続きのチャットに貼って送ってください。':'コピーできませんでした。上の言葉を長押し（パソコンはなぞって選ぶ）してコピーしてください。'}
  else if(t.id==='add'){if(!db)return toast('まだ予定を読みこめていません');const n=iso(new Date),p={acc:fil||'tangoro',title:'新しい予定',date:n,time:'',start:n,due:n,status:'todo',memo:''},r='p'+Date.now();try{await db.doc('posts/'+r).set(p);if(!items.some(x=>x.id===r))items.push({id:r,...p});items.find(x=>x.id===r).fresh=1;draw();show(r)}catch{fail()}}
  else if(t.id==='del'&&cur){try{await db.doc('posts/'+cur.id).delete();$('dlg').close();toast('消しました',()=>db.doc('posts/'+cur.id).set(clean(cur)).catch(fail))}catch{fail()}}
 });
