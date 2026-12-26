@@ -5,7 +5,7 @@ from PIL import Image,ImageDraw,ImageFilter
 s=open('/tmp/motsu.py').read();exec(s[:s.index('cx,top=')])
 R='/home/claude/sns-images/kanjii-ramen/'
 # --- 背景から前のかんじいを消す
-UP2=60;a=cv2.cvtColor(np.array(H.resize((1086,1920),Image.LANCZOS).crop((3,0,1083,1920))),cv2.COLOR_RGB2BGR)
+UP2=20;a=cv2.cvtColor(np.array(H.resize((1086,1920),Image.LANCZOS).crop((3,0,1083,1920))),cv2.COLOR_RGB2BGR)
 k=np.zeros(a.shape[:2],np.uint8)
 cv2.fillPoly(k,[np.int32([(330,1180),(318,1150),(375,1085),(480,1060),(470,960),(650,960),(655,1050),(745,1080),(760,1170),(750,1300),(712,1400),(728,1530),(690,1560),(690,1632),(370,1632),(365,1560),(328,1530),(340,1440),(345,1400),(326,1300)])],255)
 for c in ([(205,1150),(300,1150),(312,1235),(215,1225)],[(765,1190),(855,1185),(858,1265),(775,1268)]): cv2.fillPoly(k,[np.int32(c)],255)
@@ -15,7 +15,7 @@ k2=np.zeros_like(k);cv2.fillPoly(k2,[np.int32([(752,1170),(870,1165),(866,1290),
 org0=a.copy();a=cv2.inpaint(a,k,9,cv2.INPAINT_TELEA);b=cv2.GaussianBlur(a,(0,0),9);kk=cv2.GaussianBlur(k,(0,0),3)[...,None]/255;a=(a*(1-kk)+b*kk).astype(np.uint8)
 src=np.roll(org0,(115,0),(0,1));w2=cv2.GaussianBlur(k2,(0,0),2)[...,None]/255;w2[prot>0]=0;a=(a*(1-w2)+src*w2).astype(np.uint8)
 bg=Image.fromarray(cv2.cvtColor(a,cv2.COLOR_BGR2RGB));BG=Image.new('RGB',(1080,1920));BG.paste(bg.crop((0,UP2,1080,1700)),(0,0));BG.paste(bg.crop((0,1700,1080,1920)).resize((1080,220+UP2)),(0,1700-UP2))
-d=ImageDraw.Draw(BG);sh=Image.new('L',BG.size,0);ImageDraw.Draw(sh).ellipse((330,1525,760,1580),fill=120);BG.paste((95,100,115),(0,0),sh.filter(ImageFilter.GaussianBlur(3)))
+d=ImageDraw.Draw(BG);sh=Image.new('L',BG.size,0);ImageDraw.Draw(sh).ellipse((330,1565,760,1620),fill=120);BG.paste((95,100,115),(0,0),sh.filter(ImageFilter.GaussianBlur(3)))
 BG=BG.point([min(255,round(255*(i/255)**.95)) for i in range(256)]*3)
 # --- かんじい（k座標：横1000）
 K=Image.open(R+'character-v2/kanjii_v2_cut.png').convert('RGBA');K=K.crop(K.getbbox());q=1.533
@@ -52,38 +52,42 @@ HL=Image.new('RGBA',C.size,(0,0,0,0));HL.alpha_composite(HA1,tuple(int(v) for v 
 Z=.5
 def dn(im): return im.resize((int(im.width*Z/S),int(im.height*Z/S)),Image.LANCZOS)
 B_,H_=dn(C),dn(HL);PW_=int(PWk*Z);P_=pk.resize((PW_*2,int(pk.height*PW_*2/pk.width)),Image.LANCZOS)
-BX,BY=540-int((545+OX)*Z),1050-int(OY*Z)
+BX,BY=540-int((545+OX)*Z),1090-int(OY*Z)
 def scene(s=1.0,dy=0,rot=0):
     o=BG.copy();o.paste(B_,(BX,BY+int(dy)),B_)
     p=P_.resize((int(PW_*s),int(P_.height*PW_*s/P_.width)),Image.LANCZOS).rotate(rot,Image.BICUBIC,expand=True)
-    x=540-p.width//2;y=1050+int(dy)+4-p.height
+    x=540-p.width//2;y=1090+int(dy)+4-p.height
     sd=p.split()[3].point(lambda v:v*70//255).filter(ImageFilter.GaussianBlur(9));o.paste((70,60,60),(x+7,y+9),sd)
     o.paste(p,(x,y),p);o.paste(H_,(BX,BY+int(dy)),H_);return o
 exec(s[s.index('FX=lambda'):s.index('cx,top=')]);exec(s[s.index('def L(f)'):s.index('def l1')])
-def l1(d):
-    for i,(t,z) in enumerate([('Tourists',104),('LOVE this!',142)]):
-        f=FX(z);w=d.textlength(t,font=f)+66;y=[205,358][i];hh=[64,86][i];d.rounded_rectangle((540-w/2,y-hh,540+w/2,y+hh),26,fill=Y,outline=D,width=6);d.text((540,y),t,font=f,fill=D,anchor='mm')
+def tag(d,t,f,y,hh): 
+    w=d.textlength(t,font=f)+60;d.rounded_rectangle((540-w/2,y-hh,540+w/2,y+hh),20,fill=Y,outline=D,width=5);d.text((540,y),t,font=f,fill=D,anchor='mm')
+def l1(d): tag(d,'Tourists',FX(94),312,58);tag(d,'LOVE this!',FX(140),460,82)
 def l2(n):
     def f(d):
-        tx(d,215,'Say it in',FX(100));tx(d,345,'JAPANESE!',FX(140),(205,30,30))
-        d.ellipse((770,560,1010,800),fill=N,outline='white',width=12);d.text((890,680),str(n),font=FX(165),fill='white',anchor='mm')
+        tag(d,'Tourists LOVE this!',FX(54),290,38);tx(d,395,'Say it in',FX(76));tx(d,500,'JAPANESE!',FX(120),(205,30,30))
+        d.ellipse((775,615,1005,845),fill=N,outline='white',width=12);d.text((890,730),str(n),font=FX(160),fill='white',anchor='mm')
     return f
 def l3(d):
-    tx(d,220,'たまごサンド',J(168));tx(d,360,'tamago sando',FX(88),N)
-    d.rounded_rectangle((110,425,970,515),45,fill='white');d.text((540,470),'tamago = egg  /  sando = sandwich',font=FX(43),fill=D,anchor='mm')
-def l4(d): tx(d,250,'Did you know it?',FX(100));tx(d,380,'Follow for 1 word a day!',FX(64),N)
-LS=[(0,1.1,L(l1)),(1.1,2.1,L(l2(3))),(2.1,3.1,L(l2(2))),(3.1,4.1,L(l2(1))),(4.1,7.0,L(l3)),(7.0,8.3,L(l4))]
+    tx(d,335,'たまごサンド',J(164));tx(d,465,'tamago sando',FX(80),N)
+    d.rounded_rectangle((120,522,960,596),37,fill='white');d.text((540,558),'tamago = egg  /  sando = sandwich',font=FX(41),fill=D,anchor='mm')
+def l4(d): tag(d,'Tourists LOVE this!',FX(54),290,38);tx(d,400,"Didn't get it?",FX(86));tx(d,510,'Watch it again!',FX(98),(205,30,30))
+LS=[(0,1.1,L(l1)),(1.1,2.1,L(l2(3))),(2.1,3.1,L(l2(2))),(3.1,4.1,L(l2(1))),(4.1,6.6,L(l3)),(6.6,9,L(l4))]
 exec(s[s.index('def paste'):s.index('def frame')])
-def frame(t):
+def frame0(t):
     pop=lambda a,amp,tau=.09: amp*math.exp(-a/tau)*math.cos(a*22) if 0<=a<.6 else 0
     j=lambda a:-38*abs(math.sin(a*math.pi/.45))*math.exp(-a*1.1) if a>=0 else 0  # わーい！のジャンプ
     dy=j(t) if t<4.1 else j(t-4.1);o=scene(1+pop(t-4.1,.08),dy,2.2*math.sin(t*5))
     for a,b,l in LS:
         if a<=t<b: paste(o,l,1+pop(t-a,.0 if a==0 else .14,.07))
     return o
+END=8.4
+def frame(t):
+    f=frame0(t);x=min(1,max(0,(t-(END-.4))/.3))  # 最後の0.4秒で最初の画面へ戻る
+    return Image.blend(f,frame0(0),x) if x>0 else f
 if __name__=='__main__':
-    sh=Image.new('RGB',(2160,960));[sh.paste(frame(t).resize((540,960),Image.LANCZOS),(i*540,0)) for i,t in enumerate([.0,1.7,5.5,7.6])];sh.save('waai_sheet.png');frame(.0).save('waai_1.png')
+    sh=Image.new('RGB',(2160,960));[sh.paste(frame(t).resize((540,960),Image.LANCZOS),(i*540,0)) for i,t in enumerate([.0,1.7,5.5,7.4])];sh.save('waai_sheet.png');frame(.0).save('waai_1.png')
     if len(sys.argv)>1:
-        p=subprocess.Popen('ffmpeg -v error -y -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r 30 -i - -t 8.3 -i /home/claude/sns-images/scripts/bgm/bgm_kanjii.wav -filter:a volume=0.5,afade=t=out:st=7.9:d=0.4 -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p -c:a aac -shortest -movflags +faststart tamagosando_tameshi.mp4'.split(),stdin=subprocess.PIPE)
-        for i in range(249): p.stdin.write(frame(i/30).tobytes())
+        p=subprocess.Popen('ffmpeg -v error -y -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r 30 -i - -t 8.4 -i /home/claude/sns-images/scripts/bgm/bgm_kanjii.wav -filter:a volume=0.5,afade=t=out:st=8.1:d=0.3 -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p -c:a aac -shortest -movflags +faststart tamagosando_tameshi.mp4'.split(),stdin=subprocess.PIPE)
+        for i in range(252): p.stdin.write(frame(i/30).tobytes())
         p.stdin.close();p.wait()
