@@ -7,7 +7,7 @@ Today's word: みえる (mieru)
 A) is tall B) can see C) is far
 
 📸 Real photo of Shibuya, December 2026.
-Want to know where you can see this view? Tell us in the comments! 💬
+Want to know where this is? Tell us in the comments! 💬
 
 Voice: VOICEVOX:春日部つむぎ
 #learnjapanese
