@@ -1,6 +1,7 @@
 # 13秒の通し：冒頭＝動く絵(m1,m2)に文字、4択は仮、答え・例文・終わりは絵の切りかえ
 import os,shutil,subprocess,re
-import numpy as np
+import numpy as np,cv2
+import kaku
 from PIL import Image
 from playwright.sync_api import sync_playwright
 D=os.getcwd();S=D+"/../sns-images/scripts/"
@@ -13,16 +14,21 @@ TL={"1231":("M330 686 L420 686 L445 985 Z",328),"0103":("M480 686 L570 686 L565 
 C={"1231":dict(badge="中3の英単語",l1="書くときだけ、",s1=116,sy=["ウェド","・ネス","・デイ"],s2=96,en=["Wed","nes","day"],ts=[0,.45,1.0],react=1.62,clip="m1.mp4",still="c1.jpg",bg="h1.jpg",a1="夜中の0時は、",ay="ミド・ニグ・ヒト！",as2=96,yo="ミッドナイト！",yb=(640,1190,410),q2="今夜の0時は？",g="street.jpg",gd="linear-gradient(#0a1240cc,#0a124080)",cards=["tonight","midnight","minute","mountain"],a=1,ex=["We","stayed","up","until","midnight."],exja="ぼくたちは真夜中まで起きていた。",e1="ミドニグヒトで、",bgm="bgm_tangoro.wav"),
 "0103":dict(badge="中2の英単語",l1="口が勝手に、",s1=122,sy=["フリ","・エンド"],s2=124,en=["fri","end"],ts=[0,.5],react=1.0,clip="m2f.mp4",still="c2.jpg",bg="h2.jpg",a1="約束は、",ay="プロ・ミセ！",as2=124,yo="プロミス！",yb=(40,960,350),q2="今年の約束は？",g="jinja.jpg",gd="linear-gradient(#ffffff20,#ffffff00)",cards=["surprise","practice","promise","present"],a=2,ex=["I","always","keep","my","promises."],exja="ぼくはいつも約束を守ります。",e1="プロミセで、",bgm="bgm_tangoro_02.wav")}
 pop=lambda u:0 if u<0 else u/.12*1.12 if u<.12 else 1.12-(u-.12)/.08*.12 if u<.2 else 1
-H,Q1,Q2,AN,EX=2.3,5.7,6.25,8.75,11.2;T=13.3
+H=2.75;Q1,Q2,AN,EX=H+3.4,H+3.95,H+6.35,H+8.75;T=H+10.75
+CUT={'1231':1.72,'0103':1.58};SRC={'1231':(2.12,.9),'0103':(1.15,1.6)} # 反応カットの始まり、もとの動画の何秒から・何倍
 def bd(c): return f"<div class=b>{c['badge']}</div>"
 def tx(x,y,s,cl="",k=1): return f"<div class='t {cl}' style='top:{y}px;font-size:{s}px;transform:scale({k})'>{x}</div>"
 def bub(x,y,w,h,s,t,k,fs=1): return f"<div class=q style='left:{x}px;top:{y}px;width:{w}px;height:{h}px;font-size:{s}px;border-radius:48px;text-align:center;line-height:1.3;transform:scale({k})'><span>{t}</span></div>"
 def scene(key,c,t):
     if t<H: # 透明（下に動画）
-        n=sum(t>=x for x in c["ts"]);h=f"<div class=dk style='background:{G[key]}'></div>"+bd(c)+tx(c["l1"],378,c["s1"])
-        h+=say("".join(c["sy"]),c["s2"],*TL[key])
-        if key=="1231": h+=f"<img class=bg src=ch{n}.png>"+(bub(470,1300,180,110,58,"え？",pop(t-c["react"])) if t>=c["react"] else "")
-        else: h+="<div class=e style='left:40px;top:800px;width:400px;transform:rotate(-4deg)'><b style='font-size:92px'>"+"".join(f"<span style='color:{'#d8382f' if j<n else '#2b2b3a'}'>{x}</span>" for j,x in enumerate(c["en"]))+"</b></div>"+(bub(60,985,230,110,58,"えっ？",pop(t-c["react"])) if t>=c["react"] else "")
+        kt=kaku.T1 if key=="1231" else kaku.T3;cu=CUT[key]
+        sp="".join(f"<span style='display:inline-block;{'color:#ffe600' if t>=x[0] else 'color:#fff'};transform:scale({1+.16*max(0,1-abs(t-x[0]-.12)/.12) if t>=x[0] else 1})'>{y}</span>" for y,x in zip(c["sy"],kt))
+        tl=("M210 686 L300 686 L205 1050 Z",208) if key=="1231" else ("M800 686 L890 686 L1000 800 Z",798)
+        h=f"<div class=dk style='background:{G[key]}'></div>"+bd(c)+tx(c["l1"],378,c["s1"])+say(sp,c["s2"],*(tl if t<cu else TL[key]))
+        if t>=cu:
+            u=t-cu
+            if key=="1231": h+="<img class=bg src=ch3.png>"+(bub(470,1300,180,110,58,"え？",pop(u-.08)) if u>.08 else "")
+            else: h+="<div class=e style='left:40px;top:800px;width:400px;transform:rotate(-4deg)'><b style='font-size:92px'>friend</b></div>"+(bub(60,985,230,110,58,"えっ？",pop(u-.12)) if u>.12 else "")
         return h
     if t<Q2:
         u=t-H;n=max(1,min(3,int(np.ceil(3-(u-.4)))));ok=t>=Q1
@@ -56,12 +62,15 @@ with sync_playwright() as pw:
         Image.open("bd.png").crop((0,0,900,300)).transform((1080,1920),Image.PERSPECTIVE,co,Image.BICUBIC).save(f"ch{n}.png")
     for key,c in C.items():
         O=f"r{key}";shutil.rmtree(O,ignore_errors=True);os.makedirs(O);shutil.rmtree("vf",ignore_errors=True);os.makedirs("vf")
-        subprocess.run(["ffmpeg","-v","error","-i",c["clip"],"-vf","setpts=PTS/1.3,fps=30,scale=1080:-2","vf/%04d.png"],check=True);vf=sorted(os.listdir("vf"))
+        subprocess.run(["ffmpeg","-v","error","-i",c["clip"],"-vf",f"trim=start={SRC[key][0]},setpts=(PTS-STARTPTS)/{SRC[key][1]},fps=30,scale=1080:-2","vf/%04d.png"],check=True);vf=sorted(os.listdir("vf"))
         still=Image.open(c["still"]).convert("RGB");cache={}
         for i in range(round(T*30)):
             t=i/30;h=scene(key,c,t)
             if h not in cache: shot(h,"s.png",t<H);cache.clear();cache[h]=Image.open("s.png").convert("RGBA").copy()
-            if t<H: im=still.copy();im.paste(Image.open("vf/"+vf[min(i,len(vf)-1)]).convert("RGB"),(0,165));im=im.convert("RGBA");im.alpha_composite(cache[h])
+            if t<H:
+                if t<CUT[key]: im=Image.fromarray(cv2.cvtColor((kaku.koku if key=="1231" else kaku.kami)(t),cv2.COLOR_BGR2RGB))
+                else: im=still.copy();im.paste(Image.open("vf/"+vf[min(int(round((t-CUT[key])*30)),len(vf)-1)]).convert("RGB"),(0,165))
+                im=im.convert("RGBA");im.alpha_composite(cache[h])
             else: im=cache[h]
             im.convert("RGB").save(f"{O}/{i:04d}.jpg",quality=93)
         N=round(T*30)
@@ -71,5 +80,5 @@ with sync_playwright() as pw:
     b.close()
 W=Image.new("RGB",(8*250,890),"white")
 for r,key in enumerate(C):
-    for i,t in enumerate((0,1.1,2.1,3.5,5.9,8.2,10.5,12.3)): W.paste(Image.open(f"r{key}/{int(t*30):04d}.jpg").resize((248,441)),(i*250,r*445))
+    for i,t in enumerate((0,.4,.9,1.5,1.9,2.6,7.8,13.3)): W.paste(Image.open(f"r{key}/{int(t*30):04d}.jpg").resize((248,441)),(i*250,r*445))
 W.save("mv.png")
