@@ -11,3 +11,12 @@ YouTube検索（ショート・この1か月）の題名と再生数だけ。動
 チャンネルの登録者は8.77万人なので、型だけの力とは言い切れない。
 
 当てはめ（ハチ公編）：「POV: your first photo with Hachiko / THIS GUY won’t move」→ 待つ＝まつ、につなぐ。
+
+## 追加（同じ日。写真に写りこむ・列・してはいけない）
+題名・再生数・説明文だけ。動画は再生できず、画と話の流れは未確認。
+- 弱い：写りこみ（photobomb）の題 多くが0〜1700回。→ v13の「THIS GUY won't move」は弱い型だった
+- 弱い：列の決まりを説明する題（How to Line Up / Train Queue Etiquette など） 4〜69回
+- 強い：「NEVER do this at a restaurant in Japan」80K・1日、「Don't Sit Down Yet at a Restaurant in Japan」22K・10時間
+- 強い：Japan Logic「POV: your first shrine in Japan, and you drank from the ladle」130万回・4週、いいね約1.4万、48秒。説明文の順番は、あなたのやらかし → 本当は何か → 正しいやり方
+- 見立て：やらかすのは、ほかの人ではなく「あなた」
+- 列：ハチ公の写真待ちは、昼や週末で5〜15分、口コミで15〜20分。朝9時前は短い。割りこみの動画への批判も（2026年4月）
