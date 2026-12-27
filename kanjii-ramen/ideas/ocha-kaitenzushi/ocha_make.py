@@ -9,7 +9,7 @@ LG=lambda s:ImageFont.truetype(FD+'luckiest-guy.ttf',s)
 P=lambda s:ImageFont.truetype('/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf',s)
 J=lambda s,b='Black':ImageFont.truetype(f'/usr/share/fonts/opentype/noto/NotoSansCJK-{b}.ttc',s)
 N=(18,38,84);Y=(255,214,40);RD=(214,38,34);BK=(24,20,28);W=(255,255,255)
-RV,S1,S2,S3,OC,EN=2.4,4.5,6.2,7.95,9.3,11.7;END=14.6 if IG else 13.75
+RV,S1,S2,S3,OC,EN=2.4,4.5,6.2,7.95,9.3,11.95;END=14.85 if IG else 13.95
 def cuts(fn):
     b=cv2.imread(H+fn);bi=b.astype(np.int16)
     fg=((bi[:,:,0]-np.maximum(bi[:,:,1],bi[:,:,2]))<70).astype(np.uint8)*255
@@ -46,7 +46,7 @@ HK1=label('WAIT... IS THIS',fit('WAIT... IS THIS',860,170),W,15,BK);HK2=label('A
 OCHA=label('お茶',J(170),N,14,W);NOPE=label("NOPE! IT'S FOR",fit("NOPE! IT'S FOR",860,150),W,14,BK);OC2=label('お茶',J(270),RD,18,W);TEA=label('ocha = tea',P(84),N,12,W)
 HOT=Image.new('RGBA',(560,96));_d=ImageDraw.Draw(HOT);_d.rounded_rectangle((3,3,556,92),44,fill=RD,outline='white',width=6);_d.text((280,47),"Careful, it's HOT!",font=P(50),fill='white',anchor='mm')
 ST={1:label('ADD TEA POWDER',fit('ADD TEA POWDER',880,150),Y,14,BK),2:label('PUSH THE CUP!',fit('PUSH THE CUP!',880,150),Y,14,BK),3:label('ENJOY!',LG(165),Y,14,BK)}
-AH=label('AHH...',LG(190),W,16,BK);IR=label('INSTANT RAMEN!',fit('INSTANT RAMEN!',900,170),Y,16,BK)
+AH=label('AHH...',LG(190),W,16,BK);IR=label('BEST BATH EVER!',fit('BEST BATH EVER!',900,170),Y,16,BK)
 def kar(im,parts,t0,t,en=None):  # parts: 文字, ふりがな, 声の始まり（秒）
     d=ImageDraw.Draw(im);f=J(96);rf=J(38,'Bold');W_=sum(d.textlength(c,font=f) for c,_,_ in parts);x=540-W_/2
     d.rounded_rectangle((540-W_/2-44,612,540+W_/2+44,812),34,fill='white',outline=N,width=6)
@@ -79,7 +79,7 @@ def frame0(t):
     elif t<OC:
         u=t-S3;im=cam(B['s3']);num(im,3,u);cen(im,ST[3],540,500);kar(im,A3,V3,t);put(im,g3,170,1860-hop(u-.1));put(im,k3,540,1880-hop(u));put(im,r3,905,1865-hop(u-.2))
     else:
-        u=t-OC;v=t-(OC+1.25);sh=22*math.exp(-v/.16)*math.sin(v*62) if 0<=v else 0;im=cam(B['o'],1,sh)
+        u=t-OC;v=t-(OC+1.1);sh=22*math.exp(-v/.16)*math.sin(v*62) if 0<=v else 0;im=cam(B['o'],1,sh)
         put(im,ko,605+sh,1715-520*(1-ease(u/.28))*0-(1-ease(u/.28))*300)
         put(im,go,170,1850-hop(u-.3,14));put(im,ro,925,1860-hop(u-.4,14))
         if t<EN:
@@ -102,7 +102,7 @@ if __name__=='__main__':
     en=seg('save_kanjii.wav',[(.72,1.5,.08),(1.88,3.5,0)],1.1) if IG else seg('again_kanjii.wav',[(0,.69,.1),(1.2,2.05,0)])
     V=[(.05,seg('q.wav',[(.4,1.16,.1),(1.97,2.84,.02),(3.04,3.92,0)],1.15)),(RV+.05,seg('a.wav',[(.47,.85,.06),(1.25,2.0,0)])),(RV+1.3,seg('ocha_ja.mp3',[(o,.565+o,0)])),
        (V1,seg('ocha_ja.mp3',[(1.565+o,2.696+o,0)])),(V2,seg('ocha_ja.mp3',[(3.696+o,4.699+o,0)])),(V3,seg('ocha_ja.mp3',[(5.699+o,6.637+o,0)])),
-       (OC+.15,seg('ochi.wav',[(.42,1.33,0)])),(OC+1.25,seg('ochi.wav',[(1.79,2.94,0)])),(EN+.05,en)]
+       (OC+.12,seg('ochi_bath.wav',[(.45,1.42,0)])),(OC+1.1,seg('ochi_bath.wav',[(2.1,3.82,0)],1.12)),(EN+.05,en)]
     mix=np.zeros(int(END*SR)+SR,np.float32);last=0
     for t,x in V: print(round(t,2),round(t+len(x)/SR,2),'重なり!' if t<last-.03 else '');i=int(t*SR);mix[i:i+len(x)]+=x;last=t+len(x)/SR
     assert last<END-.03
