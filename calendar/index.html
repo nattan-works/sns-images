@@ -102,7 +102,9 @@ const st=p=>p.status==='done'&&p.date<iso(new Date)?'公開ずみ':(S[p.status]|
 // 同じ言葉で始める投稿は、1つの「やること」にまとめる。始める日を過ぎたものは、今日に出す
 function works(){const t=iso(new Date),m=new Map();
  for(const p of items.filter(p=>act(p)&&hit(p)).sort((a,b)=>a.date.localeCompare(b.date))){const k=isDo(p)?p.id:(told(p)?'ask:':'')+said(p),s=told(p)?t:p.start||p.due||p.date;if(!m.has(k))m.set(k,{l:[],s});const g=m.get(k);g.l.push(p);if(s<g.s)g.s=s}
- return[...m.values()].map(g=>({...g,day:g.s<t?t:g.s})).sort((a,b)=>a.day.localeCompare(b.day)||dueOf(a).localeCompare(dueOf(b)))}
+ return[...m.values()].map(g=>({...g,day:g.s<t?t:g.s})).sort((a,b)=>a.day.localeCompare(b.day)||turn(a)-turn(b)||dueOf(a).localeCompare(dueOf(b)))}
+// やる順番：①急ぎ（予約の期日がその日まで、時間の締切がある） ②「今日はここまで」で持ちこした続き ③その日の新しい予定
+const urgent=g=>!g.l.every(told)&&g.l.some(p=>open(p)&&(isDo(p)?!!p.time:!!p.due&&p.due<=g.day)),carried=g=>g.l.some(p=>open(p)&&!told(p)&&Array.isArray(p.did)&&p.did.some(d=>d<g.day)),turn=g=>urgent(g)?0:carried(g)?1:2;
 const dueOf=g=>g.l.map(p=>p.due||p.date).sort()[0],hit=p=>!fil||(fil==='app')===APP.includes(acc(p));
 const sd=s=>{const d=D(s);return`${d.getMonth()+1}/${d.getDate()}`},days=l=>[...new Set(l.map(p=>sd(p.date)))].join('・');
 const name=g=>{const l=g.l;if(l.length===1&&!/これから/.test(l[0].title))return l[0].title;const n=l.filter(p=>!/英語版$/.test(p.title));return n.length&&!n.some(p=>/これから/.test(p.title))?n.map(p=>p.title.replace(/（.*?）/g,'')).join('・'):days(l)+'の分'};
@@ -122,7 +124,7 @@ const isCut=l=>l.some(p=>open(p)&&!told(p)&&(p.start||p.due||p.date)<=iso(new Da
 const cutBox=l=>{if(!isCut(l))return'';const t=iso(new Date),late=l.some(p=>!isDo(p)&&p.due&&p.due<=t);return`<button id="cut" class="big" style="width:100%">今日はここまで</button><p class="sm" style="margin-top:6px">途中でも大丈夫。今日の分は「✓」になり、続きは明日の札に移ります。${late?'<b>予約の期日は今日までです。</b>':''}</p>`};
 async function cut(l){const t=iso(new Date),n=iso(plus(new Date,1)),K=['start','date','due','did','startedAt'],w=l.filter(p=>open(p)&&!told(p)&&(p.start||p.due||p.date)<=t),old=w.map(p=>[p,Object.fromEntries((isDo(p)?K:['start','did','startedAt']).map(k=>[k,p[k]??(k==='did'?[]:'')]))]);
  try{for(const p of w){const ch={start:n,startedAt:'',did:[...new Set([...(p.did||[]),t])],...(isDo(p)?{date:n,due:n}:{})};await db.doc('posts/'+p.id).update(ch);Object.assign(p,ch)}$('dlg').close();draw();toast('おつかれさまでした。続きは明日です',()=>old.forEach(([p,o])=>db.doc('posts/'+p.id).update(o).catch(fail)))}catch{fail()}}
-const card=(g,c,x='')=>`<button class="${c} a-${acc(g.l[0])}" data-ids="${esc(g.l.map(p=>p.id).join(' '))}"><span>${N[acc(g.l[0])]||A[acc(g.l[0])][0]}</span><b>${esc(name(g))}</b>${c==='n'?`<em>${PC[phase(g.l)]}</em>`:c==='p'&&phase(g.l)==='mid'?`<span>途中</span>${nx(g.l[0])?`<span>続き：${esc(nx(g.l[0]))}</span>`:''}`:''}${x||(verb(g,c)?`<span>${esc(verb(g,c))}</span>`:'')}</button>`;
+const card=(g,c,x='')=>`<button class="${c} a-${acc(g.l[0])}" data-ids="${esc(g.l.map(p=>p.id).join(' '))}"><span>${N[acc(g.l[0])]||A[acc(g.l[0])][0]}</span><b>${esc(name(g))}</b>${c==='n'?`<em>${urgent(g)?'急ぎ・':''}${phase(g.l)==='mid'&&carried(g)?'続き':PC[phase(g.l)]}</em>`:c==='p'&&phase(g.l)==='mid'?`<span>途中</span>${nx(g.l[0])?`<span>続き：${esc(nx(g.l[0]))}</span>`:''}`:''}${x||(verb(g,c)?`<span>${esc(verb(g,c))}</span>`:'')}</button>`;
 function draw(){
  const t=iso(new Date),s0=plus(new Date,off*7),end=plus(s0,20),W=works();
  $('span').textContent=`${s0.getMonth()+1}/${s0.getDate()}〜${end.getMonth()+1}/${end.getDate()}`;
