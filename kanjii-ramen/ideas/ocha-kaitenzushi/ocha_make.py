@@ -115,7 +115,7 @@ if __name__=='__main__':
         bgm=R0+'scripts/bgm/'+next(x['曲'] for x in json.load(open(R0+'scripts/bgm/used_kanjii.json')) if x['日']=='2027-01-08')
         b=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-stream_loop','-1','-i',bgm,'-t',str(END),'-ar',str(SR),'-ac','1','-f','f32le','-'],capture_output=True).stdout,np.float32).copy()[:int(END*SR)]
         b*=10**(-33/20)/np.sqrt((b**2).mean());f=int(.25*SR);b[-f:]*=np.linspace(1,0,f);mix[:len(b)]+=b
-    mix=np.clip(mix[:int(END*SR)],-.97,.97);wv='/tmp/ocha_mix.wav';w=wave.open(wv,'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((mix*32767).astype(np.int16).tobytes());w.close()
+    mix=np.clip(mix[:int(END*SR)],-.97,.97);wv=f'/tmp/ocha_mix_{int(IG)}.wav';w=wave.open(wv,'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((mix*32767).astype(np.int16).tobytes());w.close()
     p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r','30','-i','-','-i',wv,'-af','loudnorm=I=-16:TP=-1.5','-ar','44100','-c:v','libx264','-preset','veryfast','-crf','18','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-ac','2','-movflags','+faststart',sys.argv[1]],stdin=subprocess.PIPE)
     for i in range(round(END*30)): p.stdin.write(frame(i/30).tobytes())
     p.stdin.close();p.wait()
