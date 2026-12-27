@@ -25,3 +25,8 @@
 - https://nippon.com/en/features/jg00076
 - https://soranews24.com/2024/09/21/how-to-use-the-self-serve-dispensers-for-green-tea-at-conveyor-bel-sushi-restaurants-in-japan/
 - https://Japan-guide.com/e/e2036_kaitenzushi.html
+
+## お茶のいれ方 3枚（2026-12-27 本人「このかんじいたちで、お茶を入れるときの手順を作ってほしい」）
+- `kanjii_ocha_irekata_1〜3.jpg`、一覧 `kanjii_ocha_irekata_ichiran.jpg`。作り方 `tejun.py`
+- 1 粉茶を入れる（ぐる）→ 2 湯のみでボタンを押してお湯を入れる（かんじい。Careful, it's HOT!）→ 3 いただきます（3人）
+- **お箸でまぜる手順は入れない**（本人「なんでお箸入ってる？」）。`ch3.png` のまん中（お箸を持ったれんげ）は使わない
