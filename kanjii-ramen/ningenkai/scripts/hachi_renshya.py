@@ -2,8 +2,8 @@ import cv2,numpy as np,subprocess,wave,math
 from playwright.sync_api import sync_playwright
 F=30;N=60;base=cv2.imread('s2.png');P=[cv2.imread(f'p{n}.png') for n in range(1,7)]
 cs="-webkit-text-stroke:20px #111;paint-order:stroke fill"
-top=f'''<div style="position:absolute;top:272px;left:65px;right:65px"><span style="display:inline-block;background:#fff;color:#111;font-weight:700;font-size:40px;line-height:1;padding:14px 24px;border-radius:16px;white-space:nowrap">POV: your first photo with Hachiko</span></div>
-<div style="position:absolute;top:350px;left:0;right:0;font-weight:900;font-size:100px;line-height:1.15;white-space:nowrap;color:#fff;{cs}">“<span style="color:#FFD21F">ONE MORE!</span>”</div>'''
+top=f'''<div style="position:absolute;top:272px;left:65px;right:65px"><span style="display:inline-block;background:#fff;color:#111;font-weight:700;font-size:46px;line-height:1;padding:14px 26px;border-radius:16px;white-space:nowrap">POV: your first photo in Japan</span></div>
+<div style="position:absolute;top:356px;left:0;right:0;font-weight:900;font-size:77px;line-height:1.15;white-space:nowrap;color:#fff;{cs}"><span style="color:#FF4B3E">DON’T</span> say <span style="color:#FFD21F">“ONE MORE”</span></div>'''
 def al(img,ov):
     a=ov[:,:,3:]/255.;return (img*(1-a)+ov[:,:,:3]*a).astype(np.uint8)
 with sync_playwright() as p:
