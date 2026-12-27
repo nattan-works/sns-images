@@ -30,3 +30,11 @@
 - `kanjii_ocha_irekata_1〜3.jpg`、一覧 `kanjii_ocha_irekata_ichiran.jpg`。作り方 `tejun.py`
 - 1 粉茶を入れる（ぐる）→ 2 湯のみでボタンを押してお湯を入れる（かんじい。Careful, it's HOT!）→ 3 いただきます（3人）
 - **お箸でまぜる手順は入れない**（本人「なんでお箸入ってる？」）。`ch3.png` のまん中（お箸を持ったれんげ）は使わない
+
+## 1本につなげた見本（2026-12-27 本人「これに日本語つけて パワーワード、おちもね」）
+- `kanjii_ocha_douga.mp4`（13.75秒、曲入り）。作り方 `ocha_make.py`（`ig` をつけると曲なし・Save の版）。一覧 `kanjii_ocha_irekata_ichiran.jpg`
+- 流れ：パワーワード「WAIT... IS THIS A SINK?!」→「NOPE! IT'S FOR お茶」→ 1 粉茶を入れます → 2 お湯を入れます → 3 いただきます（ふりがなつきカラオケ）→ オチ：かんじいが自分の器にお湯「AHH... INSTANT RAMEN!」→ Didn't get it? Watch it again! → 最初に戻る
+- 3択クイズと3・2・1は入れていない（手順の回なので）
+- 冒頭の組み合わせ：まるくて元気（Luckiest Guy）・背景の飾りなし・黄＋黒ふち・ブルブル。曲 `bgm_kanjii_02.wav`
+- 声：英語は れんげ Juno／ぐる Maeve／かんじい Holden。日本語は VOICEVOX:春日部つむぎ（投稿文にクレジットを書く）
+- まだ予約していない。本人のOKのあとに、投稿文とインスタ版を作る
