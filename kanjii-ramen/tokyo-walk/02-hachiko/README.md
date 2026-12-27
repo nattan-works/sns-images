@@ -54,3 +54,5 @@
 - v18：連写 → 振り向いて列「They're ALL waiting.」までの4秒 `hachiko_v18_4byou.mp4`。確認待ち。次は「どうぞ」のクイズ・答え・①②③・オチ（絵はそろっている。声の費用は見積もってから）
 
 - v19（2026-12-27）：4秒の形は本人「これいい感じかな」。冒頭の言葉を「POV: your first photo in Japan / DON'T say "ONE MORE"」に変えた見本 `hachiko_v19_4byou.mp4`。確認待ち
+
+- v20（2026-12-27）：冒頭の言葉「DON'T say "ONE MORE"」は本人OK。最後までつないだ `TokyoWalk_02_hachiko_v20.mp4`（18.4秒）。日本語の声は VOICEVOX:春日部つむぎ（`voice/j1〜j3.wav`）、曲は「おさんぽ」。英語の声はまだ（1つ0.2クレジット、6つで1.2の見込み。本人のOK待ち）。予約は v8 のまま
