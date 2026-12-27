@@ -20,3 +20,5 @@
 - 2026-12-23：YouTube のタイトルを「Find Kanjii at Hachiko! 🐕 Learn Japanese in Shibuya」に変更（本人OK。説明欄・動画・日時はそのまま）
 
 - v10（2026-12-27）：人間界の3人を実物大で入れた版 `TokyoWalk_02_hachiko_v10_jitsubutsu.mp4`。声・曲・文字・長さは v8 のまま。本人の確認待ち、**予約は v8 のまま**
+
+- v11（2026-12-27）：v10は「作りがチープすぎる」で不採用。最初の1枚を描き直した `hachiko_v11_1mai.jpg`。本人の確認待ち。OKのあとで残りの場面と動きを作る
