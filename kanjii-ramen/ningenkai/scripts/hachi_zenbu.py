@@ -18,7 +18,7 @@ H={'q3':quiz(3),'q2':quiz(2),'q1':quiz(1),
 'a':T(270,200,'どうぞ',26,J+';color:#FFD21F')+T(520,84,'= Go ahead!',18),
 'r1':hd(1,'Line up'),
 'r2':hd(2,'Take 2 or 3')+T(1050,104,'ハイ、チーズ！',22,J+';color:#FFD21F')+T(1180,46,'Hai, chiizu! = Say cheese!',13),
-'r3':hd(3,'Let them go next')+T(1050,104,'おさきに '+'<span style="color:#FFD21F">どうぞ</span>',22,J)+T(1180,46,'Osaki ni dōzo = After you!',13),
+'r3':hd(3,'Let them go next')+T(1050,104,'つぎ、'+'<span style="color:#FFD21F">どうぞ！</span>',22,J)+T(1180,46,'Tsugi, dōzo! = You’re next!',13),
 'e1':T(300,128,Y('“ONE MORE!”'),22),
 'e2':T(300,128,Y('“ONE MORE!”'),22)+T(474,50,'...from the BACK of the line',13)+T(590,56,'Didn’t get it? Watch it again!',14)}
 with sync_playwright() as p:
