@@ -89,8 +89,10 @@ const known=()=>{try{return localStorage.getItem(KNOWN)==='1'}catch{return false
 const openBtn=`<a class="b go big" id="openc" href="${HOME}" target="_blank" rel="noopener">Claudeを開く</a>`;
 // ses は、その作業をしているチャットの番号。あれば「続きをやる」で、そのチャットをそのまま開く
 const sesUrl=s=>/^[A-Za-z0-9]{16,40}$/.test(s||'')?'https://claude.ai/cowork/session_'+s:'';
-const sesBtn=p=>`<a class="b go big" id="openc" href="${sesUrl(p.ses)}" target="_blank" rel="noopener">${goOn(p)}</a>`;
-const startBtn=(p,t,c)=>sesUrl(p.ses)?`${sesBtn(p)}<p class="sm" style="margin-top:6px">作業しているチャットが、そのまま開きます。</p><details><summary>チャットが開かないとき</summary><button id="start" style="width:100%">新しいチャットで続きをやる</button></details>`:p.startedAt&&!part(p,'ここまで')?`<div style="margin-top:14px">${openBtn}</div><details><summary>チャットが見つからないとき</summary><button id="start" style="width:100%">続きをやる</button></details>`:`<a class="b go ${c}" id="start" role="button" style="margin-top:14px" href="${HOME}" target="_blank" rel="noopener">${part(p,'ここまで')?goOn(p):t}</a>`;
+// url は、ふだんのチャットのアドレス（分かっているとき）。こちらを先に使う
+const chatUrl=p=>/^https:\/\/claude\.ai\/chat\/[0-9a-f-]{36}$/.test(p.url||'')?p.url:sesUrl(p.ses);
+const sesBtn=p=>`<a class="b go big" id="openc" href="${chatUrl(p)}" target="_blank" rel="noopener">${goOn(p)}</a>`;
+const startBtn=(p,t,c)=>sesUrl(p.ses)?`${sesBtn(p)}<p class="sm" style="margin-top:6px">作業しているチャットが、そのまま開きます。</p><details><summary>チャットが開かないとき</summary><p class="sm">アドレスをコピーして、ブラウザの上のアドレス欄に貼ってください。</p><p class="say">${chatUrl(p)}</p><button id="cpu" style="width:100%;margin-bottom:8px">アドレスをコピーする</button><button id="start" style="width:100%">新しいチャットで続きをやる</button></details>`:p.startedAt&&!part(p,'ここまで')?`<div style="margin-top:14px">${openBtn}</div><details><summary>チャットが見つからないとき</summary><button id="start" style="width:100%">続きをやる</button></details>`:`<a class="b go ${c}" id="start" role="button" style="margin-top:14px" href="${HOME}" target="_blank" rel="noopener">${part(p,'ここまで')?goOn(p):t}</a>`;
 let busy=false,items=[],db=null,fil='',off=0,tt;
 const acc=p=>A[p.acc]?p.acc:'x',open=p=>p.status!=='done';
 // check:'ask' は、Claudeが「できました」と言った印。本人が「できた」を押すと消える
@@ -170,7 +172,7 @@ async function begin(p,b){
   const m=mcp||await window.claude?.use?.('mcp');if(!m)throw{code:'server_not_connected'};
   const t0=Date.now(),res=await m.callTool(SV,'fire_trigger',{trigger_id:isDo(p)?TA:TR,text:`カレンダーから：${say}\n（チャットの名前：${chatName(p)}、予定のID：posts/${p.id}、アカウント：${A[acc(p)][0]}、題：${p.title}、公開：${p.date} ${p.time||''}、予約の期日：${isDo(p)?'なし':p.due||'未定'}、メモ：${p.memo||'なし'}）`});
   const ses=await findSes(m,res,isDo(p)?TA:TR,t0),at=new Date().toISOString(),l=isDo(p)?[p]:items.filter(x=>open(x)&&said(x)===say);learn();
-  for(const x of l){const ch={startedAt:at,check:'',ses:ses||'',...(isDo(x)||x.status==='todo'?{status:'doing'}:{})};Object.assign(x,ch);try{await db.doc('posts/'+x.id).update(ch)}catch{}}
+  for(const x of l){const ch={startedAt:at,check:'',ses:ses||'',url:'',...(isDo(x)||x.status==='todo'?{status:'doing'}:{})};Object.assign(x,ch);try{await db.doc('posts/'+x.id).update(ch)}catch{}}
   const url=sesUrl(ses),d=document.createElement('div');d.style.marginTop='14px';d.innerHTML=url?`<a class="b go big" href="${url}" target="_blank" rel="noopener">始まったチャットを開く</a>`:openBtn;if(b.isConnected)b.replaceWith(d);
   let w=null;if(url)try{w=window.open(url,'_blank')}catch{}
   tell(url?(w?'チャットを開きました。':'始めました。上のボタンで、そのチャットが開きます。')+'出てくるまで1〜3分かかります。':began(p));
@@ -192,6 +194,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button,a')
  else if(t.id==='nofin'){$('warn').hidden=true;document.querySelector('.fin').hidden=false}
  else if(t.id==='unfin'&&cur){try{await db.doc('posts/'+cur.id).update({status:'todo',check:''});cur.status='todo';cur.check='';draw();show(cur.id);toast('まだに戻しました')}catch{fail()}}
  else if(t.id==='start'){e.preventDefault();if(cur&&!busy)begin(cur,t)}
+ else if(t.id==='cpu'){toast(await copy(chatUrl(cur))?'コピーしました':'コピーできませんでした。上のアドレスをなぞってコピーしてください')}
  else if(t.id==='cp'){const y=await copy(said(cur)),o=$('ok');o.hidden=false;o.textContent=y?'コピーしました。Claudeの「新規作成」か、続きのチャットに貼って送ってください。':'コピーできませんでした。上の言葉を長押し（パソコンはなぞって選ぶ）してコピーしてください。'}
  else if(t.id==='add'||t.id==='addo'){const go=t.id==='addo';if(!db)return toast('まだ予定を読みこめていません');const n=iso(new Date),p={acc:go?'kijitsu':'tangoro',title:go?'新しいやること':'新しい予定',date:n,time:'',start:n,due:n,status:'todo',memo:'',...(go?{kind:'do'}:{})},r='p'+Date.now();try{await db.doc('posts/'+r).set(p);if(!items.some(x=>x.id===r))items.push({id:r,...p});items.find(x=>x.id===r).fresh=1;draw();show(r)}catch{fail()}}
  else if(t.id==='del'&&cur){try{await db.doc('posts/'+cur.id).delete();$('dlg').close();toast('消しました',()=>db.doc('posts/'+cur.id).set(clean(cur)).catch(fail))}catch{fail()}}
