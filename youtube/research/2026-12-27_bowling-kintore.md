@@ -30,3 +30,12 @@
 | ×の両はしを黒くぬった | 大丈夫。ただし正式な書き方ではなく、手書きの頃の習慣が広まったという話（ https://bmp2001.jp/motoyama/archives/580 、 https://creators.yahoo.co.jp/mikitakehara/0300070865 ） |
 | 「昭和に投げた人**だけ**、読める記号」 | **直す**。今の機械にも▶◀と出すものがある（ https://www.bowlingnavi.com/bowling-score-calculation-guide ）。「だけ読める」は言い切れない →「黒くぬった」という、していたことに変える |
 | あれから40年以上 | 大丈夫（昭和54年ごろ→2026年） |
+
+## 当時のボウリング場ならではの物（本人の案で追加）
+| 物 | 結果 |
+|---|---|
+| ジュークボックス | 大丈夫。本人の体験＋ボウリング場にも必ず置かれていた、ピークは1970年代、1980年代から激減（CBC https://hicbc.com/magazine/article/?id=news-ronsetsu-post-3555 ）＋寝屋川のボウリング場の思い出（ https://www.neyagawa-np.jp/topic/bowlbaron.html ） |
+| 100円で3曲 | 1つの記事の筆者の記憶だけ。使うなら、もう1つ資料がいる |
+| 手書きの点数 | 大丈夫。ただし今も手書きの所が少し残る（赤羽 https://dailyportalz.jp/kiji/121029158116 ）。「今はない」と言い切らない |
+| 瓶のコーラ | 大丈夫だが、今も自販機が残る所がある。背景に使う |
+| 2〜3時間の順番待ち | 大丈夫だが、昭和40年代のブームの話（CBC https://hicbc.com/magazine/article/?id=news-ronsetsu-post-3538 ）。時間は言わず「順番が来るまで」にする |
