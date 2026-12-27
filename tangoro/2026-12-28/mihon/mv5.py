@@ -11,7 +11,7 @@ def say(txt,ss,tl,cx,k=1): return f"<div style='position:absolute;inset:0;transf
 G={"1231":"linear-gradient(#080c2ad0 0,#080c2a90 32%,#0000 42%)","0103":"linear-gradient(#2a1808b8 0,#2a180870 32%,#0000 42%)"}
 TL={"1231":("M330 686 L420 686 L445 985 Z",328),"0103":("M480 686 L570 686 L565 900 Z",478)}
 C={"1231":dict(badge="中3の英単語",l1="書くときだけ、",s1=116,sy=["ウェド","・ネス","・デイ"],s2=96,en=["Wed","nes","day"],ts=[0,.45,1.0],react=1.62,clip="m1.mp4",still="c1.jpg",bg="h1.jpg",a1="夜中の0時は、",ay="ミド・ニグ・ヒト！",as2=96,yo="ミッドナイト！",yb=(640,1190,410),q2="今夜の0時は？",g="street.jpg",gd="linear-gradient(#0a1240cc,#0a124080)",cards=["tonight","midnight","minute","mountain"],a=1,ex=["We","stayed","up","until","midnight."],exja="ぼくたちは真夜中まで起きていた。",e1="ミドニグヒトで、",bgm="bgm_tangoro.wav"),
-"0103":dict(badge="中2の英単語",l1="口が勝手に、",s1=122,sy=["フリ","・エンド"],s2=124,en=["fri","end"],ts=[0,.5],react=1.0,clip="m2.mp4",still="c2.jpg",bg="h2.jpg",a1="約束は、",ay="プロ・ミセ！",as2=124,yo="プロミス！",yb=(40,960,350),q2="今年の約束は？",g="jinja.jpg",gd="linear-gradient(#ffffff20,#ffffff00)",cards=["surprise","practice","promise","present"],a=2,ex=["I","always","keep","my","promises."],exja="ぼくはいつも約束を守ります。",e1="プロミセで、",bgm="bgm_tangoro_02.wav")}
+"0103":dict(badge="中2の英単語",l1="口が勝手に、",s1=122,sy=["フリ","・エンド"],s2=124,en=["fri","end"],ts=[0,.5],react=1.0,clip="m2f.mp4",still="c2.jpg",bg="h2.jpg",a1="約束は、",ay="プロ・ミセ！",as2=124,yo="プロミス！",yb=(40,960,350),q2="今年の約束は？",g="jinja.jpg",gd="linear-gradient(#ffffff20,#ffffff00)",cards=["surprise","practice","promise","present"],a=2,ex=["I","always","keep","my","promises."],exja="ぼくはいつも約束を守ります。",e1="プロミセで、",bgm="bgm_tangoro_02.wav")}
 pop=lambda u:0 if u<0 else u/.12*1.12 if u<.12 else 1.12-(u-.12)/.08*.12 if u<.2 else 1
 H,Q1,Q2,AN,EX=2.3,5.7,6.25,8.75,11.2;T=13.3
 def bd(c): return f"<div class=b>{c['badge']}</div>"
@@ -21,7 +21,7 @@ def scene(key,c,t):
     if t<H: # 透明（下に動画）
         n=sum(t>=x for x in c["ts"]);h=f"<div class=dk style='background:{G[key]}'></div>"+bd(c)+tx(c["l1"],378,c["s1"])
         h+=say("".join(c["sy"]),c["s2"],*TL[key])
-        if key=="1231": h+=f"<img class=bg src=ch{n}.png>"+(bub(400,1200,190,110,58,"え？",pop(t-c["react"])) if t>=c["react"] else "")
+        if key=="1231": h+=f"<img class=bg src=ch{n}.png>"+(bub(470,1300,180,110,58,"え？",pop(t-c["react"])) if t>=c["react"] else "")
         else: h+="<div class=e style='left:40px;top:800px;width:400px;transform:rotate(-4deg)'><b style='font-size:92px'>"+"".join(f"<span style='color:{'#d8382f' if j<n else '#2b2b3a'}'>{x}</span>" for j,x in enumerate(c["en"]))+"</b></div>"+(bub(60,985,230,110,58,"えっ？",pop(t-c["react"])) if t>=c["react"] else "")
         return h
     if t<Q2:
@@ -45,7 +45,7 @@ def scene(key,c,t):
 def doc(h,clear): return f"<!doctype html><meta charset=utf-8><style>{CSS}{'html,body{background:transparent!important}' if clear else ''}</style>{h}"
 with sync_playwright() as pw:
     b=pw.chromium.launch();g=b.new_page(viewport=dict(width=1080,height=1920))
-    k=1080/768;q=[(x*k,y*k+165) for x,y in [(392,610),(696,585),(682,708),(380,720)]];A=[];B=[]
+    k=1080/768;q=[(x*k,y*k+165) for x,y in [(386,612),(682,588),(668,708),(374,721)]];A=[];B=[]
     for (x,y),(u,v) in zip(q,[(0,0),(900,0),(900,300),(0,300)]): A+=[[x,y,1,0,0,0,-u*x,-u*y],[0,0,0,x,y,1,-v*x,-v*y]];B+=[u,v]
     co=np.linalg.solve(np.array(A,float),np.array(B,float))
     def shot(h,p,clear=False,first=[0]):
