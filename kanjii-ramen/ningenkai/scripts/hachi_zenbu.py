@@ -1,6 +1,6 @@
 import cv2,numpy as np,subprocess,wave,math,sys
 from playwright.sync_api import sync_playwright
-F=30;WH=(1080,1920);Q0,A0,R0,E0,END=4.4,7.8,10.5,18.75,21.1
+F=30;WH=(1080,1920);Q0,A0,R0,E0,END=4.4,7.8,10.5,18.75,21.0
 c=cv2.VideoCapture('four.mp4');op=[]
 while True:
     k,f=c.read()
@@ -19,8 +19,8 @@ H={'q3':quiz(3),'q2':quiz(2),'q1':quiz(1),
 'r1':hd(1,'Line up'),
 'r2':hd(2,'Take 2 or 3')+T(1050,104,'ハイ、チーズ！',22,J+';color:#FFD21F')+T(1180,46,'Hai, chiizu! = Say cheese!',13),
 'r3':hd(3,'Let them go next')+T(1050,104,'つぎ、'+'<span style="color:#FFD21F">どうぞ！</span>',22,J)+T(1180,46,'Tsugi, dōzo! = You’re next!',13),
-'e1':T(300,128,Y('“ONE MORE!”'),22),
-'e2':T(300,128,Y('“ONE MORE!”'),22)+T(474,50,'...from the BACK of the line',13)+T(590,56,'Didn’t get it? Watch it again!',14)}
+'e1':T(300,84,'Back in line!',18)+T(440,56,'Didn’t get it? Watch it again!',14),
+'e2':T(356,77,'<span style="visibility:hidden;-webkit-text-stroke:0">DON’T say </span>'+Y('“ONE MORE”'),18).replace('-webkit-text-stroke:18px','-webkit-text-stroke:20px')}
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome');v=b.new_page(viewport={'width':1080,'height':1920});O={}
     for k,h in H.items():
@@ -60,7 +60,13 @@ def draw(t):
             if w<3.05: f=put(f,s0,540,765,0,1+.02*w)
             return al(f,'r2')
         return al(put(f,p3,540,755,2,pop((s-5.45)/.25)),'r3')
-    s=t-E0;f=cover(bulge(LC,747,1737,215,.2*abs(math.sin(t*6))),1.0+.02*s,.55,1);return al(f,'e1' if s<1.0 else 'e2',pop(s/.25) if s<1 else 1.)
+    s=t-E0;I=bulge(LC,747,1737,215,.2*abs(math.sin(t*6)));u=min(1,max(0,(s-1.2)/.75));u=u*u*(3-2*u)
+    z0=max(1080/1190,1920/2160);x0=-(1190*z0-1080)*.55;y0=-(2160*z0-1920);z1=1.065;x1=538-682*z1;y1=1075-1322*z1
+    z=z0+(z1-z0)*u;f=cv2.warpAffine(I,np.float32([[z,0,x0+(x1-x0)*u],[0,z,y0+(y1-y0)*u]]),WH,flags=cv2.INTER_AREA,borderMode=cv2.BORDER_REPLICATE)
+    if s<1.25: return al(f,'e1',pop(s/.25))
+    f=al(f,'e2');k=(t-(END-5/F))*F   # 最後の5コマで、最初のコマにとけこむ
+    if k>-.01: w=[.18,.42,.66,.86,.96][min(4,int(k+.01))];f=cv2.addWeighted(f,1-w,op[0],w,0)
+    return f
 if len(sys.argv)>1:
     L=[]
     for t in map(float,sys.argv[1:]): L.append(cv2.resize(draw(t),(480,853),interpolation=cv2.INTER_AREA))
@@ -70,7 +76,7 @@ def rd(f):
     subprocess.run(f'ffmpeg -y -loglevel error -i {f} -ar {sr} -ac 1 _.wav',shell=True);w=wave.open('_.wav');return np.frombuffer(w.readframes(w.getnframes()),'<i2').astype(np.float32)/32768
 def add(x,t,g=1.): i=int(t*sr);x=x[:max(0,N-i)];M[i:i+len(x)]+=x*g
 bg=rd('/home/claude/sns-images/scripts/bgm/bgm_kanjii_03.wav');g=.17;fo=np.ones(int(1.62*sr));fo[-400:]=np.linspace(1,0,400)
-add(bg[:len(fo)]*fo,0,g*.25);L=int((END-Q0)*sr);x=np.tile(bg,2)[:L].copy();x[-2000:]*=np.linspace(1,0,2000)
+add(bg[:len(fo)]*fo,0,g*.25);L=int((END-Q0)*sr);x=np.tile(bg,2)[:L].copy();x[-900:]*=np.linspace(1,0,900)
 duck=np.ones(L)
 def cut(n,*p,gap=.1):
     x=rd(f'en{n}.wav');o=[]
@@ -80,7 +86,7 @@ def cut(n,*p,gap=.1):
 def jv(f): x=rd(f);return x/np.sqrt(np.mean(x[abs(x)>.01]**2))*.13
 V=[(cut(1,(.37,1.02),(1.58,2.28),gap=.03),.0),(cut(2,(.44,1.04),(1.62,3.02),gap=.12),2.25),(cut(3,(.38,.8),(1.18,1.82),gap=.08),Q0+.02),(jv('j1.wav'),Q0+1.3),
 (jv('j1.wav'),A0+.12),(cut(4,(.44,1.15),(2.05,2.9)),A0+.95),
-(cut(5,(.45,.92),(1.23,1.8)),R0+.1),(cut(5,(2.4,3.97)),R0+1.72),(jv('j2.wav'),R0+3.25),(cut(5,(5.48,6.55)),R0+5.5),(jv('j3.wav'),R0+6.5),(cut(6,(1.13,1.98)),E0+.05)]
+(cut(5,(.45,.92),(1.23,1.8)),R0+.1),(cut(5,(2.4,3.97)),R0+1.72),(jv('j2.wav'),R0+3.25),(cut(5,(5.48,6.55)),R0+5.5),(jv('j3.wav'),R0+6.5),(cut(6,(1.13,1.98)),END-.87)]
 for vx,t in V: print(round(t,2),"-",round(t+len(vx)/sr,2))
 for vx,t in V:
     if t<Q0-.1: continue
@@ -98,7 +104,7 @@ for t in (R0+4.75,R0+5.1):
     for d,q in((0,.5),(.045,.35)): n=int(.03*sr);add(R.normal(size=n)*np.exp(-np.arange(n)/(.006*sr)),t+d,q*.6)
 M=np.tanh(M*1.25);M=M/abs(M).max()*.84
 w=wave.open('full.wav','wb');w.setparams((1,2,sr,0,'NONE',''));w.writeframes((M*32767).astype('<i2').tobytes());w.close()
-ff=subprocess.Popen(f'ffmpeg -y -loglevel error -f rawvideo -pix_fmt bgr24 -s 1080x1920 -r {F} -i - -i full.wav -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -c:a aac -b:a 192k -shortest v22.mp4'.split(),stdin=subprocess.PIPE)
+ff=subprocess.Popen(f'ffmpeg -y -loglevel error -f rawvideo -pix_fmt bgr24 -s 1080x1920 -r {F} -i - -i full.wav -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -c:a aac -b:a 192k -shortest v23.mp4'.split(),stdin=subprocess.PIPE)
 for i in range(int(END*F)):
     t=i/F;f=op[min(i,len(op)-1)] if t<Q0-1e-6 else draw(t);ff.stdin.write(np.ascontiguousarray(f).tobytes())
 ff.stdin.close();ff.wait()
