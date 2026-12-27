@@ -70,7 +70,7 @@ def rd(f):
     subprocess.run(f'ffmpeg -y -loglevel error -i {f} -ar {sr} -ac 1 _.wav',shell=True);w=wave.open('_.wav');return np.frombuffer(w.readframes(w.getnframes()),'<i2').astype(np.float32)/32768
 def add(x,t,g=1.): i=int(t*sr);x=x[:max(0,N-i)];M[i:i+len(x)]+=x*g
 bg=rd('/home/claude/sns-images/scripts/bgm/bgm_kanjii_03.wav');g=.17;fo=np.ones(int(1.62*sr));fo[-400:]=np.linspace(1,0,400)
-add(bg[:len(fo)]*fo,0,g*.45);L=int((END-Q0)*sr);x=np.tile(bg,2)[:L].copy();x[-2000:]*=np.linspace(1,0,2000)
+add(bg[:len(fo)]*fo,0,g*.25);L=int((END-Q0)*sr);x=np.tile(bg,2)[:L].copy();x[-2000:]*=np.linspace(1,0,2000)
 duck=np.ones(L)
 def cut(n,*p,gap=.1):
     x=rd(f'en{n}.wav');o=[]
@@ -78,7 +78,7 @@ def cut(n,*p,gap=.1):
         y=x[int(a*sr):int(b*sr)].copy();k=int(.012*sr);y[:k]*=np.linspace(0,1,k);y[-k:]*=np.linspace(1,0,k);o+=[y,np.zeros(int(gap*sr))]
     y=np.concatenate(o[:-1]);return y/np.sqrt(np.mean(y**2))*.13
 def jv(f): x=rd(f);return x/np.sqrt(np.mean(x[abs(x)>.01]**2))*.13
-V=[(cut(1,(.35,1.05),(1.56,2.3)),.04),(cut(2,(.44,1.04),(1.62,3.02),gap=.12),2.25),(cut(3,(.38,.8),(1.18,1.82),gap=.08),Q0+.02),(jv('j1.wav'),Q0+1.3),
+V=[(cut(1,(.37,1.02),(1.58,2.28),gap=.03),.0),(cut(2,(.44,1.04),(1.62,3.02),gap=.12),2.25),(cut(3,(.38,.8),(1.18,1.82),gap=.08),Q0+.02),(jv('j1.wav'),Q0+1.3),
 (jv('j1.wav'),A0+.12),(cut(4,(.44,1.15),(2.05,2.9)),A0+.95),
 (cut(5,(.45,.92),(1.23,1.8)),R0+.1),(cut(5,(2.4,3.97)),R0+1.72),(jv('j2.wav'),R0+3.25),(cut(5,(5.48,6.55)),R0+5.5),(jv('j3.wav'),R0+6.5),(cut(6,(1.13,1.98)),E0+.05)]
 for vx,t in V: print(round(t,2),"-",round(t+len(vx)/sr,2))
@@ -86,7 +86,7 @@ for vx,t in V:
     if t<Q0-.1: continue
     a=int(max(0,t-Q0-.05)*sr);duck[a:a+len(vx)+int(.12*sr)]=.38
 duck=np.convolve(duck,np.ones(1500)/1500,'same');add(x*duck,Q0,g)
-subprocess.run(f'ffmpeg -y -loglevel error -i four.mp4 -vn -ar {sr} -ac 1 f4.wav',shell=True);q=rd('f4.wav');q[:int(1.6*sr)]*=.24;add(q,0,1)
+subprocess.run(f'ffmpeg -y -loglevel error -i four.mp4 -vn -ar {sr} -ac 1 f4.wav',shell=True);q=rd('f4.wav');q[:int(1.6*sr)]*=.10;add(q,0,1)
 for vx,t in V: add(vx,t,1.35)
 def tone(fr,d,k): n=np.arange(int(d*sr))/sr;return np.sin(2*np.pi*fr*n)*np.exp(-n*k)
 for i in range(3): add(tone(1050,.14,18),Q0+1.0+.8*i,.2)
@@ -98,7 +98,7 @@ for t in (R0+4.75,R0+5.1):
     for d,q in((0,.5),(.045,.35)): n=int(.03*sr);add(R.normal(size=n)*np.exp(-np.arange(n)/(.006*sr)),t+d,q*.6)
 M=np.tanh(M*1.25);M=M/abs(M).max()*.84
 w=wave.open('full.wav','wb');w.setparams((1,2,sr,0,'NONE',''));w.writeframes((M*32767).astype('<i2').tobytes());w.close()
-ff=subprocess.Popen(f'ffmpeg -y -loglevel error -f rawvideo -pix_fmt bgr24 -s 1080x1920 -r {F} -i - -i full.wav -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -c:a aac -b:a 192k -shortest v21.mp4'.split(),stdin=subprocess.PIPE)
+ff=subprocess.Popen(f'ffmpeg -y -loglevel error -f rawvideo -pix_fmt bgr24 -s 1080x1920 -r {F} -i - -i full.wav -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -c:a aac -b:a 192k -shortest v22.mp4'.split(),stdin=subprocess.PIPE)
 for i in range(int(END*F)):
     t=i/F;f=op[min(i,len(op)-1)] if t<Q0-1e-6 else draw(t);ff.stdin.write(np.ascontiguousarray(f).tobytes())
 ff.stdin.close();ff.wait()
