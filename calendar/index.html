@@ -63,7 +63,7 @@ summary{padding:12px 0;cursor:pointer;font-weight:700}.sm{font-size:14px;color:v
 </style>
 <main class="w"><div class="bar"><strong id="span"></strong><button id="prev">前の週</button><button id="today">今日</button><button id="fwd">次の週</button><button id="add">投稿を足す</button><button id="addo">やることを足す</button></div>
 <div id="fil"></div><div id="cal"></div>
-<p class="key">色の札は、その日にやること。文字だけのものは、その日に出る投稿（✓は予約ずみ・できた）。</p></main>
+<p class="key">色の札は、その日にやること。文字だけのものは、その日に出る投稿（✓は予約ずみ・できた）。途中でやめるときは、札を開いて「今日はここまで」。続きは明日に移ります。</p></main>
 <dialog id="dlg"></dialog><div id="toast" role="status" hidden></div>
 <script>
 {
@@ -101,13 +101,19 @@ const name=g=>{const l=g.l;if(l.length===1&&!/これから/.test(l[0].title))ret
 // 「始める」で開くチャットの名前。カレンダーの札と同じ
 const chatName=p=>`${N[acc(p)]||A[acc(p)][0]}：${isDo(p)?p.title:name({l:items.filter(x=>!isDo(x)&&open(x)&&said(x)===said(p)).concat(p).filter((x,i,l)=>l.indexOf(x)===i)})}`;
 const verb=g=>g.l.every(told)?'「できた」を押す':isDo(g.l[0])?(g.l[0].status==='doing'?'作業中':g.l[0].time?g.l[0].time+'まで':''):g.l.some(p=>p.status==='wait')?'見てOKする':g.l.some(p=>p.status==='doing')?'作っている':'作る';
+// 今日はここまで：今日の日付を did に残し、続きは次の日の札にする。その日に全部できたものは「今日の分」を出さない
+const cuts=k=>{const m=new Map();for(const p of items.filter(p=>Array.isArray(p.did)&&p.did.includes(k)&&hit(p)&&!(isDo(p)&&!open(p)&&p.date===k))){const s=isDo(p)?p.id:said(p);m.set(s,[...(m.get(s)||[]),p])}return[...m.values()]};
+const isCut=l=>l.some(p=>open(p)&&!told(p)&&(p.start||p.due||p.date)<=iso(new Date));
+const cutBox=l=>{if(!isCut(l))return'';const t=iso(new Date),late=l.some(p=>!isDo(p)&&p.due&&p.due<=t);return`<button id="cut" class="big" style="width:100%">今日はここまで</button><p class="sm" style="margin-top:6px">途中でも大丈夫。今日の分は「✓」になり、続きは明日の札に移ります。${late?'<b>予約の期日は今日までです。</b>':''}</p>`};
+async function cut(l){const t=iso(new Date),n=iso(plus(new Date,1)),K=['start','date','due','did'],w=l.filter(p=>open(p)&&!told(p)&&(p.start||p.due||p.date)<=t),old=w.map(p=>[p,Object.fromEntries((isDo(p)?K:['start','did']).map(k=>[k,p[k]??(k==='did'?[]:'')]))]);
+ try{for(const p of w){const ch={start:n,did:[...new Set([...(p.did||[]),t])],...(isDo(p)?{date:n,due:n}:{})};await db.doc('posts/'+p.id).update(ch);Object.assign(p,ch)}$('dlg').close();draw();toast('おつかれさまでした。続きは明日です',()=>old.forEach(([p,o])=>db.doc('posts/'+p.id).update(o).catch(fail)))}catch{fail()}}
 const card=(g,c,x='')=>`<button class="${c} a-${acc(g.l[0])}" data-ids="${esc(g.l.map(p=>p.id).join(' '))}"><span>${N[acc(g.l[0])]||A[acc(g.l[0])][0]}</span><b>${esc(name(g))}</b>${x||(verb(g)?`<span>${esc(verb(g))}</span>`:'')}</button>`;
 function draw(){
  const t=iso(new Date),s0=plus(new Date,off*7),end=plus(s0,20),W=works();
  $('span').textContent=`${s0.getMonth()+1}/${s0.getDate()}〜${end.getMonth()+1}/${end.getDate()}`;
  $('fil').innerHTML=[['','全部'],['post','投稿'],['app','アプリ']].map(([k,v])=>`<button data-f="${k}" aria-pressed="${fil===k}">${v}</button>`).join('');
  let h='';for(let i=0;i<21;i++){const d=plus(s0,i),k=iso(d),w=W.filter(g=>g.day===k),l=items.filter(p=>(!isDo(p)||!open(p))&&p.date===k&&hit(p)).sort((a,b)=>String(a.time).localeCompare(String(b.time)));
-  h+=`<div class="d${d.getDay()?'':' sun'}${k<t?' past':''}${k===t?' now':''}${w.length+l.length?'':' none'}"><h2>${md(k)}</h2>${w.map(g=>card(g,'p')).join('')}${l.map(p=>`<button class="t" data-ids="${esc(p.id)}">${p.status==='done'?'✓ ':''}${N[acc(p)]||A[acc(p)][0]}：${esc(p.title)}</button>`).join('')}</div>`}
+  h+=`<div class="d${d.getDay()?'':' sun'}${k<t?' past':''}${k===t?' now':''}${w.length+l.length+cuts(k).length?'':' none'}"><h2>${md(k)}</h2>${w.map(g=>card(g,'p')).join('')}${cuts(k).map(g=>`<button class="t" data-ids="${esc(g.map(p=>p.id).join(' '))}">✓ ${N[acc(g[0])]||A[acc(g[0])][0]}：${esc(name({l:g}))}（ここまで）</button>`).join('')}${l.map(p=>`<button class="t" data-ids="${esc(p.id)}">${p.status==='done'?'✓ ':''}${N[acc(p)]||A[acc(p)][0]}：${esc(p.title)}</button>`).join('')}</div>`}
  $('cal').innerHTML=h;
  const day=W[0]?.day,n=W.filter(g=>g.day===day);
  $('h').textContent=!day||day===t?'今日やること':md(day)+'にやること';
@@ -121,12 +127,12 @@ const finBox=l=>l.every(told)?'<p class="msg">Claudeが「できました」と�
 async function finish(l){const old=l.map(p=>[p,p.status,p.check||'']);try{for(const p of l)await db.doc('posts/'+p.id).update({status:'done',check:''});for(const p of l)Object.assign(p,{status:'done',check:''});$('dlg').close();draw();toast('できました',()=>old.forEach(([p,status,check])=>db.doc('posts/'+p.id).update({status,check}).catch(fail)))}catch{fail()}}
 function show(ids){const l=ids.split(' ').map(i=>items.find(x=>x.id===i)).filter(Boolean),p=l[0],id=p?.id;if(!p)return;const k=acc(p),many=l.length>1;
  if(isDo(p)){const u=/^https:\/\//.test(p.link||'')?p.link:'';$('dlg').innerHTML=`<div class="top"><span class="tag a-${k}">${A[k][0]}</span><button id="cl">閉じる</button></div><h2>${esc(p.title)}</h2><p>${md(p.start||p.date)}${p.time?' '+esc(p.time)+'まで':''}</p>${p.memo?`<p class="say">${esc(p.memo)}</p>`:''}${!open(p)?'<p>できたことになっています。</p><button id="unfin" style="margin-top:10px">まだに戻す</button>':u&&!p.say?`<a class="b go big" href="${esc(u)}" target="_blank" rel="noopener">作業を始める</a><p class="sm" style="margin-top:8px">${esc(p.where||'作業する場所')}が開きます。${/^https:\/\/claude\.ai\/chat\//.test(u)?'開かないときは、左の一覧から選んでください。':''}</p>`:`${startBtn(p,'作業を始める','big')}<p class="msg" id="ok" role="status"${p.startedAt?'':' hidden'}>${p.startedAt?began(p):''}</p><p class="sm" style="margin-top:8px">新しいチャットでClaudeが始めます。最近の項目に「${esc(chatName(p))}」と出ます。</p><details><summary>ボタンが動かないとき</summary><p class="say" id="say">${esc(said(p))}</p><button id="cp" style="width:100%">言葉をコピーする</button></details>`}
- ${finBox(l)}
+ ${cutBox(l)}${finBox(l)}
  <details${p.fresh?' open':''}><summary>予定を直す</summary><label>やること<input id="e-title" value="${esc(p.title)}"></label><label>何の<select id="e-acc">${Object.keys(A).map(x=>`<option value="${x}"${x===k?' selected':''}>${A[x][0]}</option>`).join('')}</select></label><label>やる日<input type="date" id="e-start" value="${esc(p.start)}"></label>${APP.includes(k)?`<label>早めに始める<select id="e-early"><option value="1">余裕があれば、早めにやる</option><option value=""${p.early===false?' selected':''}>その日まで待つ</option></select></label>`:''}<label>メモ<textarea id="e-memo" rows="3">${esc(p.memo)}</textarea></label><button id="del" style="margin-top:14px;color:var(--hot)">この予定を消す</button></details>`;
   const d=$('dlg');d.dataset.id=id;d.dataset.all=ids;if(!d.open)d.showModal();return}
  $('dlg').innerHTML=`<div class="top"><span class="tag a-${k}">${A[k][0]}</span><button id="cl">閉じる</button></div><h2>${esc(many?name({l}):p.title)}</h2><dl><dt>公開</dt><dd>${many?l.map(x=>`${md(x.date)} ${esc(x.time)} ${esc(x.title)}`).join('<br>'):`${md(p.date)} ${esc(p.time)}`}</dd>${p.due&&open(p)?`<dt>予約の期日</dt><dd>${md(p.due)}</dd>`:''}<dt>状態</dt><dd>${st(p)}</dd></dl>${p.memo?`<p>${esc(p.memo)}</p>`:''}
  ${open(p)?`${p.start>iso(new Date)?`<p><b>作る日は${md(p.start)}です。</b></p>`:''}${p.chat?`<p class="say" id="say">${esc(said(p))}</p><p><b>作業中のチャットの続きです。</b>言葉をコピーして、左の一覧の「${esc(CH[p.chat]||'続きのチャット')}」に貼ってください。</p><button id="cp" style="width:100%;margin-top:10px">言葉をコピーする</button>`:startBtn(p,'始める','')}<p class="msg" id="ok" role="status"${!p.chat&&p.startedAt?'':' hidden'}>${!p.chat&&p.startedAt?began(p):''}</p>${p.chat?'':`<p class="sm" style="margin-top:10px">スキルが動いて、新しいチャットで作り始めます。最近の項目に「${esc(chatName(p))}」と出ます。OKするまで投稿されません。</p><details><summary>ボタンが動かないとき</summary><p class="say" id="say">${esc(said(p))}</p><button id="cp" style="width:100%">言葉をコピーする</button></details>`}`:''}
- ${finBox(l)}
+ ${cutBox(l)}${finBox(l)}
  ${many?'<p class="sm" style="margin-top:12px">日にちや題を直すときは、カレンダーの文字のほうを押してください。</p>':`<details${p.fresh?' open':''}><summary>予定を直す</summary><label>題<input id="e-title" value="${esc(p.title)}"></label><label>アカウント<select id="e-acc">${Object.keys(A).map(x=>`<option value="${x}"${x===k?' selected':''}>${A[x][0]}</option>`).join('')}</select></label><label>状態<select id="e-status">${Object.keys(S).map(x=>`<option value="${x}"${x===p.status?' selected':''}>${S[x]}</option>`).join('')}</select></label><label>今の段階<select id="e-step"><option value="">まだ</option>${P.map(x=>`<option${x===p.step?' selected':''}>${x}</option>`).join('')}</select></label><div class="two"><label>公開日<input type="date" id="e-date" value="${esc(p.date)}"></label><label>時間<input type="time" id="e-time" value="${esc(p.time)}"></label><label>始める日<input type="date" id="e-start" value="${esc(p.start)}"></label><label>予約の期日<input type="date" id="e-due" value="${esc(p.due)}"></label></div><label>メモ<textarea id="e-memo" rows="3">${esc(p.memo)}</textarea></label><button id="del" style="margin-top:14px;color:var(--hot)">この予定を消す</button></details>`}`;
  const d=$('dlg');d.dataset.id=id;d.dataset.all=ids;if(!d.open)d.showModal();
 }
@@ -158,6 +164,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button,a')
   // Claudeがまだ「できました」と言っていない作業は、押す前に知らせる
   if(t.id==='fin'&&l.some(p=>byC(p)&&!told(p))){const w=$('warn');w.innerHTML=`<b>まだClaudeが「できました」と言っていません。</b><p>${isDo(cur)?'作業が途中かもしれません。':'まだ予約されていないかもしれません。'}チャットを見てから押してください。</p><button class="go" id="nofin">まだにしておく</button><button id="sure">それでも「できた」にする</button>`;w.hidden=false;t.closest('.fin').hidden=true;w.scrollIntoView({block:'nearest'});$('nofin').focus();return}
   finish(l)}
+ else if(t.id==='cut'&&cur&&!busy)cut($('dlg').dataset.all.split(' ').map(i=>items.find(x=>x.id===i)).filter(Boolean));
  else if(t.id==='nofin'){$('warn').hidden=true;document.querySelector('.fin').hidden=false}
  else if(t.id==='unfin'&&cur){try{await db.doc('posts/'+cur.id).update({status:'todo',check:''});cur.status='todo';cur.check='';draw();show(cur.id);toast('まだに戻しました')}catch{fail()}}
  else if(t.id==='start'){if(busy||!cur||t.tagName!=='A'||!both())e.preventDefault();if(cur&&!busy)begin(cur,t)}
