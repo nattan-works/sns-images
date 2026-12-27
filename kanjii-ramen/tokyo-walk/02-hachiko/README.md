@@ -19,4 +19,4 @@
 - 2026-12-23 差し替えずみ（本人「よいと思う」）：4SNSとも v8。YouTube の新しい ID は **PJSBRfOYLVo**（12/30 8:00）。前の U_Wo6iRSp_U は非公開（消していない）
 - 2026-12-23：YouTube のタイトルを「Find Kanjii at Hachiko! 🐕 Learn Japanese in Shibuya」に変更（本人OK。説明欄・動画・日時はそのまま）
 
-- v9（2026-12-27）：人間界の3人に入れかえた版 `TokyoWalk_02_hachiko_v9_ningen.mp4`。声・曲・文字・長さは v8 のまま。本人の確認待ち、**予約は v8 のまま**
+- v10（2026-12-27）：人間界の3人を実物大で入れた版 `TokyoWalk_02_hachiko_v10_jitsubutsu.mp4`。声・曲・文字・長さは v8 のまま。本人の確認待ち、**予約は v8 のまま**

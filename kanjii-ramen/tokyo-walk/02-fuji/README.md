@@ -22,4 +22,4 @@
 | Threads | 1/2 22:00 | 6b2b2e9ea7f3c17585ae8b4e |
 - 2026-12-23：YouTube のタイトルを「Mt. Fuji from Shibuya for FREE?! 🗻 Learn Japanese」に変更（本人OK。説明欄・動画・日時はそのまま）
 
-- v7（2026-12-27）：人間界の3人に入れかえた版 `TokyoWalk_03_fuji_v7_ningen.mp4`。声・曲・文字・長さは v6 のまま。本人の確認待ち、**予約は v6 のまま**
+- v8（2026-12-27）：人間界の3人を実物大で入れた版 `TokyoWalk_03_fuji_v8_jitsubutsu.mp4`。声・曲・文字・長さは v6 のまま。本人の確認待ち、**予約は v6 のまま**
