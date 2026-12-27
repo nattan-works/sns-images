@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 D=os.getcwd();exec("CSS="+repr(open("mv3.py").read().split('CSS="')[1].split('"\n')[0]))
 n=Image.open("g2.png").convert("RGB");s=Image.open("n2.png").convert("RGB")
 c=s.crop((474,872,508,908)).resize((42,44));m=Image.new("L",(42,44),0);ImageDraw.Draw(m).ellipse((1,1,40,42),fill=255);n.save("g2f.png")
-os.system("python3 mk3.py g1.png h1.jpg 165 g2f.png h2.jpg 165")
+os.system("python3 mk3.py i1b.png h1.jpg 165 g2g.png h2.jpg 165")
 CSS+=".q{position:absolute;background:#fff;border:8px solid #14142b;border-radius:60px;display:flex;align-items:center;justify-content:center;white-space:nowrap;color:#14142b}.w{color:#ffe600;-webkit-text-stroke:26px #14142b;paint-order:stroke fill}"
 def tail(p): return f"<svg width=1080 height=1920 style='position:absolute;inset:0'><path d='{p}' fill='#fff' stroke='#14142b' stroke-width=8 stroke-linejoin=round /></svg>"
 def cov(x,y,w,h=14): return f"<div style='position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;background:#fff'></div>"
@@ -20,7 +20,7 @@ with sync_playwright() as pw:
     g.set_content(f"<base href='file://{D}/'>");open("bd.html","w").write(f"<!doctype html><meta charset=utf-8><style>{CSS}html,body{{background:transparent!important}}</style><div style='width:900px;height:300px;color:#f4f4ea;font-size:150px;line-height:300px;text-align:center;opacity:.95'>midnight</div>")
     g.goto(f"file://{D}/bd.html");g.evaluate("document.fonts.ready");g.wait_for_timeout(500);g.screenshot(path="bd.png",omit_background=True,clip=dict(x=0,y=0,width=900,height=300))
     src=Image.open("bd.png").convert("RGBA");base=Image.open("h1.jpg").convert("RGBA");k=1080/768
-    q=[(x*k,y*k+165) for x,y in BQ] if (BQ:=[(368,590),(690,562),(676,692),(356,704)]) else 0
+    q=[(x*k,y*k+165) for x,y in BQ] if (BQ:=[(392,588),(694,562),(680,684),(382,696)]) else 0
     A=[];B=[]
     for (x,y),(u,v) in zip(q,[(0,0),(900,0),(900,300),(0,300)]): A+=[[x,y,1,0,0,0,-u*x,-u*y],[0,0,0,x,y,1,-v*x,-v*y]];B+=[u,v]
     base.alpha_composite(src.transform((1080,1920),Image.PERSPECTIVE,np.linalg.solve(np.array(A,float),np.array(B,float)),Image.BICUBIC));base.convert("RGB").save("h1.jpg",quality=94)

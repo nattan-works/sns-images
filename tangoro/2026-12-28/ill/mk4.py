@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 D=os.getcwd();exec("CSS="+repr(open("mv3.py").read().split('CSS="')[1].split('"\n')[0]))
 n=Image.open("e2.png").convert("RGB");s=Image.open("n2.png").convert("RGB")
 c=s.crop((474,872,508,908)).resize((42,44));m=Image.new("L",(42,44),0);ImageDraw.Draw(m).ellipse((1,1,40,42),fill=255);n.paste(c,(542,914),m.filter(ImageFilter.GaussianBlur(1)));n.paste(n.crop((688,418,718,486)).resize((36,68)),(734,418));n.save("e2f.png")
-os.system("python3 mk3.py e1b.png c1.jpg 165 e2f.png c2.jpg 165")
+os.system("python3 mk3.py e1e.png c1.jpg 165 e2g.png c2.jpg 165")
 CSS+=".q{position:absolute;background:#fff;border:8px solid #14142b;border-radius:60px;display:flex;align-items:center;justify-content:center;white-space:nowrap;color:#14142b}.w{color:#ffe600;-webkit-text-stroke:26px #14142b;paint-order:stroke fill}"
 def tail(p): return f"<svg width=1080 height=1920 style='position:absolute;inset:0'><path d='{p}' fill='#fff' stroke='#14142b' stroke-width=8 stroke-linejoin=round /></svg>"
 def cov(x,y,w,h=14): return f"<div style='position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;background:#fff'></div>"
