@@ -28,7 +28,7 @@ m2=cv2.morphologyEx(m2*255,cv2.MORPH_OPEN,np.ones((5,5),np.uint8));al=cv2.Gaussi
 cv2.imwrite('kao3.png',np.dstack([W,al]))
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
-    pg=p.chromium.launch().new_page(viewport={'width':1080,'height':1920});pg.set_content('''<body style="margin:0;background:transparent"><div style="position:absolute;left:62px;top:1196px;font-family:VT323,'Share Tech Mono','Space Mono','DejaVu Sans Mono',monospace;font-size:47px;font-weight:700;line-height:1;color:#FFA63D;text-shadow:0 0 10px rgba(255,90,0,.9),0 0 3px #a33c00,0 2px 4px rgba(0,0,0,.6)">DEC 2026</div>''');pg.screenshot(path='dec.png',omit_background=True)
+    pg=p.chromium.launch().new_page(viewport={'width':1080,'height':1920});pg.set_content('''<body style="margin:0;background:transparent"><div style="position:absolute;left:62px;top:1128px;font-family:VT323,'Share Tech Mono','Space Mono','DejaVu Sans Mono',monospace;font-size:47px;font-weight:700;line-height:1;color:#FFA63D;text-shadow:0 0 10px rgba(255,90,0,.9),0 0 3px #a33c00,0 2px 4px rgba(0,0,0,.6)">DEC 2026</div>''');pg.screenshot(path='dec.png',omit_background=True)
 t=cv2.GaussianBlur(cv2.dilate(T,np.ones((9,9))),(0,0),4)[...,None]/255.;o=R*(1-t)+W*t
 al=al[...,None]/255.;o=o*(1-al)+W*al;D=cv2.imread('dec.png',-1);x=D[...,3:]/255.;o=o*(1-x)+D[...,:3]*x
 cv2.imwrite('fuji1.png',np.clip(o,0,255).astype(np.uint8))
