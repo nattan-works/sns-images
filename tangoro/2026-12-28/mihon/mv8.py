@@ -23,7 +23,7 @@ def scene(key,c,t):
     if t<H: # 透明（下に動画）
         kt=kaku.T1 if key=="1231" else kaku.T3;cu=CUT[key]
         sp="".join(f"<span style='display:inline-block;{'color:#ffe600' if t>=x[0] else 'color:#fff'};transform:scale({1+.16*max(0,1-abs(t-x[0]-.12)/.12) if t>=x[0] else 1})'>{y}</span>" for y,x in zip(c["sy"],kt))
-        tl=("M780 686 L870 686 L875 1050 Z",778) if key=="1231" else ("M800 686 L890 686 L1000 800 Z",798)
+        tl=(f"M{min(900,int(kaku.kao(t)))-45} 686 L{min(900,int(kaku.kao(t)))+45} 686 L{int(kaku.kao(t))-20} 890 Z",min(900,int(kaku.kao(t)))-47) if key=="1231" else ("M800 686 L890 686 L1000 800 Z",798)
         h=f"<div class=dk style='background:{G[key]}'></div>"+bd(c)+tx(c["l1"],378,c["s1"])+say(sp,c["s2"],*(tl if t<cu else TL[key]))
         if t>=cu:
             u=t-cu
