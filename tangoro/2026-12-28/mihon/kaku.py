@@ -65,23 +65,24 @@ def put(im,sp,tip,at,sc):
     M=np.float32([[sc,0,at[0]-tip[0]*sc],[0,sc,at[1]-tip[1]*sc]]);w=cv2.warpAffine(sp,M,(im.shape[1],im.shape[0]),flags=cv2.INTER_AREA if sc<1 else cv2.INTER_LINEAR)
     sh=cv2.GaussianBlur(cv2.warpAffine(w[...,3],np.float32([[1,0,14],[0,1,20]]),(im.shape[1],im.shape[0])),(0,0),14).astype("float32")/255*.28
     b=im.astype("float32")*(1-sh[...,None]);a=w[...,3:].astype("float32")/255;return (b*(1-a)+w[...,:3]*a).astype("uint8")
-def bgfit(f,dy=165):
-    m=cv2.resize(cv2.imread(f),(1080,1890),interpolation=cv2.INTER_CUBIC);o=np.zeros((1920,1080,3),"uint8");o[:dy]=cv2.GaussianBlur(m[:dy][::-1],(0,0),26);o[dy:]=m[:1920-dy];return o
-CH=cut("p2.png");PE=cut("p4.png",True);PE=cv2.copyMakeBorder(PE,0,900,0,500,cv2.BORDER_REPLICATE)
-B1=bgfit("p1.png");B3=bgfit("p3.png")
+def bgfit(f,dy=165,fl=False):
+    q=cv2.imread(f);m=cv2.resize(q[:,::-1] if fl else q,(1080,1890),interpolation=cv2.INTER_CUBIC);o=np.zeros((1920,1080,3),"uint8");o[:dy]=cv2.GaussianBlur(m[:dy][::-1],(0,0),26);o[dy:]=m[:1920-dy];return o
+CH=cut("p2.png")[:,::-1].copy();CH[:,770:]=CH[:,769:770];CH=cv2.copyMakeBorder(CH,0,0,0,300,cv2.BORDER_REPLICATE);PE=cut("p4.png",True);PE=cv2.copyMakeBorder(PE,0,900,0,500,cv2.BORDER_REPLICATE)
+B1=bgfit("p1.png",fl=True);B3=bgfit("p3.png")
 # たんごろうの切りぬき（腕の手前に置く）と、口を閉じた顔
 g=cv2.imread("p1.png");mk=np.full(g.shape[:2],cv2.GC_BGD,"uint8");mk[600:1344,0:225]=cv2.GC_PR_BGD
 cv2.fillPoly(mk,[np.int32([(0,690),(60,670),(130,700),(185,770),(190,850),(195,900),(150,960),(105,985),(130,1060),(135,1190),(130,1250),(120,1344),(0,1344)])],cv2.GC_FGD);mk[600:1344,206:]=cv2.GC_BGD
 bm=np.zeros((1,65));fm=np.zeros((1,65));cv2.grabCut(g,mk,None,bm,fm,4,cv2.GC_INIT_WITH_MASK);mf=((mk==1)|(mk==3)).astype("uint8")
 n,l,s,_=cv2.connectedComponentsWithStats(mf);mf=(l==1+np.argmax(s[1:,4])).astype("uint8")
+cv2.fillPoly(mf,[np.int32([(98,982),(118,976),(210,950),(230,1344),(152,1344),(152,1240),(134,1190),(121,1085),(110,1025),(100,997)])],0)
 def full(m): o=np.zeros((1920,1080),"float32");o[165:]=cv2.resize(cv2.GaussianBlur(m.astype("float32"),(0,0),.8),(1080,1890))[:1755];return o[...,None]
-FR=full(mf);c=g.copy();mm=np.zeros(g.shape[:2],"uint8");cv2.fillPoly(mm,[np.int32([(134,900),(158,876),(198,874),(200,888),(200,912),(188,944),(160,958),(136,946)])],1)
-sk=np.float32([np.median(g[925:950,112:130].reshape(-1,3),axis=0)]);aa=cv2.GaussianBlur(mm.astype("float32"),(0,0),1.6)[...,None];c=(c*(1-aa)+sk*aa).astype("uint8");cv2.ellipse(c,(180,906),(15,9),0,25,150,(38,62,96),3,cv2.LINE_AA)
-cv2.imwrite("p1c.png",c);B1c=bgfit("p1c.png")
-R1=layout(["Wed","nes","day"],350,1262,.54,.10);T1=[(0,.5),(.58,1.05),(1.13,1.62)]
+FR=full(mf[:,::-1]);c=g.copy();mm=np.zeros(g.shape[:2],"uint8");cv2.fillPoly(mm,[np.int32([(134,900),(158,876),(198,874),(200,888),(200,912),(188,944),(160,958),(136,946)])],1)
+ct=np.median(g[862:872,160:185].reshape(-1,3),axis=0);cb=np.median(g[925:950,112:130].reshape(-1,3),axis=0);yy=np.clip((np.arange(g.shape[0])-872)/70,0,1)[:,None,None];sk=np.float32(ct*(1-yy)+cb*yy);aa=cv2.GaussianBlur(mm.astype("float32"),(0,0),4)[...,None];c=(c*(1-aa)+sk*aa).astype("uint8");cv2.ellipse(c,(180,906),(15,9),0,25,150,(38,62,96),3,cv2.LINE_AA)
+cv2.imwrite("p1c.png",c);B1c=bgfit("p1c.png",fl=True)
+R1=layout(["Wed","nes","day"],138,1258,.535,.10);T1=[(0,.5),(.58,1.05),(1.13,1.62)]
 R3=layout(["fri","end"],215,1206,1.22,.06);T3=[(0,.68),(.8,1.45)]
 def koku(t):
-    b=B1 if any(a<=t<a+.32 for a,_ in T1) else B1c;d,tip=draw(R1,T1,t);im=ink(b,d,(246,246,236),13,.55);im=put(im,CH,(790,180),(tip[0],tip[1]),1.5);return (im*(1-FR)+b*FR).astype("uint8")
+    b=B1 if any(a<=t<a+.32 for a,_ in T1) else B1c;d,tip=draw(R1,T1,t);im=ink(b,d,(246,246,236),13,.55);im=put(im,CH,(1023-790,180),(tip[0],tip[1]),1.5);return (im*(1-FR)+b*FR).astype("uint8")
 def kami(t):
     d,tip=draw(R3,T3,t);return put(ink(B3,d,(52,52,62),15,.25),PE,(318,735),tip,1.3)
 if __name__=="__main__":
