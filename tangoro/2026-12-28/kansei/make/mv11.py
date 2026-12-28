@@ -23,8 +23,8 @@ KU=[True] # 例文のカラオケを入れるか
 def times(k):
     global GL,Q1,Q2,AN,EX,T,YO,EV
     GL=json.load(open(f"g{k}/log.json"));Q1=H+GL["ok"];Q2=H+GL["n"]/30;w="midnight" if k=="1231" else "promise";ex=V+"1231_ex.ogg" if k=="1231" else "site/audio/en/promise_e1.mp3"
-    ta=Q2+.08;YO=ta+wl(V+k+"_a.ogg")+.03;tw=YO+.05;AN=tw+wl(f"site/audio/en/{w}.mp3")+(.12 if KU[0] else .55);te=AN+.06;EX=T=te+wl(ex)+.4 if KU[0] else AN
-    EV=[(V+k+"_h.ogg",0),(V+k+"_q.ogg",H+.05),(V+k+"_a.ogg",ta),(f"site/audio/en/{w}.mp3",tw)]+([(ex,te)] if KU[0] else [])
+    ta=Q2+.08;YO=ta+wl(V+k+"_a.ogg")+.03;tw=YO+.05;AN=tw+wl(f"site/audio/en/{w}.mp3")+(.12 if KU[0] else .55);te=AN+.06;EX=te+wl(ex)+.1 if KU[0] else AN;ho=V+('ho_yt.wav' if YT else 'ho_save.wav');T=EX+wl(ho)+.3 if KU[0] else AN
+    EV=[(V+k+"_h.ogg",0),(V+k+"_q.ogg",H+.05),(V+k+"_a.ogg",ta),(f"site/audio/en/{w}.mp3",tw)]+([(ex,te),(ho,EX)] if KU[0] else [])
     e=0
     for f,t in EV:
         if t<e-.03: sys.exit(f"NG 声が重なっている {f} {t:.2f} < {e:.2f}")
@@ -59,10 +59,9 @@ def scene(key,c,t):
         u=t-Q2;h+=tx(c["a1"],378,c["s1"])+pr+say(c["ay"],c["as2"],*TL[key],pop(u-.15))
         x,y,w=c["yb"]
         if t>YO: h+=bub(x,y,w,150,44,f"読むときは、<br><b style='font-weight:400;color:#d8382f;font-size:50px'>{c['yo']}</b>",pop(t-YO))
-    elif t<EX:
-        u=t-AN;h+="<div class=e style='top:385px'><b style='font-size:76px;line-height:112px;padding:10px 40px 18px;max-width:930px'>"+" ".join(f"<span style='display:inline-block;margin:0 10px;color:{'#d8382f' if u>=.04+i*(EX-AN-.5)/len(c['ex']) else '#2b2b3a'}'>{w}</span>" for i,w in enumerate(c["ex"]))+"</b></div>"+tx(c["exja"],660,54)+f"<div class=e style='top:762px;transform:scale({pop(u-.25)})'><b style='font-size:46px'>{'もう1回見てね' if YT else 'わからなかったら保存'}</b></div>"
     else:
-        u=t-EX;h+=pr+tx(c["e1"],380,108,"",pop(u+.1))+tx("覚えられた！",505,128,"y",pop(u))+f"<div class=e style='top:668px;transform:scale({pop(u-.5)})'><b style='font-size:54px'>{'もう1回見てね' if YT else 'わからなかったら保存'}</b></div>"
+        u=t-AN;h+="<div class=e style='top:385px'><b style='font-size:76px;line-height:112px;padding:10px 40px 18px;max-width:930px'>"+" ".join(f"<span style='display:inline-block;margin:0 10px;color:{'#d8382f' if u>=.04+i*(EX-AN-.25)/len(c['ex']) else '#2b2b3a'}'>{w}</span>" for i,w in enumerate(c["ex"]))+"</b></div>"+tx(c["exja"],660,54)
+        if t>=EX: x,y,w=c["yb"];h+=bub(x if key=="0103" else 560,y-20,w if key=="0103" else 490,170,54,"もう1回<br>見てね！" if YT else "保存して、<br>見返すホー！",pop(t-EX))
     return h
 def doc(h,clear): return f"<!doctype html><meta charset=utf-8><style>{CSS}{'html,body{background:transparent!important}' if clear else ''}</style>{h}"
 with sync_playwright() as pw:
