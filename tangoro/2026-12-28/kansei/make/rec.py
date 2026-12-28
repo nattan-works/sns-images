@@ -47,24 +47,24 @@ with sync_playwright() as p:
                 if s["talk"]: st="excl"
                 else: pg.evaluate("()=>{const S=__t.S,n=__n;S.keys.clear();const dx=n.x-S.x;S.keys.add(Math.abs(dx)>3?(dx<0?'l':'r'):'u')}")
             if st=="excl" and not s["excl"] and s["msg"]: pg.evaluate("document.getElementById('msg').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true}))")
-            if s["menu"] and L["ask"] is None: L["ask"]=t;L["pick"]=max(t,2.0)+3.05;st="ask"
+            if s["menu"] and L["ask"] is None: L["ask"]=t;L["pick"]=t+2.28;st="ask"
             if L["pick"]:
                 pg.evaluate(POINT,[L["pick"]-t,D["en"],"#menu button"])
                 if st=="ask" and t>=L["pick"]: pg.evaluate("w=>[...document.querySelectorAll('#menu button')].find(x=>x.textContent===w).click()",D["en"]);st="ok";L["ok"]=t
-                if L["ok"] and (a:=pg.evaluate("LOG.audio.length?LOG.audio[0].t:0")) and t>a+.85: break
+                if L["ok"] and t>L["ok"]+.5: break
             snap()
     else:
         pg.click("#go");[run(33) for _ in range(6)]
         print(pg.evaluate("""w=>{const t=__t,S=t.S;let k=-1,c=0;for(;c<4000;c++){t.theme(2);k=t.SEG.findIndex((s,i)=>i>0&&s.q.w===w&&s.ways.length===3&&Math.abs(s.ways.find(x=>x.ok).x-s.cx)<30);if(k>0&&t.SEG[k].ways.every(x=>x.word.w!=='present'))break}
           const s=t.SEG[k];S.k=k;S.x=s.cx;S.y=s.J+66;S.trail=[];S.steps=[];S.cam=null;S.fog=s.fog;t.OBS.length=0;window.__i=s.ways.findIndex(x=>x.ok);return [k,c,s.ways.map(x=>[x.word.w,x.x,x.ok])]}""",D["en"]))
-        run(33);run(33);pg.evaluate("T0=performance.now()/1000");L["ask"]=.9;L["pick"]=2.0+3.05;went=False
+        run(33);run(33);pg.evaluate("T0=performance.now()/1000");L["ask"]=.9;L["pick"]=3.5;went=False
         while n<400:
             t=n/30;s=pg.evaluate("({x:__t.S.x,y:__t.S.y,k:__t.S.k})");k0=s["k"] if n==0 else k0
             if t<.6: pg.evaluate("t=>{const S=__t.S;S.keys.clear();if(S.y>__t.SEG[S.k].J+26)S.keys.add('u')}",t)
             elif not went: pg.evaluate("__t.S.keys.clear()")
             pg.evaluate(POINT,[L["pick"]-t,D["en"],".tag"])
-            if t>=L["pick"] and not went: went=True;pg.evaluate("()=>{__t.goto(__i);__t.S.auto.sp=135}")
+            if t>=L["pick"] and not went: went=True;pg.evaluate("()=>{__t.goto(__i);__t.S.auto.sp=170}")
             if s["k"]!=k0 and L["ok"] is None: L["ok"]=t
-            if L["ok"] and (a:=pg.evaluate("LOG.audio.length?LOG.audio[0].t:0")) and t>a+.85: break
+            if L["ok"] and t>L["ok"]+.5: break
             snap()
     L.update(n=n,**pg.evaluate("LOG"));json.dump(L,open(O+"/log.json","w"));print({k:v for k,v in L.items() if k!="beep"},len(L["beep"]));b.close()

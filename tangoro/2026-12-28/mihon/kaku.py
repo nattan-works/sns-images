@@ -79,7 +79,7 @@ TB,TC,TF,OW=cut2("t4a.png"),cut2("t4b.png"),cut2("t2.png"),cut2("t3.png");PAD=30
 TB,TC=[cv2.copyMakeBorder(q,PAD,0,0,0,cv2.BORDER_CONSTANT,value=(60,200,235,0)) for q in (TB,TC)]
 def over(im,sp,x,y,sx,sy=None):
     sy=sy or sx;M=np.float32([[sx,0,x],[0,sy,y]]);p=sp.astype("float32");p[...,:3]*=p[...,3:]/255;w=cv2.warpAffine(p,M,(1080,1920),flags=cv2.INTER_AREA);return im*(1-w[...,3:]/255)+w[...,:3]
-R1=layout(["Wed","nes","day"],405,1112,.465,.10);T1=[(0,.41),(.43,.79),(.81,1.3)];OWL,TURN=1.5,1.86
+R1=layout(["Wed","nes","day"],405,1112,.465,.10);T1=[(0,.41),(.43,.79),(.81,1.3)];OWL,TURN=1.28,1.6
 R3=layout(["fri","end"],215,1206,1.22,.06);T3=[(0,.45),(.47,1.15)]
 def bx(t): return X0+(X1-X0)*min(1,t/T1[-1][1])
 # 腕はのばさない。体を少しうしろへかたむけて手を上げ、高い字は背のびで届かせる（体が上下に動く）
