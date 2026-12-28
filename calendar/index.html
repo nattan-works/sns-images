@@ -127,7 +127,7 @@ ${c.join('\n')||(m===2?'カレンダーの予定のメモを読んでくださ�
 ${isDo(p)?'':'・スキル sns-toukou-dukuri と、GitHub nattan-works/sns-images の KYOTSU-SNS.md「作る流れ」のとおりに進める\n'}・いちばん先に、カレンダーの同じ予定の ses を、このチャットの番号（環境変数 CLAUDE_CODE_REMOTE_SESSION_ID の cse_ のあと）に、room を、このチャットの名前に直して、url は空にする
 ・カレンダーの予定と、今の予約を見て、最新の状態を確かめる。できているものは作り直さない
 ${old?`・前のチャット（${old}）が同じ作業を進めていたら、二重に作らないで、わたしに知らせる\n`:''}・予約、公開、お金やクレジットを使うことは、わたしがOKしてから
-・進んだら、カレンダーの同じ予定に「ここまで」と「つぎ」を書く。終わったら check を ask にする`};
+・進んだら、カレンダーの同じ予定に「ここまで」と「つぎ」を書く。終わったら、log（したことの一覧。短い文で3〜5個）と links（見られる所。[{t:名前,u:アドレス}]）を書いて、check を ask にする`};
 const memoBox=l=>{const p=l[0],s=sesUrl(p.ses);return`<details id="memobox"${p.startedAt&&!s&&!room(p)?' open':''}><summary>チャットが出てこないとき</summary><ol class="how" style="margin-top:0"><li>「指示メモをコピーする」を押す</li><li><a href="${HOME}" target="_blank" rel="noopener">Claudeの新しいチャット</a>を開く</li><li>貼って送る</li></ol><button id="cpm" class="big" style="width:100%;margin-top:0">指示メモをコピーする</button><details><summary>指示メモの中身を見る</summary><p class="say" id="memo" style="white-space:pre-wrap;margin-top:0">${esc(memoTxt(l))}</p></details><details><summary>ほかの開き方</summary>${s?'<button id="cpu" style="width:100%;margin-bottom:8px">前のチャットのアドレスをコピーする</button>':''}<button id="start" style="width:100%">自動で始める</button><p class="sm" style="margin-top:6px">送信しなくても始まります。スケジュール済みタスクに入り、パソコンのブラウザは使えません。</p></details></details>`};
 const dlgL=()=>($('dlg').dataset.all||'').split(' ').map(i=>items.find(x=>x.id===i)).filter(Boolean);
 let busy=false,all=[],items=[],shelf=[],db=null,fil='',off=0,tt;
@@ -219,7 +219,7 @@ ${full&&p.memo?p.memo:'くわしいことは、この予定のメモを読んで
 
 ■ してほしいこと
 ${APP.includes(acc(p))||acc(p)==='nattan'?'':'・投稿を作る、直す、予約するときは、スキル sns-toukou-dukuri を使う\n'}・同じ予定の ses を、このチャットの番号にする
-・答えを、同じ予定と、関係するほかの予定のメモに書く。この予定が終わりなら check を ask にする
+・答えを、同じ予定と、関係するほかの予定のメモに書く。この予定が終わりなら、log（したことの一覧。短い文で3〜5個）を書いて、check を ask にする
 ・この答えでできるようになったことを進める。予約、公開、お金やクレジットを使うことは、わたしがOKしてから`};
 const setTell=()=>{const l=dlgL(),b=$('tell');if(!b||b.tagName!=='A'||sesUrl(l[0]?.ses))return;const a=answer(),u=f=>HOME+'?q='+encodeURIComponent(ansTxt(l,a,f));b.href=a?(u(1).length<7000?u(1):u(0)):HOME};
 async function tellIt(l,a){const at=new Date().toISOString(),p=l[0],old=oldChat(p),s=sesUrl(p.ses),y=await copy(ansTxt(l,a,1));
