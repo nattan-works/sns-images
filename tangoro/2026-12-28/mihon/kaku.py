@@ -90,11 +90,22 @@ def over(im,sp,x,y,sx,sy=None):
 R1=layout(["Wed","nes","day"],405,1112,.465,.10);T1=[(0,.46),(.54,.97),(1.05,1.5)];OWL,TURN=1.5,1.86
 R3=layout(["fri","end"],215,1206,1.22,.06);T3=[(0,.68),(.8,1.45)]
 def bx(t): return X0+(X1-X0)*min(1,t/T1[-1][1])
+# 腕はのばさない。体を少しうしろへかたむけて手を上げ、高い字は背のびで届かせる（体が上下に動く）
+ROT=np.deg2rad(10);RC,RS=np.cos(ROT),np.sin(ROT);DROP=16
+TB,TC,AR=[cv2.copyMakeBorder(q,0,420,0,0,cv2.BORDER_REPLICATE) for q in (TB,TC,AR)];am=cv2.copyMakeBorder(am[...,0],0,420,0,0,cv2.BORDER_CONSTANT)[...,None]
+AR[1024+PAD:]=0;yy,xx=np.mgrid[0:TB.shape[0],0:1024].astype("float32");wy=np.clip((690+PAD-yy)/420,0,1);wy=wy*wy*(3-2*wy)
+def ovm(im,sp,M):
+    p=sp.astype("float32");p[...,:3]*=p[...,3:]/255;w=cv2.warpAffine(p,M,(1080,1920),flags=cv2.INTER_AREA);return im*(1-w[...,3:]/255)+w[...,:3]
+def tipy(t): return draw(R1,T1,min(max(t,0),T1[-1][1]))[1][1]
+def by(t):
+    k=np.linspace(-.2,.2,17);g=np.exp(-(k/.09)**2/2);return min(float(sum(a*tipy(t+b) for a,b in zip(g,k))/g.sum())+DROP,tipy(t)+26) # うでがのびるのは最大26px
 def koku(t):
-    d,tip=draw(R1,T1,t);im=ink(B1,d,(246,246,236),12,.5).astype("float32");x=bx(t);hop=11*max(0,max(np.sin(np.pi*min(1,max(0,(t-a)/.22))) for a,_ in T1));ox,oy=x-TIP[0]*SC,1100+UP-hop-TIP[1]*SC
+    d,tip=draw(R1,T1,t);im=ink(B1,d,(246,246,236),12,.5).astype("float32");x=bx(t)
     if t<TURN:
-        sp=TB if any(a<=t<a+.32 for a,_ in T1) else TC;dx,dy=(tip[0]-x)/SC,(tip[1]-(1100+UP-hop))/SC
-        arm=cv2.remap(AR,(xx-wy*dx).astype("float32"),np.minimum(yy-wy*dy,1023+PAD).astype("float32"),cv2.INTER_LINEAR);lo=(TB*am).astype("uint8");lo[:470+PAD]=0;lo[:,722:]=0;im=over(over(over(im,lo,ox,oy,SC),arm,ox,oy,SC),(sp*(1-am)).astype("uint8"),ox,oy,SC)
+        y=by(t);sp=TB if any(a<=t<a+.32 for a,_ in T1) else TC;ux,uy=(tip[0]-x)/SC,(tip[1]-y)/SC;dx,dy=RC*ux-RS*uy,RS*ux+RC*uy
+        A=SC*np.float32([[RC,RS],[-RS,RC]]);o=np.array([x,y])-A@np.array(TIP);M=np.float32(np.hstack([A,o[:,None]]))
+        arm=cv2.remap(AR,(xx-wy*dx).astype("float32"),np.minimum(yy-wy*dy,1023+PAD).astype("float32"),cv2.INTER_LINEAR);lo=(TB*am).astype("uint8");lo[:470+PAD]=0;lo[:,722:]=0
+        for q in (lo,arm,(sp*(1-am)).astype("uint8")): im=ovm(im,q,M)
     else:
         u=t-TURN;q=1+.07*np.exp(-u*9)*np.cos(u*26);sy=.8*q;sx=.8/q;im=over(im,TF,725-540*sx,1934-1024*sy,sx,sy)
     if t>=OWL:
