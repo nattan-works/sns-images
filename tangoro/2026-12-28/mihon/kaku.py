@@ -68,30 +68,41 @@ def put(im,sp,tip,at,sc):
 def bgfit(f,dy=165,fl=False):
     q=cv2.imread(f);m=cv2.resize(q[:,::-1] if fl else q,(1080,1890),interpolation=cv2.INTER_CUBIC);o=np.zeros((1920,1080,3),"uint8");o[:dy]=cv2.GaussianBlur(m[:dy][::-1],(0,0),26);o[dy:]=m[:1920-dy];return o
 PE=cut("p4.png",True);PE=cv2.copyMakeBorder(PE,0,900,0,500,cv2.BORDER_REPLICATE)
-B1=bgfit("s2.png",fl=True);B3=bgfit("p3.png")
-# 12/31：頭・手・腕がつながった1人の絵。腕は字に合わせ、体はなめらかに右へ動く
-TG=cut("s1.png");TIP=(160,417);SC=1.2
-am=np.zeros(TG.shape[:2],"uint8");cv2.fillPoly(am,[np.int32([(120,380),(230,420),(300,512),(318,526),(342,552),(362,562),(416,560),(416,830),(240,830),(120,620)])],1);am=am.astype("float32")[...,None]
-def mouth(op):
-    a=TG.copy();c=a[...,:3].copy();m=np.zeros(c.shape[:2],"uint8");cv2.ellipse(m,(420,500),(20,24),0,0,360,1,-1);c=cv2.inpaint(c,m,7,cv2.INPAINT_TELEA)
-    if op:
-        cv2.ellipse(c,(424,502),(29,36),-8,0,360,(22,34,74),-1,cv2.LINE_AA);t=np.zeros(c.shape[:2],"uint8");cv2.ellipse(t,(424,502),(24,31),-8,0,360,255,-1,cv2.LINE_AA);u=c.copy();u[:]=(38,30,120);cv2.ellipse(u,(424,526),(24,20),-8,0,360,(118,112,232),-1,cv2.LINE_AA);k=(t/255.)[...,None];c=(c*(1-k)+u*k).astype("uint8")
-    else: cv2.ellipse(c,(420,494),(15,9),0,20,160,(22,40,84),5,cv2.LINE_AA)
-    a[...,:3]=c;return a
-TO,TC=mouth(1),mouth(0);yy,xx=np.mgrid[0:1024,0:1024].astype("float32");wx=np.clip((410-xx)/140,0,1);wx=wx*wx*(3-2*wx)
-def over(im,sp,x,y):
-    M=np.float32([[SC,0,x-TIP[0]*SC],[0,SC,y-TIP[1]*SC]]);p=sp.astype("float32");p[...,:3]*=p[...,3:]/255;w=cv2.warpAffine(p,M,(1080,1920),flags=cv2.INTER_LINEAR);return im*(1-w[...,3:]/255)+w[...,:3]
-R1=layout(["Wed","nes","day"],112,1258,.475,.10);T1=[(0,.5),(.58,1.05),(1.13,1.62)]
+B1=bgfit("s2.png");B3=bgfit("p3.png")
+# 12/31：黒板を向いて書く絵(t1b)、ふり向いた絵(t2)、とび上がるほーちゃん(t3)
+def cut2(f):
+    a=cv2.imread(f);k=(np.abs(a.astype(int)-np.median(a[5:60,5:60].reshape(-1,3),axis=0)).max(axis=2)<46).astype("uint8")
+    n,l,s,_=cv2.connectedComponentsWithStats(k);bg=np.isin(l,[i for i in range(1,n) if s[i][4]>250]).astype("uint8");fg=1-cv2.dilate(bg,np.ones((3,3),"uint8"))
+    n,l,s,_=cv2.connectedComponentsWithStats(fg);fg=np.isin(l,[i for i in range(1,n) if s[i][4]>300]).astype("uint8")
+    e=cv2.inpaint(a,cv2.dilate(1-fg,np.ones((5,5),"uint8"))*cv2.dilate(fg,np.ones((9,9),"uint8")),4,cv2.INPAINT_TELEA);return np.dstack([e,(cv2.GaussianBlur(fg.astype("float32"),(0,0),.8)*255).astype("uint8")])
+TB,TF,OW=cut2("t1b.png"),cut2("t2.png"),cut2("t3.png");PAD=300;TIP=(897,118+PAD);SC=.8;UP=104
+cv2.ellipse(TB,(642,489),(14,17),20,0,360,(62,178,222,255),-1,cv2.LINE_AA)
+am=np.zeros(TB.shape[:2],"uint8");cv2.fillPoly(am,[np.int32([(900,95),(850,160),(770,288),(700,390),(699,480),(674,512),(692,535),(714,546),(690,562),(655,577),(640,610),(658,690),(672,708),(745,645),(870,545),(875,400),(915,240),(925,95)])],1);bd=cv2.dilate(am,np.ones((25,25),"uint8"))-cv2.erode(am,np.ones((25,25),"uint8"));bd[:292]=0;bd[556:]=0;bd[:,740:]=0;nv=(TB[...,0].astype(int)>=TB[...,2].astype(int)-4).astype("uint8");am=np.where(bd==1,nv,am);am=cv2.medianBlur(am.astype("uint8"),5);am[:532,703:]=1;am[:640,745:]=1;am=am.astype("float32")[...,None]
+TC=TB.copy();mm=np.zeros(TB.shape[:2],"uint8");cv2.fillPoly(mm,[np.int32([(640,398),(698,398),(698,470),(672,504),(638,500)])],1);kk=cv2.GaussianBlur(mm.astype("float32"),(0,0),2)[...,None];kk=kk*(TB[...,3:]/255.);TC[...,:3]=(TC[...,:3]*(1-kk)+np.median(TB[345:372,650:675,:3].reshape(-1,3),axis=0)*kk).astype("uint8");cv2.ellipse(TC,(680,434),(13,7),0,0,360,(28,30,96,255),-1,cv2.LINE_AA)
+TB,TC=[cv2.copyMakeBorder(q,PAD,0,0,0,cv2.BORDER_CONSTANT,value=(60,200,235,0)) for q in (TB,TC)];am=cv2.copyMakeBorder(am,PAD,0,0,0,cv2.BORDER_CONSTANT)[...,None]
+yy,xx=np.mgrid[0:1024+PAD,0:1024].astype("float32");wy=np.clip((690+PAD-yy)/420,0,1);wy=wy*wy*(3-2*wy)
+# 袖の、顔にかくれていた所を描き足す
+AR=(TB*am).astype("uint8");nc=[int(v) for v in np.median(TB[PAD+400:PAD+470,712:735,:3].reshape(-1,3),axis=0)];ed=np.int32([(772,290),(728,346),(690,400),(664,460),(648,520),(640,590)])+[0,PAD]
+fl=np.zeros(AR.shape[:2],"uint8");cv2.fillPoly(fl,[np.vstack([ed,np.int32([(700,650),(760,520),(790,330)])+[0,PAD]])],255,cv2.LINE_AA);k=(AR[...,3:]/255.)*cv2.erode(AR[...,3],np.ones((5,5),"uint8"))[...,None]/255.;base=np.zeros_like(AR);base[...,:3]=nc;base[...,3]=fl;cv2.polylines(base,[ed],False,(38,24,20,255),5,cv2.LINE_AA)
+in_=(cv2.dilate(fl,np.ones((7,7),"uint8"))>0)[...,None];AR=np.where(in_,(base*(1-k)+AR*k).astype("uint8"),AR)
+def over(im,sp,x,y,sx,sy=None):
+    sy=sy or sx;M=np.float32([[sx,0,x],[0,sy,y]]);p=sp.astype("float32");p[...,:3]*=p[...,3:]/255;w=cv2.warpAffine(p,M,(1080,1920),flags=cv2.INTER_AREA);return im*(1-w[...,3:]/255)+w[...,:3]
+R1=layout(["Wed","nes","day"],405,1112,.465,.10);T1=[(0,.46),(.54,.97),(1.05,1.5)];OWL,TURN=1.5,1.86
 R3=layout(["fri","end"],215,1206,1.22,.06);T3=[(0,.68),(.8,1.45)]
+def bx(t): return X0+(X1-X0)*min(1,t/T1[-1][1])
 def koku(t):
-    sp=TO if any(a<=t<a+.3 for a,_ in T1) else TC;d,tip=draw(R1,T1,t);im=ink(B1,d,(246,246,236),12,.5).astype("float32")
-    q=min(1,t/T1[-1][1]);x=112+(X1-112)*q;y=1205-10*max(0,max(np.sin(np.pi*min(1,max(0,(t-a)/.22))) for a,_ in T1))
-    dx,dy=(tip[0]-x)/SC,(tip[1]-y)/SC;arm=(TG*am).astype("uint8");arm=cv2.remap(arm,(xx-wx*dx).astype("float32"),(yy-wx*dy).astype("float32"),cv2.INTER_LINEAR);body=(sp*(1-am)).astype("uint8")
-    sh=cv2.GaussianBlur(cv2.warpAffine(TG[...,3],np.float32([[SC,0,x-TIP[0]*SC-26],[0,SC,y-TIP[1]*SC+26]]),(1080,1920)),(0,0),18).astype("float32")[...,None]/255*.25
-    return np.clip(over(over(im*(1-sh),arm,x,y),body,x,y),0,255).astype("uint8")
-X1=draw(R1,T1,9)[1][0]+40
-def kao(t): return 112+(X1-112)*min(1,t/T1[-1][1])+(440-TIP[0])*SC # ふきだしの先
+    d,tip=draw(R1,T1,t);im=ink(B1,d,(246,246,236),12,.5).astype("float32");x=bx(t);hop=11*max(0,max(np.sin(np.pi*min(1,max(0,(t-a)/.22))) for a,_ in T1));ox,oy=x-TIP[0]*SC,1100+UP-hop-TIP[1]*SC
+    if t<TURN:
+        sp=TB if any(a<=t<a+.32 for a,_ in T1) else TC;dx,dy=(tip[0]-x)/SC,(tip[1]-(1100+UP-hop))/SC
+        arm=cv2.remap(AR,(xx-wy*dx).astype("float32"),np.minimum(yy-wy*dy,1023+PAD).astype("float32"),cv2.INTER_LINEAR);lo=(TB*am).astype("uint8");lo[:470+PAD]=0;lo[:,722:]=0;im=over(over(over(im,lo,ox,oy,SC),arm,ox,oy,SC),(sp*(1-am)).astype("uint8"),ox,oy,SC)
+    else:
+        u=t-TURN;q=1+.07*np.exp(-u*9)*np.cos(u*26);sy=.8*q;sx=.8/q;im=over(im,TF,725-540*sx,1934-1024*sy,sx,sy)
+    if t>=OWL:
+        u=t-OWL;y=1512+420*max(0,1-u/.13)-70*np.sin(np.pi*min(1,max(0,(u-.1)/.38)));im=over(im,OW,-6,y,.43)
+    return np.clip(im,0,255).astype("uint8")
+X0=draw(R1,T1,0)[1][0]+6;X1=draw(R1,T1,9)[1][0]+28
+def kao(t): return bx(t)-215 if t<TURN else 640 # ふきだしの先（頭の上）
 def kami(t):
     d,tip=draw(R3,T3,t);return put(ink(B3,d,(52,52,62),15,.25),PE,(318,735),tip,1.3)
 if __name__=="__main__":
-    cv2.imwrite("kk.png",np.hstack([cv2.resize(x,(480,853)) for x in (koku(0),koku(.12),koku(.45),koku(.7),koku(1.0),koku(1.65))]))
+    cv2.imwrite("kk.png",np.hstack([cv2.resize(x,(480,853)) for x in (koku(0),koku(.42),koku(.8),koku(1.48),koku(1.7),koku(2.3))]))
