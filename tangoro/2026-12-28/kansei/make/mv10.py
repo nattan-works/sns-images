@@ -23,7 +23,7 @@ def times(k):
     global GL,Q1,Q2,AN,EX,T,YO,EV
     GL=json.load(open(f"g{k}/log.json"));Q1=H+GL["ok"];Q2=H+GL["n"]/30;w="midnight" if k=="1231" else "promise";ex=V+"1231_ex.ogg" if k=="1231" else "site/audio/en/promise_e1.mp3"
     ta=Q2+.12;YO=ta+wl(V+k+"_a.ogg")+.1;tw=YO+.15;AN=tw+wl(f"site/audio/en/{w}.mp3")+.35;te=AN+.15;EX=te+wl(ex)+.4;tz=EX+.08;th=tz+wl(V+k+"_end.ogg")+.12;T=th+wl(HO[YT])+.25
-    EV=[(V+f"{k}_h{i+1}.ogg",x[0]+.0) for i,x in enumerate(kaku.T1 if k=="1231" else kaku.T3)]+[(V+k+"_q.ogg",H+.08),("site"+GL["audio"][0]["src"],H+GL["audio"][0]["t"]),(V+k+"_a.ogg",ta),(f"site/audio/en/{w}.mp3",tw),(ex,te),(V+k+"_end.ogg",tz),(HO[YT],th)]
+    EV=[(V+k+"_h.ogg",0)]+[(V+k+"_q.ogg",H+.08),("site"+GL["audio"][0]["src"],H+GL["audio"][0]["t"]),(V+k+"_a.ogg",ta),(f"site/audio/en/{w}.mp3",tw),(ex,te),(V+k+"_end.ogg",tz),(HO[YT],th)]
     e=0
     for f,t in EV:
         if t<e-.03: sys.exit(f"NG 声が重なっている {f} {t:.2f} < {e:.2f}")
