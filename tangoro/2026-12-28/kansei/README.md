@@ -5,8 +5,8 @@
 ## 予約（2026-12-28）
 | 日 | インスタ 19:00（曲 honobono 25、表紙2.0秒） | Threads 19:30（トピック 英単語） | X 20:00 | YouTube 20:00 |
 |---|---|---|---|---|
-| 12/31 midnight | Buffer 6b31f1a77b4f623d92c67a10 | 6b31f1a8da623337d2764100 | 6b31f1a8cd21efd262e7f8c6 | **まだ**（`1231_yt.mp4`・`../yt_thumb/1231_thumb.jpg`・題と説明は `../1231_posts.json`） |
-| 1/3 promise | Buffer 6b31f1a97b4f623d92c67a5a | 6b31f1a931208f43e1dbeca6 | 6b31f1aa463a1e3678b99a12 | **まだ**（`0103_yt.mp4`・`../yt_thumb/0103_thumb.jpg`・`../0103_posts.json`） |
+| 12/31 midnight | Buffer 6b31f1a77b4f623d92c67a10 | 6b31f1a8da623337d2764100 | 6b31f1a8cd21efd262e7f8c6 | **予約ずみ** IWpfzQ68F5A（`1231_yt.mp4`・`../yt_thumb/1231_thumb.jpg`・題と説明は `../1231_posts.json`） |
+| 1/3 promise | Buffer 6b31f1a97b4f623d92c67a5a | 6b31f1a931208f43e1dbeca6 | 6b31f1aa463a1e3678b99a12 | **予約ずみ** F5BCiwDjZyw（`0103_yt.mp4`・`../yt_thumb/0103_thumb.jpg`・`../0103_posts.json`） |
 - 声は聞き取りで確認。意味と言い方は辞書で2回確認。学年（中3・中2）はアプリのデータと照らせていない（未確認）
 
 ## 1つのチャットの中で、声とゲームまで作る方法（ほかのチャットに渡さない）
