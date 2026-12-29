@@ -45,3 +45,17 @@
 - 動画の費用：絵5枚10＋英語の声約6本1.2＝約11.2
 - 調べ（12/29、題名と数字だけ）：Don't pray like this 8,714回・2日／You Missed a Bow…POV 1,083回・7時間／弱い How to Pray at a Japanese Shrine 4回・2時間、Why Japan's 5 Yen Coin Has a Hole 8回・13時間
 - 覚える日本語は「はつもうで（初詣）」（12/29 本人）。最初の画面に、ひらがなを大きく、漢字をかっこで、ローマ字を下に入れる。「ご縁」は5円の場面で見せる
+
+## 1/1 初もうで：流れを知らせる形（約20秒。2026-12-29 本人の希望。上の約16秒の表より、こちらが新しい。OK待ち）
+本人：「神社での初もうでの流れをお知らせしたい。間違いということはないけど、お作法という感じなので知っておいたほうがスムーズだよ」
+| 秒 | 場面 | 画面 |
+|---|---|---|
+| 0〜2 | 絵1（できた） | FIRST NEW YEAR IN JAPAN / EVERYONE CLAPPED BUT YOU?! / はつもうで（初詣） |
+| 2〜4 | 絵1を寄せる | = first shrine visit of the year / No wrong way. Just good to know! |
+| 4〜6 | 絵2：鳥居の前で3人がおじぎ（架空の神社の絵） | 1 Bow at the gate |
+| 6〜8.5 | 絵3：手水舎で手を清める | 2 Rinse your hands（left → right） |
+| 8.5〜11.5 | 絵4：さい銭箱と5円玉 | 3 Offer a coin. Any amount is OK! 5 yen = go-en（ご縁） |
+| 11.5〜16.5 | 絵5・6：正面。おじぎ／拍手 | 4 BOW 1・2 → CLAP 1・2 → pray → BOW 1 |
+| 16.5〜20 | 絵6 → 最初の画面 | ご縁がありますように。（カラオケ）→ Save & try again! |
+- 言い方：「まちがい」「ダメ」と言わない。知っているとスムーズ、の調子
+- 費用：絵5枚10＋声約8本1.6＝約12
