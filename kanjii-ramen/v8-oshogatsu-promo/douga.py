@@ -34,7 +34,7 @@ scene('5b',lambda:say(seg('p5.wav',[(3.71,6.03,0)],1.2),.4))
 def s6(n,p):
     def f():
         global t
-        say(seg('p6.wav',p,1.15),.04 if n=='6b' else .0);M[n]=t;t+={'6a':1.0,'6b':.72,'6c':.62}[n]
+        say(seg('p6.wav',p,1.15),.04 if n=='6b' else .0);M[n]=t;t+={'6a':1.3,'6b':.72,'6c':.7}[n]
     return f
 scene('6a',s6('6a',[(2.48,3.46,0)]));scene('6b',s6('6b',[(5.06,6.0,0)]));scene('6c',s6('6c',[(7.62,8.62,0)]))
 def s7():
@@ -127,12 +127,11 @@ def frame(t):
     if n=='5a': fr=cam(B['5a'],1+.03*u,cx=441,cy=1335);fr=lay(fr,'5at',.6+.4*pop(u+.04));return lay(fr,'5aa',pop(u-.7))
     if n=='5b': fr=cam(B['5b'],1.05+.02*u,cx=699,cy=1343);fr=lay(fr,'5bt',.6+.4*pop(u+.04));fr=lay(fr,'5bs',pop(u-.62));return lay(fr,'5ba')
     if n in('6a','6c'):
-        q=t-M[n];st=[0,.5] if n=='6a' else [0];dy=0;k=0
+        q=t-M[n];st=[0,.72] if n=='6a' else [0];k=sum(q>=x for x in st);up=1.0          # 下げる.18秒 → 止まる → 起きる.2秒
         for i,x in enumerate(st):
-            dy+=34*bump(q-x,.44)
-            if q>=x: k=i+1
-        im=B['rei'];fr=im
-        if dy: fr=bow(im,dy)
+            if q>=x: up=1-ease((q-x)/.18)
+            if i+1<len(st) and q>=st[i+1]-.2: up=ease((q-st[i+1]+.2)/.2) if q<st[i+1] else up
+        fr=B['hak'] if n=='6c' and q<-.3 else bow(up)
         fr=lay(fr,n+'t',.6+.4*pop(u+.04));fr=lay(fr,n+'s');return num(fr,k,pop(q-st[k-1]) if k else 0)
     if n=='6b':
         c=max([math.exp(-(t-k)/.09) for k in CL if t>=k] or [0]);k=sum(t>=x for x in CL);fr=cam(B['hak'],1+.035*c,cy=1300)
@@ -146,9 +145,15 @@ def frame(t):
         z=1+.10*ease(u/1.3);fr=cam(B['zoom'],z,cx=540,cy=1620);return lay(fr,'7c',pop(u+.02))
     fr=lay(cam(B['mada'],1),'7d',.6+.4*pop(u+.04)+.02*math.sin(u*9));x=(t-(END-.35))/.3
     return cv2.addWeighted(fr,1-min(1,x),frame(0),min(1,x),0) if x>0 else fr
-yy,xx=np.mgrid[0:1920,0:1080].astype(np.float32)
-def bow(im,dy):                                    # 前の5人だけ、頭が下がってもどる（さい銭箱と足は動かない）
-    w=np.clip((yy-1150)/130,0,1)*np.clip((1735-yy)/330,0,1);return cv2.remap(im,xx,yy-dy*w,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
+# 前の5人だけの切り抜き（kirinuki_rei.py）。後ろの人とさい銭箱は動かさない
+RM=cv2.resize(cv2.imread(H+'e/0101_rei_mask.png',0),(1080,1920),interpolation=cv2.INTER_AREA);BOX=1740
+sm=cv2.resize(cv2.dilate(RM,np.ones((9,9))),(540,960));BGR=cv2.resize(cv2.inpaint(cv2.resize(B['rei'],(540,960),interpolation=cv2.INTER_AREA),(sm>20).astype(np.uint8)*255,5,cv2.INPAINT_TELEA),(1080,1920))
+k0=(cv2.dilate(RM,np.ones((9,9)))[...,None]>20);BGR=np.where(k0,BGR,B['rei']).astype(np.uint8)
+UP=.13                                              # 体を起こした分
+def bow(up):                                       # up=0 深いおじぎ、1 体を起こした所
+    if up<.004: return B['rei']
+    z=1+UP*up;A_=np.float32([[1,0,0],[0,z,BOX-BOX*z]]);c=cv2.warpAffine(B['rei'],A_,(1080,1920),borderMode=cv2.BORDER_REPLICATE);m=cv2.warpAffine(RM,A_,(1080,1920)).astype(np.float32)[...,None]/255
+    f=(BGR*(1-m)+c*m).astype(np.uint8);f[BOX-2:]=B['rei'][BOX-2:];return f
 if __name__=='__main__':
     for n,a,b in S: print(n,round(a,2),round(b,2))
     print('長さ',round(END,2))
