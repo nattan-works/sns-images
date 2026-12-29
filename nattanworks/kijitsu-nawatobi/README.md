@@ -1,5 +1,5 @@
 # 「期日は、まかせて」インスタのリール：なわとび（12/31 10:00 の案）
-- 1枚目 `mai1.png`（`mai1.html`・`render.py`。クレジット0）。本人のOK待ち
+- 1枚目 `mai1.png`（`mai1.html`・`render.py`。文字はHTML）。背景は Higgsfield（background-illustration.png、0.5クレジット、noteの保護者会と同じお母さん）。本人のOK待ち
 - 1行目：ママ友LINE「なわとび、もう買った？」→ え、いるの？
 - 中身は本人の本当の話（10年くらい前、なわとびを探して渋谷をかけ回った。どうしたかは忘れた）
 - インスタにするわけ：ママが見るSNSで、インスタ63.3%・X43.0%・Threads27.7%（2026年10〜11月、1,505人 https://www.atpress.ne.jp/news/2066466 ）
