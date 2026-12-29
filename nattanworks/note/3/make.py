@@ -19,7 +19,7 @@ shadow=Image.new('L',(W,H),0); ImageDraw.Draw(shadow).rounded_rectangle((px0+6,p
 shadow=shadow.filter(ImageFilter.GaussianBlur(18))
 im.paste(Image.new('RGB',(W,H),(60,40,20)),(0,0),shadow)
 ov=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(ov)
-d.rounded_rectangle((px0,py0,px1,py1),28,fill=(251,245,236,240))
+d.rounded_rectangle((px0,py0,px1,py1),28,fill=(251,245,236,252))
 im=Image.alpha_composite(im.convert('RGBA'),ov)
 d=ImageDraw.Draw(im)
 ink=(30,27,24); sub=(74,67,60); accent=(184,50,42)
@@ -37,8 +37,8 @@ tf=f(BLK,50); y=py0+122
 for line in ['「もう外では','通用しない」']:
     d.text((x-(22 if line[0]=='「' else 0),y),line,font=tf,fill=ink); y+=80
 # subline
-sf=f(BLD,30)
-for i,t in enumerate(['と思っていたわたしが、','簿記3級を始めた']): d.text((x,y+8+i*44),t,font=sf,fill=sub)
+sf=f(BLD,36)
+for i,t in enumerate(['と思っていたわたしが、','簿記3級を始めた']): d.text((x,y+4+i*52),t,font=sf,fill=ink)
 # author
 af=f(BLD,20); a='なったん'
 aw=d.textlength(a,font=af)
