@@ -52,9 +52,9 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:"Noto Sans CJK JP","
 <div class="sc" id="s2"><img class="bgi" src="randoseru.png"><div class="tag" style="top:276px">この冬休みのランドセル、開けた？</div><div class="cp" style="top:368px;font-size:104px">持ち物の紙、まだ<br><b>ランドセルの中かも。</b></div></div>
 <div class="sc" id="s3" style="background:#fdecef"><div id="top"></div><div class="pill" style="top:262px;background:#f3bcc8;color:#6b2436">12/30（水）　再現イメージ</div>
 <div id="ph"><div id="pp"><h4>始業式のお知らせ</h4>1月8日（金）<br>持ち物<br>・なわとび<br>・冬休みの宿題<br>・上ばき</div></div><div class="abs" id="rd" style="right:384px;top:590px;font-size:28px;line-height:1.35;color:#8a5a66;text-align:right">21:10</div>
-<div id="lt"><div class="pill" style="top:652px;background:#f3bcc8;color:#6b2436">1/2（土）</div><div class="av" style="top:716px;background:url(icon.png) center/cover"></div>
-<div id="cd"><h3>今日は「なわとび」を買う日です</h3>始業式（あと6日）<br>買いに行ける、最後の土日です。<div style="display:flex;gap:60px"><span style="color:#5b6a61">締切</span><b>1/8（金）</b></div><div class="bt">買った</div><div class="bt">転送する</div></div></div>
-<div id="bar2"></div><div id="kr"></div><div class="cp" id="c3" style="top:330px;font-size:100px">買う日の朝、<br><b>LINEに届く。</b></div><img id="ht" src="hotto.png" style="position:absolute;left:0;top:0;width:1080px"><div class="pw" id="d1" style="top:890px;font-size:150px;line-height:1.08">よかった、<br><b>間に合う。</b></div><div class="cp" id="c4" style="top:910px;font-size:116px;line-height:1.25"><b>撮って、送るだけ。</b><br><span style="font-size:56px;-webkit-text-stroke-width:16px;letter-spacing:0">始めかたは、プロフィールのリンクから</span></div></div>
+<div id="lt"><div class="pill" style="top:652px;background:#f3bcc8;color:#6b2436">1/3（日）</div><div class="av" style="top:716px;background:url(icon.png) center/cover"></div>
+<div id="cd"><h3>今日は「なわとび」を買う日です</h3>始業式（あと5日）<br>買いに行ける、最後の土日です。<div style="display:flex;gap:60px"><span style="color:#5b6a61">締切</span><b>1/8（金）</b></div><div class="bt">買った</div><div class="bt">転送する</div></div></div>
+<div id="bar2"></div><div id="kr"></div><div class="cp" id="c3" style="top:330px;font-size:100px">買う日の朝、<br><b>LINEに届く。</b></div><img id="ht" src="hotto.png" style="position:absolute;left:0;top:0;width:1080px"><div class="pw" id="d1" style="top:890px;font-size:150px;line-height:1.08">よかった、<br><b>間に合う。</b></div><div class="cp" id="c4" style="top:910px;font-size:116px;line-height:1.25"><b>撮って、送るだけ。</b><br><span style="font-size:56px;-webkit-text-stroke-width:16px;letter-spacing:0">先におしえるね｜プロフィールから</span></div></div>
 <script>
 bar2.innerHTML=bar.innerHTML.replace(/id="\w+"/g,m=>m=='id="field"'?'style="flex:1;height:84px;border-radius:42px;background:#faf3f4"':'');bar2.style.cssText='position:absolute;left:0;top:1798px;width:1080px;height:122px;background:#fff;display:flex;align-items:center;gap:28px;padding:0 28px';
 const M=[[0,'みさき','なわとび、もう買った？','0 0',345],[.4,'ゆうママ','買ったよ〜！','-112px 0',530],[3.25,'さとう','うちも昨日😊','0 -112px',715],[5.35,'はなママ','残りわずかだった💦','-112px -112px',900]];
@@ -63,7 +63,7 @@ hl.innerHTML=m0.outerHTML.replace('id="m0"','class="msg" id="m9"').replace('clas
 const KR=[[150,700,54],[1030,712,70],[1046,960,40],[120,1000,44],[600,690,38],[1010,1230,52],[180,1236,36]];
 kr.innerHTML=KR.map(k=>`<svg style="position:absolute;left:${k[0]-k[2]}px;top:${k[1]-k[2]}px" width="${k[2]*2}" height="${k[2]*2}" viewBox="-10 -10 20 20"><path d="M0-9Q1.4-1.4 9 0 1.4 1.4 0 9-1.4 1.4-9 0-1.4-1.4 0-9Z" fill="#ffcf33" stroke="#1b2340" stroke-width=".7"/></svg>`).join('');
 kb.innerHTML='☆123,あ,か,さ,⌫,ABC,た,な,は,空白,あいう,ま,や,ら,改行,☺,^^,わ,、。?!,'.split(',').slice(0,20).map((k,i)=>`<div class="${i%5==0||i%5==4?'g':''}">${k}</div>`).join('');
-s3.querySelector('#top').innerHTML=document.querySelector('#chat #top').innerHTML.replace('id="ck0">21:04','id="clk">21:10').replace(/2年1組のママたち/,'期日は、まかせて');
+s3.querySelector('#top').innerHTML=document.querySelector('#chat #top').innerHTML.replace('id="ck0">21:04','id="clk">21:10').replace(/2年1組のママたち/,'先におしえるね');
 const c=(x)=>Math.max(0,Math.min(1,x)),e=x=>1-Math.pow(1-c(x),3),back=x=>{x=c(x);return 1+2.4*Math.pow(x-1,3)+1.4*Math.pow(x-1,2)};
 const S='え、なわとびいるの？';
 function render(t){if(t>=2.6)t+=.6;if(t>=8.6)t+=.6;
