@@ -64,3 +64,4 @@
 - 硬貨（12/29 本人）：かんじいの手のひらに100円玉と5円玉（`e/0101_tenohira.png`、2クレジット。見本 `0101_osaisen_mihon.png`、作り方 `osaisen.py`）。硬貨のお手本は Wikimedia Commons の Public domain の写真（100 Yen Vorderseite.jpg、GoEnDamaScan.jpg）。印刷物には使わない。`osaisen_yobi.py` は使わない
 - 絵の残りは4枚（鳥居でおじぎ、手を清める、おじぎ、拍手）8クレジット＋声約1.6
 - 2ページ目（はつもうで = FIRST SHRINE VISIT OF THE YEAR!）：`0101_page2.png`、`page2.py`。クレジットなし。1ページずつ本人に見せながら作る（12/29 本人「トップページを１として、２をつくろう」）。次は3ページ目（鳥居の前でおじぎ）
+- 3ページ目（1 BOW AT THE GATE）：`0101_page3.png`、`page3.py`、絵 `e/0101_ojigi_torii.png`（直し1回、合わせて4クレジット。ここまで合計14）。**おじぎは必ず鳥居・神社のほうへ体を向ける**（横向きの1枚目は12/29 本人「わけわからん」で不採用）。ななめ後ろから見る。次は4ページ目（手を清める）
