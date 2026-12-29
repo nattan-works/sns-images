@@ -47,7 +47,7 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:"Noto Sans CJK JP","
 <div id="kb"></div></div>
 <div id="dim"></div><img id="mom" src="okaasan.png"><div class="pw" id="p1" style="top:878px"><b>え、</b>いるの？</div>
 <div class="v" id="v0" style="left:70px;top:286px">聞けない。</div><div class="v" id="v1" style="left:420px;top:432px">聞いてない。</div><div class="v" id="v2" style="left:90px;top:578px">知らなかった。</div><div class="pw" id="v3" style="top:790px;font-size:184px"><b>どうしよう</b></div>
-<div class="sc" id="s1"><img class="bgi" src="shibuya.png"><div class="tag" style="top:276px">10年くらい前の、本当の話</div><div class="cp" style="top:368px;font-size:92px">なわとびを探して、<br><b>渋谷の街をかけ回った。</b></div></div>
+<div class="sc" id="s1"><img class="bgi" src="machi-yoru.jpg" style="filter:brightness(1.15)"><div class="tag" style="top:276px">10年くらい前の、本当の話</div><div class="cp" id="q1" style="top:368px;font-size:104px">日が暮れてから、<br><b>街をかけ回った。</b></div><div class="cp" id="q2" style="top:368px;font-size:104px">閉店時間を調べて<br>行っても、<b>ない。</b></div></div>
 <div class="sc" id="s2"><img class="bgi" src="randoseru.png"><div class="cp" style="top:330px;font-size:104px">その紙、もう<br><b>ランドセルの中かも。</b></div></div>
 <div class="sc" id="s3" style="background:#9db8d6"><div id="top"></div><div class="pill" style="top:266px;font-size:0;padding:0"></div>
 <div id="ph"><div id="pp"><h4>始業式のお知らせ</h4>1月8日（金）<br>持ち物<br>・なわとび<br>・ぞうきん 2枚<br>・上ばき</div></div><div class="abs" id="rd" style="right:384px;top:540px;font-size:28px;line-height:1.35;color:#51657e;text-align:right">既読<br>21:10</div>
@@ -75,12 +75,13 @@ function render(t){
  const s=(q)=>`scale(${1.5-.5*back(q/.22)}) rotate(${t<3?Math.sin(t*38)*.9*c(1-(t-1.4)/.6):0}deg)`;
  p1.style.opacity=t>=1.45&&t<3.2?1:0;p1.style.transform=s(t-1.45);
  [6.35,6.9,7.45,8.0].forEach((q,i)=>{const d=document.getElementById('v'+i);d.style.opacity=t>=q?1:0;d.style.transform=`scale(${1.4-.4*back((t-q)/.2)}) rotate(${i==3?Math.sin(t*40)*.8*c(1-(t-q)/.5):[-3,2,-2][i]}deg)`});
- const on=(d,a,b)=>d.style.display=t>=a&&t<b?'block':'none';on(s1,9.2,11.9);on(s2,11.9,13.9);on(s3,13.9,99);
- const u=t-9.2;s1.querySelector('img').style.transform=`translate(${-14*u}px,${-Math.abs(Math.sin(u*8.5))*16}px) scale(${1.09+.03*u})`;s1.querySelector('img').style.transformOrigin='50% 75%';
- const w=t-11.9;s2.querySelector('img').style.transformOrigin='55% 75%';s2.querySelector('img').style.transform=`scale(${1.12-.12*e(w/.4)+.015*w})`;
- for(const [d,q] of [[s1.querySelector('.cp'),9.3],[s2.querySelector('.cp'),12.0],[c3,16.0]]){d.style.opacity=c((t-q)/.08);d.style.transform=`scale(${1.25-.25*back((t-q)/.22)})`}
- ph.style.opacity=rd.style.opacity=c((t-14.1)/.08)*(1-.7*c((t-15.9)/.15));ph.style.transform=`scale(${.7+.3*back((t-14.1)/.2)})`;
- lt.style.opacity=c((t-14.95)/.1);cd.style.transform=`scale(${.8+.2*back((t-14.95)/.22)})`;
- clk.textContent=t<14.95?'21:10':'7:30';
+ const on=(d,a,b)=>d.style.display=t>=a&&t<b?'block':'none';on(s1,9.2,13.5);on(s2,13.5,15.5);on(s3,15.5,99);
+ const u=t-9.2;s1.querySelector('img').style.transform=`translate(${-9*u}px,${-Math.abs(Math.sin(u*8.5))*16}px) scale(${1.09+.03*u+(t>=11.4?.12:0)})`;s1.querySelector('img').style.transformOrigin='52% 48%';
+ const w=t-13.5;s2.querySelector('img').style.transformOrigin='55% 75%';s2.querySelector('img').style.transform=`scale(${1.12-.12*e(w/.4)+.015*w})`;
+ for(const [d,q] of [[q1,9.3],[q2,11.4],[s2.querySelector('.cp'),13.6],[c3,17.6]]){d.style.opacity=c((t-q)/.08);d.style.transform=`scale(${1.25-.25*back((t-q)/.22)})`}
+ if(t>=11.4)q1.style.opacity=0;
+ ph.style.opacity=rd.style.opacity=c((t-15.7)/.08)*(1-.7*c((t-17.5)/.15));ph.style.transform=`scale(${.7+.3*back((t-15.7)/.2)})`;
+ lt.style.opacity=c((t-16.55)/.1);cd.style.transform=`scale(${.8+.2*back((t-16.55)/.22)})`;
+ clk.textContent=t<16.55?'21:10':'7:30';
 }
 render(0)</script>
