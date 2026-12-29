@@ -46,7 +46,7 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:"Noto Sans CJK JP","
 <div id="ms"></div></div>
 <div id="bar"><svg width="150" height="60" fill="none" stroke="#3b4656" stroke-width="5" stroke-linecap="round"><path d="M22 12v36M4 30h36"/><rect x="78" y="14" width="56" height="38" rx="8"/><circle cx="106" cy="33" r="10"/></svg><div id="field"><span id="tx"></span><span id="cur"></span></div><svg width="60" height="60" fill="none" stroke="#3b4656" stroke-width="5" stroke-linecap="round"><rect x="21" y="4" width="18" height="32" rx="9"/><path d="M10 28a20 20 0 0 0 40 0M30 48v8"/></svg></div>
 <div id="kb"></div></div>
-<div id="dim"></div><img id="mom" src="okaasan.png"><div id="hl"></div><div class="pw" id="p1" style="top:884px;font-size:150px;line-height:1.08">知らないの、<br><b>私だけ？</b></div>
+<div id="dim"></div><img id="mom" src="okaasan.png"><div id="hl"></div><div class="tag" id="t1" style="top:742px;font-size:74px;font-weight:900;background:#e0457b;border:6px solid #141c38;border-radius:26px;padding:4px 40px 10px">3学期のなわとび</div><div class="pw" id="p1" style="top:868px;font-size:150px;line-height:1.08">知らないの、<br><b>私だけ？</b></div>
 <div class="v" id="v0" style="left:70px;top:286px">聞けない。</div><div class="v" id="v1" style="left:420px;top:432px">聞いてない。</div><div class="v" id="v2" style="left:90px;top:578px">知らなかった。</div><div class="pw" id="v3" style="top:790px;font-size:184px"><b>どうしよう</b></div>
 <div class="sc" id="s1"><img class="bgi" src="machi-yoru.jpg" style="filter:brightness(1.15)"><div class="tag" style="top:276px">本当の話：10年くらい前、なわとびを探して</div><div class="cp" id="q1" style="top:368px;font-size:104px">日が暮れてから、<br><b>街をかけ回った。</b></div><div class="cp" id="q2" style="top:368px;font-size:104px">閉店時間を調べて<br>行っても、<b>ない。</b></div></div>
 <div class="sc" id="s2"><img class="bgi" src="randoseru.png"><div class="tag" style="top:276px">この冬休みのランドセル、開けた？</div><div class="cp" style="top:368px;font-size:104px">持ち物の紙、まだ<br><b>ランドセルの中かも。</b></div></div>
@@ -54,10 +54,10 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:"Noto Sans CJK JP","
 <div id="ph"><div id="pp"><h4>始業式のお知らせ</h4>1月8日（金）<br>持ち物<br>・なわとび<br>・冬休みの宿題<br>・上ばき</div></div><div class="abs" id="rd" style="right:384px;top:590px;font-size:28px;line-height:1.35;color:#8a5a66;text-align:right">21:10</div>
 <div id="lt"><div class="pill" style="top:652px;background:#f3bcc8;color:#6b2436">1/2（土）</div><div class="av" style="top:716px;background:url(icon.png) center/cover"></div>
 <div id="cd"><h3>今日は「なわとび」を買う日です</h3>始業式（あと6日）<br>買いに行ける、最後の土日です。<div style="display:flex;gap:60px"><span style="color:#5b6a61">締切</span><b>1/8（金）</b></div><div class="bt">買った</div><div class="bt">転送する</div></div></div>
-<div id="bar2"></div><div id="kr"></div><div class="cp" id="c3" style="top:330px;font-size:100px">買う日の朝、<br><b>LINEに届く。</b></div><div class="cp" id="c4" style="top:1268px;font-size:96px;line-height:1.2"><b>撮って、送るだけ。</b><br><span style="font-size:56px;-webkit-text-stroke-width:16px;letter-spacing:0">始めかたは、プロフィールのリンクから</span></div></div>
+<div id="bar2"></div><div id="kr"></div><div class="cp" id="c3" style="top:330px;font-size:100px">買う日の朝、<br><b>LINEに届く。</b></div><img id="ht" src="hotto.png" style="position:absolute;left:0;top:0;width:1080px"><div class="pw" id="d1" style="top:890px;font-size:150px;line-height:1.08">よかった、<br><b>間に合う。</b></div><div class="cp" id="c4" style="top:910px;font-size:116px;line-height:1.25"><b>撮って、送るだけ。</b><br><span style="font-size:56px;-webkit-text-stroke-width:16px;letter-spacing:0">始めかたは、プロフィールのリンクから</span></div></div>
 <script>
 bar2.innerHTML=bar.innerHTML.replace(/id="\w+"/g,m=>m=='id="field"'?'style="flex:1;height:84px;border-radius:42px;background:#faf3f4"':'');bar2.style.cssText='position:absolute;left:0;top:1798px;width:1080px;height:122px;background:#fff;display:flex;align-items:center;gap:28px;padding:0 28px';
-const M=[[0,'みさき','なわとび、もう買った？','0 0',345],[.4,'ゆうママ','買ったよ〜！','-112px 0',530],[.7,'さとう','うちも昨日😊','0 -112px',715],[5.35,'はなママ','残りわずかだった💦','-112px -112px',900]];
+const M=[[0,'みさき','なわとび、もう買った？','0 0',345],[.4,'ゆうママ','買ったよ〜！','-112px 0',530],[3.25,'さとう','うちも昨日😊','0 -112px',715],[5.35,'はなママ','残りわずかだった💦','-112px -112px',900]];
 ms.innerHTML=M.map((m,i)=>`<div class="msg" id="m${i}" style="top:${m[4]}px"><div class="av" style="background-position:${m[3]}"></div><div class="nm">${m[1]}</div><div class="bb">${m[2]}<span class="tm">21:0${[2,3,4,5][i]}</span></div></div>`).join('');
 hl.innerHTML=m0.outerHTML.replace('id="m0"','class="msg" id="m9"').replace('class="msg"','');
 const KR=[[150,700,54],[1030,712,70],[1046,960,40],[120,1000,44],[600,690,38],[1010,1230,52],[180,1236,36]];
@@ -73,20 +73,21 @@ function render(t){if(t>=2.6)t+=.6;if(t>=8.6)t+=.6;
  let n=t<3.7?0:t<5.5?Math.min(S.length,Math.floor((t-3.7)/.1)+1):Math.max(0,S.length-Math.floor((t-5.5)/.055));
  tx.textContent=S.slice(0,n);tx.style.color=n?'#111':'#9aa';ck0.textContent=t<5.35?'21:04':'21:05';cur.style.opacity=k>.9&&(t%.9<.55||n>0&&t<4.8)?1:0;
  const a=c((t+1)/.2)*(1-c((t-3.2)/.2)),b=1.5*c((t-6.25)/.2),v=Math.max(a,b);
- hl.style.opacity=a;dim.style.opacity=(t<5?.13:.38)*v;
+ hl.style.opacity=a;t1.style.opacity=t<3.2?1:0;dim.style.opacity=(t<5?.13:.38)*v;
  const y=t<3?1-back((t+1)/.28):t<5?c((t-3.2)/.2):1-back((t-6.25)/.28);
- mom.style.transform=`translateY(${(t<5?310:150)+1000*y}px)`;
+ mom.style.transform=`translateY(${(t<5?300:150)+1000*y}px)`;
  const s=(q)=>`scale(${1.5-.5*back(q/.22)}) rotate(${t<3?Math.sin(t*38)*.9*c(1-(t+1)/.6):0}deg)`;
  p1.style.opacity=t<3.2?1:0;p1.style.transform=`rotate(${Math.sin(t*38)*.9*c(1-t/.7)}deg)`;
  [6.35,6.75,7.15,7.6].forEach((q,i)=>{const d=document.getElementById('v'+i);d.style.opacity=t>=q?1:0;d.style.transform=`scale(${1.4-.4*back((t-q)/.2)}) rotate(${i==3?Math.sin(t*40)*.8*c(1-(t-q)/.5):[-3,2,-2][i]}deg)`});
  const on=(d,a,b)=>d.style.display=t>=a&&t<b?'block':'none';on(s1,9.2,13.5);on(s2,13.5,15.5);on(s3,15.5,99);
  const u=t-9.2;s1.querySelector('img').style.transform=`translate(${-9*u}px,${-Math.abs(Math.sin(u*8.5))*16}px) scale(${1.09+.03*u+(t>=11.4?.12:0)})`;s1.querySelector('img').style.transformOrigin='52% 48%';
  const w=t-13.5;s2.querySelector('img').style.transformOrigin='55% 75%';s2.querySelector('img').style.transform=`scale(${1.12-.12*e(w/.4)+.015*w})`;
- for(const [d,q] of [[q1,9.3],[q2,11.4],[s2.querySelector('.cp'),13.6],[c3,17.6],[c4,18.8]]){d.style.opacity=c((t-q)/.08);d.style.transform=`scale(${1.25-.25*back((t-q)/.22)})`}
+ for(const [d,q] of [[q1,9.3],[q2,11.4],[s2.querySelector('.cp'),13.6],[c3,17.6],[c4,20.6]]){d.style.opacity=c((t-q)/.08);d.style.transform=`scale(${1.25-.25*back((t-q)/.22)})`}
  if(t>=11.4)q1.style.opacity=0;
  ph.style.opacity=rd.style.opacity=c((t-15.7)/.08)*(1-.9*c((t-17.5)/.15));ph.style.transform=`scale(${.7+.3*back((t-15.7)/.2)})`;
  lt.style.opacity=c((t-16.55)/.1);cd.style.transform=`scale(${.8+.2*back((t-16.55)/.22)})`;
  [...kr.children].forEach((g,i)=>{const z=(t-16.6-i*.05)/.9;g.style.opacity=z>0&&z<1?1:0;g.style.transform=`scale(${Math.sin(Math.PI*c(z))}) rotate(${z*50}deg)`});
+ const k2=e((t-18.9)/.35);lt.style.transform=`translateY(${-372*k2}px)`;c3.style.opacity*=1-k2;ph.style.opacity*=1-k2;rd.style.opacity*=1-k2;s3.querySelector('.pill').style.opacity=1-k2;ht.style.transform=`translateY(${330+1000*(1-back((t-18.95)/.3))}px)`;d1.style.opacity=t>=19.05&&t<20.6?1:0;d1.style.transform=s(t-19.05);
  clk.textContent=t<16.55?'21:10':'7:30';
 }
 render(0)</script>

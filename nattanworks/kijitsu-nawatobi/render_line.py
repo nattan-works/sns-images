@@ -1,7 +1,7 @@
 from playwright.sync_api import sync_playwright
 import os,sys,subprocess,numpy as np
 from scipy.io import wavfile
-D=20.6;F=30;R=48000
+D=21.6;F=30;R=48000
 os.makedirs('/tmp/fr',exist_ok=True)
 only=[float(x) for x in sys.argv[1:]]
 with sync_playwright() as p:
@@ -27,11 +27,11 @@ def kiran(t0,v=.2):   # きらん：お知らせが届いた音
 def yatta(t0,v=.17):   # やった：タ・タ・ターン
     for q,fs,n in((0,(659.3,784),.35),(.13,(784,987.8),.35),(.26,(1046.5,1318.5,1568),1.5)):
         for f in fs:add(t0+q,bell(f,v,3.2 if n>1 else 9,n))
-for t,f in((0.02,560),(.4,640),(.7,720),(4.75,640)):add(t,pop(f))
+for t,f in((0.02,560),(.4,640),(2.65,720),(4.75,640)):add(t,pop(f))
 for i in range(10):add(3.1+i*.1,tap());add(4.9+i*.055,tap(.08))
 add(0,don());add(7.0,don(.6))
 for i,t in enumerate((5.75,6.15,6.55)):add(t,pop(300-40*i,.4))
 for i in range(11):add(8.05+i*.37,don(.22)[:int(.12*R)])
-add(10.2,don(.5));add(12.4,pop(500));add(14.5,bell(880,.1,14,.3));kiran(15.35);yatta(17.6)
+add(10.2,don(.5));add(12.4,pop(500));add(14.5,bell(880,.1,14,.3));kiran(15.35);yatta(17.85);kiran(19.4,.1)
 wavfile.write('/tmp/a.wav',R,(np.clip(a,-1,1)*32767).astype('int16'))
 subprocess.run('ffmpeg -y -loglevel error -framerate 30 -i /tmp/fr/%04d.jpg -i /tmp/a.wav -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -b:a 160k -shortest nawatobi-reel.mp4',shell=True,check=True)
