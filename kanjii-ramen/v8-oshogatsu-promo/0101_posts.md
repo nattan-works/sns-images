@@ -1,4 +1,4 @@
-# 1/1 初もうで：投稿文の案（12/29。本人のOK待ち。予約はまだ前のまま）
+# 1/1 初もうで：投稿文（12/29 本人OK、4つとも予約ずみ）
 ## X（0:00、動画 0101_hatsumode_b_bgm.mp4）
 First time at a shrine. Everyone clapped... except you?! ⛩️
 
