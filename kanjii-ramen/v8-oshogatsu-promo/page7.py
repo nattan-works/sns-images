@@ -3,8 +3,8 @@ import sys,os
 H=os.path.dirname(os.path.abspath(__file__))+'/'
 exec(open(H+'page3.py').read().replace("__name__=='__main__'","False"))
 n=int(sys.argv[2]);J=lambda s:ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc',s)
-o=Image.open(H+'e/0101_hitori.png').convert('RGB')
-if n==2:                                                   # かんじいに寄る
+o=Image.open(H+'e/'+{1:'0101_hakushu.png',2:'0101_hitori.png',3:'0101_kizuku.png'}[n]).convert('RGB')
+if n in(2,3):                                              # かんじいに寄る
     w=1180;h=w*16//9;x0=760-w//2;y0=2440-h;o=o.crop((x0,y0,x0+w,y0+h))
 o=o.resize((1080,1920),Image.LANCZOS).convert('RGBA');d=ImageDraw.Draw(o)
 if n==1:
@@ -16,5 +16,5 @@ if n==1:
         d.text((x,404),c,font=f,fill=col,anchor='ls');x+=cw
     d.text((540,468),'May good connections find you!',font=P(48),fill=INK,anchor='mm')
 if n==2: put(o,word('STILL BOWING...',F3,100,W,W,0,K,20,K,11,900),540,330,0)
-if n==3: put(o,word(sys.argv[3],F3,100,W,W,0,K,20,K,11,960),540,330,0)
+if n==3: put(o,word('OOPS!',F3,150,W,W,0,RD,24,RD,13,700),540,330,-3)
 o.convert('RGB').save(sys.argv[1])

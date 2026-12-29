@@ -36,15 +36,19 @@ def s6(n,p):
         global t
         say(seg('p6.wav',p,1.15),.04 if n=='6b' else .0);M[n]=t;t+={'6a':1.42,'6b':.72,'6c':.95}[n]
     return f
-scene('6a',s6('6a',[(2.48,3.46,0)]));scene('6b',s6('6b',[(5.06,6.0,0)]));scene('6c',s6('6c',[(7.62,8.62,0)]))
+scene('6a',s6('6a',[(2.48,3.46,0)]));scene('6b',s6('6b',[(5.06,6.0,0)]))
 def s7():
     M['jp']=t;say(seg('jp.mp3',[(1.5,3.05,0)],.9),.3)
 scene('7a',s7)
+scene('6c',s6('6c',[(7.62,8.62,0)]))
 def s8():
     global t
-    M['mada']=t-.08;t+=1.45
+    M['mada']=t-.04;t+=1.25
 scene('7c',s8)
-scene('7d',lambda:say(seg('save_kanjii.wav',[(1.88,3.45,0)],1.3) if IG else seg('again_kanjii.wav',[(1.2,2.04,0)],1.05),.4))
+def s9():                                          # まわりが見る → かんじいが「あっ」と顔を上げる（最後はそのまま最初の画面へ）
+    global t
+    M['oops']=t-.04;t+=1.55
+scene('7d',s9)
 END=t
 # --- 音 ---
 mix=np.zeros(int(END*SR)+SR*2,np.float32);last=0
@@ -65,7 +69,7 @@ CL=(M['6b'],M['6b']+.36)
 for k in CL: add(k,pan(.62))
 s=dict((n,(a,b)) for n,a,b in S)
 for n in('3','4','6a'): add(s[n][0],pon())
-add(s['5a'][0]+.02,chin());add(s['5b'][0]+.02,chin(.16));add(s['7a'][0],suzu());add(s['2'][0],suzu(.07));add(M['mada'],pon(420,.3,.2))
+add(s['5a'][0]+.02,chin());add(s['5b'][0]+.02,chin(.16));add(s['7a'][0],suzu());add(s['2'][0],suzu(.07));add(M['mada'],pon(420,.3,.2));add(M['oops'],pon(880,.12,.2));add(M['oops']+.11,pon(1320,.25,.2))
 if not IG:
     b=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-stream_loop','-1','-i',BGM,'-t',str(END),'-ar',str(SR),'-ac','1','-f','f32le','-'],capture_output=True).stdout,np.float32).copy()[:int(END*SR)]
     b*=10**(-33/20)/np.sqrt((b**2).mean());f=int(.25*SR);b[-f:]*=np.linspace(1,0,f);mix[:len(b)]+=b
@@ -82,15 +86,15 @@ def ov(fin,base,y0=0,y1=1920):                     # 文字だけ（透明の板
     d=np.abs(fin.astype(int)-base).max(2);m=(d>6).astype(np.uint8)*255;m=cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((9,9)));m[:y0]=0;m[y1:]=0
     m=cv2.GaussianBlur(m,(3,3),0);ys,xs=np.nonzero(m);c=((xs.min()+xs.max())/2,(ys.min()+ys.max())/2);return fin,m,c
 B={'1':stub('hatsumode_top.py',('d2=Image.new',None)),'2':stub('page2.py',("d=ImageDraw.Draw(o);INK",None)),'3':R(E('0101_ojigi_torii.png')),'4':R(E('0101_temizu.png')),'5a':stub('osaisen.py',("\nif st=='1'",'1')),'5b':stub('osaisen.py',("\nif st=='1'",'2')),'rei':R(E('0101_rei.png')),'hak':R(E('0101_hakushu.png')),'tat':R(E('0101_tatsu.png')),'mada':R(E('0101_hitori.png'))}
-m=E('0101_hitori.png');w=1180;h=w*16//9;B['zoom']=R(m.crop((760-w//2,2440-h,760+w//2,2440)))
-F={'1':run('hatsumode_top.py'),'2':run('page2.py'),'3':run('page3.py'),'4':run('page4.py'),'5a':run('osaisen.py',1),'5b':run('osaisen.py',2),'6a':run('page6.py',1),'6b':run('page6.py',2),'6c':run('page6.py',3),'7c':run('page7.py',2),'7d':run('page7.py',3,'SAVE & TRY AGAIN!' if IG else 'WATCH IT AGAIN!')}
+m=E('0101_hitori.png');w=1180;h=w*16//9;B['zoom']=R(m.crop((760-w//2,2440-h,760+w//2,2440)));B['oops']=R(E('0101_kizuku.png').crop((760-w//2,2440-h,760+w//2,2440)))
+F={'1':run('hatsumode_top.py'),'2':run('page2.py'),'3':run('page3.py'),'4':run('page4.py'),'5a':run('osaisen.py',1),'5b':run('osaisen.py',2),'6a':run('page6.py',1),'6b':run('page6.py',2),'6c':run('page6.py',3),'7c':run('page7.py',2),'7d':run('page7.py',3)}
 KA=[run('page7.py',1,k) for k in range(12)];KT=[x/.9 for x in(.05,.24,.44,.56,.63,.74,.86,.99,1.14,1.21,1.45)]
 O={'1t':ov(F['1'],B['1'],0,428),'1y':ov(F['1'],B['1'],428,598),'1j':ov(F['1'],B['1'],598,840),'1c':ov(F['1'],B['1'],1250,1700),
  '2j':ov(F['2'],B['2'],0,436),'2e':ov(F['2'],B['2'],436,680),'2n':ov(F['2'],B['2'],680,900),'3t':ov(F['3'],B['3'],0,398),'3s':ov(F['3'],B['3'],398,900),
  '4t':ov(F['4'],B['4'],0,366),'4s':ov(F['4'],B['4'],366,700),'4o':ov(F['4'],B['4'],800,1200),'5at':ov(F['5a'],B['5a'],0,625),'5aa':ov(F['5a'],B['5a'],625,900),'5bt':ov(F['5b'],B['5b'],0,408),'5bs':ov(F['5b'],B['5b'],408,712),'5ba':ov(F['5b'],B['5b'],712,900),
  '6at':ov(F['6a'],B['rei'],0,366),'6as':ov(F['6a'],B['rei'],366,700),'6bt':ov(F['6b'],B['hak'],0,366),'6bs':ov(F['6b'],B['hak'],366,700),'6bc':ov(F['6b'],B['hak'],1100,1560),'6ct':ov(F['6c'],B['rei'],0,366),'6cs':ov(F['6c'],B['rei'],366,700),
- '7c':ov(F['7c'],B['zoom'],0,700),'7d':ov(F['7d'],B['mada'],0,700)}
-for k in range(12): O[f'k{k}']=ov(KA[k],B['mada'],0,700)
+ '7c':ov(F['7c'],B['zoom'],0,700),'7d':ov(F['7d'],B['oops'],0,700)}
+for k in range(12): O[f'k{k}']=ov(KA[k],B['hak'],0,700)
 ease=lambda x:1-(1-min(1,max(0,x)))**3
 def pop(u,d=.2): return 0 if u<=0 else ease(u/d)+(.07*math.exp(-(u-d)/.09)*math.cos((u-d)*22) if u>d else 0)
 def cam(im,z=1,dx=0,dy=0,cx=540,cy=1250): return cv2.warpAffine(im,np.float32([[z,0,cx-cx*z+dx],[0,z,cy-cy*z+dy]]),(1080,1920),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
@@ -137,10 +141,10 @@ def frame(t):
         if k and c>.12: fr=lay(fr,'6bc',1+.12*c)
         fr=lay(fr,'6bt',.6+.4*pop(u+.04));fr=lay(fr,'6bs');return num(fr,k,pop(t-CL[k-1]) if k else 0)
     if n=='7a':
-        q=t-M['jp'];k=sum(q>=x for x in KT);return lay(cam(B['mada'],1),f'k{k}',.7+.3*pop(u+.04))
+        q=t-M['jp'];k=sum(q>=x for x in KT);return lay(cam(B['hak'],1),f'k{k}',.7+.3*pop(u+.04))
     if n=='7c':
         z=1+.16*ease(u/.9);fr=cam(B['zoom'],z,cx=540,cy=1560);return lay(fr,'7c',pop(u+.02))
-    fr=lay(cam(B['mada'],1),'7d',.6+.4*pop(u+.04)+.02*math.sin(u*9));x=(t-(END-.35))/.3
+    g=.05*math.exp(-u/.1)*math.cos(u*30);fr=lay(cam(B['oops'],1.16+g,cx=540,cy=1560),'7d',pop(u-.12));x=(t-(END-.3))/.27
     return cv2.addWeighted(fr,1-min(1,x),frame(0),min(1,x),0) if x>0 else fr
 # 前の5人だけの切り抜き（kirinuki_rei.py）。後ろの人とさい銭箱は動かさない
 RM=cv2.resize(cv2.imread(H+'e/0101_rei_mask.png',0),(1080,1920),interpolation=cv2.INTER_AREA);BOX=1740
