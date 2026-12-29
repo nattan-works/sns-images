@@ -21,15 +21,15 @@ def wait(d):
 def s1():
     say(seg('renge.wav',[(.39,1.92,0)],1.16),.12);M['pho']=t-.14;say(seg('renge.wav',[(3.08,3.64,.03)],1.16),.02);M['bad']=t;say(seg('renge.wav',[(4.12,5.72,0)],1.14),.12)
 def s2a():                                         # えっ、凶!?
-    M['huh']=t;say(seg('kanjii.wav',[(0,.52,.08),(.95,1.88,0)],1.1),.12)
+    M['huh']=t;say(seg('kanjii.wav',[(0,.52,0)],1.1),.1);M['kyo']=t;say(seg('jp2.mp3',[(0,.46,0)]),.12);M['bl']=t;say(seg('kanjii.wav',[(.95,1.88,0)],1.12),.14)
 def s2b():                                         # おみくじ = paper fortune → Me too! → 例文
-    M['omi']=t;say(seg('jp.mp3',[(0,.66,0)]),.14);M['imi']=t;say(seg('guru.wav',[(.42,1.92,0)],1.2),.12);M['me']=t;wait(.85);M['ka']=t;say(seg('jp.mp3',[(1.5,2.76,0)]),.3)
+    M['omi']=t;say(seg('jp.mp3',[(0,.66,0)]),.14);M['imi']=t;say(seg('guru.wav',[(.42,1.92,0)],1.2),.12);M['me']=t;wait(.9);M['ka']=t;say(seg('jp.mp3',[(1.5,2.76,0)]),.5)
 def s3():
     M['tie']=t;say(seg('guru.wav',[(2.88,3.91,0)],1.28),.03);M['take']=t;say(seg('guru.wav',[(4.53,6.12,0)],1.38),.05);M['both']=t;say(seg('guru.wav',[(7.1,7.62,0),(7.84,8.58,0)],1.2),.22)
 def s4():
-    M['hmm']=t;say(seg('kanjii.wav',[(2.46,2.88,.1),(3.0,4.13,0)],1.08),.62)
+    M['hmm']=t;say(seg('kanjii.wav',[(2.46,2.88,.1),(3.0,4.13,0)],1.12),.5)
 def s5():
-    M['next']=t;say(seg('renge.wav',[(6.98,7.7,0)]),.18);M['again']=t;say(seg('kanjii.wav',[(4.67,5.55,.1),(5.83,6.58,0)],1.05),.18);M['dai']=t;wait(1.15);M['chi']=t;say(seg('jp.mp3',[(4.0,4.36,.12),(4.88,5.42,0)]),.06);M['sha']=t;wait(1.45)
+    M['next']=t;say(seg('renge.wav',[(6.98,7.7,0)]),.18);M['again']=t;say(seg('kanjii.wav',[(4.67,5.55,.1),(5.83,6.58,0)],1.05),.18);M['dai']=t;wait(1.15);M['yomu']=t;say(seg('jp2.mp3',[(1.5,2.24,0)]),.75);M['chi']=t;say(seg('jp.mp3',[(4.0,4.36,.12),(4.88,5.42,0)]),.06);M['sha']=t;wait(1.3)
 for n,f in(('1',s1),('2a',s2a),('2b',s2b),('3',s3),('4',s4),('5',s5)):scene(n,f)
 END=t
 # --- 音 ---
@@ -49,7 +49,7 @@ def shutter(v=.5):
     return v*o*.35
 add(M['bad']-.03,gaan(.12));add(M['huh']-.02,pon(420,.3,.16));add(M['omi']-.04,suzu());add(M['me'],pon(880,.12,.18));add(M['me']+.11,pon(1320,.25,.18))
 add(M['tie']-.04,pon());add(M['take']-.04,pon(1180));add(M['both']-.04,pon(1050,.12,.14));add(M['both']+.06,pon(1570,.25,.14))
-[add(M['hmm']+.45+.07*k,pon(900+90*k,.08,.07)) for k in range(8)];add(M['next']-.04,suzu(.06));add(M['again']-.03,gaan(.17));add(M['sha'],shutter());add(M['pho'],shutter(.42));add(M['dai'],suzu(.12));[add(M['dai']+.06*k,pon(f_,.3,.12)) for k,f_ in enumerate((1047,1319,1568,2093))]
+[add(M['hmm']+.45+.07*k,pon(900+90*k,.08,.07)) for k in range(8)];add(M['next']-.04,suzu(.06));add(M['again']-.03,gaan(.17));add(M['sha'],shutter());add(M['pho'],shutter(.42));add(M['dai'],pon(1050,.12,.14));add(M['yomu'],suzu(.1));[add(M['yomu']+.06*k,pon(f_,.3,.12)) for k,f_ in enumerate((1047,1319,1568,2093))]
 if not IG:
     b=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-stream_loop','-1','-i',BGM,'-t',str(END),'-ar',str(SR),'-ac','1','-f','f32le','-'],capture_output=True).stdout,np.float32).copy()[:int(END*SR)]
     b*=10**(-33/20)/np.sqrt((b**2).mean());f=int(.25*SR);b[-f:]*=np.linspace(1,0,f);mix[:len(b)]+=b
@@ -72,8 +72,32 @@ base2=s[-1];KA=[ov(states('page2.py',['o.convert('],(k,))[0],base2) for k in ran
 s=states('page3.py',[P+"'BAD",P+"'BOTH",'def fuda',"fuda('TIE",'o.convert(']);B3=s[0];L3=layers([s[0],s[1],s[2],s[3],s[4]])            # BAD?、BOTH、持ち帰る、結ぶ
 s=states('page4.py',[P+"'BAD",P+"'JUST",'def fuda(',"fuda('+ A",'o.convert(']);B4=s[0];L4=layers(s)
 s=states('ochi.py',["fuda('GREAT",P+"'NEXT",P+"'BAD",'d=ImageDraw.Draw(o);d.rounded','o.convert(']);B5=s[0];L5=layers(s)            # 大吉の札、NEXT、BAD、チーズ
-g={'__file__':H,'__name__':'x'};exec(open('/home/claude/kj/kanjii-ramen/v4-konbini-food/moji.py').read(),g);_o=Image.fromarray(B2).convert('RGBA');g['put'](_o,g['word']('HUH?! BAD LUCK?!',g['F2'],210,g['W'],g['W'],0,(214,18,32),24,g['K'],16,880),540,440,-3);LH=ov(np.array(_o.convert('RGB')),B2)
-_o=Image.fromarray(B5).convert('RGBA');g['put'](_o,g['word']('GRANDMA GOT...',g['F2'],116,g['W'],g['W'],0,g['K'],15,g['K'],9,860),540,340,3);LG1=ov(np.array(_o.convert('RGB')),B5);_a=np.array(_o.convert('RGB'));g['put'](_o,g['word']('GREAT LUCK!',g['F2'],270,g['YT'],g['YB'],0,g['K'],26,g['K'],18,890),540,528,3);LG2=ov(np.array(_o.convert('RGB')),_a)
+g={'__file__':H,'__name__':'x'};exec(open('/home/claude/kj/kanjii-ramen/v4-konbini-food/moji.py').read(),g);W_,K_,YT,YB,RD=g['W'],g['K'],g['YT'],g['YB'],(214,18,32);word,put,F2=g['word'],g['put'],g['F2']
+from PIL import ImageDraw,ImageFont
+CJ='/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc';PO='/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf';JF=lambda n,p=CJ:ImageFont.truetype(p,n)
+def mk(base,f):
+    o_=Image.fromarray(base).convert('RGBA');f(o_,ImageDraw.Draw(o_));return ov(np.array(o_.convert('RGB')),base)
+def ji(d,xy,t,n,c,p=CJ,sw=14):d.text(xy,t,font=JF(n,p),fill=c,stroke_width=sw,stroke_fill='white',anchor='mm')
+LH=mk(B2,lambda o,d:put(o,word('HUH?!',F2,300,W_,W_,0,RD,26,K_,18,760),540,440,-3))
+LK=mk(B2,lambda o,d:(ji(d,(250,410),'凶',270,(206,16,30),sw=22),ji(d,(250,590),'kyō',84,(28,24,38),PO,12)))
+LB=mk(B2,lambda o,d:put(o,word('= BAD LUCK?!',F2,200,W_,W_,0,RD,22,K_,15,590),715,430,-3))
+def _rei(k):                                        # 例文だけを大きく1枚で（ふりがな・カラオケ・ローマ字・英語）
+    def f(o,d):
+        O_=(236,110,0);I_=(28,24,38);T_='おみくじを引きました。';n=80;F_=JF(n);w=d.textlength(T_,font=F_);x=540-w/2
+        d.rounded_rectangle((70,290,1010,640),36,fill=(255,255,255,255),outline=K_,width=7)
+        for i,c in enumerate(T_):
+            q=O_ if i<k else I_;d.text((x,414),c,font=F_,fill=q,anchor='lm')
+            if c=='引':d.text((x+n/2,342),'ひ',font=JF(42),fill=q,anchor='mm')
+            x+=d.textlength(c,font=F_)
+        d.text((540,506),'omikuji o hikimashita',font=JF(58,PO),fill=(110,100,110),anchor='mm');d.text((540,584),'I drew a fortune slip.',font=JF(62,PO),fill=(34,58,110),anchor='mm')
+    return f
+KA=[mk(B2,_rei(k)) for k in range(12)]
+def _chi(o,d):
+    d.rounded_rectangle((110,330,970,640),36,fill=(255,255,255,255),outline=K_,width=7);d.text((556,446),'ハイ、チーズ！',font=JF(112),fill=(206,16,30),anchor='mm');d.text((540,570),'Hai, chiizu! = Say cheese!',font=JF(56,PO),fill=(34,58,110),anchor='mm')
+LC=mk(B5,_chi)
+LQ=mk(B5,lambda o,d:put(o,word('CAN YOU READ IT?',F2,190,W_,W_,0,(24,108,200),24,K_,16,860),540,440,-3))
+def _dk(o,d):ji(d,(330,352),'大吉',170,(200,126,0),sw=18);ji(d,(720,362),'daikichi',96,(28,24,38),PO,14)
+LG1=mk(B5,_dk);LG2=mk(B5,lambda o,d:put(o,word('GREAT LUCK!',F2,250,YT,YB,0,K_,26,K_,18,860),540,560,-2))
 ease=lambda x:1-(1-min(1,max(0,x)))**3
 def pop(u,d=.2): return 0 if u<=0 else ease(u/d)+(.07*math.exp(-(u-d)/.09)*math.cos((u-d)*22) if u>d else 0)
 def cam(im,z=1,cx=540,cy=1250,dx=0,dy=0): return im if abs(z-1)<.0005 and not dx and not dy else cv2.warpAffine(im,np.float32([[z,0,cx-cx*z+dx],[0,z,cy-cy*z+dy]]),(1080,1920),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
@@ -97,11 +121,13 @@ def frame(t):
         fr=lay(lay(fr,L1[1]),L1[2]);f_=t-M['pho'];fr=cv2.addWeighted(fr,f_/.16,np.full_like(fr,255),1-f_/.16,0) if 0<=f_<.16 else fr
         return lay(fr,L1[3],1+(.22*math.exp(-y/.1) if y>0 else 0)+.012*math.sin(t*9),9*math.exp(-y/.2)*math.sin(y*70) if y>0 else 0)
     if n=='2a':                                    # かんじいに寄る
-        z=1.42-.06*ease(u/.25)+.02*u;return lay(cam(biyon(B2,515,1450,190,byo(u)),z,470,1290,5*math.exp(-u/.15)*math.sin(u*75)),LH,pop(u+.06))
+        z=1.42-.06*ease(u/.25)+.02*u;return lay(cam(biyon(B2,515,1450,190,byo(u)),z,470,1290,5*math.exp(-u/.15)*math.sin(u*75)),LH,pop(u+.06)) if t<M['kyo'] else lay(lay(cam(biyon(B2,515,1450,190,byo(t-M['bl'])),1.36+.02*u,470,1290),LK,pop(t-M['kyo']+.05)),LB,pop(t-M['bl']+.04))
     if n=='2b':
         k=1-ease(u/.3);g=t-M['me'];z=1+.36*k+.012*max(0,g);fr=cam(biyon(B2,515,1450,190,byo(g)*.5),z,620 if g>0 else 470,1290)
-        fr=lay(fr,L2[1],.6+.4*pop(u+.05));fr=lay(fr,L2[2],pop(t-M['imi']+.05));fr=lay(fr,L2[0],pop(g+.02),at=(818,960))
-        q=t-M['ka'];return lay(fr,KA[sum(q>=x for x in KT)],pop(q+.12)) if q>-.12 else fr
+        q=t-M['ka']
+        if q<-.1: fr=lay(fr,L2[1],.6+.4*pop(u+.05));fr=lay(fr,L2[2],pop(t-M['imi']+.05))
+        fr=lay(fr,L2[0],pop(g+.02),at=(818,960))
+        return lay(fr,KA[sum(q>=x for x in KT)],.7+.3*pop(q+.1)) if q>=-.1 else fr
     if n=='3':
         g=t-M['both'];fr=cam(B3,1.02+.012*u-(.02+.012*(M['both']-a))*ease(g/.3)*(g>0),620,1300);fr=lay(fr,L3[0],.6+.4*pop(u+.05));fr=lay(fr,L3[3],pop(t-M['tie']+.03),at=(884,1066));fr=lay(fr,L3[2],pop(t-M['take']+.03),at=(238,920));return lay(fr,L3[1],pop(g+.05)+(.02*math.sin(g*9) if g>.3 else 0))
     if n=='4':
@@ -109,9 +135,11 @@ def frame(t):
     g=t-M['again'];q=t-M['chi'];k=t-M['sha'];z=1.62-.62*ease((q+.05)/.45) if q>-.05 else 1.62+.05*ease(g/.2)*(g>0)
     e=t-M['dai']
     if e>=0 and q<-.02:                            # おばあさんの大吉に寄る
-        x=ease(e/.28);fr=cam(B5,1.62+.38*x+.02*e,540+500*x,1130+90*x);return lay(lay(fr,LG1,pop(e+.02)),LG2,pop(e-.22)+(.02*math.sin(e*12) if e>.5 else 0))
+        x=ease(e/.28);fr=cam(B5,1.62+.38*x+.02*e,540+500*x,1130+90*x);y=t-M['yomu'];return lay(fr,LQ,pop(e-.1)) if y<-.02 else lay(lay(fr,LG1,pop(y+.05)),LG2,pop(y-.3)+(.02*math.sin(y*12) if y>.6 else 0))
     z=2.02-1.02*ease((q+.02)/.4) if q>=-.02 else z
-    fr=cam(biyon(B5,486,1455,190,byo(g)),z,1040 if q>=-.02 else 540,1220 if q>=-.02 else 1130,0,0);fr=lay(fr,L5[1],.6+.4*pop(u+.05));fr=lay(fr,L5[2],pop(g+.05),7*math.exp(-g/.2)*math.sin(g*70) if g>0 else 0);fr=lay(fr,L5[3],pop(q+.03));fr=lay(fr,L5[0],pop(q-.35))
+    fr=cam(biyon(B5,486,1455,190,byo(g)),z,1040 if q>=-.02 else 540,1220 if q>=-.02 else 1130,0,0);
+    if q<-.02: fr=lay(fr,L5[1],.6+.4*pop(u+.05));fr=lay(fr,L5[2],pop(g+.05),7*math.exp(-g/.2)*math.sin(g*70) if g>0 else 0)
+    fr=lay(fr,LC,pop(q+.03));fr=lay(fr,L5[0],pop(q-.35))
     if 0<=k<.22: fr=cv2.addWeighted(fr,k/.22,np.full_like(fr,255),1-k/.22,0)      # カシャッ
     x=(t-(END-.25))/.22;return cv2.addWeighted(fr,1-min(1,x),frame(0),min(1,x),0) if x>0 else fr
 if __name__=='__main__':

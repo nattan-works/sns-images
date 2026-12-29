@@ -17,7 +17,7 @@ POV: you smiled for a photo... with your BAD LUCK 😂⛩️
 凶 (kyō) = bad luck
 大吉 (daikichi) = great luck
 
-Got 凶? Don't panic!
+Got 凶? Don't panic! At Tokyo's famous Senso-ji temple, about 30% are 凶.
 🎋 Tie it at the spot the shrine provides (not on the trees)
 👛 Or take it home as advice
 Both are OK! Every shrine is a little different.
