@@ -17,9 +17,15 @@ put(o,word('EVERYONE CLAPPED',F3,106,YT,YB,0,K,18,K,10,900),540,380,-2)
 put(o,word('BUT YOU?!',F3,142,W,W,0,RD,22,RD,12,860),540,514,-2)
 J=lambda n:ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc',n)
 P=ImageFont.truetype('/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf',40)
-d=ImageDraw.Draw(o);a,b='はつもうで','（初詣）';fa,fb=J(122),J(78)
-wa,wb=d.textlength(a,font=fa),d.textlength(b,font=fb);x=540-(wa+wb-30)/2      # はつもうで（初詣）
-for t,f,xx in((a,fa,x),(b,fb,x+wa-18)): d.text((xx,706),t,font=f,fill=(28,24,38),stroke_width=14,stroke_fill='white',anchor='ls')
-for t,f,xx in((a,fa,x),(b,fb,x+wa-18)): d.text((xx,706),t,font=f,fill=(28,24,38),anchor='ls')
-d.text((540,752),'hatsumode',font=P,fill=(34,58,110),stroke_width=8,stroke_fill='white',anchor='mm')
+def jinja(o,y,s,red,W0=540):                          # 神社で初もうで（ふりがなつき）
+    d=ImageDraw.Draw(o);f=J(s);T=[('神社','じんじゃ'),('で',''),('初','はつ'),('もうで','')];INK_=(28,24,38);x0=W0-sum(d.textlength(t,font=f) for t,_ in T)/2
+    for sw in(max(12,s//8),0):
+        x=x0
+        for t,r in T:
+            w=d.textlength(t,font=f);c=red if (red and t!='で') else INK_
+            d.text((x,y),t,font=f,fill=c,stroke_width=sw,stroke_fill='white',anchor='ls')
+            if r:d.text((x+w/2,y-s*1.02),r,font=J(int(s*.33)),fill=c,stroke_width=sw*2//3,stroke_fill='white',anchor='mm')
+            x+=w
+jinja(o,736,116,None);d=ImageDraw.Draw(o)
+d.text((540,786),'hatsumode = New Year shrine visit',font=P,fill=(34,58,110),stroke_width=10,stroke_fill='white',anchor='mm')
 o.convert('RGB').save(sys.argv[1])
