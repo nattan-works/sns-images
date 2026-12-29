@@ -1,4 +1,4 @@
-# 1/2 おみくじ：投稿文の案（12/29。本人のOK待ち、予約はまだ）
+# 1/2 おみくじ：投稿文（12/29 予約ずみ）
 ## X（0:00、動画 bgm）
 POV: you smiled for a photo... with your BAD LUCK 😂⛩️
 
