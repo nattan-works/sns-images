@@ -23,11 +23,11 @@ def s1():
 scene('1',s1)
 def s3():                                          # 鳥居の前で「神社で、初もうで」→ Bow at the gate
     M['jin']=t;say(seg('jinja.mp3',[(.03,.65,.05),(1.06,1.72,0)],1.05),.12);M['gate']=t
-    say(seg('p3.wav',[(1.57,2.45,0)],1.1),.6)
+    say(seg('p3.wav',[(1.57,2.45,0)],1.1),.35)
 scene('3',s3)
 def s4():
     global t
-    say(seg('p4.wav',[(1.44,2.45,.05)],1.15),0);M['lr']=t-.45;t+=.75
+    say(seg('p4.wav',[(1.44,2.45,.05)],1.15),0);M['lr']=t;say(seg('p4.wav',[(2.74,3.25,.08),(3.49,4.19,0)],1.2),.2)
 scene('4',s4)
 scene('5a',lambda:say(seg('p5.wav',[(1.4,2.99,0)],1.2),.12))
 def s5():                                          # But five yen means... ごえん（五円）、ごえん（ご縁）... a good connection!
@@ -57,7 +57,7 @@ def s9():                                          # 顔を上げる（まわり
 scene('7d',s9)
 def s10():                                         # 引くと、列のみんなもおじぎ
     global t
-    M['minna']=t-.04;t+=.55;say(seg('p7.wav',[(.86,1.58,0)]),1.15)
+    M['minna']=t-.04;t+=.55;say(seg('p7.wav',[(.86,1.58,0)]),2.05)
 scene('8',s10)
 END=t
 # --- 音 ---
@@ -140,7 +140,7 @@ def frame(t):
     if n=='3':
         fr=cam(B['3'],1+.02*u,cy=1100);g=t-M['gate']
         if g<-.05: return lay(fr,'1k',.7+.3*pop(u+.04),0,-330)
-        fr=lay(fr,'3t',.6+.4*pop(g+.09));return lay(fr,'3s',pop(g-.6))
+        fr=lay(fr,'3t',.6+.4*pop(g+.09));return fr      # えしゃくは投稿文に
     if n=='4':
         g=t-M['lr'];fr=cam(B['4'],1+.05*ease(g/1.2) if g>0 else 1,cx=520,cy=1420);fr=lay(fr,'4t',.6+.4*pop(u+.04));fr=lay(fr,'4s',pop(g+.05));return lay(fr,'4o',pop(g-.35))
     if n=='5a': fr=cam(B['5a'],1+.03*u,cx=441,cy=1335);fr=lay(fr,'5at',.6+.4*pop(u+.04));return lay(fr,'5aa',pop(u-.7))

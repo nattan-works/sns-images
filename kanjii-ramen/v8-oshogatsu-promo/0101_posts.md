@@ -1,5 +1,5 @@
 # 1/1 初もうで：投稿文の案（12/29。本人のOK待ち。予約はまだ前のまま）
-## X（0:00、動画 0101_hatsumode_bgm.mp4）
+## X（0:00、動画 0101_hatsumode_b_bgm.mp4）
 First time at a shrine. Everyone clapped... except you?! ⛩️
 
 神社で初もうで (jinja de hatsumode)
@@ -11,7 +11,7 @@ No wrong way. Just good to know!
 AI images / Voice: VOICEVOX:春日部つむぎ
 #learnjapanese
 （2つ目：アプリのリンク。今の予約と同じ）
-## インスタ（2:00、動画 0101_hatsumode_ig.mp4）
+## インスタ（2:00、動画 0101_hatsumode_b_ig.mp4）
 First time at a shrine. Everyone clapped... except YOU?! ⛩️
 
 神社で初もうで (jinja de hatsumode)
@@ -33,10 +33,10 @@ No wrong way. Just good to know! Some shrines do it a little differently.
 
 Images made with AI. Voice: VOICEVOX:春日部つむぎ
 #learnjapanese #hatsumode #japantrip #japanesenewyear #kanjiiramen
-## YouTube（8:00、動画 0101_hatsumode_bgm.mp4）
+## YouTube（8:00、動画 0101_hatsumode_b_bgm.mp4）
 題：First time at a shrine. Everyone CLAPPED... except you?! ⛩️ New Year in Japan #shorts
 説明：インスタと同じ流れ（Save の行は Watch it again! に）。AIの使用は「はい」、教育
-## Threads（22:00、動画 0101_hatsumode_bgm.mp4、トピック Learn Japanese）
+## Threads（22:00、動画 0101_hatsumode_b_bgm.mp4、トピック Learn Japanese）
 First time at a shrine. Everyone clapped... except you?! ⛩️
 
 神社で初もうで (jinja de hatsumode)
