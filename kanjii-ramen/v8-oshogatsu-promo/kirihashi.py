@@ -7,3 +7,5 @@ def fix(im):
         im=(im*(1-m)+np.array([44,38,36])*m).astype(np.uint8)
     return im
 h=fix(cv2.imread('e/0101_hitori.png'));cv2.imwrite('e/0101_hitori.png',h);cv2.imwrite('e/0101_kizuku.png',fix(cv2.imread('e/0101_kizuku_moto.png')))
+
+m=cv2.imread('e/0101_minna_moto.png');cv2.imwrite('e/0101_minna.png',fix(m))
