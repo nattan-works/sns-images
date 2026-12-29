@@ -12,9 +12,9 @@ for cx,cy,r in[(56,1424,1),(279,1545,.9),(801,1540,.9),(1024,1370,1)]:   # 手�
         for w,c in((20,(60,20,20,255)),(11,(255,226,60,255))): d.line([(p[0][0],p[1][0]),(p[0][1],p[1][1])],fill=c,width=w)
 o.alpha_composite(d2.resize((1080,1920),Image.LANCZOS))
 RD=(214,20,34)
-put(o,word('FIRST NEW YEAR IN JAPAN',F3,64,W,W,0,K,14,K,8,860),540,284,0)
+put(o,word('FIRST TIME AT A SHRINE',F3,64,W,W,0,K,14,K,8,860),540,284,0)
 put(o,word('EVERYONE CLAPPED',F3,106,YT,YB,0,K,18,K,10,900),540,380,-2)
-put(o,word('BUT YOU?!',F3,142,W,W,0,RD,22,RD,12,860),540,514,-2)
+put(o,word('EXCEPT YOU?!',F3,142,W,W,0,RD,22,RD,12,900),540,514,-2)
 J=lambda n:ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc',n)
 P=ImageFont.truetype('/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf',40)
 def jinja(o,y,s,red,W0=540):                          # 神社で初もうで（ふりがなつき）

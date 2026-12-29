@@ -1,8 +1,9 @@
 # 1/1 初もうで：投稿文の案（12/29。本人のOK待ち。予約はまだ前のまま）
 ## X（0:00、動画 0101_hatsumode_bgm.mp4）
-First New Year in Japan. Everyone clapped... but you?! ⛩️
+First time at a shrine. Everyone clapped... except you?! ⛩️
 
-はつもうで (hatsumode) = first shrine visit of the year
+神社で初もうで (jinja de hatsumode)
+初もうで (hatsumode) = first shrine visit of the year
 
 Bow ×2 → Clap ×2 → Bow ×1
 No wrong way. Just good to know!
@@ -11,9 +12,10 @@ AI images / Voice: VOICEVOX:春日部つむぎ
 #learnjapanese
 （2つ目：アプリのリンク。今の予約と同じ）
 ## インスタ（2:00、動画 0101_hatsumode_ig.mp4）
-First New Year in Japan. Everyone clapped... but YOU?! ⛩️
+First time at a shrine. Everyone clapped... except YOU?! ⛩️
 
-はつもうで (hatsumode) = first shrine visit of the year
+神社で初もうで (jinja de hatsumode)
+初もうで (hatsumode) = first shrine visit of the year
 
 1️⃣ Bow at the gate (えしゃく = a light bow)
 2️⃣ Rinse your hands: left → right
@@ -32,12 +34,13 @@ No wrong way. Just good to know! Some shrines do it a little differently.
 Images made with AI. Voice: VOICEVOX:春日部つむぎ
 #learnjapanese #hatsumode #japantrip #japanesenewyear #kanjiiramen
 ## YouTube（8:00、動画 0101_hatsumode_bgm.mp4）
-題：Everyone CLAPPED... but you?! ⛩️ First New Year in Japan #shorts
+題：First time at a shrine. Everyone CLAPPED... except you?! ⛩️ New Year in Japan #shorts
 説明：インスタと同じ流れ（Save の行は Watch it again! に）。AIの使用は「はい」、教育
 ## Threads（22:00、動画 0101_hatsumode_bgm.mp4、トピック Learn Japanese）
-First New Year in Japan. Everyone clapped... but you?! ⛩️
+First time at a shrine. Everyone clapped... except you?! ⛩️
 
-はつもうで (hatsumode) = first shrine visit of the year
+神社で初もうで (jinja de hatsumode)
+初もうで (hatsumode) = first shrine visit of the year
 Bow twice, clap twice, bow once. No wrong way. Just good to know!
 
 What would you wish for this year?
