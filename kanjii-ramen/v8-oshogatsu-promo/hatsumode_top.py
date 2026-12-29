@@ -12,6 +12,7 @@ for cx,cy,r in[(56,1424,1),(279,1545,.9),(801,1540,.9),(1024,1370,1)]:   # 手�
         for w,c in((20,(60,20,20,255)),(11,(255,226,60,255))): d.line([(p[0][0],p[1][0]),(p[0][1],p[1][1])],fill=c,width=w)
 o.alpha_composite(d2.resize((1080,1920),Image.LANCZOS))
 RD=(214,20,34)
+if 'red' in sys.argv: put=lambda *a,**k:None      # 鳥居の場面で使う「神社で初もうで」だけの版
 put(o,word('FIRST TIME AT A SHRINE',F3,64,W,W,0,K,14,K,8,860),540,284,0)
 put(o,word('EVERYONE CLAPPED',F3,106,YT,YB,0,K,18,K,10,900),540,380,-2)
 put(o,word('EXCEPT YOU?!',F3,142,W,W,0,RD,22,RD,12,900),540,514,-2)
@@ -26,6 +27,6 @@ def jinja(o,y,s,red,W0=540):                          # 神社で初もうで（
             d.text((x,y),t,font=f,fill=c,stroke_width=sw,stroke_fill='white',anchor='ls')
             if r:d.text((x+w/2,y-s*1.02),r,font=J(int(s*.33)),fill=c,stroke_width=sw*2//3,stroke_fill='white',anchor='mm')
             x+=w
-jinja(o,736,116,None);d=ImageDraw.Draw(o)
+jinja(o,736,116,RD if 'red' in sys.argv else None);d=ImageDraw.Draw(o)
 d.text((540,786),'hatsumode = New Year shrine visit',font=P,fill=(34,58,110),stroke_width=10,stroke_fill='white',anchor='mm')
 o.convert('RGB').save(sys.argv[1])

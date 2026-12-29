@@ -18,19 +18,19 @@ def scene(n,f):
     a=t;t+=.04;f();S.append((n,a,t))
 M={}
 def s1():
-    say(seg('p1b.wav',[(.43,1.18,.04),(1.32,2.12,.05),(3.0,4.0,0)],1.25),.02);M['clap1']=(t,t+.27);globals()['t']+=.42;M['you']=t;say(seg('p1b.wav',[(4.67,5.75,0)],1.15),.12)
+    say(seg('p1b.wav',[(.43,1.18,.04),(1.32,2.12,.05),(3.0,4.0,0)],1.25),.02);M['clap1']=(t,t+.27);globals()['t']+=.42;M['you']=t;say(seg('p1b.wav',[(4.67,5.75,0)],1.15),.14)
 scene('1',s1)
-def s2():
-    say(seg('jinja.mp3',[(.03,.65,.06),(1.06,1.72,0)],1.05),.03);M['first']=t;say(seg('p2.wav',[(.44,2.3,0)],1.3),.3)
-scene('2',s2)
-def s3():
+def s3():                                          # 鳥居の前で「神社で、初もうで」→ Bow at the gate
+    M['jin']=t;say(seg('jinja.mp3',[(.03,.65,.05),(1.06,1.72,0)],1.05),.12);M['gate']=t
     say(seg('p3.wav',[(1.57,2.45,0)],1.1),.85)
 scene('3',s3)
 def s4():
     say(seg('p4.wav',[(1.44,2.45,.05)],1.15),0);M['lr']=t;say(seg('p4.wav',[(2.74,3.25,.08),(3.49,4.19,0)],1.2),.25)
 scene('4',s4)
 scene('5a',lambda:say(seg('p5.wav',[(1.4,2.99,0)],1.2),.12))
-scene('5b',lambda:say(seg('p5.wav',[(3.71,6.03,0)],1.2),.4))
+def s5():                                          # But five yen means... ごえん（五円）、ごえん（ご縁）... a good connection!
+    say(seg('p5.wav',[(3.71,4.97,0)],1.15),.1);M['g1']=t;say(seg('goen2.mp3',[(.03,.56,0)]),.16);M['g2']=t;say(seg('goen2.mp3',[(.03,.56,0)]),.1);M['gc']=t;say(seg('p5.wav',[(5.07,6.03,0)],1.08),.5)
+scene('5b',s5)
 def s6(n,p):
     def f():
         global t
@@ -38,7 +38,7 @@ def s6(n,p):
     return f
 scene('6a',s6('6a',[(2.48,3.46,0)]));scene('6b',s6('6b',[(5.06,6.0,0)]))
 def s7():
-    M['jp']=t;say(seg('jp.mp3',[(1.5,3.05,0)],.9),.3)
+    M['jp']=t;say(seg('goen2.mp3',[(1.57,3.2,0)]),.35)
 scene('7a',s7)
 scene('6c',s6('6c',[(7.62,8.62,0)]))
 def s8():
@@ -47,7 +47,7 @@ def s8():
 scene('7c',s8)
 def s9():                                          # まわりが見る → かんじいが「あっ」と顔を上げる（最後はそのまま最初の画面へ）
     global t
-    M['oops']=t-.04;t+=1.55
+    M['oops']=t-.04;t+=.12;say(seg('p7.wav',[(.86,1.58,0)]),.85)
 scene('7d',s9)
 END=t
 # --- 音 ---
@@ -68,8 +68,8 @@ for k in M['clap1']: add(k,pan(.34));add(k+.012,pan(.22))
 CL=(M['6b'],M['6b']+.36)
 for k in CL: add(k,pan(.62))
 s=dict((n,(a,b)) for n,a,b in S)
-for n in('3','4','6a'): add(s[n][0],pon())
-add(s['5a'][0]+.02,chin());add(s['5b'][0]+.02,chin(.16));add(s['7a'][0],suzu());add(s['2'][0],suzu(.07));add(M['mada'],pon(420,.3,.2));add(M['oops'],pon(880,.12,.2));add(M['oops']+.11,pon(1320,.25,.2))
+for x in(M['gate']-.04,s['4'][0],s['6a'][0]): add(x,pon())
+add(s['5a'][0]+.02,chin());add(s['5b'][0]+.02,chin(.16));add(s['7a'][0],suzu());add(M['g1']-.05,pon(1050,.09,.12));add(M['g2']-.05,pon(1320,.12,.14));add(M['jin'],suzu(.06));add(M['mada'],pon(420,.3,.2));add(M['oops'],pon(880,.12,.2));add(M['oops']+.11,pon(1320,.25,.2))
 if not IG:
     b=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-stream_loop','-1','-i',BGM,'-t',str(END),'-ar',str(SR),'-ac','1','-f','f32le','-'],capture_output=True).stdout,np.float32).copy()[:int(END*SR)]
     b*=10**(-33/20)/np.sqrt((b**2).mean());f=int(.25*SR);b[-f:]*=np.linspace(1,0,f);mix[:len(b)]+=b
@@ -85,13 +85,13 @@ def stub(scr,cut):                                 # 作り方のとちゅう（
 def ov(fin,base,y0=0,y1=1920):                     # 文字だけ（透明の板）
     d=np.abs(fin.astype(int)-base).max(2);m=(d>6).astype(np.uint8)*255;m=cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((9,9)));m[:y0]=0;m[y1:]=0
     m=cv2.GaussianBlur(m,(3,3),0);ys,xs=np.nonzero(m);c=((xs.min()+xs.max())/2,(ys.min()+ys.max())/2);return fin,m,c
-B={'1':stub('hatsumode_top.py',('d2=Image.new',None)),'2':stub('page2.py',("d=ImageDraw.Draw(o);INK",None)),'3':R(E('0101_ojigi_torii.png')),'4':R(E('0101_temizu.png')),'5a':stub('osaisen.py',("\nif st=='1'",'1')),'5b':stub('osaisen.py',("\nif st=='1'",'2')),'rei':R(E('0101_rei.png')),'hak':R(E('0101_hakushu.png')),'tat':R(E('0101_tatsu.png')),'mada':R(E('0101_hitori.png'))}
+B={'1':stub('hatsumode_top.py',('d2=Image.new',None)),'3':R(E('0101_ojigi_torii.png')),'4':R(E('0101_temizu.png')),'5a':stub('osaisen.py',("\nif st=='1'",'1')),'5b':stub('osaisen.py',("\nif st=='1'",'2')),'rei':R(E('0101_rei.png')),'hak':R(E('0101_hakushu.png')),'tat':R(E('0101_tatsu.png')),'mada':R(E('0101_hitori.png'))}
 m=E('0101_hitori.png');w=1180;h=w*16//9;B['zoom']=R(m.crop((760-w//2,2440-h,760+w//2,2440)));B['oops']=R(E('0101_kizuku.png').crop((760-w//2,2440-h,760+w//2,2440)))
-F={'1':run('hatsumode_top.py'),'2':run('page2.py'),'3':run('page3.py'),'4':run('page4.py'),'5a':run('osaisen.py',1),'5b':run('osaisen.py',2),'6a':run('page6.py',1),'6b':run('page6.py',2),'6c':run('page6.py',3),'7c':run('page7.py',2),'7d':run('page7.py',3)}
-KA=[run('page7.py',1,k) for k in range(12)];KT=[x/.9 for x in(.05,.24,.44,.56,.63,.74,.86,.99,1.14,1.21,1.45)]
+F={'1':run('hatsumode_top.py'),'1r':run('hatsumode_top.py','red'),'3':run('page3.py'),'4':run('page4.py'),'5a':run('osaisen.py',1),'5b':run('osaisen.py',2),'6a':run('page6.py',1),'6b':run('page6.py',2),'6c':run('page6.py',3),'7c':run('page7.py',2),'7d':run('page7.py',3)}
+KA=[run('page7.py',1,k) for k in range(12)];KT=[0,.23,.47,.63,.71,.84,.99,1.14,1.33,1.42,1.62]
 O={'1t':ov(F['1'],B['1'],0,428),'1y':ov(F['1'],B['1'],428,598),'1j':ov(F['1'],B['1'],598,840),'1c':ov(F['1'],B['1'],1250,1700),
- '2j':ov(F['2'],B['2'],0,436),'2e':ov(F['2'],B['2'],436,680),'2n':ov(F['2'],B['2'],680,900),'3t':ov(F['3'],B['3'],0,398),'3s':ov(F['3'],B['3'],398,900),
- '4t':ov(F['4'],B['4'],0,366),'4s':ov(F['4'],B['4'],366,700),'4o':ov(F['4'],B['4'],800,1200),'5at':ov(F['5a'],B['5a'],0,625),'5aa':ov(F['5a'],B['5a'],625,900),'5bt':ov(F['5b'],B['5b'],0,408),'5bs':ov(F['5b'],B['5b'],408,712),'5ba':ov(F['5b'],B['5b'],712,900),
+ '1k':ov(F['1r'],B['1'],560,840),'3t':ov(F['3'],B['3'],0,398),'3s':ov(F['3'],B['3'],398,900),
+ '4t':ov(F['4'],B['4'],0,366),'4s':ov(F['4'],B['4'],366,700),'4o':ov(F['4'],B['4'],800,1200),'5at':ov(F['5a'],B['5a'],0,625),'5aa':ov(F['5a'],B['5a'],625,900),'5bt':ov(F['5b'],B['5b'],0,408),'5b1':ov(F['5b'],B['5b'],408,552),'5b2':ov(F['5b'],B['5b'],552,700),'5ba':ov(F['5b'],B['5b'],700,900),
  '6at':ov(F['6a'],B['rei'],0,366),'6as':ov(F['6a'],B['rei'],366,700),'6bt':ov(F['6b'],B['hak'],0,366),'6bs':ov(F['6b'],B['hak'],366,700),'6bc':ov(F['6b'],B['hak'],1100,1560),'6ct':ov(F['6c'],B['rei'],0,366),'6cs':ov(F['6c'],B['rei'],366,700),
  '7c':ov(F['7c'],B['zoom'],0,700),'7d':ov(F['7d'],B['oops'],0,700)}
 for k in range(12): O[f'k{k}']=ov(KA[k],B['hak'],0,700)
@@ -121,14 +121,14 @@ def frame(t):
         fr=cam(B['1'],z,cx=555,cy=1240)
         if y<0: fr=lay(fr,'1c',1+.18*c)                    # 手をたたく線は、拍手に合わせて
         fr=lay(fr,'1t');fr=lay(fr,'1y',1+(.28*math.exp(-y/.1) if y>0 else 0)+.02*math.sin(t*9),8*math.exp(-y/.18)*math.sin(y*70) if y>0 else 0);return lay(fr,'1j')
-    if n=='2':
-        fr=cam(B['2'],1.0+.012*u);fr=lay(fr,'2j',.8+.2*pop(u+.05));f=t-M['first'];fr=lay(fr,'2e',pop(f));return lay(fr,'2n',pop(f-.6))
     if n=='3':
-        fr=cam(B['3'],1+.02*u,cy=1100);fr=lay(fr,'3t',.6+.4*pop(u+.04));return lay(fr,'3s',pop(u-.75))
+        fr=cam(B['3'],1+.02*u,cy=1100);g=t-M['gate']
+        if g<-.05: return lay(fr,'1k',.7+.3*pop(u+.04),0,-330)
+        fr=lay(fr,'3t',.6+.4*pop(g+.09));return lay(fr,'3s',pop(g-.6))
     if n=='4':
         g=t-M['lr'];fr=cam(B['4'],1+.05*ease(g/1.2) if g>0 else 1,cx=520,cy=1420);fr=lay(fr,'4t',.6+.4*pop(u+.04));fr=lay(fr,'4s',pop(g+.05));return lay(fr,'4o',pop(g-.35))
     if n=='5a': fr=cam(B['5a'],1+.03*u,cx=441,cy=1335);fr=lay(fr,'5at',.6+.4*pop(u+.04));return lay(fr,'5aa',pop(u-.7))
-    if n=='5b': fr=cam(B['5b'],1.05+.02*u,cx=699,cy=1343);fr=lay(fr,'5bt',.6+.4*pop(u+.04));fr=lay(fr,'5bs',pop(u-.62));return lay(fr,'5ba')
+    if n=='5b': fr=cam(B['5b'],1.05+.02*u,cx=699,cy=1343);fr=lay(fr,'5bt',.6+.4*pop(u+.04));fr=lay(fr,'5b1',pop(t-M['g1']+.06));fr=lay(fr,'5b2',pop(t-M['g2']+.06));return lay(fr,'5ba',pop(t-M['gc']+.02))
     if n in('6a','6c'):
         q=t-M[n];st=[0,.80] if n=='6a' else [0];k=sum(q>=x for x in st);p=0      # 立つ → 下げる.2秒 → 止まる.3秒 → 起きる.18秒 → 立つ → もう1回
         for i,x in enumerate(st):

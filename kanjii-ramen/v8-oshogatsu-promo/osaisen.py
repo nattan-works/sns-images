@@ -25,9 +25,10 @@ if st=='1':
     put(o,word('100 YEN',F3,190,W,W,0,K,28,K,16,880),540,500,-2)
 else:
     put(o,word('BUT 5 YEN IS SPECIAL!',F3,86,YT,YB,0,RD,20,RD,10,800),592,322,-2);badge(o,3,122,322)
-    d=ImageDraw.Draw(o);d.rounded_rectangle((70,420,1010,690),44,fill=(255,255,255),outline=(28,24,38),width=9)
-    d.text((540,470),'5 yen = go-en',font=P(58),fill=(28,24,38),anchor='mm');d.text((540,524),'sounds just like',font=P(34),fill=(90,86,100),anchor='mm')
-    f=J(104);w=d.textlength('ご縁',font=f);d.text((262,618),'ご縁',font=f,fill=RD,anchor='mm');d.text((262+w*.25,556),'えん',font=J(28),fill=RD,anchor='mm')
-    d.text((400,592),'go-en',font=P(50),fill=RD,anchor='lm');d.text((400,646),'= a good connection',font=P(50),fill=(28,24,38),anchor='lm')
-d=ImageDraw.Draw(o);d.text((540,668 if st=='1' else 752),'Any amount is OK!',font=P(50),fill=(28,24,38),stroke_width=10,stroke_fill='white',anchor='mm')
+    for y,k,r,e in((412,'五円','ごえん','= 5 yen'),(558,'ご縁','  　えん','= good connection')):
+        d=ImageDraw.Draw(o);d.rounded_rectangle((44,y,1036,y+134),36,fill=(255,255,255),outline=INK,width=8);f=J(84);d.text((66,y+117),k,font=f,fill=RD,anchor='ls')
+        if k=='五円':d.text((108,y+27),'ご',font=J(28),fill=RD,anchor='mm');d.text((192,y+27),'えん',font=J(28),fill=RD,anchor='mm')
+        else:d.text((192,y+27),'えん',font=J(28),fill=RD,anchor='mm')
+        d.text((262,y+72),'go-en',font=P(56),fill=RD,anchor='lm');d.text((452,y+72),e,font=P(56),fill=INK,anchor='lm')
+d=ImageDraw.Draw(o);d.text((540,668 if st=='1' else 752),'Any amount is OK!' if st=='1' else 'Same sound!',font=P(50),fill=(28,24,38),stroke_width=10,stroke_fill='white',anchor='mm')
 o.convert('RGB').save(sys.argv[1])

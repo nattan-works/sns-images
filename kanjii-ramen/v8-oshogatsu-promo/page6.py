@@ -5,11 +5,9 @@ exec(open(H+'page3.py').read().replace("__name__=='__main__'","False"))
 n=int(sys.argv[2]);J=lambda s:ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc',s)
 o=Image.open(H+'e/'+('0101_hakushu.png' if n==2 else '0101_rei.png')).convert('RGB').resize((1080,1920),Image.LANCZOS).convert('RGBA')
 put(o,word(('BOW TWICE!','CLAP TWICE!','BOW ONCE!')[n-1],F3,104,W,W,0,K,20,K,11,790),592,290,0);badge(o,4,122,290)
-d=ImageDraw.Draw(o);S=[('BOW ×2','二礼',300,'にれい'),('CLAP ×2','二拍手',330,'にはくしゅ'),('BOW ×1','一礼',300,'いちれい')];x=45
-for i,(a,b,w,y) in enumerate(S):
-    on=i==n-1;d.rounded_rectangle((x,374,x+w,520),30,fill=(255,222,40) if on else 'white',outline=INK,width=9 if on else 5);c=INK if on else (120,116,128)
-    d.text((x+w/2,405),a,font=P(44),fill=c,anchor='mm');d.text((x+w/2,443),y,font=J(24),fill=RD if on else c,anchor='mm');d.text((x+w/2,484),b,font=J(44),fill=RD if on else c,anchor='mm');x+=w+30
-    if i<2:d.polygon([(x-25,430),(x-25,458),(x-5,444)],fill='white',outline=INK)
+d=ImageDraw.Draw(o);k,y,r=[('二礼','にれい','nirei'),('二拍手','にはくしゅ','nihakushu'),('一礼','いちれい','ichirei')][n-1]      # 言葉は1つだけ、大きく
+f=J(84);g=P(60);a=d.textlength(k,font=f);b=d.textlength(r,font=g);x=540-(a+b+34)/2
+d.rounded_rectangle((x-46,380,x+a+b+80,524),40,fill='white',outline=INK,width=9);d.text((x,506),k,font=f,fill=RD,anchor='ls');d.text((x+a/2,410),y,font=J(30),fill=RD,anchor='mm');d.text((x+a+34,464),r,font=g,fill=INK,anchor='lm')
 if n==2:                                                    # 手をたたいた線（かんじい・ぐる・れんげ）
     for cx,cy,r in((542,1248,66),(286,1432,40),(797,1432,40)):
         for s in(-1,1):
