@@ -13,6 +13,9 @@ def sub(o,t,cy,f=46):
     d=ImageDraw.Draw(o);w=d.textlength(t,font=P(f));d.rounded_rectangle((540-w/2-38,cy-f*.92,540+w/2+38,cy+f*.92),int(f*.92),fill=(255,222,40),outline=INK,width=7);d.text((540,cy),t,font=P(f),fill=INK,anchor='mm')
 if __name__=='__main__' and sys.argv[0].endswith('page3.py'):
     o=Image.open(H+'e/0101_ojigi_torii.png').convert('RGB').resize((1080,1920),Image.LANCZOS).convert('RGBA')
-    put(o,word('BOW AT THE GATE',F3,96,W,W,0,K,20,K,11,790),592,322,0);badge(o,1,122,322)
-    sub(o,'It’s like saying “Hello, may I come in?”',442,40)
+    put(o,word('BOW AT THE GATE',F3,96,W,W,0,K,20,K,11,790),592,316,0);badge(o,1,122,316)
+    J=lambda n:ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc',n)
+    d=ImageDraw.Draw(o);d.rounded_rectangle((60,408,1020,526),40,fill='white',outline=INK,width=8)      # えしゃく（会釈）= a light bow
+    T=[('えしゃく',J(76),RD),('（会釈）',J(46),INK),('= a light bow',P(48),INK)];ws=[d.textlength(t,font=f) for t,f,_ in T];x=540-(sum(ws)-16)/2
+    for (t,f,c),w in zip(T,ws): d.text((x,492),t,font=f,fill=c,anchor='ls');x+=w-8
     o.convert('RGB').save(sys.argv[1])
