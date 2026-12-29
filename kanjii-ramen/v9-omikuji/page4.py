@@ -19,5 +19,5 @@ def fuda(t,cx,cy,tip,col,n=54):
     for g,c in((13,K),(5,W),(0,col)):d.rounded_rectangle(((cx-w/2)*2-g,(cy-h)*2-g,(cx+w/2)*2+g,(cy+h)*2+g),26+g,fill=c+(255,))
     d.polygon([((cx-18)*2,(cy+h-10)*2),((cx+18)*2,(cy+h-10)*2),(tip[0]*2,tip[1]*2-12)],fill=col+(255,))
     d.text((cx*2,cy*2+3),t,font=f,fill=W,anchor='mm');o.alpha_composite(b.resize((1080,1920),Image.LANCZOS))
-fuda('+ LUCKY CHARMS',218,866,(286,972),(24,108,200),50);fuda('+ A WISH',826,866,(806,930),(214,18,32),50)
+fuda('+ LUCKY CHARMS',236,850,(286,972),(24,108,200),60);fuda('+ A WISH',826,850,(806,930),(214,18,32),60)
 o.convert('RGB').save(sys.argv[1])

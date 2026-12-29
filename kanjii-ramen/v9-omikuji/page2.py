@@ -26,11 +26,12 @@ d=ImageDraw.Draw(o);d.text((540,366),'おみくじ',font=J(206),fill=(206,16,30)
 put(o,word('OMIKUJI = PAPER FORTUNE',F2,92,W,W,0,K,15,K,9,880),540,528,0)
 # 例文（ふりがなつき・カラオケ）
 n=int(sys.argv[2]) if len(sys.argv)>2 else 5
-T='おみくじを引きました。';f=J(66);w=d.textlength(T,font=f);x=540-w/2;y=690
-d.rounded_rectangle((x-34,y-92,x+w+20,y+46),26,fill=(255,255,255,255),outline=K,width=5)
+T='おみくじを引きました。';f=J(66);w=d.textlength(T,font=f);x=540-w/2;y=664
+d.rounded_rectangle((x-34,y-86,x+w+20,y+96),26,fill=(255,255,255,255),outline=K,width=5)
 for i,c in enumerate(T):
     d.text((x,y),c,font=f,fill=(236,110,0) if i<n else INK_,anchor='lm')
-    if c=='引':d.text((x+33,y-58),'ひ',font=J(30),fill=(236,110,0) if i<n else INK_,anchor='mm')
+    if c=='引':d.text((x+33,y-55),'ひ',font=J(36),fill=(236,110,0) if i<n else INK_,anchor='mm')
     x+=d.textlength(c,font=f)
-d.text((540,768),'I drew a fortune slip.',font=ImageFont.truetype(G+'Poppins-Bold.ttf',40),fill=(34,58,110),stroke_width=9,stroke_fill='white',anchor='mm')
+d.text((540,724),'omikuji o hikimashita',font=ImageFont.truetype(G+'Poppins-Bold.ttf',42),fill=(110,100,110),anchor='mm')
+d.text((400,798),'I drew a fortune slip.',font=ImageFont.truetype(G+'Poppins-Bold.ttf',50),fill=(34,58,110),stroke_width=10,stroke_fill='white',anchor='mm')
 o.convert('RGB').save(sys.argv[1])
