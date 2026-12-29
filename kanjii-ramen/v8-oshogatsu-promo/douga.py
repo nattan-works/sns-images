@@ -34,7 +34,7 @@ scene('5b',lambda:say(seg('p5.wav',[(3.71,6.03,0)],1.2),.4))
 def s6(n,p):
     def f():
         global t
-        say(seg('p6.wav',p,1.15),.04 if n=='6b' else .0);M[n]=t;t+={'6a':1.3,'6b':.72,'6c':.7}[n]
+        say(seg('p6.wav',p,1.15),.04 if n=='6b' else .0);M[n]=t;t+={'6a':1.42,'6b':.72,'6c':.95}[n]
     return f
 scene('6a',s6('6a',[(2.48,3.46,0)]));scene('6b',s6('6b',[(5.06,6.0,0)]));scene('6c',s6('6c',[(7.62,8.62,0)]))
 def s7():
@@ -82,7 +82,7 @@ def stub(scr,cut):                                 # 作り方のとちゅう（
 def ov(fin,base,y0=0,y1=1920):                     # 文字だけ（透明の板）
     d=np.abs(fin.astype(int)-base).max(2);m=(d>6).astype(np.uint8)*255;m=cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((9,9)));m[:y0]=0;m[y1:]=0
     m=cv2.GaussianBlur(m,(3,3),0);ys,xs=np.nonzero(m);c=((xs.min()+xs.max())/2,(ys.min()+ys.max())/2);return fin,m,c
-B={'1':stub('hatsumode_top.py',('d2=Image.new',None)),'2':stub('page2.py',("d=ImageDraw.Draw(o);INK",None)),'3':R(E('0101_ojigi_torii.png')),'4':R(E('0101_temizu.png')),'5a':stub('osaisen.py',("\nif st=='1'",'1')),'5b':stub('osaisen.py',("\nif st=='1'",'2')),'rei':R(E('0101_rei.png')),'hak':R(E('0101_hakushu.png')),'mada':R(E('0101_mada_ojigi.png'))}
+B={'1':stub('hatsumode_top.py',('d2=Image.new',None)),'2':stub('page2.py',("d=ImageDraw.Draw(o);INK",None)),'3':R(E('0101_ojigi_torii.png')),'4':R(E('0101_temizu.png')),'5a':stub('osaisen.py',("\nif st=='1'",'1')),'5b':stub('osaisen.py',("\nif st=='1'",'2')),'rei':R(E('0101_rei.png')),'hak':R(E('0101_hakushu.png')),'tat':R(E('0101_tatsu.png')),'mada':R(E('0101_mada_ojigi.png'))}
 m=E('0101_mada_ojigi.png');w=820;h=w*16//9;B['zoom']=R(m.crop((760-w//2,2240-h,760+w//2,2240)))
 F={'1':run('hatsumode_top.py'),'2':run('page2.py'),'3':run('page3.py'),'4':run('page4.py'),'5a':run('osaisen.py',1),'5b':run('osaisen.py',2),'6a':run('page6.py',1),'6b':run('page6.py',2),'6c':run('page6.py',3),'7c':run('page7.py',2),'7d':run('page7.py',3,'SAVE & TRY AGAIN!' if IG else 'WATCH IT AGAIN!')}
 KA=[run('page7.py',1,k) for k in range(12)];KT=[x/.9 for x in(.05,.24,.44,.56,.63,.74,.86,.99,1.14,1.21,1.45)]
@@ -127,11 +127,12 @@ def frame(t):
     if n=='5a': fr=cam(B['5a'],1+.03*u,cx=441,cy=1335);fr=lay(fr,'5at',.6+.4*pop(u+.04));return lay(fr,'5aa',pop(u-.7))
     if n=='5b': fr=cam(B['5b'],1.05+.02*u,cx=699,cy=1343);fr=lay(fr,'5bt',.6+.4*pop(u+.04));fr=lay(fr,'5bs',pop(u-.62));return lay(fr,'5ba')
     if n in('6a','6c'):
-        q=t-M[n];st=[0,.72] if n=='6a' else [0];k=sum(q>=x for x in st);up=1.0          # 下げる.18秒 → 止まる → 起きる.2秒
+        q=t-M[n];st=[0,.80] if n=='6a' else [0];k=sum(q>=x for x in st);p=0      # 立つ → 下げる.2秒 → 止まる.3秒 → 起きる.18秒 → 立つ → もう1回
         for i,x in enumerate(st):
-            if q>=x: up=1-ease((q-x)/.18)
-            if i+1<len(st) and q>=st[i+1]-.2: up=ease((q-st[i+1]+.2)/.2) if q<st[i+1] else up
-        fr=B['hak'] if n=='6c' and q<-.3 else bow(up)
+            if q>=x: p=ease((q-x)/.22)
+            if q>=x+.50 and i+1<len(st): p=1-ease((q-x-.50)/.18)
+        if n=='6c' and q>.62: p=1-ease((q-.62)/.18)
+        fr=B['hak'] if n=='6c' and q<-.25 else rei(p)
         fr=lay(fr,n+'t',.6+.4*pop(u+.04));fr=lay(fr,n+'s');return num(fr,k,pop(q-st[k-1]) if k else 0)
     if n=='6b':
         c=max([math.exp(-(t-k)/.09) for k in CL if t>=k] or [0]);k=sum(t>=x for x in CL);fr=cam(B['hak'],1+.035*c,cy=1300)
@@ -154,6 +155,9 @@ def bow(up):                                       # up=0 深いおじぎ、1 �
     if up<.004: return B['rei']
     z=1+UP*up;A_=np.float32([[1,0,0],[0,z,BOX-BOX*z]]);c=cv2.warpAffine(B['rei'],A_,(1080,1920),borderMode=cv2.BORDER_REPLICATE);m=cv2.warpAffine(RM,A_,(1080,1920)).astype(np.float32)[...,None]/255
     f=(BGR*(1-m)+c*m).astype(np.uint8);f[BOX-2:]=B['rei'][BOX-2:];return f
+def rei(p):                                        # p=0 まっすぐ立つ、1 深いおじぎ（手前の5人だけ動く）
+    if p<=.2: return B['tat']
+    return bow((1-p)*1.5)
 if __name__=='__main__':
     for n,a,b in S: print(n,round(a,2),round(b,2))
     print('長さ',round(END,2))
