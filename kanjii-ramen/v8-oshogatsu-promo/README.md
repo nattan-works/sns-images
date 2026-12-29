@@ -63,3 +63,4 @@
 - お賽銭の場面で伝えること（12/29 本人）：①100円の人が多いよう ②5円にする意味。画面は2段：「Many people give ¥100.」→「But ¥5 is special! 5 yen = go-en ご縁 = a good connection」。小さく「Any amount is OK!」。場面は約4秒にのばす（全体は約21秒）
 - 硬貨（12/29 本人）：かんじいの手のひらに100円玉と5円玉（`e/0101_tenohira.png`、2クレジット。見本 `0101_osaisen_mihon.png`、作り方 `osaisen.py`）。硬貨のお手本は Wikimedia Commons の Public domain の写真（100 Yen Vorderseite.jpg、GoEnDamaScan.jpg）。印刷物には使わない。`osaisen_yobi.py` は使わない
 - 絵の残りは4枚（鳥居でおじぎ、手を清める、おじぎ、拍手）8クレジット＋声約1.6
+- 2ページ目（はつもうで = FIRST SHRINE VISIT OF THE YEAR!）：`0101_page2.png`、`page2.py`。クレジットなし。1ページずつ本人に見せながら作る（12/29 本人「トップページを１として、２をつくろう」）。次は3ページ目（鳥居の前でおじぎ）
