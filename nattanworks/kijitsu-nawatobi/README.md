@@ -1,7 +1,8 @@
 # 「期日は、まかせて」インスタのリール：なわとび（12/31 10:00 の案）
-- `line-yaritori.mp4`（7.8秒、1080×1920、音あり）：LINEのやり取りの場面。本人の確認待ち。元は `line.html`、`render_line.py`（作り直し：`python3 render_line.py`）
-- 絵：`background-illustration.png`（Higgsfield 0.5クレジット、noteの保護者会と同じお母さん）→ 切りぬき `okaasan.png`。`icons.png`（同 0.5クレジット）
-- 流れ：なわとび、もう買った？ → 買ったよ〜！ → うちも昨日 → え、いるの？ → 打ちかける →「残りわずかだった」→ 消す → …聞けない。
+- `nawatobi-reel.mp4`（18.4秒、1080×1920、音あり）。本人の確認待ち。元は `line.html`、`render_line.py`（作り直し：`python3 render_line.py`、途中のコマだけ見る：秒を付ける）
+- 絵（Higgsfield、各0.5クレジット）：`background-illustration.png`（→切りぬき `okaasan.png`）、`icons.png`、`shibuya.png`、`randoseru.png`
+- 流れ：なわとび、もう買った？ → え、いるの？ → 打ちかけて消す → 聞けない。聞いてない。知らなかった。どうしよう（本人の言葉）→ 渋谷をかけ回った → その紙、もうランドセルの中かも → LINEに送る → 1/2（土）7:30「今日は「なわとび」を買う日です」
+- お知らせのカードの文は、本番のプログラム（print-junbi-line の server/src/index.js）と同じ。1/2に届くのは「土日に用意する」人の場合
 - 会話は場面の再現（名前・組は架空）。本当の話は「10年くらい前、なわとびを探して渋谷をかけ回った。どうしたかは忘れた」
 - LINEのロゴ・本物の画面・本物の通知音は使わない
 - 前の案（ふきだしだけの1枚絵）は、本人「ラインの画面がチープすぎる」でやめた

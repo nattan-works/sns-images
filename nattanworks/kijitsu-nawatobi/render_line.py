@@ -1,7 +1,7 @@
 from playwright.sync_api import sync_playwright
 import os,sys,subprocess,numpy as np
 from scipy.io import wavfile
-D=7.8;F=30;R=48000
+D=18.4;F=30;R=48000
 os.makedirs('/tmp/fr',exist_ok=True)
 only=[float(x) for x in sys.argv[1:]]
 with sync_playwright() as p:
@@ -22,6 +22,9 @@ def don(v=.6):
     t=np.arange(int(.6*R))/R;return v*np.sin(2*np.pi*(150*t-90*t*t))*np.exp(-t*7)
 for t,f in((0.02,560),(.55,640),(.95,720),(5.35,640)):add(t,pop(f))
 for i in range(10):add(3.7+i*.1,tap());add(5.5+i*.055,tap(.08))
-add(1.45,don());add(6.5,don(.45))
+add(1.45,don());add(8.0,don(.6))
+for i,t in enumerate((6.35,6.9,7.45)):add(t,pop(300-40*i,.4))
+for i in range(7):add(9.25+i*.37,don(.22)[:int(.12*R)])
+add(12.0,pop(500));add(14.1,pop(640));add(14.95,pop(720));add(15.07,pop(960));add(16.0,don(.4))
 wavfile.write('/tmp/a.wav',R,(np.clip(a,-1,1)*32767).astype('int16'))
-subprocess.run('ffmpeg -y -loglevel error -framerate 30 -i /tmp/fr/%04d.jpg -i /tmp/a.wav -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -b:a 160k -shortest line-yaritori.mp4',shell=True,check=True)
+subprocess.run('ffmpeg -y -loglevel error -framerate 30 -i /tmp/fr/%04d.jpg -i /tmp/a.wav -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -b:a 160k -shortest nawatobi-reel.mp4',shell=True,check=True)
