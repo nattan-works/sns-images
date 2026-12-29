@@ -77,3 +77,4 @@ b[Y:Y+H,X:X+W]=np.asarray(im.resize((W,H),Image.LANCZOS)).astype(np.float32)*wal
 o=Image.fromarray(np.clip(b,0,255).astype(np.uint8));P=OUT or D
 im.save(P+'collage.png');o.save(P+'wallpaper_collage_2560x1440.png');o.resize((1920,1080),Image.LANCZOS).save(P+'wallpaper_collage_1920x1080.png')
 print(n,'枚',[[os.path.basename(fs[i]) for i in r] for r in R])
+if not OUT: import runpy;runpy.run_path(D+'sumaho_collage.py')   # スマホ用も作り直す
