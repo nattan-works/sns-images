@@ -21,7 +21,7 @@ def s1():
     say(seg('p1b.wav',[(.43,1.18,.04),(1.32,2.12,.05),(3.0,4.0,0)],1.25),.02);M['clap1']=(t,t+.27);globals()['t']+=.42;M['you']=t;say(seg('p1b.wav',[(4.67,5.75,0)],1.15),.12)
 scene('1',s1)
 def s2():
-    say(seg('jinja.mp3',[(.03,.65,.06),(1.06,1.72,0)],1),.08);M['first']=t;say(seg('p2.wav',[(.44,2.3,0)],1.22),.4)
+    say(seg('jinja.mp3',[(.03,.65,.06),(1.06,1.72,0)],1.05),.03);M['first']=t;say(seg('p2.wav',[(.44,2.3,0)],1.3),.3)
 scene('2',s2)
 def s3():
     say(seg('p3.wav',[(1.57,2.45,0)],1.1),.85)
@@ -40,10 +40,9 @@ scene('6a',s6('6a',[(2.48,3.46,0)]));scene('6b',s6('6b',[(5.06,6.0,0)]));scene('
 def s7():
     M['jp']=t;say(seg('jp.mp3',[(1.5,3.05,0)],.9),.3)
 scene('7a',s7)
-scene('7b',lambda:say(seg('p7.wav',[(1.95,3.4,0)],1.15),.05))
 def s8():
     global t
-    M['mada']=t-.08;t+=1.15
+    M['mada']=t-.08;t+=1.45
 scene('7c',s8)
 scene('7d',lambda:say(seg('save_kanjii.wav',[(1.88,3.45,0)],1.3) if IG else seg('again_kanjii.wav',[(1.2,2.04,0)],1.05),.4))
 END=t
@@ -82,14 +81,14 @@ def stub(scr,cut):                                 # 作り方のとちゅう（
 def ov(fin,base,y0=0,y1=1920):                     # 文字だけ（透明の板）
     d=np.abs(fin.astype(int)-base).max(2);m=(d>6).astype(np.uint8)*255;m=cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((9,9)));m[:y0]=0;m[y1:]=0
     m=cv2.GaussianBlur(m,(3,3),0);ys,xs=np.nonzero(m);c=((xs.min()+xs.max())/2,(ys.min()+ys.max())/2);return fin,m,c
-B={'1':stub('hatsumode_top.py',('d2=Image.new',None)),'2':stub('page2.py',("d=ImageDraw.Draw(o);INK",None)),'3':R(E('0101_ojigi_torii.png')),'4':R(E('0101_temizu.png')),'5a':stub('osaisen.py',("\nif st=='1'",'1')),'5b':stub('osaisen.py',("\nif st=='1'",'2')),'rei':R(E('0101_rei.png')),'hak':R(E('0101_hakushu.png')),'tat':R(E('0101_tatsu.png')),'mada':R(E('0101_mada_ojigi.png'))}
-m=E('0101_mada_ojigi.png');w=820;h=w*16//9;B['zoom']=R(m.crop((760-w//2,2240-h,760+w//2,2240)))
+B={'1':stub('hatsumode_top.py',('d2=Image.new',None)),'2':stub('page2.py',("d=ImageDraw.Draw(o);INK",None)),'3':R(E('0101_ojigi_torii.png')),'4':R(E('0101_temizu.png')),'5a':stub('osaisen.py',("\nif st=='1'",'1')),'5b':stub('osaisen.py',("\nif st=='1'",'2')),'rei':R(E('0101_rei.png')),'hak':R(E('0101_hakushu.png')),'tat':R(E('0101_tatsu.png')),'mada':R(E('0101_hitori.png'))}
+m=E('0101_hitori.png');w=1180;h=w*16//9;B['zoom']=R(m.crop((760-w//2,2440-h,760+w//2,2440)))
 F={'1':run('hatsumode_top.py'),'2':run('page2.py'),'3':run('page3.py'),'4':run('page4.py'),'5a':run('osaisen.py',1),'5b':run('osaisen.py',2),'6a':run('page6.py',1),'6b':run('page6.py',2),'6c':run('page6.py',3),'7c':run('page7.py',2),'7d':run('page7.py',3,'SAVE & TRY AGAIN!' if IG else 'WATCH IT AGAIN!')}
 KA=[run('page7.py',1,k) for k in range(12)];KT=[x/.9 for x in(.05,.24,.44,.56,.63,.74,.86,.99,1.14,1.21,1.45)]
 O={'1t':ov(F['1'],B['1'],0,428),'1y':ov(F['1'],B['1'],428,598),'1j':ov(F['1'],B['1'],598,840),'1c':ov(F['1'],B['1'],1250,1700),
  '2j':ov(F['2'],B['2'],0,436),'2e':ov(F['2'],B['2'],436,680),'2n':ov(F['2'],B['2'],680,900),'3t':ov(F['3'],B['3'],0,398),'3s':ov(F['3'],B['3'],398,900),
  '4t':ov(F['4'],B['4'],0,366),'4s':ov(F['4'],B['4'],366,700),'4o':ov(F['4'],B['4'],800,1200),'5at':ov(F['5a'],B['5a'],0,625),'5aa':ov(F['5a'],B['5a'],625,900),'5bt':ov(F['5b'],B['5b'],0,408),'5bs':ov(F['5b'],B['5b'],408,712),'5ba':ov(F['5b'],B['5b'],712,900),
- '6at':ov(F['6a'],B['rei'],0,374),'6as':ov(F['6a'],B['rei'],374,700),'6bt':ov(F['6b'],B['hak'],0,374),'6bs':ov(F['6b'],B['hak'],374,700),'6bc':ov(F['6b'],B['hak'],1100,1560),'6ct':ov(F['6c'],B['rei'],0,374),'6cs':ov(F['6c'],B['rei'],374,700),
+ '6at':ov(F['6a'],B['rei'],0,366),'6as':ov(F['6a'],B['rei'],366,700),'6bt':ov(F['6b'],B['hak'],0,366),'6bs':ov(F['6b'],B['hak'],366,700),'6bc':ov(F['6b'],B['hak'],1100,1560),'6ct':ov(F['6c'],B['rei'],0,366),'6cs':ov(F['6c'],B['rei'],366,700),
  '7c':ov(F['7c'],B['zoom'],0,700),'7d':ov(F['7d'],B['mada'],0,700)}
 for k in range(12): O[f'k{k}']=ov(KA[k],B['mada'],0,700)
 ease=lambda x:1-(1-min(1,max(0,x)))**3
@@ -119,7 +118,7 @@ def frame(t):
         if y<0: fr=lay(fr,'1c',1+.18*c)                    # 手をたたく線は、拍手に合わせて
         fr=lay(fr,'1t');fr=lay(fr,'1y',1+(.28*math.exp(-y/.1) if y>0 else 0)+.02*math.sin(t*9),8*math.exp(-y/.18)*math.sin(y*70) if y>0 else 0);return lay(fr,'1j')
     if n=='2':
-        fr=cam(B['2'],1.0+.012*u);fr=lay(fr,'2j',.8+.2*pop(u+.05));f=t-M['first'];fr=lay(fr,'2e',pop(f));return lay(fr,'2n',pop(f-.8))
+        fr=cam(B['2'],1.0+.012*u);fr=lay(fr,'2j',.8+.2*pop(u+.05));f=t-M['first'];fr=lay(fr,'2e',pop(f));return lay(fr,'2n',pop(f-.6))
     if n=='3':
         fr=cam(B['3'],1+.02*u,cy=1100);fr=lay(fr,'3t',.6+.4*pop(u+.04));return lay(fr,'3s',pop(u-.75))
     if n=='4':
@@ -131,8 +130,7 @@ def frame(t):
         for i,x in enumerate(st):
             if q>=x: p=ease((q-x)/.22)
             if q>=x+.50 and i+1<len(st): p=1-ease((q-x-.50)/.18)
-        if n=='6c' and q>.62: p=1-ease((q-.62)/.18)
-        fr=B['hak'] if n=='6c' and q<-.25 else rei(p)
+        fr=B['hak'] if n=='6c' and q<-.25 else B['mada'] if n=='6c' and q>.72 else rei(p)      # みんなは起きるのに、かんじいだけそのまま
         fr=lay(fr,n+'t',.6+.4*pop(u+.04));fr=lay(fr,n+'s');return num(fr,k,pop(q-st[k-1]) if k else 0)
     if n=='6b':
         c=max([math.exp(-(t-k)/.09) for k in CL if t>=k] or [0]);k=sum(t>=x for x in CL);fr=cam(B['hak'],1+.035*c,cy=1300)
@@ -140,10 +138,8 @@ def frame(t):
         fr=lay(fr,'6bt',.6+.4*pop(u+.04));fr=lay(fr,'6bs');return num(fr,k,pop(t-CL[k-1]) if k else 0)
     if n=='7a':
         q=t-M['jp'];k=sum(q>=x for x in KT);return lay(cam(B['mada'],1),f'k{k}',.7+.3*pop(u+.04))
-    if n=='7b':                                       # かんじいのせりふの間、少しずつ寄る
-        p=ease(u/(b-a));return cam(B['mada'],1+.35*p,cx=540,cy=1050)
     if n=='7c':
-        z=1+.10*ease(u/1.3);fr=cam(B['zoom'],z,cx=540,cy=1620);return lay(fr,'7c',pop(u+.02))
+        z=1+.16*ease(u/.9);fr=cam(B['zoom'],z,cx=540,cy=1560);return lay(fr,'7c',pop(u+.02))
     fr=lay(cam(B['mada'],1),'7d',.6+.4*pop(u+.04)+.02*math.sin(u*9));x=(t-(END-.35))/.3
     return cv2.addWeighted(fr,1-min(1,x),frame(0),min(1,x),0) if x>0 else fr
 # 前の5人だけの切り抜き（kirinuki_rei.py）。後ろの人とさい銭箱は動かさない

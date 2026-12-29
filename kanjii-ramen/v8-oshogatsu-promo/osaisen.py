@@ -9,6 +9,10 @@ s=Image.open(H+'e/0101_tenohira.png').convert('RGB');s=s.resize((1080,round(s.he
 C1,C5=(441,1335,128),(699,1343,124)                                  # 100円玉、5円玉（中心と半径）
 m=Image.new('L',s.size,0);ImageDraw.Draw(m).ellipse((C1[0]-C1[2],C1[1]-C1[2],C1[0]+C1[2],C1[1]+C1[2]),fill=255)
 s.paste(ImageEnhance.Brightness(s).enhance(1.22),(0,0),m.filter(ImageFilter.GaussianBlur(2)))      # 100円玉を少し明るく
+INK=(28,24,38)
+def badge(o,n,cx,cy,r=74):
+    l=Image.new('RGBA',(r*4+40,)*2,(0,0,0,0));d=ImageDraw.Draw(l);c=r*2+20;d.ellipse((c-2*r,c-2*r,c+2*r,c+2*r),fill=INK+(255,));d.ellipse((c-2*r+18,c-2*r+18,c+2*r-18,c+2*r-18),fill=(214,20,34,255))
+    l=l.resize((l.width//2,)*2,Image.LANCZOS);ImageDraw.Draw(l).text((l.width/2,l.height/2+2),str(n),font=ImageFont.truetype(F3,int(r*1.25)),fill='white',anchor='mm');o.alpha_composite(l,(int(cx-l.width/2),int(cy-l.height/2)))
 st=sys.argv[2];cx,cy,r=C1 if st=='1' else C5
 dim=Image.blend(s,Image.new('RGB',s.size,(20,14,24)),.28);m=Image.new('L',s.size,0);ImageDraw.Draw(m).ellipse((cx-r-14,cy-r-14,cx+r+14,cy+r+14),fill=255)
 hand=s.crop((0,820,1080,1920))
@@ -17,13 +21,13 @@ l=Image.new('RGBA',(2160,3840),(0,0,0,0));d=ImageDraw.Draw(l);R=(r+16)*2
 d.ellipse((cx*2-R-8,cy*2-R-8,cx*2+R+8,cy*2+R+8),outline=(40,20,10,255),width=34);d.ellipse((cx*2-R,cy*2-R,cx*2+R,cy*2+R),outline=(255,222,40,255),width=18)
 o.alpha_composite(l.resize((1080,1920),Image.LANCZOS));RD=(214,20,34)
 if st=='1':
-    put(o,word('MANY PEOPLE GIVE',F3,84,W,W,0,K,17,K,9,920),540,330,0)
+    put(o,word('MANY PEOPLE GIVE',F3,84,W,W,0,K,17,K,9,790),592,330,0);badge(o,3,122,330)
     put(o,word('100 YEN',F3,190,W,W,0,K,28,K,16,880),540,500,-2)
 else:
-    put(o,word('BUT 5 YEN IS SPECIAL!',F3,86,YT,YB,0,RD,20,RD,10,930),540,322,-2)
+    put(o,word('BUT 5 YEN IS SPECIAL!',F3,86,YT,YB,0,RD,20,RD,10,800),592,322,-2);badge(o,3,122,322)
     d=ImageDraw.Draw(o);d.rounded_rectangle((70,420,1010,690),44,fill=(255,255,255),outline=(28,24,38),width=9)
-    d.text((540,474),'5 yen = go-en',font=P(58),fill=(28,24,38),anchor='mm')
-    f=J(130);w=d.textlength('ご縁',font=f);d.text((290,600),'ご縁',font=f,fill=RD,anchor='mm');d.text((290+w*.25,526),'えん',font=J(32),fill=RD,anchor='mm')
-    d.text((445,574),'= a good',font=P(58),fill=(28,24,38),anchor='lm');d.text((500,636),'connection',font=P(58),fill=(28,24,38),anchor='lm')
+    d.text((540,470),'5 yen = go-en',font=P(58),fill=(28,24,38),anchor='mm');d.text((540,524),'sounds just like',font=P(34),fill=(90,86,100),anchor='mm')
+    f=J(104);w=d.textlength('ご縁',font=f);d.text((262,618),'ご縁',font=f,fill=RD,anchor='mm');d.text((262+w*.25,556),'えん',font=J(28),fill=RD,anchor='mm')
+    d.text((400,592),'go-en',font=P(50),fill=RD,anchor='lm');d.text((400,646),'= a good connection',font=P(50),fill=(28,24,38),anchor='lm')
 d=ImageDraw.Draw(o);d.text((540,668 if st=='1' else 752),'Any amount is OK!',font=P(50),fill=(28,24,38),stroke_width=10,stroke_fill='white',anchor='mm')
 o.convert('RGB').save(sys.argv[1])
