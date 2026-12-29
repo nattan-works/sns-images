@@ -6,7 +6,7 @@ from PIL import Image,ImageDraw,ImageFilter
 D=os.path.dirname(os.path.abspath(__file__))+'/'
 fs=sorted(sys.argv[2:] or [f for f in glob.glob(D+'kinen_shashin/*') if f.lower().endswith(('.png','.jpg','.jpeg'))])
 OUT=sys.argv[1] if len(sys.argv)>1 else ''      # 試し用の出力先（空なら本番）
-X,Y,W,H=452,392,376,436                          # 壁紙(2560x1440)の中の額の場所と大きさ
+X,Y,W,H=502,398,345,400                          # 壁紙(2560x1440)の中の額の場所と大きさ。左はX=500より左に出さない（ノートPCでアイコンの文字に重なる）
 S=6;w,h=W*S,H*S;FR=15*S;PAD=9*S;GAP=7*S
 ph=[Image.open(f).convert('RGB') for f in fs];n=len(ph);ar=[p.width/p.height for p in ph]
 aw,ah=w-2*(FR+PAD),h-2*(FR+PAD)
