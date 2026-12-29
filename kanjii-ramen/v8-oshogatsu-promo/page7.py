@@ -3,7 +3,7 @@ import sys,os
 H=os.path.dirname(os.path.abspath(__file__))+'/'
 exec(open(H+'page3.py').read().replace("__name__=='__main__'","False"))
 n=int(sys.argv[2]);J=lambda s:ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc',s)
-o=Image.open(H+'e/'+('0101_hakushu.png' if n==1 else '0101_mada_ojigi.png')).convert('RGB')
+o=Image.open(H+'e/'+'0101_mada_ojigi.png').convert('RGB')
 if n==2:                                                   # かんじいとセーターの顔に寄る
     w=820;h=w*16//9;x0=760-w//2;y0=2240-h;o=o.crop((x0,y0,x0+w,y0+h))
 o=o.resize((1080,1920),Image.LANCZOS).convert('RGBA');d=ImageDraw.Draw(o)

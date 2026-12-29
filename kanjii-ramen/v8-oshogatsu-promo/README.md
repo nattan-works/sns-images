@@ -71,3 +71,4 @@
 - 6ページ目（4 BOW TWICE → CLAP TWICE → BOW ONCE、下に 二礼・二拍手・一礼 の3つの枠で今の所を黄色）：`0101_page6_1〜3.png`、`page6.py`、絵 `e/0101_rei.png`・`e/0101_hakushu.png`（4クレジット、ここまで合計22）。拍手の絵は `hakushu_naosu.py` で、後ろの列の人を「手を合わせず待つ」姿に直し、セーターの汗を消した（クレジットなし）。次は7ページ目（ご縁がありますように → おち）
 - 7ページ目（ご縁がありますように。＝ May good connections find you! → おち STILL BOWING... → SAVE & TRY AGAIN!。インスタ以外は WATCH IT AGAIN!）：`0101_page7_1〜3.png`、`page7.py`、おちの顔 `mada_ojigi.py`（クレジットなし、合計22のまま）。次は英語の声・曲・動画の組み立て
 - 日にち（12/29 本人）：渋谷の富士山は1/4へ。1/2は「おみくじ・お守り・絵馬」の案（後輩の動かし先は返事待ち。予約はまだ変えていない）
+- 動画ができた（12/29）：`0101_hatsumode_bgm.mp4`（X・YouTube・Threads、24.5秒、曲は「おまつり」02）、`0101_hatsumode_ig.mp4`（インスタ、曲なし、25.0秒）。作り方 `douga.py`、声 `voice/`（英語7本 約1.4クレジット、日本語は VOICEVOX 春日部つむぎ）。「ご縁」のアクセントは「え」が高い形に直した。投稿文の案 `0101_posts.md`。本人の確認待ち
