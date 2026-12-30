@@ -14,11 +14,11 @@ if only: sys.exit()
 src=open('../kijitsu-nawatobi/render_line.py').read()
 i=src.index('a=np.zeros');j=src.index('for t,f in((0.02')
 exec(src[i:j])   # 音の作り方は「なわとび」と同じ
-for t in(.84,1.06,*[1.7+q*.085 for q in range(9)]): add(t,tap(.3))
+for t in(.5,1.0,*[1.7+q*.085 for q in range(9)]): add(t,tap(.3))
 for q in range(3): add(2.64+q*.2,don(.35))
-add(3.5,don(.5));add(4.72,tap(.5));add(4.76,tap(.35));add(5.0,pop(620));add(5.2,pop(880,.25))
-for q in range(3): add(5.62+q*.14,pop(560+q*90,.25))
-kiran(6.6,.09)
+add(3.5,don(.5));add(4.86,tap(.6));add(4.9,tap(.4));add(5.18,pop(620));add(5.38,pop(880,.25))
+for q in range(3): add(5.82+q*.1,pop(560+q*90,.25))
+kiran(6.6,.09);add(7.6,pop(700,.3));add(7.8,pop(840,.3))
 from bgm import make
 m=make();o=m*.3+a*.75;o=np.tanh(o*1.1)   # 曲はうっすら。効果音が前
 wavfile.write('/tmp/m.wav',R,(m.T*.5*32767).astype('int16'));wavfile.write('/tmp/t.wav',R,(np.clip(o,-1,1).T*32767).astype('int16'))
