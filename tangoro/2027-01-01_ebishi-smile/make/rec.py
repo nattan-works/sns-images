@@ -1,4 +1,4 @@
-"""1/1 えびし「smile」の動画（約6秒）。アプリの「えびしの部屋」を1コマずつ録る。新しい絵の生成はなし
+"""1/1 えびし「smile」の動画（約7秒）。アプリの「えびしの部屋」を1コマずつ録る。新しい絵の生成はなし
 使い方: python3 rec.py <tangorou-web/app/public> <fontsourceのnode_modules> <出力フォルダ> [コマ番号,…]（番号を書くと、その静止画だけ）"""
 import asyncio,threading,functools,sys,os
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
@@ -7,7 +7,7 @@ PUB,FT,OUT=sys.argv[1:4]; ONLY=[int(x) for x in sys.argv[4].split(",")] if len(s
 class H(SimpleHTTPRequestHandler):
   def log_message(self,*a): pass
 s=ThreadingHTTPServer(("127.0.0.1",0),functools.partial(H,directory=PUB)); threading.Thread(target=s.serve_forever,daemon=True).start(); A=f"http://127.0.0.1:{s.server_port}"
-F=FT+"/@fontsource/zen-maru-gothic/"; FPS=30; N=189   # 6.3秒
+F=FT+"/@fontsource/zen-maru-gothic/"; FPS=30; N=220   # 7.3秒。3・2・1 は1つ0.75秒（指示書の決まり）
 CSS="""
 body{background:#fff0d0;overflow:hidden}main{max-width:none;padding:0}.top,.under,.tabs,#have,#shop,#back,.demo{display:none!important}
 .stage{position:fixed!important;left:0;top:205px;width:540px;height:660px;aspect-ratio:auto!important;border:0!important;border-radius:0!important;overflow:visible!important}
@@ -42,13 +42,13 @@ async def main():
     os.makedirs(OUT,exist_ok=True)
     async def step(f):
       if f==0: await pg.evaluate("()=>{ st.face='tsun'; pose('s'); $('say').innerHTML='まだ 笑って<br>ないにゃ'; $('say').hidden=false; jo('q'); ba(''); }")
-      if f==78: await pg.evaluate("()=>{ jo('a'); ba(null); st.face='ureshii'; pose('n'); nozoku(); $('say').innerHTML='<em lang=en>Happy New Year!</em>おめでとにゃ！'; $('say').hidden=false; }")
-      if f==117: await pg.evaluate("()=>{ jo('y'); st.face='ureshii'; pose('s'); }")
-      if f==177: await pg.evaluate("()=>{ st.face='tsun'; pose('s'); $('say').innerHTML='まだ 笑って<br>ないにゃ'; $('say').hidden=false; nozoYame(); jo('q'); ba(''); }")
-      for a,n in ((42,"3"),(54,"2"),(66,"1")):
+      if f==109: await pg.evaluate("()=>{ jo('a'); ba(null); st.face='ureshii'; pose('n'); nozoku(); $('say').innerHTML='<em lang=en>Happy New Year!</em>おめでとにゃ！'; $('say').hidden=false; }")
+      if f==148: await pg.evaluate("()=>{ jo('y'); st.face='ureshii'; pose('s'); }")
+      if f==208: await pg.evaluate("()=>{ st.face='tsun'; pose('s'); $('say').innerHTML='まだ 笑って<br>ないにゃ'; $('say').hidden=false; nozoYame(); jo('q'); ba(''); }")
+      for a,n in ((42,"3"),(64,"2"),(87,"1")):
         if f==a: await pg.evaluate(f"ba('{n}')")
-      base=117 if f>=117 else 78 if f>=78 else 66 if f>=66 else 54 if f>=54 else 42 if f>=42 else 99
-      await pg.evaluate("([m,a])=>{pop('moji',m);pop('kz',a)}",[f-base if 78<=f<177 else -1,f-base if 42<=f<78 else -1])
+      base=148 if f>=148 else 109 if f>=109 else 87 if f>=87 else 64 if f>=64 else 42 if f>=42 else 99
+      await pg.evaluate("([m,a])=>{pop('moji',m);pop('kz',a)}",[f-base if 109<=f<208 else -1,f-base if 42<=f<109 else -1])
     await step(0)
     for _ in range(12): await pg.clock.run_for(33)
     for f in range(N):
