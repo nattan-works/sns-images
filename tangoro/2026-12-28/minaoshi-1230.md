@@ -15,12 +15,12 @@
 ## 決めて予約したこと（12/30 本人「まとめて、最適解を決めて進めて」）
 | 日 | 動画 | Buffer（インスタ／Threads／X） | YouTube 20:00 |
 |---|---|---|---|
-| 12/30 | explore（オチを足す前の版） | 6b2b822c0b13a9773e294963／6b2b822db381c8984ad629aa／6b2b822df7116d976073f23c | yXuCjS1aoVc |
+| 12/30 | explore（Bufferはオチつきの新しい版。YouTubeはまだ前の版） | 6b2b822c0b13a9773e294963／6b2b822db381c8984ad629aa／6b2b822df7116d976073f23c | yXuCjS1aoVc |
 | 12/31 | midnight | 変更なし | IWpfzQ68F5A |
-| 1/1 | envelope（オチを足す前の版） | 6b2b822e0b13a9773e294a1c／6b2b822e0b13a9773e294a1d／6b2b822f7be6ccc734a4e682 | T6c3gaMjxBg |
+| 1/1 | envelope（Bufferはオチつきの新しい版。YouTubeはまだ前の版） | 6b2b822e0b13a9773e294a1c／6b2b822e0b13a9773e294a1d／6b2b822f7be6ccc734a4e682 | T6c3gaMjxBg |
 | 1/2 | incredible（冒頭を直した版） | 6b2bcab72bffa8fa055f8541／6b2bcab82ab7af1bfccc327d／6b2bcab8ddcefce61a04aa88 | GK89c-yK7Ng |
 | 1/3 | promise（問いを「今年、自分と約束したこと、ある？」に） | 6b31f1a97b4f623d92c67a5a／6b31f1a931208f43e1dbeca6／6b31f1aa463a1e3678b99a12 | F5BCiwDjZyw |
 - 前の YouTube は非公開で残した：snack FQbM9u5jEjw／incredible WPEqLjimulg／remember K9AmhTk95WU
 - 1/2 の incredible は「かるたは週1回」には合わないが、できている・本人が冒頭をOKした・単語が簡単すぎない、ので選んだ（12/28 から5日あく）
-- explore と envelope のオチつきの新しい版に入れかえるかは、本人の返事待ち
+- explore と envelope のオチつきの新しい版は本人OK（12/30 11:48）。Bufferの6つは入れかえずみ。YouTubeの2本が残り
 - YouTube Studio：題は、画面が押せるようになってから入れる。「確認中です」の小窓が出たら OK を押さないと下書きのまま。最後に一覧で確かめる
