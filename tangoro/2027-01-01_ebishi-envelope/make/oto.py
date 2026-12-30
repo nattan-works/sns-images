@@ -6,10 +6,12 @@ FR,SM,BG,OUT=sys.argv[1:5]; NM=sys.argv[7]; R=48000; D=len(glob.glob(FR+'/f*.jpg
 def put(x,t):
     i=int(t*R); x=x[:L-i]; a[i:i+len(x)]+=x
 def tone(fs,d,v): t=np.arange(int(d*R))/R; return v*sum(np.sin(2*np.pi*f*t) for f in fs)*np.minimum(1,t*200)*np.exp(-t*5/d)
-for f in (75,97,120): put(tone([880],.13,.16),f/30)
-put(tone([1318.5,1975.5],.7,.12),142/30)
+for f in (68,90,113): put(tone([880],.13,.16),f/30)
+put(tone([1318.5,1975.5],.7,.12),135/30)
 def koe(p): return np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",p,"-af","silenceremove=1:0:-45dB,loudnorm=I=-16:TP=-2","-ar",str(R),"-ac","1","-f","s16le","-"],capture_output=True).stdout,np.int16)/32768
-v=koe(SM); put(v,146/30); put(koe(sys.argv[5]),190/30); put(koe(sys.argv[6])*.9,243/30)   # envelope（アプリの声）と、例文（Kokoro af_bella）
+v=koe(SM); put(v,139/30); put(koe(sys.argv[5]),179/30); put(koe(sys.argv[6])*.9,229/30)
+for i,f in enumerate((392,370,349)): put(tone([f],.22,.1),(21+i*6)/30)   # がっかり
+put(tone([700,1050],.15,.08),174/30); put(tone([660],.1,.07),2/30); put(tone([880],.1,.07),9/30)
 def save(x,p):
     w=wave.open(p,"wb"); w.setparams((1,2,R,0,"NONE","")); w.writeframes((np.clip(x,-.97,.97)*32767).astype(np.int16).tobytes()); w.close()
 save(a,"/tmp/es_a.wav")

@@ -6,6 +6,9 @@ W=os.path.dirname(os.path.abspath(__file__));os.chdir(W)
 s=open("p/jiken.html").read()
 a="boot();\n}</script>";assert s.count(a)==1
 s=s.replace(a,"window.__scene=(x,G,t)=>{c=x;scene(G,t)};\n}</script>")
+# オチ用：洞くつの目の正体（ゲームの絵のほーちゃん）が飛び出して、2人がおどろく
+for a,b,n in (("if(GYO)m='shock'","if(GYO||window.__od)m='shock'",3),(" else if(d){el(180,250,"," else if(window.__pop!=null){const k=window.__pop,o=window.__od;window.__od=0;ho(196,292+k*34,.5+1.4*k,'happy',t);window.__od=o}else if(d){el(180,250,",1)):
+    assert s.count(a)==n,(s.count(a),a);s=s.replace(a,b)
 fonts="".join(f'<link rel=stylesheet href="/node_modules/@fontsource/{x}.css">' for x in("mochiy-pop-one/index","dela-gothic-one/index","m-plus-rounded-1c/700","m-plus-rounded-1c/900","m-plus-rounded-1c/japanese-900"))
 s=s.replace("<main>","<main style='display:none'>",1).replace('<script src="/game/nokori.js"></script>','')
 css="""<style>body{margin:0;background:#d9c08c;overflow:hidden}#F{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;font-family:"Mochiy Pop One";color:#1d1a33}
@@ -23,21 +26,23 @@ css="""<style>body{margin:0;background:#d9c08c;overflow:hidden}#F{position:absol
 const HAND=(x,y)=>`<svg viewBox="0 0 60 70" style="position:absolute;width:150px;left:${x}px;top:${y}px;filter:drop-shadow(0 6px 4px #0006)"><path d="M22 34V11a6 6 0 0 1 12 0v18l14 3q8 2 7 11l-2 14q-1 9-10 9H29q-6 0-9-5L8 43q-3-5 1-8t8 1z" fill="#f8d13a" stroke="#1d1a2c" stroke-width="3.5" stroke-linejoin="round"/></svg>`;
 const pop=u=>u<0?0:u<.12?u/.12*1.14:u<.2?1.14-(u-.12)/.08*.14:1,cl=(x,a,b)=>Math.min(b,Math.max(a,x));
 const T=(x,y,z,c='',k=1)=>`<div class="t ${c}" style="top:${y}px;font-size:${z}px;scale:${k}">${x}</div>`,X=[64,388,712],CH=(i,w,c='')=>`<div class="ch ${c}" style="left:${X[i]}px"><i>${'アイウ'[i]}</i>${w}</div>`,BD='<div class=bd>高校の英単語</div>';
-window.draw=(t,E,yt)=>{const x=document.getElementById('K').getContext('2d');let g,h='',off=330;
+window.draw=(t,E,yt)=>{const x=document.getElementById('K').getContext('2d');let g,h='',off=330;window.__pop=null;window.__od=0;
  const G=(phase,bad,gt,n=0)=>({phase,q:'explore',bad,t:gt,n});
  if(t<E.walk){g=G('ask',0,0);const k=cl(t/1.9,0,1),e=k*k*(3-2*k),on=t>=1.98;
-  h=BD+T('知らない単語、',352,116)+T('とりあえず<span class=y>ウ</span>。',480,116)+`<div class=ask>「探検する」は英語で？</div>`+CH(0,'export')+CH(1,'explore')+CH(2,'explode',on?'on':'')+HAND(820+(1-e)*90,826+(1-e)*500+(on&&t<2.08?-10:0))}
+  h=BD+T('知らない単語、',352,116)+T('とりあえず<span class=y>ウ</span>。',480,116)+`<div class=ask>「探検する」は英語で？</div>`+CH(0,'export')+CH(1,'explore')+CH(2,'explode',on?'on':'')+HAND(820+(1-e)*90,856+(1-e)*470+(on&&t<2.08?-10:0))}
  else if(t<E.inc){const u=(t-E.walk)*1.75;g=G('walk',1,u);h=BD+T('explode を、',360,120,'',pop(t-E.walk))+T('お届け！',510,150,'y',pop(t-E.walk))}
  else if(t<E.bad){const u=t-E.inc,k=u<.14?4-3*u/.14:1;g=null;h=`<div class=inc></div><div class=t style="font-family:'Dela Gothic One';font-size:200px;top:620px;scale:${k};rotate:${u<.14?-20*(1-u/.14):-4}deg">事件で<br>ござる！</div>`}
  else if(t<E.ask){const u=t-E.bad;g=G('out',1,u*1.3,0);h=BD+T('explode は、',345,120)+T('爆発する！',485,165,'y',pop(u))}
- else if(t<E.ok){const u=t-E.ask,p=E.ok-t,n=Math.min(3,Math.ceil(p/.75)),k=cl((.42-p)/.36,0,1),e=k*k*(3-2*k);g=G("out",1,4,0);
-  h=BD+T('じゃあ、',362,88,'',pop(u))+T('探検するは？',455,135,'y',pop(u-.08))+CH(0,'export')+CH(1,'explore')+CH(2,'explode','ng');
+ else if(t<E.ok){const u=t-E.ask,p=E.ok-t,n=Math.min(3,Math.ceil(p/.75)),k=cl((.42-p)/.36,0,1),e=k*k*(3-2*k);g=G('ask',0,0);
+  h=BD+T('じゃあ、',362,88,'',pop(u))+T('「探検する」は？',470,112,'y',pop(u-.08))+CH(0,'export')+CH(1,'explore')+CH(2,'explode','ng');
   const fr=(p/.75)-(n-1);h+=`<div style="position:absolute;left:800px;top:292px;width:150px;height:150px;border-radius:50%;background:conic-gradient(#ffe600 ${cl(fr,0,1)*360}deg,#0003 0);border:6px solid #14142b"><div style="position:absolute;inset:14px;border-radius:50%;background:#fff;text-align:center;font-size:78px;line-height:106px;color:#d8342c">${n}</div></div>`;
   }
  else{const u=t-E.ok;g=G('out',0,u);
-  if(t<E.ex)h=BD+T('explo<span class=y>r</span>e',340,170,'',pop(u))+T('探検する',535,110,'',pop(u-.1))+`<div class=bb style="left:50%;translate:-50% 0;top:700px;font-size:42px;padding:8px 28px;border-width:5px">export は、輸出する</div>`;
+  if(t<E.ex)h=BD+T('explo<span class=y>r</span>e',340,170,'',pop(u))+T('探検する',535,110,'',pop(u-.1))+`<div class=bb style="left:50%;translate:-50% 0;top:694px;font-size:58px;padding:8px 28px;border-width:5px">explo<span style="color:#d8342c">d</span>e は、爆発する</div>`;
   else{const ws=["Let's","explore","the","cave!"],ts=E.ws;h=BD+`<div class=card style="top:365px;font-size:72px;width:960px;padding:14px 10px;line-height:1.3">${ws.map((w,i)=>`<span style="color:${t>=E.ex+ts[i]?'#d8342c':'#1d1a33'}">${w}</span>`).join(' ')}</div>`+T('洞くつを、探検しよう！',560,60).replace('class="t','style2="" class="t');
-   if(t>=E.ho)h+=`<div class=bb style="left:70px;top:715px;font-size:54px;background:#ffe45c;scale:${pop(t-E.ho)}">${yt?'もう1回<br>見てね！':'保存して、<br>見返すホー！'}</div><img src="p/hochan.webp" style="position:absolute;left:78px;top:${878-10*Math.abs(Math.sin((t-E.ho)*7))}px;width:190px;scale:${pop(t-E.ho)}">`}}
+   const a=t-(E.ho-.12);if(a>=0){const k=cl(a/.3,0,1);window.__pop=1+2.7*Math.pow(k-1,3)+1.7*Math.pow(k-1,2)-.03*Math.abs(Math.sin(a*8));window.__od=1;
+    h+=`<div class=bb style="left:${yt?250:150}px;top:664px;font-size:56px;padding:6px 28px;background:#ffe45c;scale:${pop(a-.1)}">${yt?'もう1回見てね！':'保存して、見返すホー！'}</div>`}
+  }}
  x.setTransform(1,0,0,1,0,0);x.fillStyle='#d9c08c';x.fillRect(0,0,1080,1920);x.fillStyle='#b97a45';x.fillRect(0,1230,1080,690);
  x.setTransform(3,0,0,3,0,off);x.strokeStyle='#0000001c';x.lineWidth=2.5;for(let i=0;i<5;i++){x.beginPath();x.moveTo(i*90,-120);x.lineTo(i*90,0);x.stroke()}
  if(g)window.__scene(x,g,t+1);document.getElementById('O').innerHTML=h};
@@ -80,7 +85,7 @@ if __name__=="__main__":
             add(fx,tone(700,900,.09),1.98,.07)
             add(fx,tone(160,35,.6,"sawtooth"),E["bad"],.1);add(fx,tone(900,120,.4),E["bad"]+.05,.04)
             for i in range(3): add(fx,tone(1050,1050,.08,"sine"),E["ok"]-2.25+i*.75,.12)
-            add(fx,tone(1300,1290,.9,"sine"),E["ok"],.08)
+            add(fx,tone(1300,1290,.9,"sine"),E["ok"],.08);add(fx,tone(300,1100,.22,"triangle"),E["ho"]-.14,.12)
             for i,f in enumerate((523,659,784,1047)): add(fx,tone(f,f,.18,"triangle"),E["ok"]+.03+i*.07,.08)
             bg=norm(rd("p/bgm_tangoro_02.wav"));bg=np.tile(bg,M//len(bg)+1)[:M];duck=1-.45*np.clip(np.convolve(np.abs(vo),np.ones(4410)/4410,"same")/.05,0,1)
             for name,v in([("yt",.28)] if yt else [("bgm",.28),("ig",0)]):
