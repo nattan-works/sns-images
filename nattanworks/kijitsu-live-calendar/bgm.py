@@ -1,7 +1,7 @@
 """自作の曲（歌なし・ほかの曲のメロディーは使っていない）。困っている所はこもった音、LINEに送る所でぱっと明るくなる"""
 import numpy as np
 from scipy.signal import butter,sosfilt
-R=48000;D=8.0;DROP=2.8;END=6.8;B=.4   # 150。全部の場面が拍で切りかわる
+R=48000;D=8.4;DROP=3.2;END=7.2;B=.4   # 150。全部の場面が拍で切りかわる
 rng=np.random.default_rng(3);N=int(D*R)
 hz=lambda m:440*2**((m-69)/12)
 lp=lambda x,f:sosfilt(butter(2,f,'low',fs=R,output='sos'),x)
@@ -36,7 +36,7 @@ def make():
     for q in range(4):chord(.8+q*.4,((57,60,64),(57,60,64),(53,57,60),(56,59,62))[q],.45,.34)
     ch=sv+np.stack([lp(c,700) for c in qs])
     # 巻きもどし：音がかけ上がる
-    x=np.arange(int(.4*R))/R;put(ch,2.4,.22*np.sin(2*np.pi*(300*x+2600*x*x))*np.minimum(1,x*60)*(x<.38));put(dr,2.4,hp(rng.normal(size=len(x)),3000)*.1*x/.4)
+    x=np.arange(int(.8*R))/R;put(ch,2.4,.2*np.sin(2*np.pi*(260*x+1100*x*x))*np.minimum(1,x*60)*(x<.76));put(dr,2.4,hp(rng.normal(size=len(x)),3000)*.1*x/.8)
     # LINEに送ってから：速い4つ打ち
     for bar in range(5):
         root,ns=CH[bar];t0=DROP+bar*2*B
@@ -50,7 +50,7 @@ def make():
     for s,m in ME:bell(DROP+s*B,m,.12,.25);bell(DROP+(s+.75)*B,m,.03,-.5)
     chord(END,(60,64,67,72,76),.7,.2);chord(END+2*B,(59,62,67,74),.38,.17)
     for q,m in enumerate((84,88,91,96)):bell(END+q*.1,m,.09,.2)
-    put(dr,7.8,clap()*.7)
+    put(dr,8.2,clap()*.7)
     duck=np.ones(N)   # 太鼓に合わせて少しへこませる
     for q in range(13):
         i=int((DROP+q*B)*R);n=int(B*.6*R);duck[i:i+n]=np.minimum(duck[i:i+n],.45+.55*np.linspace(0,1,n))
