@@ -7,7 +7,9 @@ PUB,FT,OUT=sys.argv[1:4]; YT="yt" in sys.argv; NUM=[a for a in sys.argv[4:] if a
 class H(SimpleHTTPRequestHandler):
   def log_message(self,*a): pass
 s=ThreadingHTTPServer(("127.0.0.1",0),functools.partial(H,directory=PUB)); threading.Thread(target=s.serve_forever,daemon=True).start(); A=f"http://127.0.0.1:{s.server_port}"
-F=FT+"/@fontsource/zen-maru-gothic/"; FPS=30; HB=294; N,MD=(342,330) if YT else (354,342)   # インスタ・X・Threads 11.8秒、YouTube 11.4秒。HB＝ほーちゃんの一言。MD＝最初の画面に戻るコマ。3・2・1 は1つ0.75秒（指示書の決まり）
+F=FT+"/@fontsource/zen-maru-gothic/"; FPS=30; HB=294; N,MD=(342,330) if YT else (354,342)   # 話の中のコマ番号。HB＝ほーちゃんの一言。MD＝最初の画面に戻るコマ。3・2・1 は1つ0.75秒（指示書の決まり）
+H1,H2=24,8   # えびしの声の分だけ画面をのばすコマ数（最初の問い／お年玉、あったにゃ！）。全部で インスタ・X・Threads 12.9秒、YouTube 12.5秒
+def LF(w): return min(w,45) if w<45+H1 else min(w-H1,245) if w<245+H1+H2 else w-H1-H2
 CSS="""
 body{background:#fff0d0;overflow:hidden}main{max-width:none;padding:0}.top,.under,.tabs,#have,#shop,#back,.demo{display:none!important}
 .stage{position:fixed!important;left:0;top:205px;width:540px;height:660px;aspect-ratio:auto!important;border:0!important;border-radius:0!important;overflow:visible!important}
@@ -49,7 +51,7 @@ async def main():
       window.jo=k=>{ document.getElementById('moji').innerHTML=H[k]; };
       window.pop=(id,f)=>{ const e=document.getElementById(id), t=Math.min(1,f/6), s=f<0?1:1+(id==='moji'?.1:.22)*Math.sin(Math.PI*t)*(1-t*.4); e.style.transform=`scale(${s})`; }; }""",[HTML,PIC])
     os.makedirs(OUT,exist_ok=True)
-    async def step(f):
+    async def step(f,W):
       # 流れ：0 言える？ → 46 3・2・1 → 112 envelope → 144 開けるにゃ！ → 168 英単語カード → 200 ゆっくり裏返る → 216 お年玉、あったにゃ！ → 246 例文とみんな → MD 最初へ
       if f in (0,MD): await pg.evaluate("()=>{ document.body.classList.add('hk'); st.face='tsun'; pose('s'); $('say').innerHTML='言えたら<br>開けるにゃ'; $('say').style.fontSize='';$('say').style.lineHeight='';$('say').style.removeProperty('left'); $('say').hidden=false; jo('q'); ba('','？','',0); document.getElementById('cd').className=''; document.getElementById('cd').innerHTML=''; document.getElementById('ho').innerHTML=''; }")
       if f==46: await pg.evaluate("()=>{ jo('h'); $('say').innerHTML='見たこと<br>あるにゃ？'; }")
@@ -67,12 +69,12 @@ async def main():
       if f==211: await pg.evaluate("()=>{ const c=document.getElementById('cd'); c.className='u'; c.innerHTML=SATSU; }")
       if f==216: await pg.evaluate("()=>{ jo('y'); st.face='ureshii'; pose('n'); $('say').innerHTML='やったにゃ！'; document.body.insertAdjacentHTML('beforeend',[[66,300],[440,304],[430,470],[66,465]].map(p=>`<div class=kira style='left:${p[0]}px;top:${p[1]}px'>✦</div>`).join('')); }")
       if 222<=f<246: await pg.evaluate("([y,d])=>{document.getElementById('cd').style.transform=`translateY(${y}px) rotate(${d}deg) scale(1.18)`}",[-16*abs(math.sin((f-222)*.36))*math.exp(-(f-222)/16),-5+3*math.sin((f-222)*.5)])
-      if 216<=f<MD: await pg.evaluate("t=>document.querySelectorAll('.kira').forEach((e,i)=>e.style.transform=`scale(${.75+.35*Math.sin(t*.4+i*1.7)})`)",f)
+      if 216<=f<MD: await pg.evaluate("t=>document.querySelectorAll('.kira').forEach((e,i)=>e.style.transform=`scale(${.75+.35*Math.sin(t*.4+i*1.7)})`)",W)
       if f==246: await pg.evaluate("()=>{ jo('r'); $('say').hidden=true; document.body.classList.remove('hk'); ba('','envelope','on',1,1); document.getElementById('cd').style.transform='rotate(-5deg)'; document.querySelectorAll('.kira').forEach((e,i)=>{ const p=[[254,322],[462,330],[470,430],[252,440]][i]; e.style.left=p[0]+'px'; e.style.top=p[1]+'px'; e.style.fontSize='34px'; }); nozoku(); }")
       if 246<=f<MD: await pg.evaluate("n=>document.querySelectorAll('#moji u').forEach((u,i)=>u.style.color=i<n?'#ffd93b':'#fff')",sum(f>=247+w*30 for w in WT))
       if f==MD: await pg.evaluate("()=>{document.querySelectorAll('.kira').forEach(e=>e.remove()); document.getElementById('cd').style.transformOrigin='';}")
       # 袋の動き：聞くとき＝左右にゆれる、開ける前＝だんだん強くふるえる
-      if f<112 or f>=MD: r,z=5*math.sin(f*.33),1.2
+      if f<112 or f>=MD: r,z=5*math.sin(W*.33),1.2
       elif f<144: r,z=0,1.2
       elif f<168: r,z=(2+(f-144)*.35)*math.sin(f*1.5),1.2+.004*(f-144)
       else: r,z=0,1.2
@@ -80,12 +82,12 @@ async def main():
       if f==HB: await pg.evaluate("h=>document.getElementById('ho').innerHTML=h",HO)
       await pg.evaluate("s=>document.getElementById('ho').style.transform=`scale(${s})`",1 if f>=HB+6 else .4+.6*max(0,f-HB)/6)
       base=max([b for b in (0,46,68,90,112,144,168,216,246) if b<=f])
-      await pg.evaluate("([m,a])=>{pop('moji',m);pop('kz',a)}",[f-base if base in (112,144,168,216,246) and f<MD else -1,f-base if 46<=f<112 else -1])
-    await step(0)
+      await pg.evaluate("([m,a])=>{pop('moji',m);pop('kz',a)}",[W-38 if 38<=W<46+H1 else f-base if base in (112,144,168,216,246) and f<MD else -1,f-base if 46<=f<112 else -1])
+    await step(0,0)
     for _ in range(12): await pg.clock.run_for(33)
-    for f in range(N):
-      await step(f); await pg.clock.run_for(33 if f%3 else 34)
-      if f<246 or f>=MD: await pg.evaluate('nozoYame()')  # アプリは、ときどき勝手に窓からのぞくので止める
+    for f in range(N+H1+H2):
+      g=LF(f); await step(g,f); await pg.clock.run_for(33 if f%3 else 34)
+      if g<246 or g>=MD: await pg.evaluate('nozoYame()')  # アプリは、ときどき勝手に窓からのぞくので止める
       await pg.evaluate("t=>document.getAnimations().forEach(a=>{ if(!__an.has(a)){__an.set(a,t); a.pause();} a.currentTime=(t-__an.get(a))*1000/30; })",f)
       if ONLY is None or f in ONLY: await pg.screenshot(path=f"{OUT}/f{f:04d}.jpg",type="jpeg",quality=93)
     await b.close()
