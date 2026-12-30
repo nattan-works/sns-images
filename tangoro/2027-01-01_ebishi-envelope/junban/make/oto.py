@@ -9,10 +9,11 @@ def tone(fs,d,v): t=np.arange(int(d*R))/R; return v*sum(np.sin(2*np.pi*f*t) for 
 for f in (46,68,90): put(tone([880],.13,.16),f/30)
 put(tone([1318.5,1975.5],.7,.12),112/30)
 def koe(p): return np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",p,"-af","silenceremove=1:0:-45dB,loudnorm=I=-16:TP=-2","-ar",str(R),"-ac","1","-f","s16le","-"],capture_output=True).stdout,np.int16)/32768
-v=koe(SM); put(v,116/30); put(koe(sys.argv[5]),189/30); put(koe(sys.argv[6])*.9,(260 if 'yt' in NM else 249)/30)
+v=koe(SM); put(v,116/30); put(koe(sys.argv[5]),223/30); put(koe(sys.argv[6])*.9,277/30)
 for i,f in enumerate((392,370,349)): put(tone([f],.22,.1),(186+i*6)/30)   # がっかり
 put(tone([700,1050],.15,.08),184/30)
 for i in range(5): put(tone([520+i*60],.07,.05),(160+i*5)/30)   # 開ける前のわくわく
+for i,f in enumerate((784,988,1175,1568)): put(tone([f],.3,.11),(218+i*3)/30)   # 裏返って、うれしい
 def save(x,p):
     w=wave.open(p,"wb"); w.setparams((1,2,R,0,"NONE","")); w.writeframes((np.clip(x,-.97,.97)*32767).astype(np.int16).tobytes()); w.close()
 save(a,"/tmp/es_a.wav")
