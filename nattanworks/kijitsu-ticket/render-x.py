@@ -1,7 +1,7 @@
 from playwright.sync_api import sync_playwright
 import os,sys,subprocess,re,numpy as np
 from scipy.io import wavfile
-D=18.6;F=30;R=48000
+D=18.5;F=30;R=48000
 os.makedirs('/tmp/tk',exist_ok=True)
 only=[float(x) for x in sys.argv[1:]]
 with sync_playwright() as p:
@@ -20,7 +20,9 @@ add(4.2,pop(240,.5));add(4.32,pop(200,.5))
 for q in range(7): add(4.55+q*.08,tap(.18))
 for q in range(7): add(5.25+q*.125,tap(.16))
 add(6.1,bell(880,.14,14,.3));add(6.35,bell(1318.5,.16,6,.8));yatta(7.05,.13)
-add(7.95,pop(760));add(9.0,pop(240,.5));add(10.2,pop(620));add(10.65,bell(880,.12,14,.3))
+_add=add
+def add(t,s): _add(t-.35,s)   # 「間に合った」を短くした分
+add(7.95,pop(760));add(9.0,pop(240,.5));add(10.2,pop(620));add(11.12,bell(880,.12,14,.3))
 add(12.45,tap(.3));add(12.6,bell(1318.5,.14,6,.8));kiran(13.5)
 add(15.2,pop(560));yatta(15.95);kiran(17.45,.08)
 wavfile.write('/tmp/t.wav',R,(np.clip(a,-1,1)*32767).astype('int16'))
