@@ -1,7 +1,8 @@
-# 1/1 えびし「envelope（お年玉袋）」9秒（2026-12-30 作成。**本人のOK待ち・予約はまだ**）
+# 1/1 えびし「envelope（お年玉袋）」（2026-12-30 作成。**本人のOK待ち・予約はまだ**）
 - 本人「お年玉袋はいいと思う。こんな風な作り方で作ろう」。envelope はアプリで高1
-- 流れ：お年玉袋は、money bag じゃない。→ 英語で なんだっけ？ 3・2・1（1つ0.75秒、文字が e → en → env…pe とふえる）→ envelope → There's some money in the envelope. → 最初へ
-- `0101_envelope_x.mp4`（自作の曲つき。インスタもXもこれを使う。honobono は「ヒアヒアヒア」の音が入るので 12/30 からやめた）・`0101_envelope_ig.mp4`（曲なしの元）・`posts.json`
-- 別のAI3人：中3役・高1役とも「知ってるはずなのに出ない」。直した：「袋」→「ふうとう」（envelope は袋全般ではない）、文字のヒント、はじめから動く、お年玉をもらえない子のために問いを変えた。直したあとは未採点。残る弱い所：例文のあたりで離れそう
-- 作り方：`make/rec.py`（アプリのえびしの部屋を1コマずつ）→ `make/oto.py`。例文の声は Kokoro af_bella。0クレジット
-- 単語と冒頭のえらび方：`youtube/research/2026-12-30_tangoro-otoshidama.md`
+- `0101_envelope.mp4`（10.2秒、インスタ・Threads・X）・`0101_envelope_yt.mp4`（9.6秒、YouTube）・`0101_thumb.jpg`・`posts.json`。曲は自作（honobono は「ヒアヒアヒア」の音が入るので 12/30 からやめた）
+- 流れ：お年玉袋は、money bag じゃない。→ 英語で なんだっけ？ 3・2・1（文字がふえる）→ envelope → There's some money in the envelope.（カラオケ）→ ほーちゃん → 最初へ
+- 精査（12/30、別のAI3つ。本物の中高生ではない）で直した：学年の札を足した／吹き出しと例文を、文字を置ける範囲に入れた／例文をカラオケに／終わりのほーちゃんを足した／Happy New Year! をけずって読む時間をふやした／問いを「お正月、何してるときがいちばん好き？」に（答えを先に言わない、お年玉をもらえない子のため）／money bag の説明を辞書に合わせた
+- 事実：money bag＝お金を入れる袋（Vocabulary.com、Dictionary.com）。お年玉袋は英語で小さな envelope と説明される（Kids Web Japan、nippon.com）。例文はアプリの文（Please put the letter in this envelope.）ではなく、絵に合わせて短くした
+- 残る弱い所：中3役には少しむずかしい（文字のヒントが出ても書けない）。音は人の耳では未確認
+- 作り方：`make/rec.py`（YouTube は最後に yt）→ `make/oto.py`。0クレジット

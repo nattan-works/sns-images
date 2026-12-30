@@ -25,19 +25,19 @@ const pop=u=>u<0?0:u<.12?u/.12*1.14:u<.2?1.14-(u-.12)/.08*.14:1,cl=(x,a,b)=>Math
 const T=(x,y,z,c='',k=1)=>`<div class="t ${c}" style="top:${y}px;font-size:${z}px;scale:${k}">${x}</div>`,X=[64,388,712],CH=(i,w,c='')=>`<div class="ch ${c}" style="left:${X[i]}px"><i>${'アイウ'[i]}</i>${w}</div>`,BD='<div class=bd>高校の英単語</div>';
 window.draw=(t,E,yt)=>{const x=document.getElementById('K').getContext('2d');let g,h='',off=330;
  const G=(phase,bad,gt,n=0)=>({phase,q:'explore',bad,t:gt,n});
- if(t<E.walk){g=G('ask',0,0);const k=cl((t-1.5)/.42,0,1),e=k*k*(3-2*k),on=t>=1.98;
+ if(t<E.walk){g=G('ask',0,0);const k=cl(t/1.9,0,1),e=k*k*(3-2*k),on=t>=1.98;
   h=BD+T('知らない単語、',352,116)+T('とりあえず<span class=y>ウ</span>。',480,116)+`<div class=ask>「探検する」は英語で？</div>`+CH(0,'export')+CH(1,'explore')+CH(2,'explode',on?'on':'')+HAND(820+(1-e)*90,826+(1-e)*500+(on&&t<2.08?-10:0))}
  else if(t<E.inc){const u=(t-E.walk)*1.75;g=G('walk',1,u);h=BD+T('explode を、',360,120,'',pop(t-E.walk))+T('お届け！',510,150,'y',pop(t-E.walk))}
  else if(t<E.bad){const u=t-E.inc,k=u<.14?4-3*u/.14:1;g=null;h=`<div class=inc></div><div class=t style="font-family:'Dela Gothic One';font-size:200px;top:620px;scale:${k};rotate:${u<.14?-20*(1-u/.14):-4}deg">事件で<br>ござる！</div>`}
  else if(t<E.ask){const u=t-E.bad;g=G('out',1,u*1.3,0);h=BD+T('explode は、',345,120)+T('爆発する！',485,165,'y',pop(u))}
  else if(t<E.ok){const u=t-E.ask,p=E.ok-t,n=Math.min(3,Math.ceil(p/.75)),k=cl((.42-p)/.36,0,1),e=k*k*(3-2*k);g=G("out",1,4,0);
   h=BD+T('じゃあ、',362,88,'',pop(u))+T('探検するは？',455,135,'y',pop(u-.08))+CH(0,'export')+CH(1,'explore')+CH(2,'explode','ng');
-  const fr=(p/.75)-(n-1);h+=`<div style="position:absolute;left:880px;top:330px;width:150px;height:150px;border-radius:50%;background:conic-gradient(#ffe600 ${cl(fr,0,1)*360}deg,#0003 0);border:6px solid #14142b"><div style="position:absolute;inset:14px;border-radius:50%;background:#fff;text-align:center;font-size:78px;line-height:106px;color:#d8342c">${n}</div></div>`;
+  const fr=(p/.75)-(n-1);h+=`<div style="position:absolute;left:800px;top:292px;width:150px;height:150px;border-radius:50%;background:conic-gradient(#ffe600 ${cl(fr,0,1)*360}deg,#0003 0);border:6px solid #14142b"><div style="position:absolute;inset:14px;border-radius:50%;background:#fff;text-align:center;font-size:78px;line-height:106px;color:#d8342c">${n}</div></div>`;
   }
  else{const u=t-E.ok;g=G('out',0,u);
   if(t<E.ex)h=BD+T('explo<span class=y>r</span>e',340,170,'',pop(u))+T('探検する',535,110,'',pop(u-.1))+`<div class=bb style="left:50%;translate:-50% 0;top:700px;font-size:42px;padding:8px 28px;border-width:5px">export は、輸出する</div>`;
   else{const ws=["Let's","explore","the","cave!"],ts=E.ws;h=BD+`<div class=card style="top:365px;font-size:72px;width:960px;padding:14px 10px;line-height:1.3">${ws.map((w,i)=>`<span style="color:${t>=E.ex+ts[i]?'#d8342c':'#1d1a33'}">${w}</span>`).join(' ')}</div>`+T('洞くつを、探検しよう！',560,60).replace('class="t','style2="" class="t');
-   if(t>=E.ho)h+=`<div class=bb style="left:70px;top:715px;font-size:54px;background:#ffe45c;scale:${pop(t-E.ho)}">${yt?'もう1回<br>見てね！':'保存して、<br>見返すホー！'}</div>`}}
+   if(t>=E.ho)h+=`<div class=bb style="left:70px;top:715px;font-size:54px;background:#ffe45c;scale:${pop(t-E.ho)}">${yt?'もう1回<br>見てね！':'保存して、<br>見返すホー！'}</div><img src="p/hochan.webp" style="position:absolute;left:78px;top:${878-10*Math.abs(Math.sin((t-E.ho)*7))}px;width:190px;scale:${pop(t-E.ho)}">`}}
  x.setTransform(1,0,0,1,0,0);x.fillStyle='#d9c08c';x.fillRect(0,0,1080,1920);x.fillStyle='#b97a45';x.fillRect(0,1230,1080,690);
  x.setTransform(3,0,0,3,0,off);x.strokeStyle='#0000001c';x.lineWidth=2.5;for(let i=0;i<5;i++){x.beginPath();x.moveTo(i*90,-120);x.lineTo(i*90,0);x.stroke()}
  if(g)window.__scene(x,g,t+1);document.getElementById('O').innerHTML=h};
