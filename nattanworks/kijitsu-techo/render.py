@@ -12,5 +12,5 @@ with sync_playwright() as p:
     b.close()
 if only: sys.exit()
 subprocess.run([sys.executable,'oto.py'],check=True)   # 曲と効果音は oto.py。a＝和の楽器、b＝やわらかいハウス
-OTO='a'
+OTO='b'
 subprocess.run(f'ffmpeg -y -loglevel error -framerate 30 -i /tmp/tk/%04d.jpg -i /tmp/oto-{OTO}.wav -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -b:a 256k -shortest -movflags +faststart techo-reel.mp4',shell=True,check=True)

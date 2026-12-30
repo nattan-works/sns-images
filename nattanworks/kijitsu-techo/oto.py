@@ -119,9 +119,9 @@ def shiage(k,f):
     k=fx(k,HighpassFilter(35),Reverb(room_size=.22,wet_level=.07,dry_level=.95),Compressor(-18,2.5,8,120))
     e=np.abs(f).max(0);n=int(.03*R);e=np.convolve(e,np.ones(n)/n,'same');k=k*(1-.45*np.clip(e/.08,0,1))   # 効果音のとき、曲を少し下げる
     o=k*.8+f;o*=np.minimum(1,(D-np.arange(N)/R)/.015)
-    m=pyloudnorm.Meter(R);g=-14-m.integrated_loudness(o.T)
+    m=pyloudnorm.Meter(R);g=-18-m.integrated_loudness(o.T)
     for _ in range(4):
-        y=fx(o,HighShelfFilter(7000,1.5),Gain(g),Limiter(-2.5,80));g+=-14-m.integrated_loudness(y.T)
+        y=fx(o,HighShelfFilter(7000,1.5),Gain(g),Limiter(-2.5,80));g+=-18-m.integrated_loudness(y.T)
     return np.clip(y,-.8,.8)
 if __name__=='__main__':
     f=koukaon()
