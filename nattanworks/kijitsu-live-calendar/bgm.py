@@ -29,11 +29,11 @@ def make():
     def hat():
         x=np.arange(int(.05*R))/R;return hp(rng.normal(size=len(x)),7500)*np.exp(-x*90)*.09
     # はじめ：発表のうれしさ
-    chord(0,(60,64,67,72),.45,.34);chord(.4,(60,64,69,72),.4,.34);put(dr,0,kick());put(dr,.4,clap())
-    for q,m in enumerate((84,88,91,96)):bell(q*.2,m,.08,.3)
+    chord(.8,(60,64,67,72),.45,.34);chord(1.2,(60,64,69,72),.4,.34);put(dr,0,kick());put(dr,.8,kick());put(dr,1.2,clap())
+    for q,m in enumerate((84,88,91,96)):bell(.8+q*.2,m,.08,.3)
     # 困っている所：こもった音
     qs=np.zeros((2,N));sv=ch;ch=qs
-    for q in range(4):chord(.8+q*.4,((57,60,64),(57,60,64),(53,57,60),(56,59,62))[q],.45,.34)
+    for q in range(4):chord((0,.4,1.6,2.0)[q],((57,60,64),(57,60,64),(53,57,60),(56,59,62))[q],.45,.34)
     ch=sv+np.stack([lp(c,700) for c in qs])
     # 巻きもどし：音がかけ上がる
     x=np.arange(int(.8*R))/R;put(ch,2.4,.2*np.sin(2*np.pi*(260*x+1100*x*x))*np.minimum(1,x*60)*(x<.76));put(dr,2.4,hp(rng.normal(size=len(x)),3000)*.1*x/.8)
