@@ -2,7 +2,7 @@
 import sys,os
 from PIL import Image,ImageDraw,ImageFont
 H=os.path.dirname(os.path.abspath(__file__))+'/';F=os.environ.get('LG','/home/claude/tts/LG.ttf')
-o=Image.open(H+'e/0104_top_ima.png').convert('RGB').resize((1080,1920),Image.LANCZOS).convert('RGBA')  # 今のふつうの家（v1の和室は e/0104_top_moto.png）
+o=Image.open(H+'e/0104_top_kotatsu.png').convert('RGB').resize((1080,1920),Image.LANCZOS).convert('RGBA')  # 4人でこたつ（前の版：正座 e/0104_top_ima.png、和室 e/0104_top_moto.png）
 def word(t,w,fill,ring,outer,a,cy):
     S=3;f=ImageFont.truetype(F,300);bw=f.getbbox(t)[2]-f.getbbox(t)[0];f=ImageFont.truetype(F,int(300*w*S/bw));b=f.getbbox(t);p=60*S
     im=Image.new('RGBA',(b[2]-b[0]+2*p,b[3]-b[1]+2*p),(0,0,0,0));d=ImageDraw.Draw(im);xy=(p-b[0],p-b[1])
