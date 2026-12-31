@@ -1,4 +1,4 @@
-# 1/4 お年玉（12/31 案。本人の返事待ち。絵・声・動画はまだ作っていない）
+# 1/4 お年玉（12/31。最初の1枚と声の見本ができた。本人の返事待ち）
 調べ：`youtube/research/2026-12-31_kanjii-otoshidama.md`
 - 目的：日本へ行く人が「自分もやりそう」と笑って、「お年玉」を1つ覚える
 - 冒頭（別のAI3人とも1位、8・8・7点。想像の採点）：**GRANDMA GAVE ME CASH! ...IT WASN'T FOR ME.**
@@ -10,4 +10,9 @@
   3. お年玉 otoshidama = New Year's money for KIDS（3秒）
   4. 2人が受け取る。「お年玉、ありがとう！」カラオケ（4秒）
   5. おち：かんじいにも「かんじいへ」。中は……みかん。THIS ONE HAS MY NAME!（3秒）→ 冒頭と同じポーズで戻る
-- 絵4枚は使い放題のモデルで0クレジットの見込み。英語の声3つで約0.9（12/31の残り1.17）
+- **全部無料で作る**（12/31 本人「無料のを使って作れない？」）。残り1.17クレジットは使わない
+  - 絵：`seedream_v4_5` の high、`use_unlim: true`（2880×5120、約6分待ち、0クレジット）。お手本は `v9-omikuji/e/0102_top.png` と `v8-oshogatsu-promo/e/0101_temizu.png`
+  - 英語の声：Kokoro（Apache-2.0、`voice/say_kokoro.py`）。見本 `voice/muryou_koe_mihon.mp3`＝かんじいA onyx、かんじいB fenrir、れんげ bella、ぐる emma
+  - 日本語の声：VOICEVOX 春日部つむぎ
+- 最初の1枚：`0104_top_v1.png`（`top.py`、元の絵 `e/0104_top_moto.png`）。手前にまぎれた石は切り取った
+- 出す所：X・インスタ・YouTube（Threads は止める。12/31 本人）
