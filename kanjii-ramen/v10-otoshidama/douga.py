@@ -106,9 +106,9 @@ def frame(t):
     if t<CW:
         u=t-C2;q=t-tN;z=1+(.10*ease((q+.3)/.4) if q>-.3 else 0)+.012*u;fr=cam(A2u,z,560,1000,130,520)
         if q<-.12:return lay(fr,L2,pop(u+.04),7*math.exp(-u/.2)*math.sin(u*60))
-        return lay(lay(fr,KN[sum(q>=x for x in qN)],.75+.25*pop(q+.14)),LR,pop(q-.75))
+        return lay(lay(fr,KN[sum(q>=x for x in qN)],.75+.25*pop(q+.14)),LR,pop(q-.45))
     if t<C3:                                              # しょんぼり「...IT WASN'T FOR ME.」
-        u=t-CW;z=1.5-.05*ease(u/.5)-.02*u;return lay(cam(A4,z,320,960,165),LW,pop(u+.05))
+        u=t-CW;z=1.22-.07*ease(u/.5);return lay(cam(A4,z,540,1000,150),LW,pop(u+.05))   # 4人とも映す（直前に名のったれんげを消さない）
     if t<C5:                                              # お年玉 → ありがとう → かんじいに寄って「...AND ME?」
         u=t-C3;g=ease((t-TM+.05)/.3);z=1.15+.012*u+.45*g;fr=cam(A4,z,540-340*g,1000-60*g,150+20*g)
         if t<TA-.02:return lay(fr,KO[sum(t-tO>=x for x in qO)],.7+.3*pop(u+.08))
