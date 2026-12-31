@@ -9,7 +9,8 @@ top=s[Y(-6):Y(14),x0:x1].astype(float).mean(0);l0=s[Y(-6):Y(14),x0-14:x0-4].asty
 for y in range(Y(14),Y(164)):o[y,x0:x1]=np.clip(top*(s[y-3:y+4,x0-14:x0-4].astype(float).mean((0,1))/l0),0,255)
 n=np.random.default_rng(1).normal(0,1.6,(Y(164)-Y(14),w,1));r=o[Y(14):Y(164),x0:x1].astype(float)+n
 o[Y(14):Y(164),x0:x1]=np.clip(cv2.GaussianBlur(r,(5,5),0),0,255)
-# 台の上に残った金色を、すぐ下の木の色で消す
-h=Y(172)-Y(163);o[Y(163):Y(172),X(345):X(450)]=cv2.GaussianBlur(o[Y(172)+2:Y(172)+2+h,X(345):X(450)][::-1],(9,9),0)
+# 台の上に残ったあとを、まわりの木の色でならす
+m=np.zeros(o.shape[:2],np.uint8);m[Y(160):Y(174),X(338):X(472)]=255
+o=cv2.inpaint(o,m,9,cv2.INPAINT_TELEA)
 cv2.imwrite('e/0104_top_ima.png',o)
 cv2.imwrite('/home/claude/tts/k.png',cv2.resize(o[Y(-40):Y(330),X(150):X(700)],None,fx=2,fy=2) if k<2 else o[Y(-40):Y(330),X(150):X(700)])
