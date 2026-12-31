@@ -14,5 +14,6 @@
   - 絵：`seedream_v4_5` の high、`use_unlim: true`（2880×5120、約6分待ち、0クレジット）。お手本は `v9-omikuji/e/0102_top.png` と `v8-oshogatsu-promo/e/0101_temizu.png`
   - 英語の声：Kokoro（Apache-2.0、`voice/say_kokoro.py`）。見本 `voice/muryou_koe_mihon.mp3`＝かんじいA onyx、かんじいB fenrir、れんげ bella、ぐる emma
   - 日本語の声：VOICEVOX 春日部つむぎ
-- 最初の1枚：`0104_top_v1.png`（`top.py`、元の絵 `e/0104_top_moto.png`）。手前にまぎれた石は切り取った
+- **部屋は、今の日本のふつうのリビング＋こたつ**（12/31 本人「和室は殺風景」「無理に昔っぽくしなくてよい、今の日本の炬燵のある部屋」）。フローリング・ラグ・白い壁・カーテン・エアコン・テレビ台・ソファ・もこもこのこたつ布団。残りの3枚も `e/0104_top_ima.png` をお手本に、同じ部屋にする
+- 最初の1枚：**`0104_top_v2.png`**（`top.py`）。`seedream_v5_lite` の high、`use_unlim: true`、0クレジット。形のおかしい鏡もちは `kagami_kesu.py` で消した（元の絵 `e/0104_top_ima_moto.png`）。`0104_top_v1.png` は前の和室版
 - 出す所：X・インスタ・YouTube（Threads は止める。12/31 本人）
