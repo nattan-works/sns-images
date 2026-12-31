@@ -63,7 +63,7 @@ def fuda(t,x,y,x2,y2):                                 # 小さい札と、指�
 LR=fuda("THAT'S ME!",832,612,850,700)
 KK=[kara('かんじいへ',k,'Kanjii e','= TO KANJII!',272,120) for k in range(6)]
 # --- 時刻 ---
-C2,CW,C3,TA,TM,C5,E5,END=2.2,4.9,5.7,7.35,9.25,10.15,11.65,13.8
+C2,CW,C3,TA,TM,C5,E5,END=2.2,4.9,5.7,7.35,9.25,10.15,11.65,14.0
 tN,tO,tA,tK=3.62,5.8,7.48,10.35
 qN=[.05,.18,.27,.39,.47,.55,.63];qO=[.05,.13,.34];qA=[.05,.13,.34,.62,1.14,1.21,1.33,1.48,1.61,1.75];qK=[.05,.23,.34,.47,.58]
 # --- 音 ---
@@ -115,7 +115,7 @@ def frame(t):
         return lay(futari(t-TA+.02),KA[sum(t-tA>=x for x in qA)],.8+.2*pop(t-TA+.08)) if t<TM-.03 else lay(fr,LM,pop(t-TM+.05))
     if t<E5:
         u=t-C5;q=t-tK;return lay(cam(A5,1.55+.04*u,620,1150,10),KK[sum(q>=x for x in qK)],.7+.3*pop(u+.08))
-    u=t-E5;e=ease(u/.4);x=(t-(END-.12))/.1;fr=lay(cam(A5,1.095+.5*(1-e)+.006*u,620-120*e,1150+800*e,10*(1-e)),L5,pop(u+.05)+(.012*math.sin(u*8) if u>.4 else 0))
+    u=t-E5;e=ease(u/.4);x=(t-(END-.45))/.15;fr=lay(cam(A5,1.095+.5*(1-e)+.006*u,620-120*e,1150+800*e,10*(1-e)),L5,pop(u+.05)+(.012*math.sin(u*8) if u>.4 else 0))
     return cv2.addWeighted(fr,1-min(1,x),frame(0),min(1,x),0) if x>0 else fr
 if '-s' in sys.argv:
     for k in map(float,sys.argv[sys.argv.index('-s')+1].split(',')):Image.fromarray(frame(k)).save(T+f's_{k:05.2f}.png')
