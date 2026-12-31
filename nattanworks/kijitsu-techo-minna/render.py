@@ -6,7 +6,7 @@ with sync_playwright() as p:
     for h in('a.html','b.html','c.html'):
         g=b.new_page(viewport={'width':1080,'height':1920});g.goto('file://'+os.path.abspath(h));g.wait_for_timeout(600);P.append(g)
     for i in ([round(t*F) for t in only] or range(int(D*F))):
-        t=i/F+1e-4;g=P[0 if t>=5.75 else 2 if t>=4 else 1];g.evaluate(f'render({t if t>=5.75 else t-4 if t>=4 else t*.859 if t<2 else 1.721+(t-2)*.385})');g.screenshot(path=f'{d}/{i:04d}.jpg',type='jpeg',quality=93)
+        t=i/F+1e-4;g=P[0 if t>=6 else 2 if t>=4 else 1];g.evaluate(f'render({t if t>=6 else t-4 if t>=4 else t*.859 if t<2 else 1.721+(t-2)*.385})');g.screenshot(path=f'{d}/{i:04d}.jpg',type='jpeg',quality=93)
     b.close()
 if only:sys.exit()
 subprocess.run([sys.executable,'oto.py'],check=True)
