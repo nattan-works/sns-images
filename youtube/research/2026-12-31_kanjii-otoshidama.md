@@ -24,3 +24,6 @@
 - 言い切らない：何才まで。決まりはなく、家庭による（All About。高校生までが最多：nippon.com）
 - 言わない：由来（餅の説）、金額、「客も必ず渡す」
 - たんごろう 1/1 も「お年玉袋（envelope）」。見る人も中身もちがうので、このまま進める
+
+## 冒頭の採点（別のAI3人、並び順を変えた。想像の反応）
+Grandma gave me CASH. It wasn't for ME. が3人とも1位（8・8・7点）。くわしくは `kanjii-ramen/v10-otoshidama/README.md`
