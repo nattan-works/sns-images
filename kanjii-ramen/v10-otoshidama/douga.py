@@ -58,7 +58,7 @@ LR=fuda("THAT'S ME!",832,612,850,700)
 KK=[kara('かんじいへ',k,'Kanjii e','= TO KANJII!',272,120) for k in range(6)]
 # --- 時刻 ---
 C2,C3,TA,TM,C5,E5,END=2.2,4.9,6.55,8.45,9.35,10.85,13.0
-tN,tO,tA,tK=3.3,5.05,6.65,9.55
+tN,tO,tA,tK=3.62,5.0,6.68,9.55
 qN=[.05,.18,.27,.39,.47,.55,.63];qO=[.05,.13,.34];qA=[.05,.13,.34,.62,1.14,1.21,1.33,1.48,1.61,1.75];qK=[.05,.23,.34,.47,.58]
 # --- 音 ---
 mix=np.zeros(int((END+2)*SR),np.float32)
@@ -66,7 +66,7 @@ def rd(f,db=-18):
     r=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ar',str(SR),'-ac','1','-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).copy();a=r[np.abs(r)>.01];return r*(10**(db/20)/np.sqrt((a**2).mean()))
 def add(a,x): i=int(max(0,a)*SR);mix[i:i+len(x)]+=x.astype(np.float32)
 add(tN,rd(V+'rengechan_e.wav'));add(tO,rd(V+'otoshidama.wav'));add(tA,rd(V+'arigato_renge.wav',-20));add(tA+.03,rd(V+'arigato_guru.wav',-21));add(tK,rd(V+'kanjii_e.wav'))
-for i,a in((1,.15),(2,C2+.05),(3,5.75),(4,TM),(5,E5+.1)):
+for i,a in((1,.15),(2,C2+.05),(3,5.74),(4,TM+.08),(5,E5+.1)):
     if os.path.exists(V+f'en_{i}.wav'):add(a,rd(V+f'en_{i}.wav'))
 q_=lambda d:np.arange(int(d*SR))/SR
 def pon(f=1050,d=.09,v=.11): q=q_(d);return v*np.sin(2*np.pi*f*q)*np.exp(-q/(d*.35))
