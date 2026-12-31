@@ -3,7 +3,7 @@ import numpy as np,mido,subprocess,pyloudnorm
 from scipy.io import wavfile
 from scipy.signal import butter,sosfilt
 from pedalboard import Pedalboard,Reverb,Compressor,Limiter,HighpassFilter,LowpassFilter,HighShelfFilter,Gain
-R=48000;D=9.0;N=int(D*R);rng=np.random.default_rng(7);SF='/usr/share/sounds/sf2/FluidR3_GM.sf2'
+R=48000;D=9.5;N=int(D*R);rng=np.random.default_rng(7);SF='/usr/share/sounds/sf2/FluidR3_GM.sf2'
 hz=lambda m:440*2**((m-69)/12)
 def inst(prog,notes,pan=64,drum=False,hum=.006):   # notes=(秒,高さ,長さ,強さ)
     ev=[]
@@ -42,13 +42,13 @@ def whoosh(l,up=True):
     return o*(u**1.5 if up else (1-u)**1.5)
 def koukaon():
     o=np.zeros((2,N))
-    for t in(.35,.94):lay(o,page(.28),t,.5)
+    for t in(.35,1.2):lay(o,page(.28),t,.5)
     for q in range(9):lay(o,page(.18),2.0+q*.22,.4,(-1)**q*.35)
     s=fx(o,HighpassFilter(150),Reverb(room_size=.12,wet_level=.08,dry_level=1))
     tk=inst(116,[(4.1,46,.6,120)],hum=0)          # 新しい手帳を置く
-    wb=inst(115,[(4.1,66,.2,110),(4.25,72,.2,115)],hum=0)
-    mb=inst(12,[(6.0+q*.16,m,.3,102) for q,m in enumerate((74,76,78,81))]+[(6.8,81,.3,95),(6.88,86,.3,100)],hum=0)
-    gl=inst(9,[(6.8,86,.5,85)],72,hum=0);vb=inst(11,[(4.3,69,.5,85)],60,hum=0)
+    wb=inst(115,[(5.32,72,.2,115),(5.47,66,.2,110)],hum=0)
+    mb=inst(12,[(6.5+q*.16,m,.3,102) for q,m in enumerate((74,76,78,81))]+[(7.3,81,.3,95),(7.38,86,.3,100)],hum=0)
+    gl=inst(9,[(7.3,86,.5,85)],72,hum=0);vb=inst(11,[(4.3,69,.5,85)],60,hum=0)
     return s*.36+rms(tk,-22.5)+rms(wb,-24)+rms(mb,-23)+fx(rms(gl,-29)+rms(vb,-34),Reverb(room_size=.45,wet_level=.22,dry_level=1))
 # ---- 曲 ----
 CH=[(4,38,(66,69,74)),(5,37,(64,69,73)),(6,35,(66,71,74)),(7,43,(67,71,74)),(8,43,(67,71,74)),(8.5,45,(64,69,73))]
@@ -56,7 +56,7 @@ at=lambda t:[c for c in CH if c[0]<=t+1e-6][-1]
 def kyoku_b():
     ep=[];bs=[];dr=[];pl=[]
     A=[(0,38,(66,69,73,76)),(1,35,(62,66,69,73)),(2,43,(66,69,71,74)),(3,45,(64,67,71,73))]
-    C=[(4,38,(66,69,73,76)),(5,45,(64,67,71,73)),(6,35,(62,66,69,73)),(7,43,(66,69,71,74)),(8,43,(66,69,71,74)),(8.5,45,(64,67,71,76))]
+    C=[(4,38,(66,69,73,76)),(5,45,(64,67,71,73)),(6,35,(62,66,69,73)),(7,43,(66,69,71,74)),(8,43,(66,69,71,74)),(8.5,45,(64,67,71,76)),(9,45,(64,67,71,73))]
     for t0,r,ms in A:
         for h in(0,.375,.625):
             if t0+h<3.95:ep+=[(t0+h,m,.2,92) for m in ms]
@@ -66,15 +66,15 @@ def kyoku_b():
             if h<L:ep+=[(t0+h,m,.22,96) for m in ms]
         for h,z in((.125,0),(.25,12),(.375,0),(.625,0),(.75,12),(.875,7)):
             if h<L:bs.append((t0+h,r,.11,105) if z==0 else (t0+h,r+z,.1,95))
-    for t,m in((4,85),(4.375,81),(4.75,78),(5.0,76),(5.375,81),(6,85),(6.25,86),(7,83),(7.375,81),(7.75,78),(8,83),(8.25,86),(8.5,88)):pl.append((t,m,.3,98))
+    for t,m in((4,85),(4.375,81),(4.75,78),(5.0,76),(5.375,81),(6,85),(6.25,86),(7,83),(7.375,81),(7.75,78),(8,83),(8.25,86),(8.5,88),(9,85)):pl.append((t,m,.3,98))
     k=np.arange(int(.32*R))/R;kick=np.sin(2*np.pi*(47*k+5.5*(1-np.exp(-k*38))))*np.exp(-k*10);o=np.zeros((2,N));duck=np.ones(N)
-    ks=[0,.5,1,1.5,2,2.5,3,3.5]+[4+q*.5 for q in range(10)]
+    ks=[0,.5,1,1.5,2,2.5,3,3.5]+[4+q*.5 for q in range(11)]
     for t in ks:
         lay(o,kick,t,.42 if t>=4 else .26);i=int(t*R);d=1-.55*np.exp(-np.arange(int(.4*R))/R*11);d=d[:N-i];duck[i:i+len(d)]=np.minimum(duck[i:i+len(d)],d)
-    for q in range(10):
+    for q in range(11):
         t=4+q*.5;dr+=[(t+.25,46,.12,84),(t+.125,42,.1,42),(t+.375,42,.1,46),(t+.25,70,.1,50)]
         if q%2:dr+=[(t,39,.2,112)]
-    dr+=[(4,49,1.5,90)]+[(t+.25,42,.1,60) for t in(0,.5,1,1.5,2,2.5,3)]+[(8.75+q*.0625,39,.1,60+q*12) for q in range(4)]
+    dr+=[(4,49,1.5,90)]+[(t+.25,42,.1,60) for t in(0,.5,1,1.5,2,2.5,3)]+[(9.25+q*.0625,39,.1,60+q*12) for q in range(4)]
     M=lambda p,n,db,pan=64,**kw:rms(inst(p,n,pan,**kw),db)
     e=M(4,ep,-19);i=int(4*R);e[:,:i]=fx(e,LowpassFilter(1400))[:,:i]*1.2      # はじめはこもった音→手帳を飛ばすと、ぱっと開く
     return o+(e+M(38,bs,-19.5)+fx(M(11,pl,-20,74),Reverb(room_size=.4,wet_level=.2,dry_level=.9)))*duck+M(0,dr,-21,drum=True)
@@ -90,4 +90,4 @@ if __name__=='__main__':
     f=koukaon()
     for n,k in(('minna',kyoku_b),):
         b=k();y=shiage(b,f);wavfile.write(f'/tmp/oto-{n}.wav',R,(y.T*32767).astype('int16'))
-        print(n,'音量',round(pyloudnorm.Meter(R).integrated_loudness(y.T),1),'最大',round(float(np.abs(y).max()),2),'0.5秒ごと',[int(20*np.log10(np.sqrt((y[:,int(s*R):int((s+.5)*R)]**2).mean())+1e-6)) for s in np.arange(0,9,.5)],'曲/効果音',round(float(20*np.log10(b.std()/f.std())),1))
+        print(n,'音量',round(pyloudnorm.Meter(R).integrated_loudness(y.T),1),'最大',round(float(np.abs(y).max()),2),'0.5秒ごと',[int(20*np.log10(np.sqrt((y[:,int(s*R):int((s+.5)*R)]**2).mean())+1e-6)) for s in np.arange(0,9.5,.5)],'曲/効果音',round(float(20*np.log10(b.std()/f.std())),1))
