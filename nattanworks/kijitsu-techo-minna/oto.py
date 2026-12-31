@@ -3,7 +3,7 @@ import numpy as np,mido,subprocess,pyloudnorm
 from scipy.io import wavfile
 from scipy.signal import butter,sosfilt
 from pedalboard import Pedalboard,Reverb,Compressor,Limiter,HighpassFilter,LowpassFilter,HighShelfFilter,Gain
-R=48000;D=10.0;N=int(D*R);rng=np.random.default_rng(7);SF='/usr/share/sounds/sf2/FluidR3_GM.sf2'
+R=48000;D=11.0;N=int(D*R);rng=np.random.default_rng(7);SF='/usr/share/sounds/sf2/FluidR3_GM.sf2'
 hz=lambda m:440*2**((m-69)/12)
 def inst(prog,notes,pan=64,drum=False,hum=.006):   # notes=(秒,高さ,長さ,強さ)
     ev=[]
@@ -56,7 +56,7 @@ at=lambda t:[c for c in CH if c[0]<=t+1e-6][-1]
 def kyoku_b():
     ep=[];bs=[];dr=[];pl=[]
     A=[(0,38,(66,69,73,76)),(1,35,(62,66,69,73)),(2,43,(66,69,71,74)),(3,45,(64,67,71,73))]
-    C=[(4,38,(66,69,73,76)),(5,45,(64,67,71,73)),(6,35,(62,66,69,73)),(7,43,(66,69,71,74)),(8,43,(66,69,71,74)),(8.5,45,(64,67,71,76)),(9,45,(64,67,71,73)),(9.5,45,(64,67,71,76))]
+    C=[(4,38,(66,69,73,76)),(5,45,(64,67,71,73)),(6,35,(62,66,69,73)),(7,43,(66,69,71,74)),(8,43,(66,69,71,74)),(8.5,45,(64,67,71,76)),(9,45,(64,67,71,73)),(9.5,45,(64,67,71,76)),(10,43,(66,69,71,74)),(10.5,45,(64,67,71,76))]
     for t0,r,ms in A:
         for h in(0,.375,.625):
             if t0+h<3.95:ep+=[(t0+h,m,.2,92) for m in ms]
@@ -66,15 +66,15 @@ def kyoku_b():
             if h<L:ep+=[(t0+h,m,.22,96) for m in ms]
         for h,z in((.125,0),(.25,12),(.375,0),(.625,0),(.75,12),(.875,7)):
             if h<L:bs.append((t0+h,r,.11,105) if z==0 else (t0+h,r+z,.1,95))
-    for t,m in((4,85),(4.375,81),(4.75,78),(5.0,76),(5.375,81),(6,85),(6.25,86),(7,83),(7.375,81),(7.75,78),(8,83),(8.25,86),(8.5,88),(9,85),(9.5,81)):pl.append((t,m,.3,98))
+    for t,m in((4,85),(4.375,81),(4.75,78),(5.0,76),(5.375,81),(6,85),(6.25,86),(7,83),(7.375,81),(7.75,78),(8,83),(8.25,86),(8.5,88),(9,85),(9.5,81),(10,83),(10.25,86),(10.5,88)):pl.append((t,m,.3,98))
     k=np.arange(int(.32*R))/R;kick=np.sin(2*np.pi*(47*k+5.5*(1-np.exp(-k*38))))*np.exp(-k*10);o=np.zeros((2,N));duck=np.ones(N)
-    ks=[0,.5,1,1.5,2,2.5,3,3.5]+[4+q*.5 for q in range(12)]
+    ks=[0,.5,1,1.5,2,2.5,3,3.5]+[4+q*.5 for q in range(14)]
     for t in ks:
         lay(o,kick,t,.42 if t>=4 else .26);i=int(t*R);d=1-.55*np.exp(-np.arange(int(.4*R))/R*11);d=d[:N-i];duck[i:i+len(d)]=np.minimum(duck[i:i+len(d)],d)
-    for q in range(12):
+    for q in range(14):
         t=4+q*.5;dr+=[(t+.25,46,.12,84),(t+.125,42,.1,42),(t+.375,42,.1,46),(t+.25,70,.1,50)]
         if q%2:dr+=[(t,39,.2,112)]
-    dr+=[(4,49,1.5,90)]+[(t+.25,42,.1,60) for t in(0,.5,1,1.5,2,2.5,3)]+[(9.75+q*.0625,39,.1,60+q*12) for q in range(4)]
+    dr+=[(4,49,1.5,90)]+[(t+.25,42,.1,60) for t in(0,.5,1,1.5,2,2.5,3)]+[(10.75+q*.0625,39,.1,60+q*12) for q in range(4)]
     M=lambda p,n,db,pan=64,**kw:rms(inst(p,n,pan,**kw),db)
     e=M(4,ep,-19);i=int(4*R);e[:,:i]=fx(e,LowpassFilter(1400))[:,:i]*1.2      # はじめはこもった音→手帳を飛ばすと、ぱっと開く
     return o+(e+M(38,bs,-19.5)+fx(M(11,pl,-20,74),Reverb(room_size=.4,wet_level=.2,dry_level=.9)))*duck+M(0,dr,-21,drum=True)

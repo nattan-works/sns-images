@@ -1,7 +1,7 @@
 from playwright.sync_api import sync_playwright
 import os,sys,subprocess
 W=lambda t:t*.859 if t<.65 else .558+(t-.65)*.458 if t<1.2 else .81+(t-1.2)*1.136   # 2月を長めに見せる
-F=30;D=9.5;only=[float(x) for x in sys.argv[1:]];d='/tmp/mt' if only else '/tmp/mf';os.makedirs(d,exist_ok=True)
+F=30;D=10.5;only=[float(x) for x in sys.argv[1:]];d='/tmp/mt' if only else '/tmp/mf';os.makedirs(d,exist_ok=True)
 with sync_playwright() as p:
     b=p.chromium.launch();P=[]
     for h in('a.html','b.html','c.html'):
