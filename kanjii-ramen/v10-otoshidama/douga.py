@@ -1,4 +1,5 @@
 # 1/4 お年玉の動画。python3 douga.py 出力.mp4 [ig]（ig=曲なし） / python3 douga.py -s 0,1.5（見本の画面だけ）
+# 冒頭は「CASH!」まで。「...IT WASN'T FOR ME.」は名前が分かったあと（CWの場面）。前の版は douga_a.py
 # 英語の声は voice/en_1.wav〜en_4.wav があれば入る（1:冒頭 2:名前 3:お年玉の意味 4:おち）
 import sys,os,subprocess,wave,math,json
 import numpy as np,cv2
@@ -35,7 +36,11 @@ def word(o,t,w,fill,ring,outer,a,cy,cx=540):
     im=im.rotate(a,Image.BICUBIC,expand=True);im=im.resize((im.width//S,im.height//S),Image.LANCZOS);o.alpha_composite(im,(cx-im.width//2,cy-im.height//2));return o
 def arr(o):
     a=np.array(o);ys,xs=np.nonzero(a[...,3]);return a,((xs.min()+xs.max())/2,(ys.min()+ys.max())/2)
-def midashi(a,b,c): o=new();word(o,a,740,W,R,K,2,336);word(o,b,530,Y,K,W,2,457);word(o,c,690,W,K,K,2,576);return arr(o)
+def midashi(a,b,c=None):
+    o=new()
+    if c:word(o,a,740,W,R,K,2,336);word(o,b,530,Y,K,W,2,457);word(o,c,690,W,K,K,2,576)
+    else:word(o,a,800,W,R,K,2,350);word(o,b,640,Y,K,W,2,505)
+    return arr(o)
 def kara(t,k,ro,en,y0,n,furi=()):                      # カラオケ。k文字目まで色がつく
     o=new();d=ImageDraw.Draw(o);f=JF(n);w=d.textlength(t,font=f);h=(50 if furi else 14)+n+66+74+34
     d.rounded_rectangle((70,y0,1010,y0+h),36,fill=W,outline=K,width=7);x=540-w/2;y=y0+(50 if furi else 14)+n*.62
@@ -45,20 +50,21 @@ def kara(t,k,ro,en,y0,n,furi=()):                      # カラオケ。k文字�
             if a==i:d.text((x+(b_*cw)/2,y-n*.5-20),s,font=JF(36),fill=q,anchor='mm')
         x+=cw
     y+=n*.5+48;d.text((540,y),ro,font=JF(46),fill=(110,100,110,255),anchor='mm');d.text((540,y+68),en,font=EF(56 if len(en)<29 else 50),fill=B,anchor='mm');return arr(o)
-L1=midashi('GRANDMA GAVE ME','CASH!',"...IT WASN'T FOR ME.");L5=midashi('GRANDMA GAVE ME','FRUIT!','...IT WAS FOR ME!')
+L1=midashi('GRANDMA GAVE ME','CASH!');L5=midashi('GRANDMA GAVE ME','FRUIT!','...IT WAS FOR ME!')
 L2=arr(word(new(),'WAIT... A NAME?!',780,W,G,K,-2,366))
 F_=[(1,2,'としだま')]
 KN=[kara('れんげちゃんへ',k,'Renge-chan e','= TO RENGE!',272,104) for k in range(8)]
 KO=[kara('お年玉',k,'otoshidama',"= NEW YEAR'S MONEY FOR KIDS!",272,150,F_) for k in range(4)]
 KA=[kara('お年玉、ありがとう！',k,'Otoshidama, arigatou!',"THANK YOU FOR THE OTOSHIDAMA!",280,88,F_) for k in range(11)]
+LW=arr(word(new(),"...IT WASN'T FOR ME.",860,W,K,K,-2,400))
 LM=arr(word(new(),'...AND ME?',640,W,G,K,-3,400))
 def fuda(t,x,y,x2,y2):                                 # 小さい札と、指す三角
     o=new();d=ImageDraw.Draw(o);f=EF(46);w=d.textlength(t,font=f)/2+26;d.polygon([(x-22,y),(x+22,y),(x2,y2)],fill=R);d.rounded_rectangle((x-w,y-38,x+w,y+38),20,fill=R,outline=W,width=6);d.text((x,y),t,font=f,fill=W,anchor='mm');return arr(o)
 LR=fuda("THAT'S ME!",832,612,850,700)
 KK=[kara('かんじいへ',k,'Kanjii e','= TO KANJII!',272,120) for k in range(6)]
 # --- 時刻 ---
-C2,C3,TA,TM,C5,E5,END=2.2,4.9,6.55,8.45,9.35,10.85,13.0
-tN,tO,tA,tK=3.62,5.0,6.68,9.55
+C2,CW,C3,TA,TM,C5,E5,END=2.2,4.9,5.7,7.35,9.25,10.15,11.65,13.8
+tN,tO,tA,tK=3.62,5.8,7.48,10.35
 qN=[.05,.18,.27,.39,.47,.55,.63];qO=[.05,.13,.34];qA=[.05,.13,.34,.62,1.14,1.21,1.33,1.48,1.61,1.75];qK=[.05,.23,.34,.47,.58]
 # --- 音 ---
 mix=np.zeros(int((END+2)*SR),np.float32)
@@ -66,12 +72,12 @@ def rd(f,db=-18):
     r=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ar',str(SR),'-ac','1','-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).copy();a=r[np.abs(r)>.01];return r*(10**(db/20)/np.sqrt((a**2).mean()))
 def add(a,x): i=int(max(0,a)*SR);mix[i:i+len(x)]+=x.astype(np.float32)
 add(tN,rd(V+'rengechan_e.wav'));add(tO,rd(V+'otoshidama.wav'));add(tA,rd(V+'arigato_renge.wav',-20));add(tA+.03,rd(V+'arigato_guru.wav',-21));add(tK,rd(V+'kanjii_e.wav'))
-for i,a in((1,.15),(2,C2+.05),(3,5.74),(4,TM+.08),(5,E5+.1)):
+for i,a in((1,.15),(2,C2+.05),(3,6.54),(4,TM+.08),(5,E5+.1)):
     if os.path.exists(V+f'en_{i}.wav'):add(a,rd(V+f'en_{i}.wav'))
 q_=lambda d:np.arange(int(d*SR))/SR
 def pon(f=1050,d=.09,v=.11): q=q_(d);return v*np.sin(2*np.pi*f*q)*np.exp(-q/(d*.35))
 def suzu(v=.07): q=q_(.9);return v*sum(np.sin(2*np.pi*f*q+p)*np.exp(-q/.22) for f,p in((2210,0),(2790,1),(3560,2)))/1.6
-add(.02,suzu(.06));add(C2,pon(520,.2,.16));add(C2+.12,pon(390,.3,.14));add(tN-.12,pon());add(C3+.05,suzu());add(TA,pon(880,.12,.12));add(TM,pon(440,.2,.16));add(TM+.16,pon(330,.35,.15));add(C5+.05,pon(700,.1,.1));[add(E5+.07*k,pon(f,.3,.13)) for k,f in enumerate((1047,1319,1568,2093))]
+add(.02,suzu(.06));add(C2,pon(520,.2,.16));add(C2+.12,pon(390,.3,.14));add(tN-.12,pon());add(CW,pon(440,.2,.16));add(CW+.16,pon(330,.2,.15));add(CW+.32,pon(262,.4,.15));add(C3+.05,suzu());add(TA,pon(880,.12,.12));add(TM,pon(440,.2,.16));add(TM+.16,pon(330,.35,.15));add(C5+.05,pon(700,.1,.1));[add(E5+.07*k,pon(f,.3,.13)) for k,f in enumerate((1047,1319,1568,2093))]
 if not IG:
     b=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-stream_loop','-1','-i',BGM,'-t',str(END),'-ar',str(SR),'-ac','1','-f','f32le','-'],capture_output=True).stdout,np.float32).copy()[:int(END*SR)]
     b*=10**(-31/20)/np.sqrt((b**2).mean());f=int(.25*SR);b[-f:]*=np.linspace(1,0,f);mix[:len(b)]+=b
@@ -86,16 +92,23 @@ def lay(fr,L,z=1,dx=0,al=1):
     m=a[...,3:].astype(np.float32)/255*al;return (fr*(1-m)+a[...,:3]*m).astype(np.uint8)
 def futari(u):                                         # 子ども2人の顔を左右にならべる
     k=2304/1080;o=np.zeros((1920,1080,3),np.uint8)
-    for x,cx,cy,z in((0,143,985,1.9),(540,946,985,2.02)):
+    for x,cx,cy,z in((0,146,985,1.9),(540,950,985,2.1)):
         z*=1+.03*ease(u/.3)+.012*u;M=np.float32([[z/k,0,270-cx*z],[0,z/k,1000-cy*z]]);o[:,x:x+540]=cv2.warpAffine(A4,M,(540,1920),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
-    o[:,534:546]=255;return o
+    o[:285,455:534]=o[:285,454:455];o[:285,546:680]=cv2.blur(o[:285,672:688],(15,121))[:,8:9]   # 上のすみに残る帽子と髪の切れはしを、となりの色で消す
+    o[:,534:546]=255;p=pop(u-.35)                         # しょんぼりのかんじいを丸で出す（話が止まらないように）
+    if p>.02:
+        z=1.3*p;c=(540,1500+int(5*math.sin(u*9)));q=int(200*p);M=np.float32([[z/k,0,c[0]-414*z],[0,z/k,c[1]-672*z]]);f=cv2.warpAffine(A4,M,(1080,1920),flags=cv2.INTER_LINEAR)
+        m=np.zeros((1920,1080),np.uint8);cv2.circle(o,c,q+13,(28,18,24),-1,cv2.LINE_AA);cv2.circle(o,c,q+8,(255,255,255),-1,cv2.LINE_AA);cv2.circle(m,c,q,255,-1,cv2.LINE_AA);m=m[...,None]/255;o=(o*(1-m)+f*m).astype(np.uint8)
+    return o
 def frame(t):
     if t<C2:
         fr=cam(A1,1+.02*t,370,840);return lay(fr,L1,1+.012*math.sin(t*8)*(t>.1))
-    if t<C3:
+    if t<CW:
         u=t-C2;q=t-tN;z=1+(.10*ease((q+.3)/.4) if q>-.3 else 0)+.012*u;fr=cam(A2u,z,560,1000,130,520)
         if q<-.12:return lay(fr,L2,pop(u+.04),7*math.exp(-u/.2)*math.sin(u*60))
         return lay(lay(fr,KN[sum(q>=x for x in qN)],.75+.25*pop(q+.14)),LR,pop(q-.75))
+    if t<C3:                                              # しょんぼり「...IT WASN'T FOR ME.」
+        u=t-CW;z=1.5-.05*ease(u/.5)-.02*u;return lay(cam(A4,z,320,960,165),LW,pop(u+.05))
     if t<C5:                                              # お年玉 → ありがとう → かんじいに寄って「...AND ME?」
         u=t-C3;g=ease((t-TM+.05)/.3);z=1.15+.012*u+.45*g;fr=cam(A4,z,540-340*g,1000-60*g,150+20*g)
         if t<TA-.02:return lay(fr,KO[sum(t-tO>=x for x in qO)],.7+.3*pop(u+.08))
