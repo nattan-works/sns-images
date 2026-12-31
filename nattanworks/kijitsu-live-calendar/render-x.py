@@ -16,10 +16,10 @@ i=src.index('a=np.zeros');j=src.index('for t,f in((0.02')
 exec(src[i:j])   # 音の作り方は「なわとび」と同じ
 add(0,don(.5));add(.12,pop(240,.4));yatta(.8,.09);add(1.42,tap(.5));add(1.46,tap(.35))
 for q in range(6): add(1.65+q*.11,tap(.16))
-add(3.2,tap(.5));add(3.37,pop(620))
-for q,f in enumerate((660,740,830,880,988)): add(4.08+q*.08,bell(f,.08,14,.25))
-for q in range(5): add(4.9+q*.09,pop(520+q*70,.25))
-add(5.6,bell(880,.1,10,.4));kiran(6.48,.09)
+add(3.2,tap(.5));add(3.46,pop(620))
+for q,f in enumerate((660,740,830,880,988)): add(4.48+q*.08,bell(f,.08,14,.25))
+for q in range(5): add(5.2+q*.06,pop(520+q*70,.25))
+add(5.3,bell(880,.1,10,.4));kiran(6.08,.09)
 from bgm import make
 m=make();o=m*.3+a*.75;o=np.tanh(o*1.1)   # 曲はうっすら。効果音が前
 wavfile.write('/tmp/m.wav',R,(m.T*.5*32767).astype('int16'));wavfile.write('/tmp/t.wav',R,(np.clip(o,-1,1).T*32767).astype('int16'))
