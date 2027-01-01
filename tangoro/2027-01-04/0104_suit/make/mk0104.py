@@ -45,7 +45,7 @@ window.draw=(t,E)=>{const x=document.getElementById('K').getContext('2d');Z.set(
   h=T('知ってる単語が、',300,104,'',pop(u))+T('化けた！',440,190,'y',pop(u-.12))}
  else if(t<E.ok){const u=t-E.q,p=E.ok-t,n=Math.min(3,Math.ceil(p/.9));fuku();
   // 雲（着せる の場所）
-  Z.at(117,120,1.15,()=>{for(const w of[3.4,0]){Z.el(-30,4,24,15,'#fff',w);Z.el(30,4,24,15,'#fff',w);Z.el(0,-5,34,19,'#fff',w)}Z.box(-32,0,64,17,'#fff',0);Z.ln([[-34,18.5],[34,18.5]],3)});
+  Z.at(117,120,1.15,()=>{for(const w of[3.4,0]){Z.el(-30,4,24,15,'#fff',w);Z.el(30,4,24,15,'#fff',w);Z.el(0,-5,34,19,'#fff',w);Z.el(0,8,30,13,'#fff',w)}Z.box(-30,-2,60,14,'#fff',0)});
   Z.ho(304,362+hop(8,5),.72,'happy',t,{fl:12});Z.tan(184,362,.94,'ok',t);nuno(184,362,.94,t);for(let i=0;i<3;i++)Z.twinkle([136,232,222][i],[286,300,236][i],8,t,i);
   h=T('スーツじゃない！',280,104,'',pop(u))+T('どんな意味？',405,132,'y',pop(u-.1))+`<div class=en style="top:574px">That color really <b>suits</b> you.</div>`;
   KOT.forEach(([w,a,b],i)=>{h+=`<div class=wd style="left:${a}px;top:${b}px;scale:${pop(u-.15-i*.08)};rotate:${Math.sin(t*3+i*2)*2.5}deg">${w}</div>`});
@@ -57,8 +57,8 @@ window.draw=(t,E)=>{const x=document.getElementById('K').getContext('2d');Z.set(
  else{const a=t-E.ex,g=t-E.ho;fuku();const y=362+hop(6.4,9);Z.tan(150,y,1.02,'happy',t,{wk:12});nuno(150,y,1.02,t);for(let i=0;i<4;i++)Z.twinkle([92,210,100,206][i],[290,296,216,210][i],10,t,i);
   const G=g>0?pop(g):0;Z.ho(290,362+(g>0?hop(11,13):hop(6.4,7)),.78+.3*cl(g/.18),'happy',t,{fl:g>0?24:12});
   const ws=[['That',0],['color',.24],['<br>really',.6],['suits',.84],['you.',1.12]];
-  h=`<div class=card style="top:280px">${ws.map(([w,q])=>`<span style="color:${a>=.05+q?'#d8342c':'#1d1a33'}">${w}</span>`).join(' ')}</div>`+T('その色、とても<span class=y>似合う</span>ね。',568,66).replace('font-size','-webkit-text-stroke-width:22px;font-size');
-  if(g>0)h+=`<div class=bb style="left:50%;translate:-50% 0;top:690px;scale:${G}">やりたくなくても、<br>1個覚えちゃったホー！</div>`}
+  h=`<div class=card style="top:280px">${ws.map(([w,q])=>`<span style="color:${a>=.05+q?'#d8342c':'#1d1a33'}">${w}</span>`).join(' ')}</div>`+T('その色、とても<span class=y>似合う</span>ね。',586,66).replace('font-size','-webkit-text-stroke-width:22px;font-size');
+  if(g>0)h+=`<div class=bb style="left:50%;translate:-50% 0;top:708px;scale:${G}">やりたくなくても、<br>1個覚えちゃったホー！<svg viewBox="0 0 60 50" style="position:absolute;right:70px;bottom:-46px;width:60px"><path d="M4 0L44 44L42 0" fill="#ffe45c" stroke="#1d1a33" stroke-width="7" stroke-linejoin="round"/><path d="M8 -6h30v9H8z" fill="#ffe45c"/></svg></div>`}
  document.getElementById('O').innerHTML=h};
 </script>"""
 open('v.html','w').write(s.replace('</head>',fonts+'</head>',1)+css)
