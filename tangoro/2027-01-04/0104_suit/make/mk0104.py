@@ -5,7 +5,7 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 W=os.path.dirname(os.path.abspath(__file__));os.chdir(W)
 SRC=os.environ.get('BAKERU','/home/claude/tangorou-web/app/public/bakeru/index.html')
-HO=os.environ.get('HO','p/ho_hau.wav');OUT=os.environ.get('OUT','0104_suit.mp4')
+HO=os.environ.get('HO','p/ho_luna.wav');OUT=os.environ.get('OUT','0104_suit.mp4')
 s=open(SRC).read();i=s.rindex('}</script>')
 s=s[:i]+"window.Z={set:x=>{c=x},town,tan,ho,at,box,txt,ln,el,sh,kemuri,put,hidden,S3,legs,kasa,twinkle,I};\n"+s[i:]
 s=s.replace('requestAnimationFrame(loop)}requestAnimationFrame(loop)','}0').replace("'#59607c','#4d5470'","'#5fa88f','#47866f'")
