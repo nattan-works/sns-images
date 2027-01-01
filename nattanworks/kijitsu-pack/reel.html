@@ -15,7 +15,7 @@
 <div class="ai">絵と写真はAIで制作</div>
 <script>
 const $=i=>document.getElementById(i),cl=x=>Math.max(0,Math.min(1,x)),e3=x=>1-Math.pow(1-cl(x),3),back=x=>{x=cl(x);return 1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2)};
-const K=[['空き箱','もう、つぶして捨てた'],['ラップの芯','まだ、ラップが残ってる'],['トイレットペーパーの芯','うちのは、芯なし']],TN=2.7,T0=4.8,CS=[4.8,6.3,7.6],T1=9.2,TQ=11.6,T2=14;
+const K=[['空き箱','もう、つぶして捨てた'],['ラップの芯','まだ、ラップが残ってる'],['トイレットペーパーの芯','うちのは、芯なし']],TN=2.7,T0=4.8,CS=[4.8,6.3,7.6],T1=9.2,TQ=11.6,T2=16.4;
 function render(t){const a=t<TN||t>=T2,u=t>=T2?0:t;
  for(const i of'ankmq')$(i).style.display='none';
  if(a){$('a').style.display='block';const q=cl(u/2.7);$('a').children[0].style.transform=`translate(-50%,47px) scale(${1.06+.13*q})`;$('a').children[0].style.transformOrigin='50% 41%';
@@ -25,5 +25,5 @@ function render(t){const a=t<TN||t>=T2,u=t>=T2?0:t;
   $('k').children[0].style.transform='translateX(-50%) scale(1.15)';c.style.transform=`translateX(${900*(1-e3(v/.16))}px) rotate(${[-2,1.5,-1.5][n]}deg)`;c.children[1].style.opacity=cl((v-.16)/.05);c.children[1].style.transform=`scale(${1.5-.5*back((v-.16)/.16)})`}
  else if(t<TQ){$('m').style.display='block';const v=t-T1,z=e3((v-.8)/.25);$('m').children[0].style.transformOrigin='50% 46%';$('m').children[0].style.transform=`translateX(-50%) translateX(${v>.8&&v<1.1?Math.sin(v*80)*10*(1-(v-.8)/.3):0}px) scale(${1.02+.13*z+.01*v})`;
   $('m').children[1].style.opacity=cl(v/.05);$('m').children[1].style.transform=`scale(${.6+.4*back(v/.18)})`;$('m').children[2].style.opacity=cl((v-.8)/.05);$('m').children[2].style.transform=`scale(${1.6-.6*back((v-.8)/.18)})`}
- else{$('q').style.display='block';const v=t-TQ,c=$('q').children;c[0].style.transformOrigin='50% 46%';c[0].style.transform=`translateX(-50%) scale(${1.14-.13*e3(v/1.6)})`;c[1].style.opacity=cl(v/.2);c[2].style.opacity=cl((v-.35)/.2)}}
+ else{$('q').style.display='block';const v=t-TQ,c=$('q').children;c[0].style.transformOrigin='50% 46%';c[0].style.transform=`translateX(-50%) scale(${1.14-.13*e3(v/1.6)+.05*cl((v-1.2)/3.6)})`;c[1].style.opacity=cl(v/.2);c[2].style.opacity=cl((v-.35)/.2)}}
 </script>

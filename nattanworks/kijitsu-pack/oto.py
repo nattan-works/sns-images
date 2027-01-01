@@ -1,7 +1,7 @@
 """曲と効果音。楽器と仕上げは ../kijitsu-techo/oto.py の関数（FluidR3 GM、MIT）。曲は新しく作ったもの（ト短調→変ロ長調の、そろりと歩くハウス）"""
 import numpy as np
 from scipy.io import wavfile
-s=open('../kijitsu-techo/oto.py').read().replace('D=9.0;','D=14.4;').split("if __name__")[0];exec(s)
+s=open('../kijitsu-techo/oto.py').read().replace('D=9.0;','D=16.8;').split("if __name__")[0];exec(s)
 CS,T1,TQ,X=(4.8,6.3,7.6),9.2,11.6,1.2   # X＝曲のゆっくりさ（1拍0.6秒＝100BPM）
 def fxs():
     o=np.zeros((2,N))
@@ -14,24 +14,24 @@ def fxs():
 def kyoku():
     ep,bs,dr,pl=[],[],[],[];k=np.arange(int(.3*R))/R;kick=np.sin(2*np.pi*(46*k+5*(1-np.exp(-k*40))))*np.exp(-k*11);o=np.zeros((2,N))
     G=[(43,(58,62,65,69)),(39,(58,62,67,70)),(46,(57,62,65,70)),(41,(57,60,65,67))]
-    C=[(q,)+c for q,c in enumerate((G*3)[:-1]+[(38,(57,60,66,69))])]
+    C=[(q,)+c for q,c in enumerate(G*3+[G[0],(38,(57,60,66,69))])]
     gap=lambda t:T1+.6<t*X<T1+1.3      # 「え、」のあと、いっしゅん止まる
     for t0,r,ms in C:
         for h in(.25,.625,.875):
             t=t0+h
-            if t<11.9 and not gap(t):ep+=[(t,m,.13,90) for m in ms]
+            if t<13.9 and not gap(t):ep+=[(t,m,.13,90) for m in ms]
         for h,z in((0,0),(.25,12),(.5,0),(.75,7)):
             t=t0+h
-            if t<11.9 and not gap(t):bs.append((t,r+z,.14,104))
-    for b in range(6):
+            if t<13.9 and not gap(t):bs.append((t,r+z,.14,104))
+    for b in range(7):
         for h,m in((0,79),(.25,77),(.375,74),(.75,70),(1,72),(1.25,74),(1.625,67)):
             t=b*2+h
-            if t<11.9 and not gap(t):pl.append((t,m,.14,98 if b%2==0 else 88))
-    for q in range(24):
+            if t<13.9 and not gap(t):pl.append((t,m,.14,98 if b%2==0 else 88))
+    for q in range(28):
         t=q*.5
         if not gap(t):lay(o,kick,t*X,.3)
         for h,n,v in((.25,46,70),(.125,42,36),(.375,42,40)):
-            if t+h<11.9 and not gap(t+h):dr.append((t+h,n,.1,v))
+            if t+h<13.9 and not gap(t+h):dr.append((t+h,n,.1,v))
         if q%2 and not gap(t):dr.append((t,37,.1,100))
     M=lambda p,n,db,pan=64,**kw:rms(inst(p,[(t*X,m,l*X,v) for t,m,l,v in n],pan,**kw),db)
     return o+M(4,ep,-23,58)+M(32,bs,-19)+M(12,pl,-22,76)+M(45,[(t,m-12,l,v) for t,m,l,v in pl],-24,50)+M(0,dr,-24,drum=True)
