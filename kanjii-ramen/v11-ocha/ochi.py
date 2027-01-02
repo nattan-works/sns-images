@@ -1,29 +1,37 @@
-# おちの絵：moto1（店内・3人・のびた服）＋ moto2（お風呂のかんじいの顔）＋いつもの湯のみ（写真）。python3 ochi.py 出力.png
+# おちの絵：moto1（店内・3人）＋ nashi（布なし）＋ moto2（お風呂のかんじいの顔）＋いつもの湯のみ（写真）。python3 ochi.py 出力.png
 import sys,os,numpy as np,cv2
-from PIL import Image,ImageDraw,ImageFilter
+from PIL import Image,ImageDraw,ImageFilter,ImageChops
 H=os.path.dirname(os.path.abspath(__file__))+'/'
 o=Image.open(H+'e2/0108_ochi_moto1.png').convert('RGB').resize((1080,1920),Image.LANCZOS)
 def poly(size,pts,bl=1.,S=3):
     m=Image.new('L',(size[0]*S,size[1]*S),0);ImageDraw.Draw(m).polygon([(x*S,y*S) for x,y in pts],fill=255);return m.resize(size,Image.LANCZOS).filter(ImageFilter.GaussianBlur(bl))
-# 1) えりから出ていた布を、むねの真ん中から出るように：上の部分をセーターの編み目でうめる
-Wd,Ht=140,126;tx=np.array(o.crop((45,1656,165,1766)).resize((Wd,Ht),Image.LANCZOS)).astype(float)
-ref=np.array(o.crop((178,1420,205,1470))).astype(float).mean((0,1));tx=tx-tx.mean((0,1))+(ref*.55+tx.mean((0,1))*.45)
-g=np.linspace(0,1,Wd)[None,:,None];tx=tx*(1+.02*(1-g)-.07*g**2);tx[:22]*=(.84+.16*np.linspace(0,1,22))[:,None,None]
-X0,Y0=180,1236;pt=[(188,1242),(200,1247),(228,1248),(254,1245),(271,1237),(276,1262),(284,1300),(297,1340),(300,1349),(282,1343),(258,1341),(232,1346),(216,1356),(209,1345),(197,1300),(191,1262)]
-L=o.copy();L.paste(Image.fromarray(tx.clip(0,255).astype('uint8')),(X0,Y0));o.paste(L,(0,0),poly(o.size,pt,1.1))
-def line(ps,w,col=(34,20,16)):
-    global o
-    S=4;b=(150,1200,350,1480);im=Image.new('L',((b[2]-b[0])*S,(b[3]-b[1])*S),0)
-    P=np.array(ps,float);t=np.linspace(0,1,len(P));tt=np.linspace(0,1,60);k=min(3,len(P)-1);q=[np.polyval(np.polyfit(t,P[:,i],k),tt) for i in (0,1)]
-    d=ImageDraw.Draw(im)
-    for i in range(59):
-        r=w*S*(.35+.65*np.sin(np.pi*(i+.5)/59));d.line([((q[0][j]-b[0])*S,(q[1][j]-b[1])*S) for j in (i,i+1)],fill=255,width=max(1,int(r)))
-        x,y=(q[0][i]-b[0])*S,(q[1][i]-b[1])*S;d.ellipse((x-r/2,y-r/2,x+r/2,y+r/2),fill=255)
-    im=im.resize((b[2]-b[0],b[3]-b[1]),Image.LANCZOS);o.paste(Image.new('RGB',im.size,col),b[:2],im)
-line([(208,1362),(222,1347),(254,1338),(286,1341),(303,1355)],2.6)
-line([(199,1352),(196,1338),(188,1322)],1.8);line([(226,1337),(220,1318),(208,1300)],1.8);line([(262,1330),(262,1310),(256,1290)],1.8);line([(292,1333),(288,1318),(280,1304)],1.6)
-# 2) 古い器のまわりを整える
-a=np.array(o);a[1466:1560,640:674]=a[1466:1560,676:710];a[1482:1530,428:470]=a[1470:1518,388:430];o=Image.fromarray(a)
+E0=lambda cx,cy,A,B,t0=0,t1=360:[(cx+A*np.cos(np.radians(t)),cy+B*np.sin(np.radians(t))) for t in np.linspace(t0,t1,24)]
+# 1) のびた布を消す（moto_nashi＝布も器もない絵を、ずれを合わせて必要な所だけ使う）
+n=Image.open(H+'e2/0108_ochi_nashi_moto.png').convert('RGB').resize((1080,1890),Image.LANCZOS);N=np.array(n.resize((1080,1920),Image.LANCZOS))
+A=np.array(o);ga,gn=(cv2.cvtColor(v,cv2.COLOR_RGB2GRAY).astype(np.float32) for v in (A,N))
+em=np.full(ga.shape,255,np.uint8);em[1230:1810,180:670]=0;wp=np.eye(2,3,dtype=np.float32)
+_,wp=cv2.findTransformECC(ga,gn,wp,cv2.MOTION_AFFINE,(3,200,1e-6),em,5)
+N=cv2.warpAffine(N,wp,(1080,1920),flags=cv2.INTER_CUBIC|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REPLICATE)
+N=np.array(Image.fromarray(N).filter(ImageFilter.UnsharpMask(1.5,60,2)))
+mk=poly(o.size,[(183,1247),(198,1251),(228,1252),(254,1249),(273,1239),(290,1262),(330,1390),(350,1440),(400,1452),(480,1440),(492,1290),(530,1272),(545,1345),(585,1362),(648,1380),(648,1500),(645,1600),(648,1838),(440,1838),(420,1640),(318,1600),(300,1560),(240,1470),(205,1390),(188,1300)],2.)
+o.paste(Image.fromarray(N),(0,0),mk)
+# 2) セーターに残ったシルエット（ぬけがら）
+sx,sy0=246,1352;r=lambda p:[(sx+x,sy0+y) for x,y in p]
+L=[(-44,-20),(-43,-4),(-38,14),(-28,30),(-17,39),(-16,47)];T=[(x,y) for x,y in E0(0,-22,38,22,200,340)]
+q=r([(-46,-22)]+L[1:]+[(-x,y) for x,y in L[:0:-1]]+[(46,-22)]+T[::-1])
+hi=[[(0,8),(-8,4),(-18,4),(-27,10),(-34,8),(-29,17),(-18,20),(-7,17),(0,12),(7,17),(18,20),(29,17),(34,8),(27,10),(18,4),(8,4)]]
+sm=poly(o.size,q,.7)
+for h in hi: sm=ImageChops.subtract(sm,poly(o.size,r(h),.6).point(lambda v:int(v*.8)))
+for ex in (-16,16):
+    e=Image.new('L',(o.width,o.height),0);ImageDraw.Draw(e).arc((sx+ex-8,sy0-9,sx+ex+8,sy0+5),195,345,fill=255,width=3);sm=ImageChops.subtract(sm,e.filter(ImageFilter.GaussianBlur(.6)).point(lambda v:int(v*.9)))
+sm=np.array(sm).astype(float)/255;a=np.array(o).astype(float);a=a*(1-sm[:,:,None])+(a*np.array([.70,.56,.49]))*sm[:,:,None];o=Image.fromarray(a.clip(0,255).astype('uint8'))
+S=4;im=Image.new('L',(200*S,220*S),0);d=ImageDraw.Draw(im);Q=[((x-150)*S,(y-1240)*S) for x,y in q+q[:1]];acc=0
+for (xa,ya),(xb,yb) in zip(Q,Q[1:]):
+    ln=np.hypot(xb-xa,yb-ya)
+    for t in np.arange(0,ln,1.5):
+        if ((acc+t)%(11*S))<6.5*S: x,y=xa+(xb-xa)*t/ln,ya+(yb-ya)*t/ln;d.ellipse((x-1.2*S,y-1.2*S,x+1.2*S,y+1.2*S),fill=255)
+    acc+=ln
+im=im.resize((200,220),Image.LANCZOS);o.paste(Image.new('RGB',im.size,(255,250,238)),(150,1240),im)
 # 3) 湯のみ（いつもの写真）
 C=(1200,4000,2000,4900);c=Image.open(H+'e/0108_shashin_moto.png').convert('RGB').crop(C);s=.60;sy=s*.76
 cw,ch=round(800*s),round(900*sy);c2=c.resize((cw,ch),Image.LANCZOS).filter(ImageFilter.UnsharpMask(2,90,2))
