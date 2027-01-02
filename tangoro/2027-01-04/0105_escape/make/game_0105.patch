@@ -1,0 +1,34 @@
+--- /home/claude/sns-images/tangoro/2026-12-21/v30game4/make/site_game.js	2027-01-02 04:29:00.838204579 +0000
++++ site/yukigassen/game.js	2027-01-02 04:48:07.400885223 +0000
+@@ -7,7 +7,7 @@
+ 
+ // ===== 調整するところ =====
+ const N=10;            // お試し版（試作）の問題数。アプリでは「今日の単語」ぜんぶ
+-const BOSS=3;
++const BOSS=2;
+ const HEARTS=3;
+ const SLOW=10;         // 最初に相手が近づくまでの秒数
+ const FAST=7;          // いちばん速いとき
+@@ -105,7 +105,7 @@
+ let U=1,H=700; const VW=390;
+ function fit(){ const r=box.getBoundingClientRect(),d=Math.min(2.5,devicePixelRatio||1); U=r.width/VW; H=r.height/U; cv.width=r.width*d; cv.height=r.height*d; g.setTransform(U*d,0,0,U*d,0,0); box.style.setProperty("--u",U+"px"); }
+ new ResizeObserver(fit).observe(box); fit();
+-const laneY=i=>H*(.545+.135*i), groundY=()=>H*.435, HERO={x:72,y:()=>H*.745};
++const laneY=i=>H*(.545+.135*i), groundY=()=>H*.435, HERO={x:72,y:()=>H*.745};window.HERO=HERO;
+ 
+ // ===== 進みぐあい =====
+ const S={mode:"title",t:0,scroll:0,speed:0,foes:[],balls:[],bits:[],props:[],hearts:HEARTS,T:SLOW,combo:0,queue:[],miss:new Set(),seen:[],done:0,boss:null,hero:{throwT:9,hurtT:9,buried:0,cat:0},run:0,answer:null,day:0};
+@@ -183,11 +183,11 @@
+   S.run++; timers=[]; $("skip").hidden=true; Object.assign(S,{mode:"play",foes:[],balls:[],bits:[],props:[],hearts:HEARTS,T:SLOW,combo:0,miss:new Set(),logged:new Set(),seen:words,done:0,boss:null,chest:null,stamp:null,answer:null,day:0,total:words.length}); Object.assign(S.hero,{buried:0,cat:0,hurtT:9,throwT:9,walk:0});
+   $("title").hidden=$("result").hidden=$("pause").hidden=true; $("hud").hidden=false; $("foes").innerHTML=""; hearts(); road(); bgmOn();
+   words.slice(0,4).forEach(w=>load(srcW(w)));
+-  ask("雪合戦だホー！","よーい…"); await wait(1.3);
++  ask("雪合戦だホー！","よーい…"); await wait(window.__w1||1.3);
+   const nb=Math.min(BOSS,words.length), main=words.slice(0,-nb), last=words.slice(-nb);
+   let again=[]; const ebi=-1; let k=0; for(const w of main){ if(k++===ebi) await cheer(); if(!await round(w)) again.push(w); }
+   if(again.length){ ask("にがした単語がもどってきたホー！","リベンジでござる！"); await wait(1.0); while(again.length){ const w=again.shift(); if(!await round(w)) again.push(w); } }
+-  SE.boss(); S.boss={hp:nb,max:nb,x:VW+170,hit:9,dead:0}; ask("でっかいのが来たホー！！","大雪だるま登場！","ng"); await wait(2);
++  SE.boss(); S.boss={hp:nb,max:nb,x:VW+170,hit:9,dead:0}; ask("でっかいのが来たホー！！","大雪だるま登場！","ng"); await wait(9);
+   const q=last.slice(); while(q.length){ const w=q.shift(); if(!await round(w)) q.push(w); }
+   S.boss.dead=.01; bgmOff(); puff(.9,.6,700); for(let i=0;i<4;i++) burst(S.boss.x+rnd(-50,50),laneY(0)-rnd(30,150),20,1.8); SE.win(); ask("やったホー！！","大雪だるまをたおした！","ok"); await wait(1.5);
+   S.boss=null; S.chest={x:VW+80,open:0}; ask("あれは…","宝箱でござる！","ok"); await wait(1.5); S.chest.open=1; SE.chest(); burst(S.chest.x,laneY(1)-60,16); 
