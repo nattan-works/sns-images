@@ -1,4 +1,5 @@
 # 1/8 お茶（回転寿司）人間界の姿で作り直し（案は12/31 本人OK。**最初の1枚の確認待ち**）
+**1/2 本人OK：1枚目と2枚目の間に3秒「WHY? COMMENT YOUR GUESS!」を足す。台本は `ma/README.md`。YouTubeの題に「Sink or Tea?」は使わない**
 前の版と素材：ブランチ `kanjii-new-character` の `kanjii-ramen/ideas/ocha-kaitenzushi/`（背景 bg.png・p1.png・p4.png・p5.png、日本語の声 ocha_ja.mp3 は使い回す）。調べ：`youtube/research/2026-12-31_kanjii-ocha.md`
 - 目的：日本へ行く人が「私もやりそう」と笑い、席の蛇口はお茶用だと知って、「お茶」を1つ覚える
 - 種類：物語＋笑えるおち。使う見せ方「失敗の瞬間から始める」。背景は回転寿司の写真のまま
