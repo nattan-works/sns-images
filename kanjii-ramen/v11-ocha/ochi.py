@@ -16,22 +16,24 @@ N=np.array(Image.fromarray(N).filter(ImageFilter.UnsharpMask(1.5,60,2)))
 mk=poly(o.size,[(183,1247),(198,1251),(228,1252),(254,1249),(273,1239),(290,1262),(330,1390),(350,1440),(400,1452),(480,1440),(492,1290),(530,1272),(545,1345),(585,1362),(648,1380),(648,1500),(645,1600),(648,1838),(440,1838),(420,1640),(318,1600),(300,1560),(240,1470),(205,1390),(188,1300)],2.)
 o.paste(Image.fromarray(N),(0,0),mk)
 # 2) セーターに残ったシルエット（ぬけがら）
-sx,sy0=246,1352;r=lambda p:[(sx+x,sy0+y) for x,y in p]
+K=1.85;sx,sy0=252,1428;r=lambda p:[(sx+x*K,sy0+y*K) for x,y in p]
+v=np.array(o).astype(int);ok=((v.sum(2)>440)&(v[:,:,0]-v[:,:,2]<78)).astype(np.uint8);ok[:,:120]=0;ok[:,345:]=0;ok[:1235]=0;ok[1640:]=0   # セーターの所だけ（手・ひも・カメラの後ろにかくれる）
+ok=cv2.morphologyEx(ok,cv2.MORPH_OPEN,np.ones((3,3)));_,lb=cv2.connectedComponents(ok,connectivity=4);ok=(lb==lb[1400,262]).astype(np.uint8)*255;ok=cv2.morphologyEx(ok,cv2.MORPH_CLOSE,np.ones((5,5)));ok[1380:1570,232:298]=255;SW=Image.fromarray(cv2.GaussianBlur(ok,(0,0),.7))
 L=[(-44,-20),(-43,-4),(-38,14),(-28,30),(-17,39),(-16,47)];T=[(x,y) for x,y in E0(0,-22,38,22,200,340)]
 q=r([(-46,-22)]+L[1:]+[(-x,y) for x,y in L[:0:-1]]+[(46,-22)]+T[::-1])
 hi=[[(0,8),(-8,4),(-18,4),(-27,10),(-34,8),(-29,17),(-18,20),(-7,17),(0,12),(7,17),(18,20),(29,17),(34,8),(27,10),(18,4),(8,4)]]
 sm=poly(o.size,q,.7)
 for h in hi: sm=ImageChops.subtract(sm,poly(o.size,r(h),.6).point(lambda v:int(v*.8)))
 for ex in (-16,16):
-    e=Image.new('L',(o.width,o.height),0);ImageDraw.Draw(e).arc((sx+ex-8,sy0-9,sx+ex+8,sy0+5),195,345,fill=255,width=3);sm=ImageChops.subtract(sm,e.filter(ImageFilter.GaussianBlur(.6)).point(lambda v:int(v*.9)))
-sm=np.array(sm).astype(float)/255;a=np.array(o).astype(float);a=a*(1-sm[:,:,None])+(a*np.array([.70,.56,.49]))*sm[:,:,None];o=Image.fromarray(a.clip(0,255).astype('uint8'))
-S=4;im=Image.new('L',(200*S,220*S),0);d=ImageDraw.Draw(im);Q=[((x-150)*S,(y-1240)*S) for x,y in q+q[:1]];acc=0
+    e=Image.new('L',(o.width,o.height),0);ImageDraw.Draw(e).arc((sx+(ex-8)*K,sy0-9*K,sx+(ex+8)*K,sy0+5*K),195,345,fill=255,width=6);sm=ImageChops.subtract(sm,e.filter(ImageFilter.GaussianBlur(.6)).point(lambda v:int(v*.9)))
+sm=ImageChops.multiply(sm,SW);sm=np.array(sm).astype(float)/255;a=np.array(o).astype(float);a=a*(1-sm[:,:,None])+(a*np.array([.70,.56,.49]))*sm[:,:,None];o=Image.fromarray(a.clip(0,255).astype('uint8'))
+S=4;im=Image.new('L',(300*S,320*S),0);d=ImageDraw.Draw(im);Q=[((x-100)*S,(y-1280)*S) for x,y in q+q[:1]];acc=0
 for (xa,ya),(xb,yb) in zip(Q,Q[1:]):
     ln=np.hypot(xb-xa,yb-ya)
     for t in np.arange(0,ln,1.5):
-        if ((acc+t)%(11*S))<6.5*S: x,y=xa+(xb-xa)*t/ln,ya+(yb-ya)*t/ln;d.ellipse((x-1.2*S,y-1.2*S,x+1.2*S,y+1.2*S),fill=255)
+        if ((acc+t)%(15*S))<9*S: x,y=xa+(xb-xa)*t/ln,ya+(yb-ya)*t/ln;d.ellipse((x-1.7*S,y-1.7*S,x+1.7*S,y+1.7*S),fill=255)
     acc+=ln
-im=im.resize((200,220),Image.LANCZOS);o.paste(Image.new('RGB',im.size,(255,250,238)),(150,1240),im)
+im=im.resize((300,320),Image.LANCZOS);im=ImageChops.multiply(im,SW.crop((100,1280,400,1600)));o.paste(Image.new('RGB',im.size,(255,250,238)),(100,1280),im)
 # 3) 湯のみ（いつもの写真）
 C=(1200,4000,2000,4900);c=Image.open(H+'e/0108_shashin_moto.png').convert('RGB').crop(C);s=.60;sy=s*.76
 cw,ch=round(800*s),round(900*sy);c2=c.resize((cw,ch),Image.LANCZOS).filter(ImageFilter.UnsharpMask(2,90,2))
